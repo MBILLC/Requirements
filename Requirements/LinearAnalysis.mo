@@ -416,5 +416,24 @@ envelope gain, sensitivity peak, delay margin) has no blocks here, by decision: 
 transfer function over a frequency grid and a crossover search, which no MSL function provides. Evaluate those on the
 linearization outside Modelica.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),Icon(
+      coordinateSystem(preserveAspectRatio=true,
+        extent={{-100,-100},{100,100}}),
+        graphics={
+      Text(extent={{-90,10},{-10,90}},
+        textString="A",
+        textColor={0,0,127}),
+      Text(extent={{10,10},{90,90}},
+        textString="B",
+        textColor={0,0,127}),
+      Text(extent={{-90,-10},{-10,-90}},
+        textString="C",
+        textColor={0,0,127}),
+      Text(extent={{10,-10},{90,-90}},
+        textString="D",
+        textColor={0,0,127}),
+      Line(points={{0,-90},{0,90}},
+        color={192,192,192}),
+      Line(points={{-90,0},{90,0}},
+        color={192,192,192})}));
 end LinearAnalysis;
