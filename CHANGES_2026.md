@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.18.1** (2026-11-19) in eighteen releases.
+**0.7.0** (Feb. 2025) to **0.19.0** (2026-11-30) in nineteen releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -29,6 +29,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.17.0 | 2026-11-09 | Phasors: transformations between the polar and the rectangular form, and the wrapped phase difference |
 | 0.18.0 | 2026-11-19 | `StableSignal`: the derivative filter's default `Td` 0.1 s (was 1 s), and how to choose it |
 | 0.18.1 | 2026-11-19 | Bug fix: `StableSignal`'s moving average wrong in Dymola (a `delay()` in conditional code); every example runs in Dymola 2027x |
+| 0.19.0 | 2026-11-30 | The uncertainty band: `During` and the `When` checks report whether a verdict could flip inside the checked value's uncertainty interval |
 
 No release needs a model conversion. Each one declares `conversion(noneFromVersion=...)`
 for the version before it. One exception: from 0.8.0 on, code that reads a stored
@@ -210,6 +211,18 @@ This release changes requirement semantics.
     tools.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
+
+## 0.19.0 — The uncertainty band
+
+- A checked value with a known uncertainty interval [y − lower, y + upper]: `ChecksInFixedWindow.During`, `WhenRising`, `WhenFalling` and `WhenChanging` extend the new `Interfaces.PartialUncertaintyBand`.
+  - Parameter `useUncertainty` (default false).
+  - Inputs `rhoLow` and `rhoHigh`: the robustness at the pessimistic and the optimistic end of the interval, exact for comparisons with fixed limits.
+  - Output `inBand`: true while the check is decided and `rhoLow < 0 <= rhoHigh`. The When blocks sample it with their decision.
+- `LogicalFunctions.bandAnd` and `bandOr`: the band of a combination. A violated conjunction is in band only when no violation is certain; a satisfied one as soon as one element is.
+- `y`, `margin` and `Property` are unchanged; the policy for an in-band verdict belongs to the evaluating tool. With `useUncertainty = false` nothing changes.
+- `Examples.Uncertainty`: `Levels`, `Ramp`, `WhenRising` and `Fold`, every expected value asserted in closed form. They are in the Dymola and the OpenModelica lists, with references from each tool.
+- The full Dymola 2027x suite passes 705/705 checks (95 cases at the 100x rtol spread).
+- `conversion(noneFromVersion="0.18.1")`.
 
 ## 0.18.1 — StableSignal's moving average in Dymola
 

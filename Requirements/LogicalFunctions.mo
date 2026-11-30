@@ -1123,6 +1123,103 @@ masks the margin with it); no NaN is produced.
 </table>
 </html>"));
   end marginOr;
+
+  function bandAnd
+    "Uncertainty band of a conjunction: could and4All(p) flip inside the uncertainty intervals of its elements?"
+    extends Modelica.Icons.Function;
+    import Requirements.Types.Property;
+    input Boolean b[:] "The bands of the elements (inBand of their check blocks)";
+    input Property p[size(b,1)] "The properties the bands belong to";
+    output Boolean result "Violated: no element certainly violated; Satisfied: some element in band; else false";
+  protected
+    Property a = Requirements.LogicalFunctions.and4All(p);
+  algorithm
+    result := false;
+    if a == Property.Violated then
+      result := true;
+      for i in 1:size(b,1) loop
+        if p[i] == Property.Violated and not b[i] then
+          result := false;
+        end if;
+      end for;
+    elseif a == Property.Satisfied then
+      for i in 1:size(b,1) loop
+        if p[i] == Property.Satisfied and b[i] then
+          result := true;
+        end if;
+      end for;
+    end if;
+    annotation(Documentation(info="<html>
+<h4>Syntax</h4>
+<blockquote><p>
+result = <b>bandAnd</b>(b, p);
+</p></blockquote>
+<h4>Description</h4>
+<p>
+The uncertainty band of <a href=\"modelica://Requirements.LogicalFunctions.and4All\">and4All</a>(p), from the bands
+b[i] of its elements (output inBand of a check block with
+<a href=\"modelica://Requirements.Interfaces.PartialUncertaintyBand\">useUncertainty</a> = true; false for an element
+without an uncertainty). A violated conjunction could flip only if every violated element could, so it is in band
+when no violated element is certainly violated (outside its band); a satisfied conjunction could flip as soon as
+one of its satisfied elements could, so it is in band when some satisfied element is. Otherwise (Undecided,
+Undefined) the result is false. This is sharper than &quot;some element in band&quot; in one case only: a certain
+violation beside an in-band element is certain.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>", revisions="<html>
+<table border=1 cellspacing=0 cellpadding=2>
+<tr><th>Date</th> <th align=\"left\">Description</th></tr>
+<tr><td valign=\"top\"> Nov. 29, 2026 </td>
+    <td valign=\"top\"> Added with the uncertainty band, version 0.19.0 (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+</table>
+</html>"));
+  end bandAnd;
+
+  function bandOr
+    "Uncertainty band of a disjunction: could or4All(p) flip inside the uncertainty intervals of its elements?"
+    extends Modelica.Icons.Function;
+    import Requirements.Types.Property;
+    input Boolean b[:] "The bands of the elements (inBand of their check blocks)";
+    input Property p[size(b,1)] "The properties the bands belong to";
+    output Boolean result "Satisfied: no element certainly satisfied; Violated: some element in band; else false";
+  protected
+    Property a = Requirements.LogicalFunctions.or4All(p);
+  algorithm
+    result := false;
+    if a == Property.Satisfied then
+      result := true;
+      for i in 1:size(b,1) loop
+        if p[i] == Property.Satisfied and not b[i] then
+          result := false;
+        end if;
+      end for;
+    elseif a == Property.Violated then
+      for i in 1:size(b,1) loop
+        if p[i] == Property.Violated and b[i] then
+          result := true;
+        end if;
+      end for;
+    end if;
+    annotation(Documentation(info="<html>
+<h4>Syntax</h4>
+<blockquote><p>
+result = <b>bandOr</b>(b, p);
+</p></blockquote>
+<h4>Description</h4>
+<p>
+The uncertainty band of <a href=\"modelica://Requirements.LogicalFunctions.or4All\">or4All</a>(p), the dual of
+<a href=\"modelica://Requirements.LogicalFunctions.bandAnd\">bandAnd</a>: a satisfied disjunction is in band when no
+satisfied element is certainly satisfied; a violated one when some violated element is in band.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>", revisions="<html>
+<table border=1 cellspacing=0 cellpadding=2>
+<tr><th>Date</th> <th align=\"left\">Description</th></tr>
+<tr><td valign=\"top\"> Nov. 29, 2026 </td>
+    <td valign=\"top\"> Added with the uncertainty band, version 0.19.0 (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+</table>
+</html>"));
+  end bandOr;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,
             -100},{100,100}}),
                    graphics={

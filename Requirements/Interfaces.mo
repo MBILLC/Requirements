@@ -568,6 +568,59 @@ as well as a 3D icon (e.g., used in Blocks.Logical library).
             textString="%check")}));
   end PartialCheck;
 
+  partial block PartialUncertaintyBand
+    "Optional uncertainty band of a check against fixed limits: inputs rhoLow, rhoHigh and output inBand"
+    parameter Boolean useUncertainty = false
+      "= true, if the checked value carries an uncertainty interval (inputs rhoLow, rhoHigh) and output inBand is provided"
+      annotation(Dialog(tab="Uncertainty"), choices(checkBox=true), Evaluate=true);
+    input Real rhoLow = 0
+      "Robustness at the pessimistic end of the checked value's uncertainty interval (<= rho), in the quantity's unit"
+      annotation(Dialog(tab="Uncertainty", enable=useUncertainty));
+    input Real rhoHigh = 0
+      "Robustness at the optimistic end of the checked value's uncertainty interval (>= rho), in the quantity's unit"
+      annotation(Dialog(tab="Uncertainty", enable=useUncertainty));
+    Modelica.Blocks.Interfaces.BooleanOutput inBand = band if useUncertainty
+      "= true while the check is decided and its verdict could flip inside the uncertainty interval (rhoLow < 0 <= rhoHigh)"
+      annotation (Placement(transformation(extent={{200,-60},{220,-40}})));
+  protected
+    Boolean band "The band; each block defines it (false whenever useUncertainty = false)";
+    annotation (Documentation(info="<html>
+<p>
+The interface of the uncertainty band (version 0.19.0), extended by the check blocks whose check is a
+comparison with fixed limits:
+<a href=\"modelica://Requirements.ChecksInFixedWindow.During\">During</a>,
+<a href=\"modelica://Requirements.ChecksInFixedWindow.WhenRising\">WhenRising</a>,
+<a href=\"modelica://Requirements.ChecksInFixedWindow.WhenFalling\">WhenFalling</a> and
+<a href=\"modelica://Requirements.ChecksInFixedWindow.WhenChanging\">WhenChanging</a>.
+</p>
+<p>
+A checked value with a known uncertainty -- a numerical KPI from a field solver, a quantity from an
+uncertainty-quantification study -- lies in an interval [y &minus; lower, y + upper]. The robustness <code>rho</code>
+of a comparison with fixed limits (<code>u &minus; limit</code>, <code>limit &minus; u</code>,
+<code>min(u &minus; lo, hi &minus; u)</code>, and min / max / &minus; over and / or / not) is monotone in every
+value it reads, so its extremes over that interval are exact: <b>rhoLow</b> at the pessimistic end,
+<b>rhoHigh</b> at the optimistic one, rhoLow &le; rho &le; rhoHigh. The caller (a generator, a user) computes them
+and connects them; for <em>u &le; limit</em> with the interval [u &minus; uL, u + uU]:
+<code>rhoLow = limit &minus; (u + uU)</code>, <code>rhoHigh = limit &minus; (u &minus; uL)</code>.
+</p>
+<p>
+With <b>useUncertainty</b> = true, output <b>inBand</b> is true while the check is decided and
+rhoLow &lt; 0 &le; rhoHigh: the limit lies inside the interval, so the verdict could flip. Then the check is
+certainly satisfied when rhoLow &ge; 0 and certainly violated when rhoHigh &lt; 0 (the closed boundary of the
+library: rho = 0 is satisfied). Output <b>y</b> and output <b>margin</b> are computed from the nominal value,
+exactly as without the band, which is additional information only: what to report for a verdict inside its
+band (keep it, flagged, or report it undecided) is a policy of the evaluating tool, not of the model.
+With useUncertainty = false (the default) the block computes exactly what it did before 0.19.0 and has no
+output inBand.
+</p>
+<p>
+The band of a combination of checks: <a href=\"modelica://Requirements.LogicalFunctions.bandAnd\">bandAnd</a> and
+<a href=\"modelica://Requirements.LogicalFunctions.bandOr\">bandOr</a>.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end PartialUncertaintyBand;
+
   partial block PartialCheckInSlidingWindowWithBooleanOutput
     "Interfaces and icon for check block that evaluates a property in a sliding time window and returns the result as Boolean"
 

@@ -63,6 +63,17 @@ Every example builds and simulates in **Dymola**, **OpenModelica** and **Modelon
 
 The regression baselines of all three tools are kept beside the library, in `Requirements/Resources/ModCheck/`, and run with [ModCheck](https://github.com/MBILLC/ModCheck), my own, currently private regression testing tool; the library does not depend on it. Every example has a reference in each tool's list: the tool's own result where it was stored, Modelon Impact's otherwise (`reference_from: impact`). Since 0.18.1 every case of the Dymola list has a Dymola reference.
 
+## Changes in version 0.19.0 (November 2026): The uncertainty band
+
+A checked value often carries a known uncertainty: the discretisation error of a field solver's KPI, or the interval of an uncertainty-quantification study. The check blocks that compare with fixed limits (`ChecksInFixedWindow.During`, `WhenRising`, `WhenFalling`, `WhenChanging`) now report whether the verdict could flip inside that interval. They extend the new `Interfaces.PartialUncertaintyBand`:
+
+- `useUncertainty` (default false) switches the band on.
+- Inputs `rhoLow` and `rhoHigh` are the block's robustness at the two ends of the interval. For a comparison with fixed limits the robustness is monotone in every value it reads, so these extremes are exact.
+- Output `inBand` is true while the check is decided and `rhoLow < 0 <= rhoHigh`.
+- `LogicalFunctions.bandAnd` and `bandOr` give the band of a combination.
+
+`y`, `margin` and `Property` are unchanged. Whether to report an in-band verdict as is, flagged, or as undecided is the evaluating tool's policy; Chaperone applies one. With `useUncertainty = false` every block computes what it did in 0.18.1. The four new examples in `Examples.Uncertainty` assert every expected value in closed form. The full Dymola 2027x suite passes 705/705 checks (95 cases); the four new cases carry Dymola and OpenModelica references. No model conversion is needed. Full account: `UsersGuide.ReleaseNotes.Version_0_19_0`.
+
 ## Changes in version 0.18.1 (November 2026): StableSignal's moving average in Dymola
 
 **Bug fix.** `ChecksInFixedWindow.StableSignal` took `delay(I, window)` inside an if-expression. Dymola records such a delay only while its branch is active, so the moving average was wrong once the window had filled, and `Examples.Elementary.Margin.StableSignal` failed its own asserts in every Dymola solver. The delay is now an unconditional equation. Dymola 2027x with a full license runs every example: the full Dymola suite passes 649/649 checks (91 cases at the 100x rtol spread), and the 20 cases that carried Modelon Impact's reference now carry Dymola's. On Modelon Impact the examples concerned are bit-identical to their stored references. `Examples.Elementary.Margin.Gated` and `Margin.StableSignal` now also build in OpenModelica 1.27.1: they asserted inside an if-equation within a when-equation, which omc cannot lower, and each assert now carries its own guard (the checks are the same). No model conversion is needed. Full account: `UsersGuide.ReleaseNotes.Version_0_18_1`.
