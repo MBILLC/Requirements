@@ -424,6 +424,14 @@ Measured on 0.19.0 (2026-11-30):
      When checks), in a workspace that holds this release.</li>
 </ul>
 <p>
+<b>Stresses in MPa.</b> <a href=\"modelica://Requirements.Units.Conversions.to_MPa\">Units.Conversions.to_MPa</a> and
+<a href=\"modelica://Requirements.Units.Conversions.from_MPa\">from_MPa</a>, asserted in
+<a href=\"modelica://Requirements.Examples.Elementary.Units.Conversions\">Examples.Elementary.Units.Conversions</a>:
+the unit of the stresses a finite-element solver reports. The documentation of
+<a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">Sources.PartialSignalsFromFile</a> says how a
+field solver's KPI series reaches a check.
+</p>
+<p>
 No model conversion is needed: <code>conversion(noneFromVersion=\"0.18.1\")</code>.
 </p>
 </html>"));

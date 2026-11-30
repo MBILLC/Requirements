@@ -222,6 +222,7 @@ This release changes requirement semantics.
 - `y`, `margin` and `Property` are unchanged; the policy for an in-band verdict belongs to the evaluating tool. With `useUncertainty = false` nothing changes.
 - `Examples.Uncertainty`: `Levels`, `Ramp`, `WhenRising` and `Fold`, every expected value asserted in closed form. They are in the Dymola and the OpenModelica lists, with references from each tool.
 - The full Dymola 2027x suite passes 705/705 checks (95 cases at the 100x rtol spread).
+- `Units.Conversions.to_MPa` and `from_MPa`, asserted in `Examples.Elementary.Units.Conversions`: the stresses of finite-element solvers. `Sources.PartialSignalsFromFile` documents how a field solver's KPI series reaches a check.
 - `conversion(noneFromVersion="0.18.1")`.
 
 ## 0.18.1 — StableSignal's moving average in Dymola
