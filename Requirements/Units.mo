@@ -16,6 +16,7 @@ package Units "Type definitions of non-SI units and conversion functions, for th
     type Velocity_ftps = Real (final quantity="Velocity", final unit="ft/s") "Velocity in feet per second";
     type Velocity_ftpmin = Real (final quantity="Velocity", final unit="ft/min") "Velocity in feet per minute (rates of climb)";
     type Pressure_kPa = Real (final quantity="Pressure", final unit="kPa") "Pressure in kilopascals";
+    type Pressure_MPa = Real (final quantity="Pressure", final unit="MPa") "Pressure (or stress) in megapascals";
     type Pressure_mbar = Real (final quantity="Pressure", final unit="mbar") "Pressure in millibars";
     type Power_kW = Real (final quantity="Power", final unit="kW") "Power in kilowatts";
     type Energy_kJ = Real (final quantity="Energy", final unit="kJ") "Energy in kilojoules";
@@ -250,6 +251,24 @@ package Units "Type definitions of non-SI units and conversion functions, for th
       Pa := kPa*1000;
       annotation (Inline=true, Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
     end from_kPa;
+
+    function to_MPa "Convert from pascal to megapascal"
+      extends Modelica.Units.Icons.Conversion;
+      input Modelica.Units.SI.Pressure Pa "Value in pascal";
+      output NonSI.Pressure_MPa MPa "Value in megapascal";
+    algorithm
+      MPa := Pa/1000000;
+      annotation (Inline=true, Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+    end to_MPa;
+
+    function from_MPa "Convert from megapascal to pascal"
+      extends Modelica.Units.Icons.Conversion;
+      input NonSI.Pressure_MPa MPa "Value in megapascal";
+      output Modelica.Units.SI.Pressure Pa "Value in pascal";
+    algorithm
+      Pa := MPa*1000000;
+      annotation (Inline=true, Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+    end from_MPa;
 
     function to_mbar "Convert from pascal to millibar"
       extends Modelica.Units.Icons.Conversion;

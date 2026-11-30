@@ -334,6 +334,14 @@ retried: the reader would hold every Boolean and Integer column for the rest of 
 Columns not named are skipped. A name that is not in the header, or a header name that appears twice, is an error when the file is opened
 (at initialization), not a silent zero. Arrays (space-separated fields) are not supported; a numeric field containing a space is an error.
 </p>
+<p>
+<b>Signals from a field solver.</b> A KPI that a CFD or FE solver writes over time (a force coefficient, a probe
+temperature) reaches a check the same way: the tool that extracts it writes the series as an MA-HS-CSV file, one column
+per KPI, and an extending block reads it like a measured signal. The KPI's uncertainty, when given as an interval
+[y &minus; lower, y + upper], maps one to one onto the half-widths of
+<a href=\"modelica://Requirements.Interfaces.PartialUncertaintyBand\">PartialUncertaintyBand</a>, in the value's unit.
+Chaperone does this for OpenFOAM and CalculiX results (its KPI trace replay); the library needs no block of its own for it.
+</p>
 
 <h4>Value semantics</h4>
 <ul>

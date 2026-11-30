@@ -3456,6 +3456,7 @@ when the pack is switched off while the flight phase is still 2 (until 250 s).
       assert(abs(C.from_ftps(100) - 30.48) < eps*30.48, "from_ftps");
       assert(abs(C.from_ftpmin(6000) - 30.48) < eps*30.48, "from_ftpmin");
       assert(abs(C.from_kPa(101.325) - 101325) < eps*101325, "from_kPa");
+      assert(abs(C.from_MPa(2.5) - 2.5e6) < eps*2.5e6, "from_MPa");
       assert(abs(C.from_mbar(1013.25) - 101325) < eps*101325, "from_mbar");
       assert(abs(C.from_kW(2.5) - 2500) < eps*2500, "from_kW");
       assert(abs(C.from_kJ(3.6) - 3600) < eps*3600, "from_kJ");
@@ -3495,6 +3496,7 @@ when the pack is switched off while the flight phase is still 2 (until 250 s).
       assert(abs(C.to_ftps(C.from_ftps(7)) - 7) < eps*7, "ft/s round trip");
       assert(abs(C.to_ftpmin(C.from_ftpmin(7)) - 7) < eps*7, "ft/min round trip");
       assert(abs(C.to_kPa(C.from_kPa(7)) - 7) < eps*7, "kPa round trip");
+      assert(abs(C.to_MPa(C.from_MPa(7)) - 7) < eps*7, "MPa round trip");
       assert(abs(C.to_mbar(C.from_mbar(7)) - 7) < eps*7, "mbar round trip");
       assert(abs(C.to_kW(C.from_kW(7)) - 7) < eps*7, "kW round trip");
       assert(abs(C.to_kJ(C.from_kJ(7)) - 7) < eps*7, "kJ round trip");
