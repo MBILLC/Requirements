@@ -5,6 +5,7 @@ package ChecksInFixedWindow
 
   block During "In every true condition phase, check must be true"
     extends Requirements.Interfaces.PartialCheck;
+    extends Requirements.Interfaces.PartialUncertaintyBand;
     import Requirements.Types.Property;
     input Real rho = if check then 1 else -1
       "Signed distance of check to its limit in the quantity's unit, >= 0 exactly when check is true (u - limit for check = u > limit); the default +-1 is uninformative"
@@ -14,6 +15,7 @@ package ChecksInFixedWindow
      y = if condition then
           (if check then Property.Satisfied else Property.Violated) else Property.Undefined;
      robustness = rho;
+     band = useUncertainty and condition and rhoLow < 0 and rhoHigh >= 0;
     annotation (defaultComponentName="during1",
           Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},
               {200,100}}), graphics={
@@ -49,6 +51,15 @@ During a false condition phase, property output y = Undefined (the check is not 
 <p>
 Violated, Undecided, and Satisfied are elements of enumeration
 <a href=\"modelica://Requirements.Types.Property\">Property</a>.
+</p>
+
+<h4>Uncertainty band</h4>
+<p>
+With <b>useUncertainty</b> = true (version 0.19.0), inputs <b>rhoLow</b> and <b>rhoHigh</b> are rho at the
+pessimistic and the optimistic end of the checked value's uncertainty interval, and output <b>inBand</b> is true
+while the condition is true and rhoLow &lt; 0 &le; rhoHigh: the verdict could flip inside the interval. y and
+margin are unchanged. See <a href=\"modelica://Requirements.Interfaces.PartialUncertaintyBand\">PartialUncertaintyBand</a>
+and the examples in <a href=\"modelica://Requirements.Examples.Uncertainty\">Examples.Uncertainty</a>.
 </p>
 
 <h4>Example</h4>
@@ -1325,6 +1336,7 @@ over a run and the instant it occurs are taken from the stored trajectory.
 
   block WhenRising "When condition input has a rising edge, check must be true"
     extends Requirements.Interfaces.PartialCheck;
+    extends Requirements.Interfaces.PartialUncertaintyBand;
     import Requirements.LogicalFunctions.*;
     import Requirements.Types.Property;
     input Real rho = if check then 1 else -1
@@ -1332,16 +1344,20 @@ over a run and the instant it occurs are taken from the stored trajectory.
       annotation(Dialog(tab="Margin"));
   protected
     discrete Real rhoHeld "rho sampled at the last decision";
+    discrete Boolean bandHeld "the band sampled at the last decision";
 
   initial equation
     y=if condition then BooleanToProperty(check) else Property.Undefined;
     rhoHeld = if condition then rho else 0;
+    bandHeld = useUncertainty and condition and rhoLow < 0 and rhoHigh >= 0;
   equation
     when condition then
        y = BooleanToProperty(check);
        rhoHeld = rho;
+       bandHeld = useUncertainty and rhoLow < 0 and rhoHigh >= 0;
     end when;
     robustness = rhoHeld;
+    band = bandHeld;
     annotation (defaultComponentName="whenRising1",
          Documentation(info="<html>
 <h4>Syntax</h4>
@@ -1363,6 +1379,15 @@ at initialization.
 <p>
 Violated, Undecided, and Satisfied are elements of enumeration
 <a href=\"modelica://Requirements.Types.Property\">Property</a>.
+</p>
+
+<h4>Uncertainty band</h4>
+<p>
+With <b>useUncertainty</b> = true (version 0.19.0), inputs <b>rhoLow</b> and <b>rhoHigh</b> are rho at the
+pessimistic and the optimistic end of the checked value's uncertainty interval; output <b>inBand</b> is sampled at
+each rising edge of condition with y and kept with it until the next: true when rhoLow &lt; 0 &le; rhoHigh there, the
+decision could flip inside the interval. See
+<a href=\"modelica://Requirements.Interfaces.PartialUncertaintyBand\">PartialUncertaintyBand</a>.
 </p>
 
 <h4>Example</h4>
@@ -1430,6 +1455,7 @@ over a run and the instant it occurs are taken from the stored trajectory.
   block WhenFalling
     "When condition input has a falling edge, check must be true"
     extends Requirements.Interfaces.PartialCheck;
+    extends Requirements.Interfaces.PartialUncertaintyBand;
     import Requirements.LogicalFunctions.*;
     import Requirements.Types.Property;
     input Real rho = if check then 1 else -1
@@ -1437,16 +1463,20 @@ over a run and the instant it occurs are taken from the stored trajectory.
       annotation(Dialog(tab="Margin"));
   protected
     discrete Real rhoHeld "rho sampled at the last decision";
+    discrete Boolean bandHeld "the band sampled at the last decision";
 
   initial equation
     y=if not condition then BooleanToProperty(check) else Property.Undefined;
     rhoHeld = if not condition then rho else 0;
+    bandHeld = useUncertainty and not condition and rhoLow < 0 and rhoHigh >= 0;
   equation
     when not condition then
        y = BooleanToProperty(check);
        rhoHeld = rho;
+       bandHeld = useUncertainty and rhoLow < 0 and rhoHigh >= 0;
     end when;
     robustness = rhoHeld;
+    band = bandHeld;
     annotation (defaultComponentName="whenFalling1",
          Documentation(info="<html>
 <h4>Syntax</h4>
@@ -1468,6 +1498,15 @@ at initialization.
 <p>
 Violated, Undecided, and Satisfied are elements of enumeration
 <a href=\"modelica://Requirements.Types.Property\">Property</a>.
+</p>
+
+<h4>Uncertainty band</h4>
+<p>
+With <b>useUncertainty</b> = true (version 0.19.0), inputs <b>rhoLow</b> and <b>rhoHigh</b> are rho at the
+pessimistic and the optimistic end of the checked value's uncertainty interval; output <b>inBand</b> is sampled at
+each falling edge of condition with y and kept with it until the next: true when rhoLow &lt; 0 &le; rhoHigh there, the
+decision could flip inside the interval. See
+<a href=\"modelica://Requirements.Interfaces.PartialUncertaintyBand\">PartialUncertaintyBand</a>.
 </p>
 
 <h4>Example</h4>
@@ -1535,6 +1574,7 @@ over a run and the instant it occurs are taken from the stored trajectory.
   block WhenChanging
     "When condition input has a changing edge, check must be true"
     extends Requirements.Interfaces.PartialCheck;
+    extends Requirements.Interfaces.PartialUncertaintyBand;
     import Requirements.LogicalFunctions.*;
     import Requirements.Types.Property;
     input Real rho = if check then 1 else -1
@@ -1542,16 +1582,20 @@ over a run and the instant it occurs are taken from the stored trajectory.
       annotation(Dialog(tab="Margin"));
   protected
     discrete Real rhoHeld "rho sampled at the last decision";
+    discrete Boolean bandHeld "the band sampled at the last decision";
 
   initial equation
     y = Property.Undefined;
     rhoHeld = 0;
+    bandHeld = false;
   equation
     when {condition, not condition} then
        y = BooleanToProperty(check);
        rhoHeld = rho;
+       bandHeld = useUncertainty and rhoLow < 0 and rhoHigh >= 0;
     end when;
     robustness = rhoHeld;
+    band = bandHeld;
     annotation (defaultComponentName="whenChanging1",
          Documentation(info="<html>
 <h4>Syntax</h4>
@@ -1571,6 +1615,15 @@ and keeps this value until the next changing edge. At initialization, property =
 <p>
 Violated, Undecided, and Satisfied are elements of enumeration
 <a href=\"modelica://Requirements.Types.Property\">Property</a>.
+</p>
+
+<h4>Uncertainty band</h4>
+<p>
+With <b>useUncertainty</b> = true (version 0.19.0), inputs <b>rhoLow</b> and <b>rhoHigh</b> are rho at the
+pessimistic and the optimistic end of the checked value's uncertainty interval; output <b>inBand</b> is sampled at
+each changing edge of condition with y and kept with it until the next: true when rhoLow &lt; 0 &le; rhoHigh there, the
+decision could flip inside the interval. See
+<a href=\"modelica://Requirements.Interfaces.PartialUncertaintyBand\">PartialUncertaintyBand</a>.
 </p>
 
 <h4>Example</h4>

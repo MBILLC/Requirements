@@ -1296,3 +1296,55 @@ cases:
     rtol: 1.0e-06
     modifiers: {}
     variables: [time, "*.y", "*.margin", "*.rateAverage"]
+
+  - name: MR_Examples_Uncertainty_Levels
+    # Added 2026-11-29 with the uncertainty band (library 0.19.0): output inBand of the check
+    # blocks against fixed limits, asserted in closed form in the model; the stored `*.inBand`,
+    # `*.y` and `*.margin` trajectories are the reference.
+    enabled: true
+    model: Requirements.Examples.Uncertainty.Levels
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 10
+    rtol: 1.0e-06
+    modifiers: {}
+    variables: [time, "*.y", "*.margin", "*.inBand"]
+
+  - name: MR_Examples_Uncertainty_Ramp
+    # Added 2026-11-29 with the uncertainty band (library 0.19.0): output inBand of the check
+    # blocks against fixed limits, asserted in closed form in the model; the stored `*.inBand`,
+    # `*.y` and `*.margin` trajectories are the reference.
+    enabled: true
+    model: Requirements.Examples.Uncertainty.Ramp
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 1000
+    rtol: 1.0e-06
+    modifiers: {}
+    variables: [time, "*.y", "*.margin", "*.inBand"]
+
+  - name: MR_Examples_Uncertainty_WhenRising
+    # Added 2026-11-29 with the uncertainty band (library 0.19.0): output inBand of the check
+    # blocks against fixed limits, asserted in closed form in the model; the stored `*.inBand`,
+    # `*.y` and `*.margin` trajectories are the reference.
+    enabled: true
+    model: Requirements.Examples.Uncertainty.WhenRising
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 1000
+    rtol: 1.0e-06
+    modifiers: {}
+    variables: [time, "*.y", "*.margin", "*.inBand"]
+
+  - name: MR_Examples_Uncertainty_Fold
+    # Added 2026-11-29 with the uncertainty band (library 0.19.0): output inBand of the check
+    # blocks against fixed limits, asserted in closed form in the model; the stored `*.inBand`,
+    # `*.y` and `*.margin` trajectories are the reference.
+    enabled: true
+    model: Requirements.Examples.Uncertainty.Fold
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 10
+    rtol: 1.0e-06
+    modifiers: {}
+    variables: [time, "*.y", "*.margin", "*.inBand"]

@@ -3015,6 +3015,322 @@
     "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode"
   },
   {
+    "name": "MR_Examples_Uncertainty_Fold",
+    "model": "Requirements.Examples.Uncertainty.Fold",
+    "variables": [
+      "always.y",
+      "check[1].inBand",
+      "check[1].margin",
+      "check[1].y",
+      "check[2].inBand",
+      "check[2].margin",
+      "check[2].y",
+      "check[3].inBand",
+      "check[3].margin",
+      "check[3].y",
+      "check[4].inBand",
+      "check[4].margin",
+      "check[4].y",
+      "check[5].inBand",
+      "check[5].margin",
+      "check[5].y",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 0.001,
+      "steps": 4,
+      "function_evaluations": 7,
+      "jacobian_evaluations": 1,
+      "state_events": 0,
+      "time_events": 10,
+      "result_points": 21,
+      "kind": "dynamic",
+      "solver": "Cvode",
+      "rtol": 1e-06,
+      "wall_time": 6.0835709999955725,
+      "samples": 21,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.1.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 3540,
+    "record": {
+      "schema": 1,
+      "record_id": "c208ab20f3427b7d3fb9f7b79a566c8050fb3ad4bdc9dc2599ef69b3793b0f0e",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "b787a903387c9847a52de8280f84fb710f9c8d5495ac4e67691ca6b646beb0fd",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Uncertainty.Fold",
+        "libraries": [
+          {
+            "git_commit": "4665fa62392bd4f4425804df1bca28edb1a80775",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 3540,
+        "file": "MR_Examples_Uncertainty_Fold.npz",
+        "format": "npz",
+        "sha256": "3f7795b58433b9885ea745fe9604519ebab029343e549a49182d8537bae64fac"
+      },
+      "run": {
+        "utc": "2026-11-30T03:12:35+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_Examples_Uncertainty_Levels",
+    "model": "Requirements.Examples.Uncertainty.Levels",
+    "variables": [
+      "always.y",
+      "check[1].inBand",
+      "check[1].margin",
+      "check[1].y",
+      "check[2].inBand",
+      "check[2].margin",
+      "check[2].y",
+      "check[3].inBand",
+      "check[3].margin",
+      "check[3].y",
+      "check[4].inBand",
+      "check[4].margin",
+      "check[4].y",
+      "check[5].inBand",
+      "check[5].margin",
+      "check[5].y",
+      "check[6].inBand",
+      "check[6].margin",
+      "check[6].y",
+      "check[7].inBand",
+      "check[7].margin",
+      "check[7].y",
+      "check[8].inBand",
+      "check[8].margin",
+      "check[8].y",
+      "check[9].inBand",
+      "check[9].margin",
+      "check[9].y",
+      "plain.margin",
+      "plain.y",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 0.001,
+      "steps": 4,
+      "function_evaluations": 7,
+      "jacobian_evaluations": 1,
+      "state_events": 0,
+      "time_events": 10,
+      "result_points": 21,
+      "kind": "dynamic",
+      "solver": "Cvode",
+      "rtol": 1e-06,
+      "wall_time": 7.278902299993206,
+      "samples": 21,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.1.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 6407,
+    "record": {
+      "schema": 1,
+      "record_id": "9e75d53ce84191c50673d727777ab0a44d7bbf816770ff64deda3539f963b99c",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "e2432b8a34f6b3cbc33736a6f71e13fc49798b7c25868631675e754c76f1b593",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Uncertainty.Levels",
+        "libraries": [
+          {
+            "git_commit": "4665fa62392bd4f4425804df1bca28edb1a80775",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 6407,
+        "file": "MR_Examples_Uncertainty_Levels.npz",
+        "format": "npz",
+        "sha256": "465c4780a4e73edf903b736b72681a2fe4fe9a5c176e23e228859b88c7bff59e"
+      },
+      "run": {
+        "utc": "2026-11-30T03:12:17+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_Examples_Uncertainty_Ramp",
+    "model": "Requirements.Examples.Uncertainty.Ramp",
+    "variables": [
+      "always.y",
+      "during1.inBand",
+      "during1.margin",
+      "during1.y",
+      "level.y",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 0.004,
+      "steps": 18,
+      "function_evaluations": 30,
+      "jacobian_evaluations": 4,
+      "state_events": 3,
+      "time_events": 1001,
+      "result_points": 3008,
+      "kind": "dynamic",
+      "solver": "Cvode",
+      "rtol": 1e-06,
+      "wall_time": 6.093231299979379,
+      "samples": 3008,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.1.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 17475,
+    "record": {
+      "schema": 1,
+      "record_id": "85d5f9e81f320eadddd12eb6b9d26350da482d1b6b2a907541beca3f8f55b0db",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "44dd5712d0c36fa2967b141ff2d9e3a4515e99efce2c6c9b8413cdf3963bb89a",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Uncertainty.Ramp",
+        "libraries": [
+          {
+            "git_commit": "4665fa62392bd4f4425804df1bca28edb1a80775",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 17475,
+        "file": "MR_Examples_Uncertainty_Ramp.npz",
+        "format": "npz",
+        "sha256": "5487b6c85cf9f2e098b2270bc9c1aa22095bc1a1f3346ca3b98fa2ceb3593d1a"
+      },
+      "run": {
+        "utc": "2026-11-30T03:12:23+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_Examples_Uncertainty_WhenRising",
+    "model": "Requirements.Examples.Uncertainty.WhenRising",
+    "variables": [
+      "level.y",
+      "pulse.y",
+      "time",
+      "whenRising1.inBand",
+      "whenRising1.margin",
+      "whenRising1.y"
+    ],
+    "metrics": {
+      "cpu_time": 0.002,
+      "steps": 45,
+      "function_evaluations": 78,
+      "jacobian_evaluations": 11,
+      "state_events": 1,
+      "time_events": 10,
+      "result_points": 1013,
+      "kind": "dynamic",
+      "solver": "Cvode",
+      "rtol": 1e-06,
+      "wall_time": 6.068351699999766,
+      "samples": 1013,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.1.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 6241,
+    "record": {
+      "schema": 1,
+      "record_id": "ef64fa571d9b2aab9ef0c587331371c006720c1e3f711f2051f4e573588e389b",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "bf3b810373651d285a2ede062192a833950b31697474cf1677e4a46ac7cb7f96",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Uncertainty.WhenRising",
+        "libraries": [
+          {
+            "git_commit": "4665fa62392bd4f4425804df1bca28edb1a80775",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 6241,
+        "file": "MR_Examples_Uncertainty_WhenRising.npz",
+        "format": "npz",
+        "sha256": "9632a1b2c7329d3a6d30da7fd420c04915ea4e59c07b89b58d48476591dddacf"
+      },
+      "run": {
+        "utc": "2026-11-30T03:12:29+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "MR_OM_Examples_AircraftRequirements_LimitedCabinAltitudeRateOfChange",
     "model": "Requirements.Examples.AircraftRequirements.LimitedCabinAltitudeRateOfChange",
     "variables": [
@@ -7811,5 +8127,348 @@
       }
     },
     "reference_from": "impact"
+  },
+  {
+    "name": "MR_OM_Examples_Uncertainty_Fold",
+    "model": "Requirements.Examples.Uncertainty.Fold",
+    "variables": [
+      "always.y",
+      "check[1].inBand",
+      "check[1].margin",
+      "check[1].y",
+      "check[2].inBand",
+      "check[2].margin",
+      "check[2].y",
+      "check[3].inBand",
+      "check[3].margin",
+      "check[3].y",
+      "check[4].inBand",
+      "check[4].margin",
+      "check[4].y",
+      "check[5].inBand",
+      "check[5].margin",
+      "check[5].y",
+      "time"
+    ],
+    "metrics": {
+      "state_events": 0,
+      "time_events": 12,
+      "steps": 90,
+      "function_evaluations": 90,
+      "jacobian_evaluations": 0,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "cpu_time": 0.0017558,
+      "kind": "dynamic",
+      "solver": "cvode",
+      "wall_time": 0.07197889999952167,
+      "samples": 26,
+      "omc_version": "OpenModelica v1.27.1 (64-bit)",
+      "msl_version": "4.1.0",
+      "spread_applied": true,
+      "rtol": 1e-06
+    },
+    "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+    "units": {
+      "check[1].margin": "1",
+      "check[2].margin": "1",
+      "check[3].margin": "1",
+      "check[4].margin": "1",
+      "check[5].margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 3546,
+    "record": {
+      "schema": 1,
+      "record_id": "c8826322db9b53ac815c62837abe49b041c088a04e9ef6ddb17137b978158c0c",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "1553bd7004f0ad2679c6bb149c2dd9c5a2f3aa57794bef9cf09322c250557541",
+        "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Uncertainty.Fold",
+        "libraries": [
+          {
+            "git_commit": "4665fa62392bd4f4425804df1bca28edb1a80775",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 3546,
+        "file": "MR_OM_Examples_Uncertainty_Fold.npz",
+        "format": "npz",
+        "sha256": "04756d9dbcc4aac56f2d577f8ee057f99e2d2ba9f9cfcf5a0f1c8474c55f238f"
+      },
+      "run": {
+        "utc": "2026-11-30T03:20:29+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_OM_Examples_Uncertainty_Levels",
+    "model": "Requirements.Examples.Uncertainty.Levels",
+    "variables": [
+      "always.y",
+      "check[1].inBand",
+      "check[1].margin",
+      "check[1].y",
+      "check[2].inBand",
+      "check[2].margin",
+      "check[2].y",
+      "check[3].inBand",
+      "check[3].margin",
+      "check[3].y",
+      "check[4].inBand",
+      "check[4].margin",
+      "check[4].y",
+      "check[5].inBand",
+      "check[5].margin",
+      "check[5].y",
+      "check[6].inBand",
+      "check[6].margin",
+      "check[6].y",
+      "check[7].inBand",
+      "check[7].margin",
+      "check[7].y",
+      "check[8].inBand",
+      "check[8].margin",
+      "check[8].y",
+      "check[9].inBand",
+      "check[9].margin",
+      "check[9].y",
+      "plain.margin",
+      "plain.y",
+      "time"
+    ],
+    "metrics": {
+      "state_events": 0,
+      "time_events": 12,
+      "steps": 90,
+      "function_evaluations": 90,
+      "jacobian_evaluations": 0,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "cpu_time": 0.0021077,
+      "kind": "dynamic",
+      "solver": "cvode",
+      "wall_time": 0.07378330000210553,
+      "samples": 26,
+      "omc_version": "OpenModelica v1.27.1 (64-bit)",
+      "msl_version": "4.1.0",
+      "spread_applied": true,
+      "rtol": 1e-06
+    },
+    "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+    "units": {
+      "check[1].margin": "1",
+      "check[2].margin": "1",
+      "check[3].margin": "1",
+      "check[4].margin": "1",
+      "check[5].margin": "1",
+      "check[6].margin": "1",
+      "check[7].margin": "1",
+      "check[8].margin": "1",
+      "check[9].margin": "1",
+      "plain.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 6413,
+    "record": {
+      "schema": 1,
+      "record_id": "a4d8f7480120c8f0f50e67316fbcd7053c1d120de3b03ad1cfe92152fec86d76",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "e60079839482edeb388623af7f0c38c422d9543bbfb42db7400e7c4c68910a5a",
+        "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Uncertainty.Levels",
+        "libraries": [
+          {
+            "git_commit": "4665fa62392bd4f4425804df1bca28edb1a80775",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 6413,
+        "file": "MR_OM_Examples_Uncertainty_Levels.npz",
+        "format": "npz",
+        "sha256": "9849fa5f396505f3484bc1298ba714a3c4bdcf0e27ab8ee07d0fa537cba580d7"
+      },
+      "run": {
+        "utc": "2026-11-30T03:20:19+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_OM_Examples_Uncertainty_Ramp",
+    "model": "Requirements.Examples.Uncertainty.Ramp",
+    "variables": [
+      "always.y",
+      "during1.inBand",
+      "during1.margin",
+      "during1.y",
+      "level.y",
+      "time"
+    ],
+    "metrics": {
+      "state_events": 3,
+      "time_events": 1003,
+      "steps": 1007409,
+      "function_evaluations": 1007409,
+      "jacobian_evaluations": 0,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "cpu_time": 0.0037264,
+      "simulation_time": 0.0009014,
+      "kind": "dynamic",
+      "solver": "cvode",
+      "wall_time": 0.06486240000231192,
+      "samples": 3008,
+      "omc_version": "OpenModelica v1.27.1 (64-bit)",
+      "msl_version": "4.1.0",
+      "spread_applied": true,
+      "rtol": 1e-06
+    },
+    "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+    "units": {
+      "during1.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 22744,
+    "record": {
+      "schema": 1,
+      "record_id": "cfbab38ce037b9892e0b0c1e941ac76674195a6d0787c127bf92df5bfcff31a4",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "d8814da0d2495a26503bb03d9bf6f447cf18e04afd21ba0637b4b2b8ed5d465f",
+        "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Uncertainty.Ramp",
+        "libraries": [
+          {
+            "git_commit": "4665fa62392bd4f4425804df1bca28edb1a80775",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 22744,
+        "file": "MR_OM_Examples_Uncertainty_Ramp.npz",
+        "format": "npz",
+        "sha256": "c91cf69b54164f38609e0b0a8368ad36883a3e3778097bf32907d93feca27485"
+      },
+      "run": {
+        "utc": "2026-11-30T03:20:22+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_OM_Examples_Uncertainty_WhenRising",
+    "model": "Requirements.Examples.Uncertainty.WhenRising",
+    "variables": [
+      "level.y",
+      "pulse.y",
+      "time",
+      "whenRising1.inBand",
+      "whenRising1.margin",
+      "whenRising1.y"
+    ],
+    "metrics": {
+      "state_events": 6,
+      "time_events": 6,
+      "steps": 7108,
+      "function_evaluations": 7108,
+      "jacobian_evaluations": 0,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "cpu_time": 0.002321,
+      "simulation_time": 0.0005363,
+      "kind": "dynamic",
+      "solver": "cvode",
+      "wall_time": 0.07025330001488328,
+      "samples": 1021,
+      "omc_version": "OpenModelica v1.27.1 (64-bit)",
+      "msl_version": "4.1.0",
+      "spread_applied": true,
+      "rtol": 1e-06
+    },
+    "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+    "units": {
+      "whenRising1.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 6282,
+    "record": {
+      "schema": 1,
+      "record_id": "e18ec2ecafdbf2b6ecc929c36d020f0f93e8259971f39122bc6809b1995eab2c",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "c8259f1292a4338e56bb36a60101013250d1b1c0346e677304480454b860b5fc",
+        "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Uncertainty.WhenRising",
+        "libraries": [
+          {
+            "git_commit": "4665fa62392bd4f4425804df1bca28edb1a80775",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 6282,
+        "file": "MR_OM_Examples_Uncertainty_WhenRising.npz",
+        "format": "npz",
+        "sha256": "b374cb4913d9d278306bff473d366dcb155672a49f78429077a230a4045a4bc5"
+      },
+      "run": {
+        "utc": "2026-11-30T03:20:25+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
   }
 ]

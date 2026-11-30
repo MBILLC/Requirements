@@ -1,5 +1,5 @@
 within ;
-package Requirements "Requirements (Version 0.14.0) - Defining requirements formally and checking them when simulating"
+package Requirements "Requirements (Version 0.19.0) - Defining requirements formally and checking them when simulating"
   extends Modelica.Icons.Package;
 
 
@@ -14,7 +14,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.18.1</b> (2026-11-19) in eighteen
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.19.0</b> (2026-11-30) in nineteen
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -61,6 +61,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td><code>StableSignal</code>: the derivative filter's default <code>Td</code> 0.1 s (was 1 s), and how to choose it</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_18_1\">0.18.1</a></td><td>2026-11-19</td>
     <td>Bug fix: <code>StableSignal</code>'s moving average wrong in Dymola (a <code>delay()</code> in conditional code); every example runs in Dymola 2027x</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_19_0\">0.19.0</a></td><td>2026-11-30</td>
+    <td>The uncertainty band: <code>During</code> and the <code>When</code> checks report whether a verdict could flip inside the checked value's uncertainty interval (<code>useUncertainty</code>, <code>rhoLow</code>, <code>rhoHigh</code>, <code>inBand</code>; <code>bandAnd</code>, <code>bandOr</code>)</td></tr>
 </table>
 
 <p>
@@ -373,6 +375,59 @@ This release changes requirement semantics.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_19_0 "Version 0.19.0 (Nov. 30, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>The uncertainty band.</b> A checked value often carries a known uncertainty: the discretisation error of a
+field solver's KPI (a CFD wall temperature, an FE peak stress), or the interval of an uncertainty-quantification
+study. Taken as an interval [y &minus; lower, y + upper], its question is whether the verdict could flip inside
+it. The check blocks that compare with fixed limits answer it:
+<a href=\"modelica://Requirements.ChecksInFixedWindow.During\">During</a>,
+<a href=\"modelica://Requirements.ChecksInFixedWindow.WhenRising\">WhenRising</a>,
+<a href=\"modelica://Requirements.ChecksInFixedWindow.WhenFalling\">WhenFalling</a> and
+<a href=\"modelica://Requirements.ChecksInFixedWindow.WhenChanging\">WhenChanging</a> extend the new
+<a href=\"modelica://Requirements.Interfaces.PartialUncertaintyBand\">Interfaces.PartialUncertaintyBand</a>:
+</p>
+<ul>
+<li> parameter <b>useUncertainty</b> (default false), inputs <b>rhoLow</b> and <b>rhoHigh</b>: the block's robustness
+     at the pessimistic and the optimistic end of the interval. For a comparison with fixed limits the robustness
+     is monotone in every value it reads, so these extremes are exact; the caller computes them (for
+     <em>u &le; limit</em>: <code>rhoLow = limit &minus; (u + upper)</code>, <code>rhoHigh = limit &minus; (u &minus; lower)</code>).</li>
+<li> output <b>inBand</b> (present if useUncertainty = true): true while the check is decided and
+     rhoLow &lt; 0 &le; rhoHigh; the When blocks sample it with their decision.</li>
+<li> Functions <a href=\"modelica://Requirements.LogicalFunctions.bandAnd\">bandAnd</a> and
+     <a href=\"modelica://Requirements.LogicalFunctions.bandOr\">bandOr</a>: the band of a combination. A violated
+     conjunction is in band only when no violation is certain; a satisfied one as soon as one element is.</li>
+</ul>
+<p>
+Output y, output margin and Property are unchanged: the band is additional information. What to report for a
+verdict inside its band is the evaluating tool's policy, not the model's. With useUncertainty = false (the
+default) every block computes exactly what it did in 0.18.1. The examples are in
+<a href=\"modelica://Requirements.Examples.Uncertainty\">Examples.Uncertainty</a>, every expected value asserted in
+closed form.
+</p>
+<p>
+Measured on 0.19.0 (2026-11-30):
+</p>
+<ul>
+<li> Dymola 2027x: the full suite passes <b>705/705</b> checks (95 cases at the 100x rtol spread; <code>YearSmooth</code>
+     disabled, as in every list): every example as before, and the four new ones against their Dymola references.</li>
+<li> OpenModelica 1.27.1: the four new examples build, simulate and pass against their OpenModelica references.
+     Over the whole list, 694/705 checks pass; the 11 that fail, in 5 cases (<code>ChecksInSlidingWindow.MaxDuration</code>,
+     <code>SteadyState.CheckHeatExchanger</code>, <code>ViolationStatistics.Episodes</code> and <code>Gating</code>,
+     <code>ChecksInFixedWindow.GreaterEqual</code>), fail identically on 0.18.1: none of these blocks changed, and the
+     failures are not this release's.</li>
+<li> Modelon Impact: the four new examples, and Chaperone's corpus with the band switched on (transient checks,
+     When checks), in a workspace that holds this release.</li>
+</ul>
+<p>
+No model conversion is needed: <code>conversion(noneFromVersion=\"0.18.1\")</code>.
+</p>
+</html>"));
+  end Version_0_19_0;
 
   class Version_0_18_1 "Version 0.18.1 (Nov. 19, 2026)"
   extends Modelica.Icons.ReleaseNotes;
@@ -1629,10 +1684,10 @@ end UsersGuide;
 
   annotation (preferredView="info",
   uses(Modelica(version="4.1.0")),
-version="0.18.1",
-versionDate="2026-11-19",
+version="0.19.0",
+versionDate="2026-11-30",
 dateModified = "2026-11-19",
-conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0"),
+conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1"),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
 Documentation(info="<html>
 <p>
