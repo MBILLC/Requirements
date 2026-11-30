@@ -74,6 +74,13 @@ A checked value often carries a known uncertainty: the discretisation error of a
 
 `y`, `margin` and `Property` are unchanged. Whether to report an in-band verdict as is, flagged, or as undecided is the evaluating tool's policy; Chaperone applies one. With `useUncertainty = false` every block computes what it did in 0.18.1. The four new examples in `Examples.Uncertainty` assert every expected value in closed form. The full Dymola 2027x suite passes 705/705 checks (95 cases); the four new cases carry Dymola and OpenModelica references. No model conversion is needed. Full account: `UsersGuide.ReleaseNotes.Version_0_19_0`.
 
+**Requirements on field-solver results (no new block).** Chaperone checks requirements against key performance indicators (KPIs) of CFD and finite-element runs: OpenFOAM, CalculiX and code_aster. Examples are a pressure rise, a force coefficient, a maximum stress, a natural frequency or a harmonic amplitude. The library gained no block for this. It does three things:
+- A KPI that a solver writes over time reaches a check like a measured signal, through `Sources.PartialSignalsFromFile`.
+- Stresses are converted by `Units.Conversions.to_MPa` and `from_MPa`.
+- The uncertainty band takes a KPI's numerical uncertainty, such as a grid-convergence interval, as its `rhoLow` and `rhoHigh`.
+
+Every other check on these results is done in Python: steady-state values per design point, modes, and limit curves, which in a transient check model are the MSL's `CombiTable1Ds`. Nothing in the library had to change for them.
+
 ## Changes in version 0.18.1 (November 2026): StableSignal's moving average in Dymola
 
 **Bug fix.** `ChecksInFixedWindow.StableSignal` took `delay(I, window)` inside an if-expression. Dymola records such a delay only while its branch is active, so the moving average was wrong once the window had filled, and `Examples.Elementary.Margin.StableSignal` failed its own asserts in every Dymola solver. The delay is now an unconditional equation. Dymola 2027x with a full license runs every example: the full Dymola suite passes 649/649 checks (91 cases at the 100x rtol spread), and the 20 cases that carried Modelon Impact's reference now carry Dymola's. On Modelon Impact the examples concerned are bit-identical to their stored references. `Examples.Elementary.Margin.Gated` and `Margin.StableSignal` now also build in OpenModelica 1.27.1: they asserted inside an if-equation within a when-equation, which omc cannot lower, and each assert now carries its own guard (the checks are the same). No model conversion is needed. Full account: `UsersGuide.ReleaseNotes.Version_0_18_1`.
