@@ -282,7 +282,7 @@ def creation_text(c: dict, license_name: str | None) -> str:
              f'generationTool="{descriptor}' + (f", {tool}" if tool else "") + '"']
     if utc:
         lines.append(f'generationDateAndTime="{utc}"')
-    lines += [f'exportTool="ModCheck export_references.py"',
+    lines += ['exportTool="ModCheck export_references.py"',
               f'modcheckCase="{c["name"]}"',
               f'modcheckCaseList="{c["cfg_path"].name}"']
     if rec.get("record_id"):
