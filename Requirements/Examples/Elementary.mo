@@ -4605,8 +4605,111 @@ Modelica tool, write its A matrix to such a file, and point <code>readStateMatri
 </html>"));
     end SecondOrder;
 
+    model ModeTable "The modes of a cantilever (code_aster, six modes) read from a mode table: every predicate against its closed form, and against the state-matrix route on the same modes"
+      extends Modelica.Icons.Example;
+      import Requirements.Types.Property;
+      import Requirements.Types.EigenMetric;
+      parameter String fileName = "modelica://Requirements/Resources/Data/CantileverModes.csv"
+        "six modes of a steel cantilever: f 209.6 .. 3572 Hz, damping ratio 0.019988 each, effective-mass fractions per direction";
+      parameter String filePath = Modelica.Utilities.Files.loadResource(fileName) "the URI resolved (folded at translation)";
+      parameter Integer n = 6 "the number of modes";
+      parameter Real f[n](each fixed=false) "frequencies [Hz], read at initialization";
+      parameter Real zeta[n](each fixed=false) "damping ratios";
+      parameter Real meffZ[n](each fixed=false) "effective-mass fractions in z";
+      parameter Real A[2*n, 2*n] = Requirements.LinearAnalysis.stateMatrixOfModes(f, zeta) "the same modes as a state matrix";
+      Requirements.LinearAnalysis.ModeTableCheck fMin(nModes=n, f=f, zeta=zeta, metric=EigenMetric.FrequencyMin, bound=200, scale=10)
+        "every mode at or above 200 Hz: satisfied, margin (209.558 - 200)/10"
+        annotation (Placement(transformation(extent={{-80,60},{-40,80}})));
+      Requirements.LinearAnalysis.ModeTableCheck damping(nModes=n, f=f, zeta=zeta, metric=EigenMetric.Damping, bound=0.015, scale=0.001)
+        "every mode damped to at least 0.015: satisfied, margin (0.019988 - 0.015)/0.001"
+        annotation (Placement(transformation(extent={{-80,30},{-40,50}})));
+      Requirements.LinearAnalysis.ModeTableCheck dampingHigh(nModes=n, f=f, zeta=zeta, metric=EigenMetric.Damping, bound=0.03, scale=0.001)
+        "every mode damped to at least 0.03: violated"
+        annotation (Placement(transformation(extent={{-80,0},{-40,20}})));
+      Requirements.LinearAnalysis.ModeTableCheck realPart(nModes=n, f=f, zeta=zeta, metric=EigenMetric.RealPart, bound=-20, fBandHi=1000, scale=1)
+        "every mode below 1 kHz decays faster than 20 1/s: satisfied"
+        annotation (Placement(transformation(extent={{-80,-30},{-40,-10}})));
+      Requirements.LinearAnalysis.ModeTableCheck timeConstant(nModes=n, f=f, zeta=zeta, metric=EigenMetric.TimeConstant, bound=0.05, scale=0.01)
+        "the slowest mode decays within 0.05 s: satisfied (1/(0.019988 w1) = 0.038 s)"
+        annotation (Placement(transformation(extent={{-80,-60},{-40,-40}})));
+      Requirements.LinearAnalysis.ModeTableCheck massive(nModes=n, f=f, zeta=zeta, metric=EigenMetric.FrequencyMax, bound=1500, meff=meffZ, meffMin=0.1, scale=10)
+        "every mode carrying 10 % of the mass in z at most 1500 Hz: satisfied (modes 1 and 3)"
+        annotation (Placement(transformation(extent={{-80,-90},{-40,-70}})));
+      Requirements.LinearAnalysis.ModeTableCheck undamped(nModes=n, f=f, damped=false, metric=EigenMetric.Damping, bound=0.015, scale=0.001)
+        "the same table without its damping column: the damping is unknown, Undefined"
+        annotation (Placement(transformation(extent={{0,60},{40,80}})));
+      Requirements.LinearAnalysis.ModeTableCheck undampedF(nModes=n, f=f, damped=false, metric=EigenMetric.FrequencyMin, bound=200, scale=10)
+        "without damping the frequencies are still decided: as fMin"
+        annotation (Placement(transformation(extent={{0,30},{40,50}})));
+      Requirements.LinearAnalysis.ModesWithinRegion region(nModes=n, f=f, zeta=zeta, polygon=[-1e5, -1e5; -20, -1e5; -20, 1e5; -1e5, 1e5], scale=1)
+        "the half-plane Re < -20 1/s: satisfied, margin -20 - (-zeta w1)"
+        annotation (Placement(transformation(extent={{0,0},{40,20}})));
+      // the state-matrix route on the same modes
+      Requirements.LinearAnalysis.EigenvalueCheck fMinA(nx=2*n, A=A, metric=EigenMetric.FrequencyMin, bound=200, scale=10)
+        annotation (Placement(transformation(extent={{60,60},{100,80}})));
+      Requirements.LinearAnalysis.EigenvalueCheck dampingA(nx=2*n, A=A, metric=EigenMetric.Damping, bound=0.015, scale=0.001)
+        annotation (Placement(transformation(extent={{60,30},{100,50}})));
+      Requirements.LinearAnalysis.EigenvalueCheck dampingHighA(nx=2*n, A=A, metric=EigenMetric.Damping, bound=0.03, scale=0.001)
+        annotation (Placement(transformation(extent={{60,0},{100,20}})));
+      Requirements.LinearAnalysis.EigenvalueCheck realPartA(nx=2*n, A=A, metric=EigenMetric.RealPart, bound=-20, fBandHi=1000, scale=1)
+        annotation (Placement(transformation(extent={{60,-30},{100,-10}})));
+      Requirements.LinearAnalysis.EigenvalueCheck timeConstantA(nx=2*n, A=A, metric=EigenMetric.TimeConstant, bound=0.05, scale=0.01)
+        annotation (Placement(transformation(extent={{60,-60},{100,-40}})));
+      Requirements.LinearAnalysis.EigenvaluesWithinRegion regionA(nx=2*n, A=A, polygon=[-1e5, -1e5; -20, -1e5; -20, 1e5; -1e5, 1e5], scale=1)
+        annotation (Placement(transformation(extent={{60,-90},{100,-70}})));
+    protected
+      constant Real w1 = 2*Modelica.Constants.pi*209.5581001284966;
+      constant Real z = 0.019988012386828055;
+      function same "The two routes agree: the same property, the same margin (relative 1e-9)"
+        input Property p1;
+        input Property p2;
+        input Real m1;
+        input Real m2;
+        output Boolean ok = p1 == p2 and abs(m1 - m2) <= 1e-9*max(1, abs(m2));
+      end same;
+    initial equation
+      f = Requirements.LinearAnalysis.readModeColumn(filePath, n, "f");
+      zeta = Requirements.LinearAnalysis.readModeColumn(filePath, n, "zeta");
+      meffZ = Requirements.LinearAnalysis.readModeColumn(filePath, n, "meff_z");
+    equation
+      assert(abs(f[1] - 209.5581001284966) < 1e-9 and abs(zeta[1] - 0.019988012386828055) < 1e-15 and Requirements.LinearAnalysis.hasModeColumn(filePath, "meff_x")
+        and not Requirements.LinearAnalysis.hasModeColumn(filePath, "phase"), "the table was not read as written");
+      assert(fMin.y == Property.Satisfied and abs(fMin.margin - (209.5581001284966 - 200)/10) < 1e-9, "fMin: expected Satisfied, margin 0.9558");
+      assert(damping.y == Property.Satisfied and abs(damping.margin - (0.019988012385048288 - 0.015)/0.001) < 1e-9, "damping: expected Satisfied, margin 4.988");
+      assert(dampingHigh.y == Property.Violated and dampingHigh.margin < 0, "dampingHigh: expected Violated");
+      assert(realPart.y == Property.Satisfied, "realPart: expected Satisfied");
+      assert(timeConstant.y == Property.Satisfied and abs(timeConstant.margin - (0.05 - 1/(z*w1))/0.01) < 1e-6, "timeConstant: expected Satisfied, margin (0.05 - 0.0380)/0.01");
+      assert(massive.y == Property.Satisfied and massive.p[2] == Property.Undefined and massive.p[1] == Property.Satisfied
+        and massive.p[3] == Property.Satisfied, "massive: the modes above 10 % of the mass in z (1 and 3) decided, the others Undefined");
+      assert(undamped.y == Property.Undefined and abs(undamped.margin) < 1e-12, "undamped: the damping of a table without one is Undefined");
+      assert(undampedF.y == fMin.y and abs(undampedF.margin - fMin.margin) < 1e-12, "undampedF: the frequencies are decided without damping");
+      assert(region.y == Property.Satisfied and abs(region.margin - (z*w1 - 20)) < 1e-6, "region: expected Satisfied, margin zeta w1 - 20");
+      assert(same(fMin.y, fMinA.y, fMin.margin, fMinA.margin) and same(damping.y, dampingA.y, damping.margin, dampingA.margin)
+        and same(dampingHigh.y, dampingHighA.y, dampingHigh.margin, dampingHighA.margin)
+        and same(realPart.y, realPartA.y, realPart.margin, realPartA.margin)
+        and same(timeConstant.y, timeConstantA.y, timeConstant.margin, timeConstantA.margin)
+        and same(region.y, regionA.y, region.margin, regionA.margin), "the mode-table route and the state-matrix route disagree");
+      annotation (experiment(StopTime=1), Documentation(info="<html>
+<p>The mode-table blocks of <a href=\"modelica://Requirements.LinearAnalysis\">LinearAnalysis</a> on a shipped
+mode table (<code>Resources/Data/CantileverModes.csv</code>: the six modes of a steel cantilever from a
+code_aster modal run with a structural loss factor of 0.04, each mode's damping ratio 0.019988, and the
+effective-mass fractions in x, y and z), read with
+<a href=\"modelica://Requirements.LinearAnalysis.readModeColumn\">readModeColumn</a>. Every block's
+<code>Property</code> and <code>margin</code> is asserted against its closed form, including:</p>
+<ul>
+<li>the effective-mass filter (<code>meffMin</code>), which only the table carries;</li>
+<li>a table without damping, whose damping predicate is Undefined while its frequency predicate is decided.</li>
+</ul>
+<p>Each check is also run by the state-matrix route on the same modes
+(<a href=\"modelica://Requirements.LinearAnalysis.stateMatrixOfModes\">stateMatrixOfModes</a>, then
+<a href=\"modelica://Requirements.LinearAnalysis.EigenvalueCheck\">EigenvalueCheck</a>), and the two are asserted to
+give the same property and margin.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+    end ModeTable;
+
     annotation (Documentation(info="<html>
-<p>The eigenvalue blocks asserted on a shipped state matrix.</p>
+<p>The eigenvalue blocks asserted on a shipped state matrix and on a shipped mode table.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
   end LinearAnalysis;

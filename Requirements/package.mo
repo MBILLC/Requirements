@@ -1,5 +1,5 @@
 within ;
-package Requirements "Requirements (Version 0.19.0) - Defining requirements formally and checking them when simulating"
+package Requirements "Requirements (Version 0.20.0) - Defining requirements formally and checking them when simulating"
   extends Modelica.Icons.Package;
 
 
@@ -14,7 +14,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.19.0</b> (2026-11-30) in nineteen
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.20.0</b> (2026-11-30) in twenty
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -63,6 +63,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Bug fix: <code>StableSignal</code>'s moving average wrong in Dymola (a <code>delay()</code> in conditional code); every example runs in Dymola 2027x</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_19_0\">0.19.0</a></td><td>2026-11-30</td>
     <td>The uncertainty band: <code>During</code> and the <code>When</code> checks report whether a verdict could flip inside the checked value's uncertainty interval (<code>useUncertainty</code>, <code>rhoLow</code>, <code>rhoHigh</code>, <code>inBand</code>; <code>bandAnd</code>, <code>bandOr</code>)</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_20_0\">0.20.0</a></td><td>2026-11-30</td>
+    <td>Eigenvalue checks over a mode table (<code>ModeTableCheck</code>, <code>ModesWithinRegion</code>, <code>readModeColumn</code>): a modal run's frequencies and damping checked with no state matrix, and an effective-mass filter</td></tr>
 </table>
 
 <p>
@@ -375,6 +377,49 @@ This release changes requirement semantics.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_20_0 "Version 0.20.0 (Nov. 30, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>Eigenvalue checks over a mode table.</b> A finite-element modal run, or an experimental modal analysis, gives a
+<em>mode table</em>: per mode a natural frequency, often a damping ratio, and the effective-mass fractions. Until
+now the eigenvalue blocks read only a state matrix, so a mode table had to be turned into one, whose eigenvalues
+were then recomputed. New in <a href=\"modelica://Requirements.LinearAnalysis\">LinearAnalysis</a>:
+</p>
+<ul>
+<li> <a href=\"modelica://Requirements.LinearAnalysis.ModeTableCheck\">ModeTableCheck</a>: the predicates of
+     <code>EigenvalueCheck</code> (real part, damping, frequency, time constant, optionally in a band) over the modes
+     of a table. Its per-mode functions are the state-matrix route's, applied to each mode's eigenvalue
+     <code>-&zeta;&omega; + j&omega;&radic;(1-&zeta;&sup2;)</code>, so the two routes give identical margins on the
+     same modes.</li>
+<li> <code>meffMin</code>: only the modes carrying at least that effective-mass fraction are checked. This is
+     information a state matrix cannot carry.</li>
+<li> A table without damping (<code>damped = false</code>): the frequency predicates are decided, and the real-part,
+     damping and time-constant predicates are Undefined. The damping is unknown, and zero is never used in its
+     place.</li>
+<li> <a href=\"modelica://Requirements.LinearAnalysis.ModesWithinRegion\">ModesWithinRegion</a>: the pole-region
+     predicate over a table.</li>
+<li> <a href=\"modelica://Requirements.LinearAnalysis.readModeColumn\">readModeColumn</a> and
+     <a href=\"modelica://Requirements.LinearAnalysis.hasModeColumn\">hasModeColumn</a> read a mode table (an MA-HS-CSV
+     file whose first column is the mode's number), in plain Modelica.
+     <a href=\"modelica://Requirements.LinearAnalysis.eigenvaluesOfModes\">eigenvaluesOfModes</a> and
+     <a href=\"modelica://Requirements.LinearAnalysis.stateMatrixOfModes\">stateMatrixOfModes</a> give a table's
+     eigenvalues and its block-diagonal state matrix.</li>
+</ul>
+<p>
+<a href=\"modelica://Requirements.Examples.Elementary.LinearAnalysis.ModeTable\">Examples.Elementary.LinearAnalysis.ModeTable</a>
+checks the six modes of a cantilever from a code_aster modal run (<code>Resources/Data/CantileverModes.csv</code>).
+It asserts every block against its closed form, and the same property and margin as the state-matrix route on the
+same modes. It runs with every assertion holding in Dymola 2027x and OpenModelica 1.27.1 (2026-11-30). Like
+<code>LinearAnalysis.SecondOrder</code>, it is checked by its assertions and is not a regression case.
+</p>
+<p>
+No existing block changed. No model conversion is needed: <code>conversion(noneFromVersion=\"0.19.0\")</code>.
+</p>
+</html>"));
+  end Version_0_20_0;
 
   class Version_0_19_0 "Version 0.19.0 (Nov. 30, 2026)"
   extends Modelica.Icons.ReleaseNotes;
@@ -1692,10 +1737,10 @@ end UsersGuide;
 
   annotation (preferredView="info",
   uses(Modelica(version="4.1.0")),
-version="0.19.0",
+version="0.20.0",
 versionDate="2026-11-30",
 dateModified = "2026-11-19",
-conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1"),
+conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1", noneFromVersion="0.19.0"),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
 Documentation(info="<html>
 <p>
