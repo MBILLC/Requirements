@@ -1,5 +1,5 @@
 within ;
-package Requirements "Requirements (Version 0.20.0) - Defining requirements formally and checking them when simulating"
+package Requirements "Requirements (Version 0.20.1) - Defining requirements formally and checking them when simulating"
   extends Modelica.Icons.Package;
 
 
@@ -14,7 +14,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.20.0</b> (2026-11-30) in twenty
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.20.1</b> (2026-12-02) in twenty-one
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -65,6 +65,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>The uncertainty band: <code>During</code> and the <code>When</code> checks report whether a verdict could flip inside the checked value's uncertainty interval (<code>useUncertainty</code>, <code>rhoLow</code>, <code>rhoHigh</code>, <code>inBand</code>; <code>bandAnd</code>, <code>bandOr</code>)</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_20_0\">0.20.0</a></td><td>2026-11-30</td>
     <td>Eigenvalue checks over a mode table (<code>ModeTableCheck</code>, <code>ModesWithinRegion</code>, <code>readModeColumn</code>): a modal run's frequencies and damping checked with no state matrix, and an effective-mass filter</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_20_1\">0.20.1</a></td><td>2026-12-02</td>
+    <td>The CSV reader's <code>rowEvents</code>: the solver stops at every row, so a check cannot step over a short excursion in a file</td></tr>
 </table>
 
 <p>
@@ -377,6 +379,42 @@ This release changes requirement semantics.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_20_1 "Version 0.20.1 (Dec. 2, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>The CSV reader can stop the solver at every row.</b>
+<a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">PartialSignalsFromFile</a> interpolates a Real
+column linearly between rows. It makes the solver stop only where a Boolean or Integer column changes, or inside
+a same-time group. A model that reads a file and has few or slow states can therefore take one step across a short
+excursion of a Real column. A check reading that column never sees the limit crossed, although the value at an
+output point inside the excursion is above it.
+In Modelon Impact the requirement <code>v &le; 10</code> on a co-simulation trace stayed Satisfied over an excursion
+to 10.04 lasting a few milliseconds, while its margin at the output point was &minus;0.079 (2026-12-02).
+</p>
+<ul>
+<li> New parameter <code>rowEvents</code> (default <code>false</code>): with <code>true</code> every row's time is an
+     event of the file. A Real column has its extremes on rows, and between two rows it crosses a fixed limit at
+     most once, as does the difference of two columns. So a solver that stops at every row sees every crossing of a
+     fixed limit, in every tool. The cost is one event per row. The default stays <code>false</code> so that a long
+     file (a year of hourly rows) is not slowed down where no check needs it.</li>
+<li> <a href=\"modelica://Requirements.Examples.Elementary.Sources.ShortExcursionFromFile\">Examples.Elementary.Sources.ShortExcursionFromFile</a>
+     asserts that a 3 ms excursion is Violated with <code>rowEvents=true</code>. With <code>false</code> OpenModelica
+     1.27.1 misses it, and its assertion fails. Like <code>LinearAnalysis.ModeTable</code>, it is checked by its
+     assertion and is not a regression case.</li>
+<li> The C reader's tests (<code>Resources/C-Sources/test</code>) check the event list with and without row events.</li>
+</ul>
+<p>
+Internal: <code>Internal.CSV.File</code>'s constructor has a new input, <code>rowEvents</code>, and so does
+<code>RequirementsCsv_open</code>. A model that calls the constructor directly, rather than through
+<code>PartialSignalsFromFile</code>, must pass it. No model of the library and none of Chaperone's generated
+readers does. With the default, every result is unchanged. No model conversion is needed:
+<code>conversion(noneFromVersion=\"0.20.0\")</code>.
+</p>
+</html>"));
+  end Version_0_20_1;
 
   class Version_0_20_0 "Version 0.20.0 (Nov. 30, 2026)"
   extends Modelica.Icons.ReleaseNotes;
@@ -1737,10 +1775,10 @@ end UsersGuide;
 
   annotation (preferredView="info",
   uses(Modelica(version="4.1.0")),
-version="0.20.0",
-versionDate="2026-11-30",
+version="0.20.1",
+versionDate="2026-12-02",
 dateModified = "2026-11-19",
-conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1", noneFromVersion="0.19.0"),
+conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1", noneFromVersion="0.19.0", noneFromVersion="0.20.0"),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
 Documentation(info="<html>
 <p>

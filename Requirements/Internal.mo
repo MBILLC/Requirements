@@ -1258,8 +1258,9 @@ written, and orders the write before the summary through the sorting port (it ad
         input String booleanNames[:] "Header names of the columns read as Boolean";
         input String integerNames[:] "Header names of the columns read as Integer";
         input Boolean extrapolateHold "= true: hold the first/last row outside the file's time range; = false: error";
+        input Boolean rowEvents "= true: an event at every row's time, not only where a Boolean or Integer column changes";
         output File file;
-        external "C" file = RequirementsCsv_open(fileName, realNames, size(realNames, 1), booleanNames, size(booleanNames, 1), integerNames, size(integerNames, 1), extrapolateHold)
+        external "C" file = RequirementsCsv_open(fileName, realNames, size(realNames, 1), booleanNames, size(booleanNames, 1), integerNames, size(integerNames, 1), extrapolateHold, rowEvents)
           annotation(Include="#include \"RequirementsCsv.h\"", IncludeDirectory="modelica://Requirements/Resources/Include");
       end constructor;
 
@@ -1282,7 +1283,7 @@ written, and orders the write before the summary through the sorting port (it ad
       external "C" tEvent = RequirementsCsv_nextTimeEvent(file, t)
         annotation(Include="#include \"RequirementsCsv.h\"", IncludeDirectory="modelica://Requirements/Resources/Include");
       annotation(Documentation(info="<html>
-<p>An event of the file is an instant at which a requested Boolean or Integer column changes, or at which any requested column changes inside a group of rows with the same time.</p>
+<p>An event of the file is an instant at which a requested Boolean or Integer column changes, or at which any requested column changes inside a group of rows with the same time; when the file was opened with <code>rowEvents</code>, also every row's time.</p>
 </html>"));
     end nextTimeEvent;
 

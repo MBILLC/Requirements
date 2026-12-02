@@ -15,7 +15,9 @@
               whose time is <= t, stepping at the row's time.
      Events   are the times at which any requested Boolean or Integer column
               changes, or at which any requested column changes inside a
-              duplicate-time group. nextTimeEvent() walks them; the value
+              duplicate-time group; with rowEvents, also every row's time (a
+              piecewise-linear Real column has its extremes at rows, so a
+              solver that stops at every row cannot step over an excursion). nextTimeEvent() walks them; the value
               functions take the event bracket (nextTimeEvent, pre(nextTimeEvent))
               so the value on either side of an event is unambiguous during event
               iteration, exactly as Modelica.Blocks.Sources.CombiTimeTable does.
@@ -48,7 +50,7 @@
 #include <errno.h>
 #include "ModelicaUtilities.h"
 
-#define REQUIREMENTS_CSV_VERSION "0.1"
+#define REQUIREMENTS_CSV_VERSION "0.2"
 
 typedef struct {
     char* fileName;
@@ -276,7 +278,7 @@ void* RequirementsCsv_open(const char* fileName,
                            const char** realNames, size_t nReal,
                            const char** booleanNames, size_t nBoolean,
                            const char** integerNames, size_t nInteger,
-                           int extrapolateHold)
+                           int extrapolateHold, int rowEvents)
 {
     RequirementsCsv_File* f;
     FILE* fp;
@@ -446,6 +448,7 @@ void* RequirementsCsv_open(const char* fileName,
                 if (a != b && (a == a || b == b)) change = 1;   /* NaN != NaN is not a change */
             }
         }
+        if (rowEvents && !dup) change = 1;   /* every row's time, when asked for */
         if (change && (f->nEvents == 0 || f->events[f->nEvents - 1] != f->time[k])) {
             f->events[f->nEvents++] = f->time[k];
         }

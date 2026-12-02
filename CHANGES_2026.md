@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.20.0** (2026-11-30) in twenty releases.
+**0.7.0** (Feb. 2025) to **0.20.1** (2026-12-02) in twenty-one releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -31,6 +31,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.18.1 | 2026-11-19 | Bug fix: `StableSignal`'s moving average wrong in Dymola (a `delay()` in conditional code); every example runs in Dymola 2027x |
 | 0.19.0 | 2026-11-30 | The uncertainty band: `During` and the `When` checks report whether a verdict could flip inside the checked value's uncertainty interval |
 | 0.20.0 | 2026-11-30 | Eigenvalue checks over a mode table: a modal run's frequencies and damping checked with no state matrix, and an effective-mass filter |
+| 0.20.1 | 2026-12-02 | The CSV reader's `rowEvents`: the solver stops at every row, so a check cannot step over a short excursion in a file |
 
 No release needs a model conversion. Each one declares `conversion(noneFromVersion=...)`
 for the version before it. One exception: from 0.8.0 on, code that reads a stored
@@ -212,6 +213,20 @@ This release changes requirement semantics.
     tools.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
+
+## 0.20.1 — The CSV reader stops at every row, on request
+
+`Sources.PartialSignalsFromFile` makes the solver stop only where a Boolean or Integer column changes. A model with
+few or slow states could step across a short excursion of a Real column, and a check reading it never saw the limit
+crossed. This happened in Modelon Impact on a co-simulation trace: `v <= 10` stayed Satisfied over an excursion to
+10.04.
+
+- New parameter `rowEvents` (default `false`). With `true`, every row's time is an event, so a solver sees every
+  crossing of a fixed limit in every tool: a Real column has its extremes on rows. The cost is one event per row.
+- `Examples.Elementary.Sources.ShortExcursionFromFile` asserts that a 3 ms excursion is caught with row events. With
+  `false`, OpenModelica 1.27.1 misses it.
+- `Internal.CSV.File`'s constructor and `RequirementsCsv_open` take the new input. With the default, every result
+  is unchanged, and no model conversion is needed.
 
 ## 0.20.0 — Eigenvalue checks over a mode table
 

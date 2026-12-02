@@ -106,7 +106,7 @@ class CReader:
         L.test_open.restype = ctypes.c_void_p
         L.test_open.argtypes = [ctypes.c_char_p, ctypes.POINTER(ctypes.c_char_p), ctypes.c_int,
                                 ctypes.POINTER(ctypes.c_char_p), ctypes.c_int,
-                                ctypes.POINTER(ctypes.c_char_p), ctypes.c_int, ctypes.c_int]
+                                ctypes.POINTER(ctypes.c_char_p), ctypes.c_int, ctypes.c_int, ctypes.c_int]
         L.test_close.argtypes = [ctypes.c_void_p]
         L.test_rows.argtypes = [ctypes.c_void_p]
         L.test_events.argtypes = [ctypes.c_void_p]
@@ -133,10 +133,10 @@ class CReader:
             arr[i] = n.encode("utf-8")
         return arr
 
-    def open(self, path, real, boolean, integer, hold=True):
+    def open(self, path, real, boolean, integer, hold=True, row_events=False):
         h = self.lib.test_open(str(path).encode("utf-8"), self._names(real), len(real),
                                self._names(boolean), len(boolean), self._names(integer),
-                               len(integer), 1 if hold else 0)
+                               len(integer), 1 if hold else 0, 1 if row_events else 0)
         if not h:
             raise ValueError(self.error())
         return h
@@ -376,6 +376,34 @@ def check_near_coincident(c: CReader, tmp: Path) -> list[str]:
     return failures
 
 
+def check_row_events(c: CReader, tmp: Path) -> list[str]:
+    """rowEvents (0.20.1): every row's time is an event, a same-time group once, as well as the
+    Boolean/Integer changes; without it a Real-only file has no event. The excursion of
+    Chaperone's TC-CO-Oscillator (2026-12-02): 10.04 at 0.59 s between two rows below 10."""
+    f = tmp / "row_events.csv"
+    f.write_text("time,v,on\n0,0,false\n0.585,9.9,false\n0.59,10.04,false\n0.595,9.9,true\n0.595,9.8,true\n"
+                 "1.0,0,true\n", encoding="utf-8")
+    failures = []
+    h = c.open(f, ["v"], [], [])
+    if c.lib.test_events(h) != 1:      # the Real's jump inside the same-time group at 0.595 s
+        failures.append(f"row_events: without rowEvents {c.lib.test_events(h)} events, not 1 (the group at 0.595 s)")
+    c.lib.test_close(h)
+    h = c.open(f, ["v"], ["on"], [], row_events=True)
+    want = [0.585, 0.59, 0.595, 1.0]
+    got, t = [], 0.0
+    while True:
+        t = c.lib.test_nextTimeEvent(h, t)
+        if t > 1e300:
+            break
+        got.append(t)
+    if got != want or c.lib.test_events(h) != len(want):
+        failures.append(f"row_events: events {got} ({c.lib.test_events(h)}), not every row's time {want}")
+    if c.get(mahscsv.REAL, h, 1, 0.59, 0.59, 0.59) != 10.04:
+        failures.append("row_events: the value at the excursion's row is not the row's")
+    c.lib.test_close(h)
+    return failures
+
+
 def main(argv):
     out = HERE / "build"
     out.mkdir(exist_ok=True)
@@ -398,7 +426,12 @@ def main(argv):
     for line in f:
         print("      " + line)
     failures += f
-    print(f"\n{len(items) + 1} corpus files, {len(failures)} failures")
+    f = check_row_events(c, tmp)
+    print(f"{'ok  ' if not f else 'FAIL'} row_events.csv (an event at every row, on request)")
+    for line in f:
+        print("      " + line)
+    failures += f
+    print(f"\n{len(items) + 2} corpus files, {len(failures)} failures")
     return 1 if failures else 0
 
 
