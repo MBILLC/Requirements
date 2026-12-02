@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.19.0** (2026-11-30) in nineteen releases.
+**0.7.0** (Feb. 2025) to **0.20.0** (2026-11-30) in twenty releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -30,6 +30,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.18.0 | 2026-11-19 | `StableSignal`: the derivative filter's default `Td` 0.1 s (was 1 s), and how to choose it |
 | 0.18.1 | 2026-11-19 | Bug fix: `StableSignal`'s moving average wrong in Dymola (a `delay()` in conditional code); every example runs in Dymola 2027x |
 | 0.19.0 | 2026-11-30 | The uncertainty band: `During` and the `When` checks report whether a verdict could flip inside the checked value's uncertainty interval |
+| 0.20.0 | 2026-11-30 | Eigenvalue checks over a mode table: a modal run's frequencies and damping checked with no state matrix, and an effective-mass filter |
 
 No release needs a model conversion. Each one declares `conversion(noneFromVersion=...)`
 for the version before it. One exception: from 0.8.0 on, code that reads a stored
@@ -211,6 +212,26 @@ This release changes requirement semantics.
     tools.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
+
+## 0.20.0 — Eigenvalue checks over a mode table
+
+A finite-element modal run, or an experimental modal analysis, gives a mode table: per mode a frequency, often a
+damping ratio, and the effective-mass fractions. Until now the eigenvalue blocks read only a state matrix. New in
+`LinearAnalysis`:
+
+- `ModeTableCheck`: `EigenvalueCheck`'s predicates over a table's modes. The per-mode functions are the
+  state-matrix route's, applied to each mode's eigenvalue `-ζω + jω√(1-ζ²)`, so the margins are identical on the
+  same modes.
+- `meffMin`, an effective-mass filter. A state matrix cannot carry this.
+- `damped = false`, for a table without damping: the frequency predicates are decided, and the damping-dependent
+  ones are Undefined, never zero.
+- `ModesWithinRegion`, the pole-region predicate over a table.
+- `readModeColumn` and `hasModeColumn`, to read a table in plain Modelica; `eigenvaluesOfModes` and
+  `stateMatrixOfModes`.
+
+`Examples.Elementary.LinearAnalysis.ModeTable` checks a cantilever's six code_aster modes against the closed forms
+and against the state-matrix route. It runs with every assertion holding in Dymola 2027x and OpenModelica 1.27.1.
+No existing block changed, and no model conversion is needed.
 
 ## 0.19.0 — The uncertainty band
 

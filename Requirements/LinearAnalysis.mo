@@ -1,5 +1,5 @@
 within Requirements;
-package LinearAnalysis "Eigenvalue predicates over the state matrix of a linearization, read from a file"
+package LinearAnalysis "Eigenvalue predicates over the state matrix of a linearization, or over a mode table, read from a file"
   extends Modelica.Icons.Package;
 
   impure function readStateMatrix "The A matrix of a linearization from a MATLAB v4 file"
@@ -219,6 +219,239 @@ positive inside -- over the requirement's scale. Evaluated once on parameters, c
 </html>"));
   end EigenvaluesWithinRegion;
 
+  impure function readModeColumn "One column of a mode table (MA-HS-CSV: mode, f, zeta, meff_x, ...) by its header name"
+    extends Modelica.Icons.Function;
+    input String filePath "The file's path -- a modelica:// URI resolved by the caller with loadResource, in a parameter of its own (as for readStateMatrix)";
+    input Integer nModes "The number of modes: the table's rows read (the caller states it, as nx for readStateMatrix)";
+    input String name "The column's header name: f [Hz], zeta [1], meff_x, meff_y, meff_z [1]";
+    output Real values[nModes] "The column, one value per mode";
+  protected
+    String header;
+    String line;
+    Integer col;
+    Integer k;
+    Integer i;
+    Integer next;
+    Integer field;
+    Boolean found;
+    Boolean endOfFile;
+  algorithm
+    (header, endOfFile) := Modelica.Utilities.Streams.readLine(filePath, 1);
+    assert(not endOfFile, "readModeColumn: " + filePath + " is empty");
+    col := columnIndex(header, name);
+    assert(col > 0, "readModeColumn: " + filePath + " has no column " + name + " (header: " + header + ")");
+    for k in 1:nModes loop
+      (line, endOfFile) := Modelica.Utilities.Streams.readLine(filePath, k + 1);
+      assert(not endOfFile, "readModeColumn: " + filePath + " has fewer than " + String(nModes) + " modes");
+      i := 1;
+      field := 1;
+      found := false;
+      while not found loop
+        next := Modelica.Utilities.Strings.find(line, ",", i);
+        if field == col then
+          values[k] := Modelica.Utilities.Strings.scanReal(
+            Modelica.Utilities.Strings.substring(line, i, if next == 0 then Modelica.Utilities.Strings.length(line) else next - 1));
+          found := true;
+        else
+          assert(next > 0, "readModeColumn: row " + String(k) + " of " + filePath + " has no field " + String(col));
+          i := next + 1;
+          field := field + 1;
+        end if;
+      end while;
+    end for;
+    Modelica.Utilities.Streams.close(filePath);
+    annotation(Documentation(info="<html>
+<p>One column of a <b>mode table</b> read at initialization: an MA-HS-CSV file whose first column is the mode's
+number and whose other columns include <code>f</code> (the natural frequency [Hz]) and, optionally,
+<code>zeta</code> (the damping ratio) and the effective-mass fractions <code>meff_x</code>, <code>meff_y</code>,
+<code>meff_z</code> -- the table a finite-element modal run or an experimental modal analysis gives, and the
+format of Chaperone's mode traces. The header row names the columns; each later row is one mode. Read in plain
+Modelica (<code>Streams.readLine</code>, <code>Strings.scanReal</code>), so it needs no external code. Use
+<a href=\"modelica://Requirements.LinearAnalysis.hasModeColumn\">hasModeColumn</a> to ask whether an optional
+column is there.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end readModeColumn;
+
+  impure function hasModeColumn "Whether a mode table has a column of this name"
+    extends Modelica.Icons.Function;
+    input String filePath "The file's path (loadResource of the URI)";
+    input String name "The column's header name";
+    output Boolean has;
+  protected
+    String header;
+    Boolean endOfFile;
+  algorithm
+    (header, endOfFile) := Modelica.Utilities.Streams.readLine(filePath, 1);
+    has := not endOfFile and columnIndex(header, name) > 0;
+    Modelica.Utilities.Streams.close(filePath);
+    annotation(Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+  end hasModeColumn;
+
+  function columnIndex "The 1-based index of a name in a comma-separated header (quotes and blanks ignored: a name holds neither), 0 when it is not there"
+    extends Modelica.Icons.Function;
+    input String header;
+    input String name;
+    output Integer index;
+  protected
+    Integer i;
+    Integer next;
+    Integer field;
+    String cell;
+  algorithm
+    index := 0;
+    i := 1;
+    field := 1;
+    while index == 0 and i <= Modelica.Utilities.Strings.length(header) + 1 loop
+      next := Modelica.Utilities.Strings.find(header, ",", i);
+      cell := Modelica.Utilities.Strings.substring(header, i, if next == 0 then Modelica.Utilities.Strings.length(header) else next - 1);
+      cell := Modelica.Utilities.Strings.replace(Modelica.Utilities.Strings.replace(cell, " ", ""), "\"", "");
+      if cell == name then
+        index := field;
+      end if;
+      if next == 0 then
+        i := Modelica.Utilities.Strings.length(header) + 2;
+      else
+        i := next + 1;
+        field := field + 1;
+      end if;
+    end while;
+    annotation(Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+  end columnIndex;
+
+  function eigenvaluesOfModes "The eigenvalue (Im >= 0 member of the pair) of each mode of a table: (-zeta w, w sqrt(1 - zeta^2)), w = 2 pi f"
+    extends Modelica.Icons.Function;
+    input Real f[:] "Natural frequencies [Hz]";
+    input Real zeta[size(f, 1)] "Damping ratios [1], each in [0, 1)";
+    output Real re[size(f, 1)];
+    output Real im[size(f, 1)];
+  protected
+    Real w;
+  algorithm
+    for k in 1:size(f, 1) loop
+      assert(f[k] > 0, "eigenvaluesOfModes: a mode's frequency is not positive");
+      assert(zeta[k] >= 0 and zeta[k] < 1, "eigenvaluesOfModes: a mode's damping ratio is not in [0, 1)");
+      w := 2*Modelica.Constants.pi*f[k];
+      re[k] := -zeta[k]*w;
+      im[k] := w*sqrt(1 - zeta[k]^2);
+    end for;
+    annotation(Documentation(info="<html>
+<p>A mode of frequency <code>f</code> and damping ratio <code>&zeta;</code> is the eigenvalue pair
+<code>-&zeta;&omega; &plusmn; j&omega;&radic;(1-&zeta;&sup2;)</code>, <code>&omega; = 2&pi;f</code>: its magnitude is
+<code>&omega;</code> and <code>-Re/|&lambda;| = &zeta;</code>, so the per-mode predicates of the state-matrix
+route (<a href=\"modelica://Requirements.LinearAnalysis.propertyPerMode\">propertyPerMode</a>,
+<a href=\"modelica://Requirements.LinearAnalysis.marginPerMode\">marginPerMode</a>) read the table's frequency
+and damping back exactly, and the two routes give the same margins on the same modes.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end eigenvaluesOfModes;
+
+  function stateMatrixOfModes "The block-diagonal state matrix of a mode table: one block [0, 1; -w^2, -2 zeta w] per mode"
+    extends Modelica.Icons.Function;
+    input Real f[:] "Natural frequencies [Hz]";
+    input Real zeta[size(f, 1)] "Damping ratios [1]";
+    output Real A[2*size(f, 1), 2*size(f, 1)];
+  protected
+    Real w;
+  algorithm
+    A := zeros(2*size(f, 1), 2*size(f, 1));
+    for k in 1:size(f, 1) loop
+      w := 2*Modelica.Constants.pi*f[k];
+      A[2*k - 1, 2*k] := 1;
+      A[2*k, 2*k - 1] := -w^2;
+      A[2*k, 2*k] := -2*zeta[k]*w;
+    end for;
+    annotation(Documentation(info="<html>
+<p>The state matrix whose eigenvalues are a mode table's modes: the route a mode table had to take to the
+state-matrix blocks before <a href=\"modelica://Requirements.LinearAnalysis.ModeTableCheck\">ModeTableCheck</a>,
+kept for comparing the two routes and for a model that needs the matrix.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end stateMatrixOfModes;
+
+  block ModeTableCheck "One eigenvalue predicate over every mode of a mode table (optionally in a frequency band, optionally above an effective-mass fraction): Property and margin, constant over the run"
+    import Requirements.Types.Property;
+    import Requirements.Types.EigenMetric;
+    parameter Integer nModes(min=0) "The number of modes (the table's rows)";
+    parameter Real f[nModes] "Natural frequencies [Hz] (readModeColumn(.., \"f\"))";
+    parameter Boolean damped = true "= false: the table has no damping (a modal run without a damping matrix); the real part, the damping and the time constant are then unknown, not zero";
+    parameter Real zeta[nModes] = zeros(nModes) "Damping ratios [1] (readModeColumn(.., \"zeta\")); not used when damped = false";
+    parameter EigenMetric metric "The predicate";
+    parameter Real bound "The bound, as for EigenvalueCheck";
+    parameter Real fBandLo = 0 "The band's lower frequency [Hz] (0 = none)";
+    parameter Real fBandHi = 0 "The band's upper frequency [Hz] (0 = none)";
+    parameter Real meff[nModes] = ones(nModes) "Effective-mass fractions [1] in the direction of interest (readModeColumn(.., \"meff_z\")); all 1 = no filter";
+    parameter Real meffMin = 0 "Only the modes carrying at least this effective-mass fraction are checked (0 = every mode)";
+    parameter Real scale(min=Modelica.Constants.eps) = 1 "Scale of the margin: margin = robustness/scale";
+    final parameter Boolean known = damped or metric == EigenMetric.FrequencyMin or metric == EigenMetric.FrequencyMax "The predicate is decided by the table (false: a damping-dependent predicate on an undamped table)";
+    final parameter Real re[nModes] = eigenvaluesOfModes(f, if damped then zeta else zeros(nModes)) "-zeta w (0 for an undamped table: never read)";
+    final parameter Real im[nModes] = {2*Modelica.Constants.pi*f[k]*sqrt(1 - (if damped then zeta[k]^2 else 0)) for k in 1:nModes};
+    final parameter Property pAll[nModes] = propertyPerMode(metric, bound, fBandLo, fBandHi, re, im, nModes) "The property per mode before the mass filter";
+    final parameter Property p[nModes] = {if known and meff[k] >= meffMin then pAll[k] else Property.Undefined for k in 1:nModes} "The property per mode (Undefined outside the band, below the mass fraction, or not decided by the table)";
+    final parameter Real m[nModes] = marginPerMode(metric, bound, fBandLo, fBandHi, re, im, nModes) "The raw margin per mode";
+    final parameter Property yFixed = Requirements.LogicalFunctions.and4All(p) "The fold over the modes";
+    final parameter Real marginFixed = worstMargin(p, m)/scale "The least margin over the decided modes";
+    Requirements.Interfaces.PropertyOutput y "Property output signal: the fold over the modes, constant"
+      annotation (Placement(transformation(extent={{200,-10},{220,10}})));
+    Requirements.Interfaces.MarginOutput margin "Normalized margin: the least over the modes, constant"
+      annotation (Placement(transformation(extent={{200,-100},{220,-80}})));
+  equation
+    y = yFixed;
+    margin = marginFixed;
+    annotation (defaultComponentName="modeCheck",
+      Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{200,100}}), graphics={
+          Rectangle(extent={{-200,100},{200,-100}}, lineColor={0,0,0}, lineThickness=5.0, fillColor={210,210,210}, fillPattern=FillPattern.Solid, borderPattern=BorderPattern.Raised),
+          Text(extent={{-180,60},{180,-60}}, textString="modes", textColor={0,0,0})}),
+      Documentation(info="<html>
+<p>The predicates of <a href=\"modelica://Requirements.LinearAnalysis.EigenvalueCheck\">EigenvalueCheck</a> over a
+<b>mode table</b> -- each mode's frequency and damping ratio, as a finite-element modal run or an experimental
+modal analysis gives them -- with no state matrix: a mode is the eigenvalue
+<code>-&zeta;&omega; + j&omega;&radic;(1-&zeta;&sup2;)</code>
+(<a href=\"modelica://Requirements.LinearAnalysis.eigenvaluesOfModes\">eigenvaluesOfModes</a>), and the per-mode
+functions are the state-matrix route's, so the two give identical margins on the same modes. Read the table with
+<a href=\"modelica://Requirements.LinearAnalysis.readModeColumn\">readModeColumn</a>.</p>
+<p>A table without a damping column (<code>damped = false</code>): the frequency predicates are decided; the
+real-part, damping and time-constant predicates are Undefined (untested), because the damping is unknown -- a
+modal run without a damping matrix computes none -- and zero is never used in its place.</p>
+<p><code>meffMin</code> selects the modes carrying at least that fraction of the mass in the direction whose
+column <code>meff</code> holds (the others Undefined), which a state matrix cannot carry.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end ModeTableCheck;
+
+  block ModesWithinRegion "Every mode of a mode table inside a polygon of the (Re, Im) plane: Property and margin, constant over the run"
+    import Requirements.Types.Property;
+    parameter Integer nModes(min=0) "The number of modes";
+    parameter Real f[nModes] "Natural frequencies [Hz]";
+    parameter Boolean damped = true "= false: the table has no damping; the region is then Undefined (the real parts are unknown)";
+    parameter Real zeta[nModes] = zeros(nModes) "Damping ratios [1]";
+    parameter Real polygon[:, 2] "The region's vertices (Re [1/s], Im [rad/s])";
+    parameter Real scale(min=Modelica.Constants.eps) = 1 "Scale of the margin: margin = robustness/scale, in 1/s";
+    final parameter Real re[nModes] = eigenvaluesOfModes(f, if damped then zeta else zeros(nModes));
+    final parameter Real im[nModes] = {2*Modelica.Constants.pi*f[k]*sqrt(1 - (if damped then zeta[k]^2 else 0)) for k in 1:nModes};
+    final parameter Real m[nModes] = regionMargins(polygon, re, im, nModes);
+    final parameter Property p[nModes] = {if not damped then Property.Undefined elseif m[k] >= 0 then Property.Satisfied else Property.Violated for k in 1:nModes};
+    final parameter Property yFixed = Requirements.LogicalFunctions.and4All(p);
+    final parameter Real marginFixed = worstMargin(p, m)/scale;
+    Requirements.Interfaces.PropertyOutput y "Property output signal: the fold over the modes, constant"
+      annotation (Placement(transformation(extent={{200,-10},{220,10}})));
+    Requirements.Interfaces.MarginOutput margin "Normalized margin: the least signed distance over the modes, constant"
+      annotation (Placement(transformation(extent={{200,-100},{220,-80}})));
+  equation
+    y = yFixed;
+    margin = marginFixed;
+    annotation (defaultComponentName="modeRegion",
+      Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{200,100}}), graphics={
+          Rectangle(extent={{-200,100},{200,-100}}, lineColor={0,0,0}, lineThickness=5.0, fillColor={210,210,210}, fillPattern=FillPattern.Solid, borderPattern=BorderPattern.Raised),
+          Text(extent={{-180,60},{180,-60}}, textString="modes in D", textColor={0,0,0})}),
+      Documentation(info="<html>
+<p><a href=\"modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion\">EigenvaluesWithinRegion</a> over a
+mode table: each mode's eigenvalue <code>-&zeta;&omega; &plusmn; j&omega;&radic;(1-&zeta;&sup2;)</code> and its
+signed distance to the polygon, positive inside. Undefined for a table without damping.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end ModesWithinRegion;
+
   function propertyPerMode "The property of one eigenvalue predicate per mode (Undefined outside the band)"
     extends Modelica.Icons.Function;
     import Requirements.Types.Property;
@@ -409,6 +642,16 @@ end CheckPlantEigenvalues;
 </pre></blockquote>
 <p><a href=\"modelica://Requirements.Examples.Elementary.LinearAnalysis.SecondOrder\">Examples.Elementary.LinearAnalysis.SecondOrder</a>
 is a complete example on a shipped file.</p>
+
+<h4>A mode table instead of a state matrix</h4>
+<p>A finite-element modal run or an experimental modal analysis gives the modes themselves: per mode a frequency, often
+a damping ratio, and the effective-mass fractions. Read them with
+<a href=\"modelica://Requirements.LinearAnalysis.readModeColumn\">readModeColumn</a> and check them with
+<a href=\"modelica://Requirements.LinearAnalysis.ModeTableCheck\">ModeTableCheck</a> and
+<a href=\"modelica://Requirements.LinearAnalysis.ModesWithinRegion\">ModesWithinRegion</a>, with no state matrix.
+These blocks give the same margins as the state-matrix blocks on the same modes, and can also select the modes by
+effective mass. <a href=\"modelica://Requirements.Examples.Elementary.LinearAnalysis.ModeTable\">Examples.Elementary.LinearAnalysis.ModeTable</a>
+is a complete example.</p>
 
 <h4>Not covered</h4>
 <p>The frequency-response family of linear requirements (gain and phase margin, bandwidth, resonance peak, dc and
