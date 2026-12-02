@@ -1266,3 +1266,17 @@ cases:
     rtol: 1.0e-06
     modifiers: {}
     variables: [time, "*.y", "*.margin", "*.rateAverage"]
+
+  - name: MR_Examples_Elementary_LinearAnalysis_ModeTable
+    # Added 2026-12-02 (library 0.20.0, the owner's answer to MODE_TABLE_PLAN Q3): the modes of a cantilever
+    # read from a mode table, every ModeTableCheck and ModesWithinRegion beside its state-matrix twin, each
+    # asserted against its closed form in the model; the stored `*.y` and `*.margin` (constant) are the
+    # reference, Dymola 2027x's in the composite (reference_from: dymola).
+    enabled: true
+    model: Requirements.Examples.Elementary.LinearAnalysis.ModeTable
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 10
+    rtol: 1.0e-06
+    modifiers: {}
+    variables: [time, "*.y", "*.margin"]

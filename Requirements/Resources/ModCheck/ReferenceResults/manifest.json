@@ -1513,6 +1513,99 @@
     "descriptor": "dymola 2026x, 2025-10-10, MSL 4.1.0, Cvode"
   },
   {
+    "name": "MR_Examples_Elementary_LinearAnalysis_ModeTable",
+    "model": "Requirements.Examples.Elementary.LinearAnalysis.ModeTable",
+    "variables": [
+      "damping.margin",
+      "damping.y",
+      "dampingA.margin",
+      "dampingA.y",
+      "dampingHigh.margin",
+      "dampingHigh.y",
+      "dampingHighA.margin",
+      "dampingHighA.y",
+      "fMin.margin",
+      "fMin.y",
+      "fMinA.margin",
+      "fMinA.y",
+      "massive.margin",
+      "massive.y",
+      "realPart.margin",
+      "realPart.y",
+      "realPartA.margin",
+      "realPartA.y",
+      "region.margin",
+      "region.y",
+      "regionA.margin",
+      "regionA.y",
+      "time",
+      "timeConstant.margin",
+      "timeConstant.y",
+      "timeConstantA.margin",
+      "timeConstantA.y",
+      "undamped.margin",
+      "undamped.y",
+      "undampedF.margin",
+      "undampedF.y"
+    ],
+    "metrics": {
+      "cpu_time": 0.002,
+      "steps": 4,
+      "function_evaluations": 7,
+      "jacobian_evaluations": 1,
+      "state_events": 0,
+      "time_events": 0,
+      "result_points": 11,
+      "kind": "dynamic",
+      "solver": "Cvode",
+      "rtol": 1e-06,
+      "wall_time": 11.1354209000001,
+      "samples": 11,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.1.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 6473,
+    "record": {
+      "schema": 1,
+      "record_id": "2a0961d068a025d344fff9f5dc6d5634a92c105c1e1e9507cf88cd5d14f378bb",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "8f3f8dd810bfa3b9b3bc8c7426752e85cb9f0b46ea6ab83eed59b0cf6b7fee83",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.LinearAnalysis.ModeTable",
+        "libraries": [
+          {
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 6473,
+        "file": "MR_Examples_Elementary_LinearAnalysis_ModeTable.npz",
+        "format": "npz",
+        "sha256": "5b0a1e7a9b44846588f6da624caf0db9f523de585b725cfced7f87e45a8f589e"
+      },
+      "run": {
+        "utc": "2026-12-02T22:58:32+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "172c753c74fc1e743959889f3303cded5807df12",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "MR_Examples_Elementary_LogicalBlocks_AllTrue",
     "model": "Requirements.Examples.Elementary.LogicalBlocks.AllTrue",
     "variables": [
@@ -6073,6 +6166,116 @@
       }
     },
     "reference_from": "impact"
+  },
+  {
+    "name": "MR_OM_Examples_Elementary_LinearAnalysis_ModeTable",
+    "model": "Requirements.Examples.Elementary.LinearAnalysis.ModeTable",
+    "variables": [
+      "damping.margin",
+      "damping.y",
+      "dampingA.margin",
+      "dampingA.y",
+      "dampingHigh.margin",
+      "dampingHigh.y",
+      "dampingHighA.margin",
+      "dampingHighA.y",
+      "fMin.margin",
+      "fMin.y",
+      "fMinA.margin",
+      "fMinA.y",
+      "massive.margin",
+      "massive.y",
+      "realPart.margin",
+      "realPart.y",
+      "realPartA.margin",
+      "realPartA.y",
+      "region.margin",
+      "region.y",
+      "regionA.margin",
+      "regionA.y",
+      "time",
+      "timeConstant.margin",
+      "timeConstant.y",
+      "timeConstantA.margin",
+      "timeConstantA.y",
+      "undamped.margin",
+      "undamped.y",
+      "undampedF.margin",
+      "undampedF.y"
+    ],
+    "metrics": {
+      "state_events": 0,
+      "time_events": 0,
+      "steps": 0,
+      "function_evaluations": 0,
+      "jacobian_evaluations": 0,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "cpu_time": 0.0137329,
+      "kind": "dynamic",
+      "solver": "cvode",
+      "wall_time": 0.29764539999996487,
+      "samples": 2,
+      "omc_version": "OpenModelica v1.27.1 (64-bit)",
+      "msl_version": "4.1.0",
+      "spread_applied": true,
+      "rtol": 1e-06
+    },
+    "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+    "units": {
+      "damping.margin": "1",
+      "dampingA.margin": "1",
+      "dampingHigh.margin": "1",
+      "dampingHighA.margin": "1",
+      "fMin.margin": "1",
+      "fMinA.margin": "1",
+      "massive.margin": "1",
+      "realPart.margin": "1",
+      "realPartA.margin": "1",
+      "region.margin": "1",
+      "regionA.margin": "1",
+      "timeConstant.margin": "1",
+      "timeConstantA.margin": "1",
+      "undamped.margin": "1",
+      "undampedF.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 6374,
+    "record": {
+      "schema": 1,
+      "record_id": "cdcf847f0651b96d9273a409869d0a7713517db34fdc11e479ea941279d6962d",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "7b533dc342154aec9068a743222fedf3805f6d62764cdd052c4097e7f7a463c9",
+        "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.LinearAnalysis.ModeTable",
+        "libraries": [
+          {
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 6374,
+        "file": "MR_OM_Examples_Elementary_LinearAnalysis_ModeTable.npz",
+        "format": "npz",
+        "sha256": "a493d5b7b66899e8bea65ca17d388de4d7a0e513255d61f172a5ef896c3f9fe8"
+      },
+      "run": {
+        "utc": "2026-12-02T22:59:10+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "172c753c74fc1e743959889f3303cded5807df12",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "MR_OM_Examples_Elementary_LogicalBlocks_AllTrue",

@@ -1,5 +1,5 @@
 within ;
-package Requirements "Requirements (Version 0.20.1) - Defining requirements formally and checking them when simulating"
+package Requirements "Requirements (Version 0.20.2) - Defining requirements formally and checking them when simulating"
   extends Modelica.Icons.Package;
 
 
@@ -14,7 +14,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.20.1</b> (2026-12-02) in twenty-one
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.20.2</b> (2026-12-02) in twenty-two
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -67,6 +67,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Eigenvalue checks over a mode table (<code>ModeTableCheck</code>, <code>ModesWithinRegion</code>, <code>readModeColumn</code>): a modal run's frequencies and damping checked with no state matrix, and an effective-mass filter</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_20_1\">0.20.1</a></td><td>2026-12-02</td>
     <td>The CSV reader's <code>rowEvents</code>: the solver stops at every row, so a check cannot step over a short excursion in a file</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_20_2\">0.20.2</a></td><td>2026-12-02</td>
+    <td>The mode-table example runs in Modelon Impact, and is a regression case in Dymola, OpenModelica and Impact</td></tr>
 </table>
 
 <p>
@@ -379,6 +381,32 @@ This release changes requirement semantics.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_20_2 "Version 0.20.2 (Dec. 2, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>The mode-table example runs in Modelon Impact, and is a regression case in every tool.</b>
+<a href=\"modelica://Requirements.Examples.Elementary.LinearAnalysis.ModeTable\">Examples.Elementary.LinearAnalysis.ModeTable</a>
+built in Dymola 2027x and OpenModelica 1.27.1 but not in Modelon Impact, for two reasons in the example, none in a block:
+</p>
+<ul>
+<li> Its local function <code>same</code> gave its result as a binding of the output. Impact calls only a function
+     with an algorithm section (or an external one), so the result is now assigned in one.</li>
+<li> Its check that the table was read as written called the impure
+     <a href=\"modelica://Requirements.LinearAnalysis.hasModeColumn\">hasModeColumn</a> in an equation. Impact allows an
+     impure call in an initial equation, not in an equation, and the check is about the data read at initialization,
+     so it moved to the initial equations.</li>
+</ul>
+<p>
+The example is now a case in the three regression lists, its 15 blocks' <code>y</code> and <code>margin</code> stored:
+Dymola 2027x's and OpenModelica 1.27.1's references, and Dymola's in Impact's composite. Each tool passes 30/30 checks
+against its reference, Impact against Dymola's with every difference exactly 0. No block changed, and no result of
+any other example. No model conversion is needed: <code>conversion(noneFromVersion=\"0.20.1\")</code>.
+</p>
+</html>"));
+  end Version_0_20_2;
 
   class Version_0_20_1 "Version 0.20.1 (Dec. 2, 2026)"
   extends Modelica.Icons.ReleaseNotes;
@@ -1775,10 +1803,10 @@ end UsersGuide;
 
   annotation (preferredView="info",
   uses(Modelica(version="4.1.0")),
-version="0.20.1",
+version="0.20.2",
 versionDate="2026-12-02",
 dateModified = "2026-11-19",
-conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1", noneFromVersion="0.19.0", noneFromVersion="0.20.0"),
+conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1", noneFromVersion="0.19.0", noneFromVersion="0.20.0", noneFromVersion="0.20.1"),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
 Documentation(info="<html>
 <p>

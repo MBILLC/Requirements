@@ -4713,15 +4713,19 @@ Modelica tool, write its A matrix to such a file, and point <code>readStateMatri
         input Property p2;
         input Real m1;
         input Real m2;
-        output Boolean ok = p1 == p2 and abs(m1 - m2) <= 1e-9*max(1, abs(m2));
+        output Boolean ok;
+      algorithm
+        ok := p1 == p2 and abs(m1 - m2) <= 1e-9*max(1, abs(m2));
       end same;
     initial equation
       f = Requirements.LinearAnalysis.readModeColumn(filePath, n, "f");
       zeta = Requirements.LinearAnalysis.readModeColumn(filePath, n, "zeta");
       meffZ = Requirements.LinearAnalysis.readModeColumn(filePath, n, "meff_z");
-    equation
+      // the reader's asserts at initialization: hasModeColumn reads the file (impure), which Modelon Impact
+      // allows in an initial equation and not in an equation
       assert(abs(f[1] - 209.5581001284966) < 1e-9 and abs(zeta[1] - 0.019988012386828055) < 1e-15 and Requirements.LinearAnalysis.hasModeColumn(filePath, "meff_x")
         and not Requirements.LinearAnalysis.hasModeColumn(filePath, "phase"), "the table was not read as written");
+    equation
       assert(fMin.y == Property.Satisfied and abs(fMin.margin - (209.5581001284966 - 200)/10) < 1e-9, "fMin: expected Satisfied, margin 0.9558");
       assert(damping.y == Property.Satisfied and abs(damping.margin - (0.019988012385048288 - 0.015)/0.001) < 1e-9, "damping: expected Satisfied, margin 4.988");
       assert(dampingHigh.y == Property.Violated and dampingHigh.margin < 0, "dampingHigh: expected Violated");
