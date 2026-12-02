@@ -55,12 +55,12 @@ EXPORT const char* test_lastError(void) { return message; }
 
 EXPORT void* test_open(const char* fileName, const char** realNames, int nReal,
                        const char** booleanNames, int nBoolean,
-                       const char** integerNames, int nInteger, int hold)
+                       const char** integerNames, int nInteger, int hold, int rowEvents)
 {
     message[0] = 0;
     if (TEST_SETJMP(env)) return NULL;
     return RequirementsCsv_open(fileName, realNames, (size_t)nReal, booleanNames, (size_t)nBoolean,
-                                integerNames, (size_t)nInteger, hold);
+                                integerNames, (size_t)nInteger, hold, rowEvents);
 }
 
 EXPORT void test_close(void* f) { RequirementsCsv_close(f); }

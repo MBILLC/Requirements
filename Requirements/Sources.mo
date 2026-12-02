@@ -255,6 +255,8 @@ in the parameter menu.
       annotation(Dialog(loadSelector(filter="MA-HS-CSV files (*.csv)", caption="Open MA-HS-CSV file")));
     parameter Boolean extrapolateHold = true
       "= true: hold the first/last row outside the file's time range; = false: error";
+    parameter Boolean rowEvents = false
+      "= true: the solver stops at every row, so no excursion between two solver steps is missed (one event per row)";
     parameter String runTimeFileName = ""
       "If not empty: the file read instead of fileName, an absolute path set at run time (e.g. a parameter of an exported FMU)"
       annotation(Evaluate=false, Dialog(group="Run time", loadSelector(filter="MA-HS-CSV files (*.csv)", caption="Open MA-HS-CSV file")));
@@ -266,7 +268,7 @@ in the parameter menu.
       then Modelica.Utilities.Files.loadResource(fileName) else runTimeFileName
       "The file read: runTimeFileName if set, else fileName with a modelica:// URI resolved";
     parameter Requirements.Internal.CSV.File file = Requirements.Internal.CSV.File(
-      fileNameResolved, realNames, booleanNames, integerNames, extrapolateHold) "The file, read once";
+      fileNameResolved, realNames, booleanNames, integerNames, extrapolateHold, rowEvents) "The file, read once";
     discrete Real nextTimeEvent(start=0, fixed=true) "Next instant at which a column of the file changes";
     Real clock(fixed=false) "time as a state, so that fileEvent is a state event";
     Boolean fileEvent = clock >= pre(nextTimeEvent)
@@ -359,6 +361,13 @@ Chaperone does this for OpenFOAM and CalculiX results (its KPI trace replay); th
     simulator's result can hold) are one instant at that row's time. Two time events that close would be one the tool cannot
     schedule: the second would be dropped as already past, and the Boolean and Integer outputs would never change again.</li>
 <li>Outside the file's time range the first/last row is held (<code>extrapolateHold=true</code>, the default), or an error is raised.</li>
+<li><b>Row events</b> (<code>rowEvents=true</code>, since 0.20.1): the solver also stops at every row's time. A Real column is
+    linear between rows, so its extremes lie on rows, and between two rows it crosses a fixed limit at most once (the
+    difference of two columns too). Without row events nothing makes the solver stop inside a short excursion: a model with
+    few or slow states can take one step across it, and a check reading the column, such as <code>v &lt;= 10</code>, then
+    never sees the limit crossed, although the value at an output point inside the excursion is above it. With row events
+    no tool can miss it. The cost is one event per row, which matters for a long file (a year of hourly rows is 8760
+    events): set it where the checks must see every row, as a reader of a measured or a replayed trace.</li>
 </ul>
 
 <h4>A file chosen at run time (an exported FMU)</h4>

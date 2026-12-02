@@ -3434,6 +3434,54 @@ when the pack is switched off while the flight phase is still 2 (until 250 s).
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
     end SignalsFromFile;
+
+    model ShortExcursionFromFile "Example for rowEvents: a 10 ms excursion above a limit, between two solver steps"
+      extends Modelica.Icons.Example;
+
+      block VelocityReader "Reads v from a MA-HS-CSV file"
+        extends Requirements.Sources.PartialSignalsFromFile(final realNames = {"v"});
+        Modelica.Blocks.Interfaces.RealOutput v = Requirements.Internal.CSV.getReal(file, 1, time, nextTimeEvent, pre(nextTimeEvent))
+          annotation (Placement(transformation(extent={{100,-10},{120,10}})));
+        annotation(Documentation(info="<html>
+<p>One Real column, <code>v</code>, read as in <a href=\"modelica://Requirements.Examples.Elementary.Sources.SignalsFromFile\">SignalsFromFile</a>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+      end VelocityReader;
+
+      VelocityReader reader(fileName="modelica://Requirements/Resources/Data/ShortExcursion.csv", rowEvents=true)
+        "The solver stops at every row"
+        annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
+      Requirements.Sources.BooleanConstant always(c=true)
+        annotation (Placement(transformation(extent={{-40,-20},{-20,0}})));
+      Requirements.ChecksInFixedWindow.During during1(check=reader.v <= 10)
+        "The velocity shall be at most 10 m/s"
+        annotation (Placement(transformation(extent={{0,0},{40,20}})));
+      Boolean violated(start=false, fixed=true) "during1 has been Violated";
+    equation
+      connect(always.y, during1.condition) annotation (Line(points={{-19,-10},{-10,-10},{-10,10.1},{-2,10.1}}, color={255,0,255}));
+      when during1.y == Requirements.Types.Property.Violated then
+        violated = true;
+      end when;
+      when terminal() then
+        assert(violated, "ShortExcursionFromFile: the excursion to 10.04 at 0.59 s was not seen");
+      end when;
+      annotation (experiment(StopTime=2), Documentation(info="<html>
+<p>
+<code>Resources/Data/ShortExcursion.csv</code> holds a velocity that rises to 9.9 at 0.585 s, peaks at 10.04 at
+0.59 s and falls back to 9.9 at 0.595 s: above the 10 m/s limit for about 3 ms. Read with the default
+<code>rowEvents=false</code>, nothing makes the solver stop there. The model has no physical state, and a
+tool may take one step from before the excursion to after it. The check then never sees <code>v &lt;= 10</code>
+become false. This happened in Modelon Impact on a co-simulation trace of an oscillator (2026-12-02). With
+<code>rowEvents=false</code> it happens here in OpenModelica 1.27.1 too: no output point (every 4 ms) falls inside
+the excursion, and the assertion fails.
+</p>
+<p>
+With <code>rowEvents=true</code> the solver stops at every row, and so at the row where the excursion peaks: the check
+is Violated in every tool. The model asserts this at the end of the run.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+    end ShortExcursionFromFile;
   end Sources;
 
   package Units "Library of examples using the Units package"
