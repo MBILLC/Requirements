@@ -1,5 +1,5 @@
 within ;
-package Requirements "Requirements (Version 0.20.2) - Defining requirements formally and checking them when simulating"
+package Requirements "Requirements (Version 0.21.0) - Defining requirements formally and checking them when simulating"
   extends Modelica.Icons.Package;
 
 
@@ -14,7 +14,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.20.2</b> (2026-12-02) in twenty-two
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.21.0</b> (2026-12-03) in twenty-three
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -69,6 +69,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>The CSV reader's <code>rowEvents</code>: the solver stops at every row, so a check cannot step over a short excursion in a file</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_20_2\">0.20.2</a></td><td>2026-12-02</td>
     <td>The mode-table example runs in Modelon Impact, and is a regression case in Dymola, OpenModelica and Impact</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_21_0\">0.21.0</a></td><td>2026-12-03</td>
+    <td>Ratios in percent: <code>Units.NonSI.Percent</code>, <code>Units.Conversions.to_percent</code> and <code>from_percent</code></td></tr>
 </table>
 
 <p>
@@ -381,6 +383,25 @@ This release changes requirement semantics.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_21_0 "Version 0.21.0 (Dec. 3, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>Ratios in percent.</b> <a href=\"modelica://Requirements.Units.NonSI.Percent\">Units.NonSI.Percent</a> and
+<a href=\"modelica://Requirements.Units.Conversions.to_percent\">Units.Conversions.to_percent</a> and
+<a href=\"modelica://Requirements.Units.Conversions.from_percent\">from_percent</a>, asserted in
+<a href=\"modelica://Requirements.Examples.Elementary.Units.Conversions\">Examples.Elementary.Units.Conversions</a>:
+a requirement on a ratio (a mass imbalance, an efficiency) is often written in percent, and the check compares the
+ratio (unit 1) with <code>from_percent</code> of the value as written. The MSL has no such conversion.
+</p>
+<p>
+No existing block changed, and no result of any example. No model conversion is needed:
+<code>conversion(noneFromVersion=\"0.20.2\")</code>.
+</p>
+</html>"));
+  end Version_0_21_0;
 
   class Version_0_20_2 "Version 0.20.2 (Dec. 2, 2026)"
   extends Modelica.Icons.ReleaseNotes;
@@ -1803,10 +1824,10 @@ end UsersGuide;
 
   annotation (preferredView="info",
   uses(Modelica(version="4.1.0")),
-version="0.20.2",
-versionDate="2026-12-02",
+version="0.21.0",
+versionDate="2026-12-03",
 dateModified = "2026-11-19",
-conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1", noneFromVersion="0.19.0", noneFromVersion="0.20.0", noneFromVersion="0.20.1"),
+conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1", noneFromVersion="0.19.0", noneFromVersion="0.20.0", noneFromVersion="0.20.1", noneFromVersion="0.20.2"),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
 Documentation(info="<html>
 <p>

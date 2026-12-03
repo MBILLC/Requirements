@@ -3508,6 +3508,7 @@ is Violated in every tool. The model asserts this at the end of the run.
       assert(abs(C.from_mbar(1013.25) - 101325) < eps*101325, "from_mbar");
       assert(abs(C.from_kW(2.5) - 2500) < eps*2500, "from_kW");
       assert(abs(C.from_kJ(3.6) - 3600) < eps*3600, "from_kJ");
+      assert(abs(C.from_percent(2.5) - 0.025) < eps*0.025, "from_percent");
       assert(abs(C.from_degps(180) - Modelica.Constants.pi) < eps*abs(Modelica.Constants.pi), "from_degps");
       assert(abs(C.from_degps2(90) - Modelica.Constants.pi/2) < eps*abs(Modelica.Constants.pi/2), "from_degps2");
       assert(abs(C.from_lpmin(60) - 0.001) < eps*abs(0.001), "from_lpmin");
@@ -3548,6 +3549,7 @@ is Violated in every tool. The model asserts this at the end of the run.
       assert(abs(C.to_mbar(C.from_mbar(7)) - 7) < eps*7, "mbar round trip");
       assert(abs(C.to_kW(C.from_kW(7)) - 7) < eps*7, "kW round trip");
       assert(abs(C.to_kJ(C.from_kJ(7)) - 7) < eps*7, "kJ round trip");
+      assert(abs(C.to_percent(C.from_percent(7)) - 7) < eps*7, "percent round trip");
       assert(abs(C.to_degps(C.from_degps(7)) - 7) < eps*7, "deg/s round trip");
       assert(abs(C.to_degps2(C.from_degps2(7)) - 7) < eps*7, "deg/s2 round trip");
       assert(abs(C.to_lpmin(C.from_lpmin(7)) - 7) < eps*7, "l/min round trip");

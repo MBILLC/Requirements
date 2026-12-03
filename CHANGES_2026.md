@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.20.2** (2026-12-02) in twenty-two releases.
+**0.7.0** (Feb. 2025) to **0.21.0** (2026-12-03) in twenty-three releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -33,6 +33,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.20.0 | 2026-11-30 | Eigenvalue checks over a mode table: a modal run's frequencies and damping checked with no state matrix, and an effective-mass filter |
 | 0.20.1 | 2026-12-02 | The CSV reader's `rowEvents`: the solver stops at every row, so a check cannot step over a short excursion in a file |
 | 0.20.2 | 2026-12-02 | The mode-table example runs in Modelon Impact, and is a regression case in Dymola, OpenModelica and Impact |
+| 0.21.0 | 2026-12-03 | Ratios in percent: `Units.NonSI.Percent`, `Units.Conversions.to_percent` and `from_percent` |
 
 No release needs a model conversion. Each one declares `conversion(noneFromVersion=...)`
 for the version before it. One exception: from 0.8.0 on, code that reads a stored
@@ -214,6 +215,14 @@ This release changes requirement semantics.
     tools.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
+
+## 0.21.0 — Ratios in percent
+
+`Units.NonSI.Percent`, `Units.Conversions.to_percent` and `from_percent`, asserted in
+`Examples.Elementary.Units.Conversions`: a requirement on a ratio (a mass imbalance, an efficiency) is often written
+in percent, and the check compares the ratio (unit 1) with `from_percent` of the value as written. The MSL has no
+such conversion. No block changed, and no result of any example. No model conversion:
+`conversion(noneFromVersion="0.20.2")`.
 
 ## 0.20.2 — The mode-table example runs in Modelon Impact
 
