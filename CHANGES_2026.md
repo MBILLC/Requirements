@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.20.1** (2026-12-02) in twenty-one releases.
+**0.7.0** (Feb. 2025) to **0.20.2** (2026-12-02) in twenty-two releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -32,6 +32,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.19.0 | 2026-11-30 | The uncertainty band: `During` and the `When` checks report whether a verdict could flip inside the checked value's uncertainty interval |
 | 0.20.0 | 2026-11-30 | Eigenvalue checks over a mode table: a modal run's frequencies and damping checked with no state matrix, and an effective-mass filter |
 | 0.20.1 | 2026-12-02 | The CSV reader's `rowEvents`: the solver stops at every row, so a check cannot step over a short excursion in a file |
+| 0.20.2 | 2026-12-02 | The mode-table example runs in Modelon Impact, and is a regression case in Dymola, OpenModelica and Impact |
 
 No release needs a model conversion. Each one declares `conversion(noneFromVersion=...)`
 for the version before it. One exception: from 0.8.0 on, code that reads a stored
@@ -213,6 +214,19 @@ This release changes requirement semantics.
     tools.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
+
+## 0.20.2 — The mode-table example runs in Modelon Impact
+
+`Examples.Elementary.LinearAnalysis.ModeTable` built in Dymola 2027x and OpenModelica 1.27.1 but not in Modelon
+Impact. The reasons were in the example, none in a block:
+- its local function `same` gave its result as a binding of the output, and Impact calls only a function with an
+  algorithm section (or an external one);
+- its check that the table was read as written called the impure `hasModeColumn` in an equation, and Impact allows
+  an impure call in an initial equation only. The check moved there.
+
+The example is now a case in the three regression lists, its 15 blocks' `y` and `margin` stored (Dymola's and
+OpenModelica's references, Dymola's in Impact's composite). Each tool passes 30/30 checks; Impact matches Dymola
+exactly. No block changed. No model conversion: `conversion(noneFromVersion="0.20.1")`.
 
 ## 0.20.1 — The CSV reader stops at every row, on request
 

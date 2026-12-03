@@ -1395,3 +1395,17 @@ cases:
     rtol: 1.0e-06
     modifiers: {}
     variables: [time, "*.y", "*.margin", "*.inBand"]
+
+  - name: MR_OM_Examples_Elementary_LinearAnalysis_ModeTable
+    # Added 2026-12-02 (library 0.20.0, the owner's answer to MODE_TABLE_PLAN Q3): the modes of a cantilever
+    # read from a mode table (Resources/Data/CantileverModes.csv), every ModeTableCheck and ModesWithinRegion
+    # beside its state-matrix twin. The example asserts each against its closed form; the stored `*.y` and
+    # `*.margin` (constant over the run) are the reference, so a change to the reader or a fold is caught.
+    enabled: true
+    model: Requirements.Examples.Elementary.LinearAnalysis.ModeTable
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 10
+    rtol: 1.0e-06
+    modifiers: {}
+    variables: [time, "*.y", "*.margin"]
