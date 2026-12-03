@@ -44,9 +44,10 @@ package Units "Type definitions of non-SI units and conversion functions, for th
     type Area_mm2 = Real (final quantity="Area", final unit="mm2") "Area in square millimetres";
     type MagneticFluxDensity_mT = Real (final quantity="MagneticFluxDensity", final unit="mT") "Magnetic flux density in millitesla";
     type PressureSlope_barps = Real (final quantity="PressureSlope", final unit="bar/s") "Pressure slope in bars per second";
+    type Percent = Real (final quantity="Dimensionless", final unit="%") "A ratio in percent (a mass imbalance, an efficiency, a fraction of a range)";
 
     annotation (Documentation(info="<html>
-<p>Type definitions of non-SI units in the manner of <a href=\"modelica://Modelica.Units.NonSI\">Modelica.Units.NonSI</a>, for the units that package does not define and that requirements written in engineering practice use (feet and thousands of feet for altitudes, kg/min for air flows, kPa and mbar for cabin pressures, milliseconds, kilowatts), and the display units of the quantities the MSL's connectors carry (deg/s, l/min and m3/h, kJ/kg, g/kg, mH and uH, mWb) and of the quantities of its components (kOhm, MOhm and mOhm, uF, nF and pF, kV.A, kvar, kJ/(kg.K), g/cm3, mPa.s, cm2 and mm2, mT, bar/s). The corresponding conversion functions are in <a href=\"modelica://Requirements.Units.Conversions\">Conversions</a>. A quantity that <code>Modelica.Units.NonSI</code> already defines (degC, bar, rpm, km/h, min, h, ...) is not repeated here.</p>
+<p>Type definitions of non-SI units in the manner of <a href=\"modelica://Modelica.Units.NonSI\">Modelica.Units.NonSI</a>, for the units that package does not define and that requirements written in engineering practice use (feet and thousands of feet for altitudes, kg/min for air flows, kPa and mbar for cabin pressures, milliseconds, kilowatts, ratios in percent), and the display units of the quantities the MSL's connectors carry (deg/s, l/min and m3/h, kJ/kg, g/kg, mH and uH, mWb) and of the quantities of its components (kOhm, MOhm and mOhm, uF, nF and pF, kV.A, kvar, kJ/(kg.K), g/cm3, mPa.s, cm2 and mm2, mT, bar/s). The corresponding conversion functions are in <a href=\"modelica://Requirements.Units.Conversions\">Conversions</a>. A quantity that <code>Modelica.Units.NonSI</code> already defines (degC, bar, rpm, km/h, min, h, ...) is not repeated here.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
   end NonSI;
@@ -305,6 +306,24 @@ package Units "Type definitions of non-SI units and conversion functions, for th
       W := kW*1000;
       annotation (Inline=true, Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
     end from_kW;
+
+    function to_percent "Convert from a ratio (unit 1) to percent"
+      extends Modelica.Units.Icons.Conversion;
+      input Real r(unit="1") "Value as a ratio";
+      output NonSI.Percent percent "Value in percent";
+    algorithm
+      percent := r*100;
+      annotation (Inline=true, Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+    end to_percent;
+
+    function from_percent "Convert from percent to a ratio (unit 1)"
+      extends Modelica.Units.Icons.Conversion;
+      input NonSI.Percent percent "Value in percent";
+      output Real r(unit="1") "Value as a ratio";
+    algorithm
+      r := percent/100;
+      annotation (Inline=true, Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+    end from_percent;
 
     function to_kJ "Convert from joule to kilojoule"
       extends Modelica.Units.Icons.Conversion;
