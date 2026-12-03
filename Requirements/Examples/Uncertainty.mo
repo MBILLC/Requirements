@@ -27,7 +27,7 @@ package Uncertainty
       annotation (Placement(transformation(extent={{-40,0},{0,20}})));
   equation
     for i in 1:9 loop
-      connect(always.y, check[i].condition);
+      connect(always.y, check[i].condition) annotation(Line(points = {{-59,50},{-42,50}},color = {255,0,255}));
     end for;
     connect(always.y, plain.condition) annotation (Line(points={{-59,50},{-50,50},{-50,10},{-42,10}}, color={255,0,255}));
     when sample(0, 0.1) then
@@ -163,7 +163,7 @@ with the decision and kept with it: certainly satisfied at 0, 2 and 4 s (u + 1 &
     Boolean orCertain = bandOr(check[{2, 5}].inBand, check[{2, 5}].y) "satisfied by a certain element: false";
   equation
     for i in 1:5 loop
-      connect(always.y, check[i].condition);
+      connect(always.y, check[i].condition)  annotation(Line(points = {{-59,50},{-42,50}},color = {255,0,255}));
     end for;
     when sample(0, 0.1) then
       assert(satisfiedSet and not certainSet, "Fold: bandAnd over satisfied elements");
