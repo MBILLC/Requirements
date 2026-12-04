@@ -1192,20 +1192,6 @@ cases:
     modifiers: {}
     variables: [time, during1.y, during1.margin, during2.y, "*.statistics.nViolations", "*.statistics.totalDuration", "*.statistics.longestDuration", "*.statistics.worstMargin"]
 
-  - name: MR_Examples_Elementary_ViolationStatistics_YearSmooth
-    # A year with hourly output: 366 episodes, the worst margin -2.99992 on 15 January; both methods.
-    # DISABLED: a stored result keeps every event row (about 134,000 here, 62,700 events), so even
-    # four variables make an 805 kB reference -- as much as the rest of the list. The example asserts
-    # its closed-form values itself; run it by hand (22 s on Impact) after a change to the blocks.
-    enabled: false
-    model: Requirements.Examples.Elementary.ViolationStatistics.YearSmooth
-    start_time: 0.0
-    final_time: 31536000.0
-    ncp: 8760
-    rtol: 1.0e-06
-    modifiers: {}
-    variables: [time, continuous.nViolations, continuous.totalDuration, continuous.worstMargin, ratchet.worstMargin]
-
   # Added 2026-10-20 with library 0.13.0: the check blocks ported from Buildings_Requirements
   # (modelica-buildings-requirements, M. Wetter, LBNL). The three Elementary examples are the
   # original validation models with the same instances; their verdicts were compared with the

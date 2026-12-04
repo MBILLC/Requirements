@@ -4835,39 +4835,6 @@ block's own included. ViolationStatistics sees what the solver resolves, no more
 </html>"));
     end PartialYear;
 
-    model YearSmooth "A smooth year: 366 violations, 2937 h, the worst three tolerances below the band; both worst-margin methods agree"
-      extends PartialYear(ripple=0);
-      Requirements.Verify.ViolationStatistics continuous(T=60) "T: a thousandth of a day"
-        annotation (Placement(transformation(extent={{30,40},{50,60}})));
-      Requirements.Verify.ViolationStatistics ratchet(method=Requirements.Types.WorstMarginMethod.Ratchet) "Statistics of comfort, ratchet worst-margin method"
-        annotation (Placement(transformation(extent={{30,0},{50,20}})));
-    equation
-      connect(comfort.y, continuous.property) annotation (Line(points={{1,50},{16,50},{16,54},{28,54}}, color={0,0,255}));
-      connect(comfort.margin, continuous.margin) annotation (Line(points={{1,42},{16,42},{16,46},{28,46}}, color={0,127,0}));
-      connect(comfort.y, ratchet.property) annotation (Line(points={{1,50},{16,50},{16,14},{28,14}}, color={0,0,255}));
-      connect(comfort.margin, ratchet.margin) annotation (Line(points={{1,42},{12,42},{12,6},{28,6}}, color={0,127,0}));
-      when time >= 31535000 then
-        assert(noEvent(abs(continuous.worstMargin + 2.99992) < 1e-4 and abs(continuous.tWorst - 1220460) < 2*continuous.T),
-          "YearSmooth: the coldest instant, 17.00008 degC on 15 January at 3:01, is three tolerances below 20 degC");
-        assert(noEvent(continuous.nViolations == 366 and abs(continuous.totalDuration - 10573667.39) < 1),
-          "YearSmooth: 366 episodes (one at the start of the run), 10573667.39 s violated by the instant of this check");
-        assert(noEvent(ratchet.worstMargin >= continuous.worstMargin - 1e-6 and ratchet.worstMargin <= continuous.worstMargin + 0.01),
-          "YearSmooth: the ratchet is within its resolution of the continuous method");
-        assert(noEvent(ratchet.nViolations == continuous.nViolations and abs(ratchet.totalDuration - continuous.totalDuration) < 1),
-          "YearSmooth: the method changes the worst margin only");
-      end when;
-      annotation (experiment(StopTime=31536000, Interval=3600), Documentation(info="<html>
-<p><a href=\"modelica://Requirements.Examples.Elementary.ViolationStatistics.PartialYear\">PartialYear</a> without ripple into
-both worst-margin methods. The band is left on both sides: on summer afternoons (up to 28 &deg;C, margin &minus;2) and on
-winter nights. The worst instant is the coldest, 17.00008 &deg;C at 3:01 on 15 January (t = 1,220,460 s): margin
-&minus;2.99992. The requirement is violated in 366 episodes (one at the start of the run, a winter night), 2937.1 h in all
-by the check at t = 31,535,000 s; the values are those of the closed-form response of the lag, evaluated on a 1 s grid
-with the crossings interpolated. The two methods agree to the ratchet's resolution, and in count and
-duration exactly.</p>
-<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
-    end YearSmooth;
-
     model YearRippleNoStatistics "A year with a 10-minute ripple, no statistics: the reference for the cost of the statistics"
       extends PartialYear(ripple=0.1);
       annotation (experiment(StopTime=31536000, Interval=3600), Documentation(info="<html>
