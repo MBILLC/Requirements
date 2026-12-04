@@ -776,7 +776,6 @@ results in
 
   block StepResponse
     "Running step-response metrics of u after a step of r, sampled: the peak, the level crossings, the last exit from the settling band, the extrema"
-    import Modelica.Units.SI;
     import Requirements.Types.StepTarget;
 
     Modelica.Blocks.Interfaces.RealInput u "The response"

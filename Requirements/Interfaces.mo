@@ -1090,7 +1090,8 @@ one with name = \"\" is used and a corresponding message is given.
       annotation(Dialog(tab="Statistics", group="Worst margin", enable=computeStatistics and useMargin));
     Requirements.Interfaces.MarginInput margin if computeStatistics and useMargin
       "Margin of the property (connect the check block's margin output)"
-      annotation (Placement(transformation(extent={{-340,-90},{-300,-50}})));
+      annotation (Placement(transformation(extent={{-100,-80},{-80,-60}}),
+          iconTransformation(extent={{-340,-90},{-300,-50}})));
     Requirements.Verify.ViolationStatistics statistics(
       final useMargin=useMargin,
       final minDuration=minDuration,
@@ -1150,19 +1151,12 @@ one with name = \"\" is used and a corresponding message is given.
     pre(ok) = 1.0;
     attempts              = if localProperty <> Property.Undefined then 1 else 0;
 
-    if localProperty == Property.Violated then
-       atLeastOneFailure = true;
-       untested          = false;
-       pre(status)       = 0;
-    elseif localProperty == Property.Undecided or localProperty == Property.Undefined then
-       atLeastOneFailure = false;
-       untested          = true;
-       pre(status)       = 1;
-    else
-       atLeastOneFailure = false;
-       untested          = false;
-       pre(status)       = 2;
-    end if;
+    // One equation per variable instead of an if-equation over the three Boolean/Integer
+    // assignments: OpenModelica cannot bring such an if-equation into residual form.
+    atLeastOneFailure     = localProperty == Property.Violated;
+    untested              = localProperty == Property.Undecided or localProperty == Property.Undefined;
+    pre(status)           = if localProperty == Property.Violated then 0 else
+                              (if untested then 1 else 2);
 
   equation
     /* Print information about violated and untested requirements to file.
@@ -1204,7 +1198,7 @@ one with name = \"\" is used and a corresponding message is given.
   equation
     connect(dummy.sortingPort, printViolations.sortingPort);
     connect(margin, statistics.margin)
-      annotation (Line(points={{-320,-70},{-200,-70},{-200,-48},{-64,-48}}, color={0,0,127}));
+      annotation (Line(points={{-90,-70},{-70,-70},{-70,-48},{-64,-48}}, color={0,0,127}));
 
     // attempts: the number of phases in which the property was applicable
     applicable = localProperty <> Property.Undefined;
@@ -1288,6 +1282,10 @@ For an example to use the Requirement block in textual form, see
     <a href=\"modelica://Requirements.Verify.ViolationStatistics\">ViolationStatistics</a> on the property, with the
     conditional <code>margin</code> input when <code>useMargin</code> is set, logged as a <code>Statistics</code> line beside the
     verdict and printed in the summary (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> Initial values of <code>atLeastOneFailure</code>, <code>untested</code> and <code>status</code> set by one
+    equation each instead of an if-equation (same values; OpenModelica could not bring the if-equation into residual form).
+    Diagram position of the <code>margin</code> input moved inside the diagram, icon position unchanged (Model Based Innovation LLC)</td></tr>
 </table>
 </html>"));
   end PartialRequirement;

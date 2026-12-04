@@ -4,7 +4,7 @@ model MaximumCabinDissipatedPowerIncrease
    extends Modelica.Icons.Example;
    import Requirements.LogicalFunctions.*;
 
-  parameter Real P_RoClim= 2/100 "Maximum relative increase of the cabin dissipated power per hour (not used in the equations)";
+  parameter Real P_RoClim= 2/100 "Maximum relative increase of the cabin dissipated power per hour (maxIncrease1.upperPercentageLimit = 100*P_RoClim)";
 
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=14400)
     "Prints the requirement verdicts and writes the log files at the end of the simulation"
@@ -16,8 +16,8 @@ more than 2% per hour
     "Requirement: the cabin dissipated power increases by at most 2 % per hour"
     annotation (Placement(transformation(extent={{0,20},{60,40}})));
   ChecksInSlidingWindow.MaxPercentageIncrease maxIncrease1(window(displayUnit="h")=
-         3600, upperPercentageLimit=2)
-    "Checks that the percentage increase within a 1 h sliding window stays below 2 %"
+         3600, upperPercentageLimit=100*P_RoClim)
+    "Checks that the percentage increase within a 1 h sliding window stays below 100*P_RoClim % (2 %)"
     annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
   Modelica.Blocks.Sources.CombiTimeTable P_cabin(table=[0,20; 3600,20; 7200,
         20.4; 10000,21.4; 13000,21])
@@ -43,7 +43,8 @@ than 2% per hour (to ensure passenger comfort).
 <p>
 This requirement can be modelled with the 
 <a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxPercentageIncrease\">ChecksInSlidingWindow.MaxPercentageIncrease</a>
-block. 
+block with a window of 1 h and <code>upperPercentageLimit = 100*P_RoClim</code>
+(parameter <code>P_RoClim</code> = 2/100, the maximum relative increase per hour).
 </p>
 
 <p>
@@ -66,6 +67,13 @@ results in
 <tr><td></td>
     <td align=\"center\">simulation result</td>
    </tr>
+</table>
+</html>", revisions="<html>
+<table border=1 cellspacing=0 cellpadding=2>
+<tr><th>Date</th> <th align=\"left\">Description</th></tr>
+
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> <code>maxIncrease1.upperPercentageLimit</code> is bound to <code>100*P_RoClim</code> instead of the literal 2, so that the parameter <code>P_RoClim</code> sets the limit of the requirement (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"),
          Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},

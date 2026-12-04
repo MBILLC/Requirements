@@ -1,6 +1,6 @@
 within Requirements;
 package LogicalBlocks
-  "Library of logical blocks (2-/3-valued logical operators with and without memory)"
+  "Library of logical blocks (2-/4-valued logical operators with and without memory)"
   import SI = Modelica.Units.SI;
   extends Modelica.Icons.Package;
 
@@ -797,7 +797,7 @@ This block is similar to block <a href=\"modelica://Modelica.Blocks.MathBoolean.
           grid={1,1})),
       Documentation(info="<html>
 <p>
-Property output y is the 3-valued logic <b>not</b> of the property input u:
+Property output y is the 4-valued logic <b>not</b> of the property input u:
 </p>
 
 <blockquote><pre>

@@ -1,6 +1,6 @@
 within Requirements;
 package LogicalFunctions
-  "Library of logical functions (2-/3-valued logical operators without memory)"
+  "Library of logical functions (2-/3-/4-valued logical operators without memory)"
   extends Modelica.Icons.Package;
 
   function card
@@ -352,24 +352,26 @@ oneTrueElement = oneTrue( b )<br>
   end oneTrue;
 
   function PropertyToBoolean
-    "Convert  Property (Violated, Undecided, Satisfied) to Boolean (false, true)"
+    "Convert  Property (Violated, Undecided, Satisfied, Undefined) to Boolean (false, true)"
      import Requirements.Types.Property;
      extends Modelica.Icons.Function;
 
      input Requirements.Types.Property u
       "Property to be mapped to Boolean";
      input Boolean undecided=false "Boolean value of Property.Undecided";
+     input Boolean undefined=false "Boolean value of Property.Undefined (not applicable)";
     output Boolean y "Boolean as Property";
   algorithm
     y :=if u == Property.Satisfied then true else (if u == Property.Undecided
-       then undecided else false);
+       then undecided else (if u == Property.Undefined then undefined else false));
 
     annotation (Documentation(info="<html>
 <h4>Syntax</h4>
 
 <blockquote><p>
 y = <b>PropertyToBoolean</b>(u);<br>
-y = <b>PropertyToBoolean</b>(u, undecided);
+y = <b>PropertyToBoolean</b>(u, undecided);<br>
+y = <b>PropertyToBoolean</b>(u, undecided, undefined);
 </p></blockquote>
 
 <h4>Description</h4>
@@ -380,13 +382,17 @@ The function converts a value u of enumeration
 <ul>
 <li> Satisfied is mapped to true.</li>
 <li> Undecided is mapped to the value of input <code>undecided</code> (default: false).</li>
-<li> Violated and Undefined are mapped to false.</li>
+<li> Undefined is mapped to the value of input <code>undefined</code> (default: false).</li>
+<li> Violated is mapped to false.</li>
 </ul>
 <p>
 The reverse conversion is <a href=\"modelica://Requirements.LogicalFunctions.BooleanToProperty\">BooleanToProperty</a>.
-The block version of this conversion (with an additional choice for Undefined) is
+The block version of this conversion, with the same two choices as parameters, is
 <a href=\"modelica://Requirements.LogicalBlocks.PropertyToBoolean\">LogicalBlocks.PropertyToBoolean</a>.
 </p>
+</html>", revisions="<html>
+<p>2026-12-03, Model Based Innovation LLC: optional input <code>undefined</code> (default false, the previous
+result), as parameter <code>undefined</code> of the block LogicalBlocks.PropertyToBoolean.</p>
 </html>"));
   end PropertyToBoolean;
 

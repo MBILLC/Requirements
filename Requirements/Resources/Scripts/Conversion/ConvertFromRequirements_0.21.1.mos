@@ -1,0 +1,9 @@
+// Conversion of models that use Requirements 0.21.1 or earlier.
+// The class names follow the conversion-script commands of the Modelica Language
+// Specification (section 18.8.2), as used by the Modelica Standard Library.
+
+// Issue #40, C2: misspelled example names
+convertClass("Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion1",
+             "Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion1");
+convertClass("Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion2",
+             "Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion2");

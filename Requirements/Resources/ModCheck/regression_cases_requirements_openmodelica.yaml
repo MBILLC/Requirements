@@ -505,7 +505,7 @@ cases:
     # Reference from Modelon Impact (reference_from: impact in the manifest), stored 2026-10-23 with the
     # library's omc-fixes, which omc 1.27.1 builds and simulates (before, omc failed in lowerWhenEqn on the FFT checks).
     enabled: true
-    model: Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion1
+    model: Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion1
     start_time: 0.0
     final_time: 6.0
     ncp: 500
@@ -520,7 +520,7 @@ cases:
     # Reference from Modelon Impact (reference_from: impact in the manifest), stored 2026-10-23 with the
     # library's omc-fixes, which omc 1.27.1 builds and simulates (before, omc failed in lowerWhenEqn on the FFT checks).
     enabled: true
-    model: Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion2
+    model: Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion2
     start_time: 0.0
     final_time: 16.0
     ncp: 500
