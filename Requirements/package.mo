@@ -1924,7 +1924,7 @@ whichever tool the user has).
 </p>
 <p>
 <b>Relation to ModCheck.</b> The library is also the Modelica checking engine of
-<a href=\"https://github.com/MBILLC/ModCheck\">ModCheck</a>, a regression-testing and
+ModCheck, a regression-testing and
 requirements-verification framework. ModCheck generates check models from requirement statements, runs the
 two-run workflow above, parameter sweeps and linearizations across Modelica tools, and evaluates some
 requirement families (step-response metrics, eigenvalue predicates) on the stored trajectories in Python as

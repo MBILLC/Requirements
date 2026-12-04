@@ -61,7 +61,7 @@ Every example builds and simulates in **Dymola**, **OpenModelica** and **Modelon
 | OpenModelica 1.27.1 | all, new and old frontend (since version 0.13.2, see below) |
 | Modelon Impact | all |
 
-The regression baselines of all three tools are kept beside the library, in `Requirements/Resources/ModCheck/`, and run with [ModCheck](https://github.com/MBILLC/ModCheck), my own, currently private regression testing tool; the library does not depend on it. Every example has a reference in each tool's list: the tool's own result where it was stored, Modelon Impact's otherwise (`reference_from: impact`). Since 0.18.1 every case of the Dymola list has a Dymola reference.
+The regression baselines of all three tools are kept beside the library, in `Requirements/Resources/ModCheck/`, and run with ModCheck, my own, currently private regression testing tool; the library does not depend on it. Every example has a reference in each tool's list: the tool's own result where it was stored, Modelon Impact's otherwise (`reference_from: impact`). Since 0.18.1 every case of the Dymola list has a Dymola reference.
 
 ## Changes in version 0.19.0 (November 2026): The uncertainty band
 
