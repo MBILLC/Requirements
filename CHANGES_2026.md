@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.21.0** (2026-12-03) in twenty-three releases.
+**0.7.0** (Feb. 2025) to **0.21.1** (2026-12-03) in twenty-four releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -34,6 +34,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.20.1 | 2026-12-02 | The CSV reader's `rowEvents`: the solver stops at every row, so a check cannot step over a short excursion in a file |
 | 0.20.2 | 2026-12-02 | The mode-table example runs in Modelon Impact, and is a regression case in Dymola, OpenModelica and Impact |
 | 0.21.0 | 2026-12-03 | Ratios in percent: `Units.NonSI.Percent`, `Units.Conversions.to_percent` and `from_percent` |
+| 0.21.1 | 2026-12-03 | Documentation and coding practice: a description string on every class and component, documentation for every class |
 
 No release needs a model conversion. Each one declares `conversion(noneFromVersion=...)`
 for the version before it. One exception: from 0.8.0 on, code that reads a stored
@@ -215,6 +216,19 @@ This release changes requirement semantics.
     tools.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
+
+## 0.21.1 — Documentation and coding practice
+
+Every class and every component (parameters, inputs, outputs, variables, protected ones included, and
+sub-components) has a description string, and every class has documentation, except the one-line unit types of
+`Units.NonSI`, which the package documentation covers. Runnable examples extend `Modelica.Icons.Example`,
+functions and records the corresponding `Modelica.Icons` class, every `connect` with diagram positions on both
+sides carries a `Line`, and SI types are written `SI.X` with `import SI = Modelica.Units.SI`. Wrong
+descriptions and documentation links are corrected. The three binding functions of the examples start with a
+lower-case letter (`pipeObservation_from_DynamicPipe`, `tankObservation_from_OpenTank`,
+`pumpObservation_from_PrescribedPump`); the library's own functions keep their names. No equation, algorithm or
+parameter value changed: every example has the same equations and variables as in 0.21.0 (OpenModelica 1.27.1
+`checkModel`). No model conversion: `conversion(noneFromVersion="0.21.0")`.
 
 ## 0.21.0 — Ratios in percent
 

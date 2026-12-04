@@ -1,5 +1,5 @@
 within ;
-package Requirements "Requirements (Version 0.21.0) - Defining requirements formally and checking them when simulating"
+package Requirements "Requirements (Version 0.21.1) - Defining requirements formally and checking them when simulating"
   extends Modelica.Icons.Package;
 
 
@@ -14,7 +14,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.21.0</b> (2026-12-03) in twenty-three
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.21.1</b> (2026-12-03) in twenty-four
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -71,6 +71,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>The mode-table example runs in Modelon Impact, and is a regression case in Dymola, OpenModelica and Impact</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_21_0\">0.21.0</a></td><td>2026-12-03</td>
     <td>Ratios in percent: <code>Units.NonSI.Percent</code>, <code>Units.Conversions.to_percent</code> and <code>from_percent</code></td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_21_1\">0.21.1</a></td><td>2026-12-03</td>
+    <td>Documentation and coding practice: a description string on every class and component, documentation for every class</td></tr>
 </table>
 
 <p>
@@ -383,6 +385,34 @@ This release changes requirement semantics.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_21_1 "Version 0.21.1 (Dec. 3, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>Documentation and coding practice.</b> Every class and every component (parameters, inputs, outputs,
+variables, protected ones included, and sub-components) has a description string, and every class has
+documentation, except the one-line unit types of
+<a href=\"modelica://Requirements.Units.NonSI\">Units.NonSI</a>, which the package documentation covers.
+Runnable examples extend <code>Modelica.Icons.Example</code>, functions and records the corresponding
+<code>Modelica.Icons</code> class, every <code>connect</code> that has diagram positions on both sides carries a
+<code>Line</code>, and SI types are written <code>SI.X</code> with <code>import SI = Modelica.Units.SI</code>.
+Descriptions and documentation links that were wrong are corrected.
+</p>
+<p>
+The three binding functions of the examples are renamed to start with a lower-case letter:
+<code>Examples.AirCircuitSystem.Components.Bindings.pipeObservation_from_DynamicPipe</code>,
+<code>Examples.SimplePumpingSystem.Components.Bindings.tankObservation_from_OpenTank</code> and
+<code>pumpObservation_from_PrescribedPump</code>. The functions of the library itself keep their names.
+</p>
+<p>
+No equation, algorithm or parameter value changed: every example has the same equations and variables as in
+0.21.0 (OpenModelica 1.27.1 <code>checkModel</code>). No model conversion is needed:
+<code>conversion(noneFromVersion=\"0.21.0\")</code>.
+</p>
+</html>"));
+  end Version_0_21_1;
 
   class Version_0_21_0 "Version 0.21.0 (Dec. 3, 2026)"
   extends Modelica.Icons.ReleaseNotes;
@@ -1824,10 +1854,10 @@ end UsersGuide;
 
   annotation (preferredView="info",
   uses(Modelica(version="4.1.0")),
-version="0.21.0",
+version="0.21.1",
 versionDate="2026-12-03",
 dateModified = "2026-11-19",
-conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1", noneFromVersion="0.19.0", noneFromVersion="0.20.0", noneFromVersion="0.20.1", noneFromVersion="0.20.2"),
+conversion(noneFromVersion="0.7.1", noneFromVersion="0.8.0", noneFromVersion="0.9.0", noneFromVersion="0.9.1", noneFromVersion="0.10.0", noneFromVersion="0.11.0", noneFromVersion="0.11.1", noneFromVersion="0.12.0", noneFromVersion="0.12.1", noneFromVersion="0.13.0", noneFromVersion="0.13.1", noneFromVersion="0.13.2", noneFromVersion="0.14.0", noneFromVersion="0.15.0", noneFromVersion="0.16.0", noneFromVersion="0.17.0", noneFromVersion="0.18.0", noneFromVersion="0.18.1", noneFromVersion="0.19.0", noneFromVersion="0.20.0", noneFromVersion="0.20.1", noneFromVersion="0.20.2", noneFromVersion="0.21.0"),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
 Documentation(info="<html>
 <p>
