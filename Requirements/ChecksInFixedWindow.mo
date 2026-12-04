@@ -1920,7 +1920,6 @@ over a run and the instant it occurs are taken from the stored trajectory.
   end WithinDomain;
   block StepResponseCheck
     "One step-response metric of u after a step of r, bounded: Property and margin"
-    import Modelica.Units.SI;
     import Requirements.Types.Property;
     import Requirements.Types.StepMetric;
     import Requirements.Types.StepTarget;

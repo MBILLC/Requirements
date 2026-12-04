@@ -4,7 +4,7 @@ model TriggerAPUStartSequence
    extends Modelica.Icons.Example;
    import Requirements.LogicalFunctions.*;
 
-  parameter Integer NbMin= 3 "Number of successive engine start failures after which the APU start sequence shall begin (not used in the equations; maxRising1 uses the literal 3)";
+  parameter Integer NbMin= 3 "Number of successive engine start failures after which the APU start sequence shall begin (= maxRising1.nRisingMax)";
 
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=8)
     "Prints the requirement verdicts and writes the log files at the end of the simulation"
@@ -16,8 +16,8 @@ of the engines.")
     "Requirement: the APU start sequence starts after three successive engine start failures"
     annotation (Placement(transformation(extent={{26,26},{86,46}})));
   Requirements.ChecksInFixedWindow.MaxRising maxRising1(
-      nRisingMax=3, check=EngineStart.y)
-    "Checks that EngineStart has at most 3 rising edges while the APU start sequence is active"
+      nRisingMax=NbMin, check=EngineStart.y)
+    "Checks that EngineStart has at most NbMin rising edges while the APU start sequence is active"
     annotation (Placement(transformation(extent={{-34,26},{6,46}})));
   Modelica.Blocks.Sources.BooleanPulse EngineStart(startTime=1, period=1.5)
     "Test signal: engine start attempts (rising edges every 1.5 s from 1 s)"
@@ -67,7 +67,7 @@ EngineStart.y  : Output of the boolean pulse. True if the engine is started.
 Inputs and parameter of the MaxRising() block are:
 
 <blockquote><pre>
-nRisingMax = 3
+nRisingMax = NbMin (= 3)
 condition = APUSeqStarted.y
 check = EngineStart.y
 </pre></blockquote>
@@ -98,6 +98,13 @@ results in
 <tr><td></td>
     <td align=\"center\">simulation result</td>
    </tr>
+</table>
+</html>", revisions="<html>
+<table border=1 cellspacing=0 cellpadding=2>
+<tr><th>Date</th> <th align=\"left\">Description</th></tr>
+
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> <code>maxRising1.nRisingMax</code> is bound to the parameter <code>NbMin</code> instead of the literal 3, so that <code>NbMin</code> sets the number of start failures of the requirement (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"),
          Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},

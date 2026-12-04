@@ -8,12 +8,15 @@ package AirCircuitSystem
     "Air circuit system with the pressure and temperature requirements of pipe2 bound and checked"
     extends Modelica.Icons.Example;
     extends Components.AirCircuitSystem_B;
-    inner Verify.PrintViolations printViolations
+    inner Verify.PrintViolations printViolations(evaluationTime=1)
       "Prints the requirement verdicts and writes the log files at the end of the simulation"
       annotation (Placement(transformation(extent={{40,80},{60,100}})));
     Components.Checks.PipeRequirements pipe2Requirements(
       observationName="pipe2",
-      observation=Components.Bindings.pipeObservation_from_DynamicPipe(pipe2),
+      observation=Components.Bindings.pipeObservation_from_DynamicPipe(
+        Components.Checks.Records.MediumVector(mediums={
+          Components.Checks.Records.Medium(p=pipe2.mediums[i].p, T=pipe2.mediums[i].T)
+          for i in 1:pipe2.nNodes})),
       pMax=200000)
       "Pressure and temperature requirements of every node of pipe2"
       annotation (Placement(transformation(extent={{40,40},{60,60}})));
@@ -33,19 +36,30 @@ requirement <b>definition</b>, <b>binding</b> to a plant model and <b>checking</
 <li> The binding function
      <a href=\"modelica://Requirements.Examples.AirCircuitSystem.Components.Bindings.pipeObservation_from_DynamicPipe\">pipeObservation_from_DynamicPipe</a>
      maps the medium states of <code>pipe2</code> to the observation record of the requirement block
-     <code>pipe2Requirements</code>.</li>
+     <code>pipe2Requirements</code>. Its argument, a
+     <a href=\"modelica://Requirements.Examples.AirCircuitSystem.Components.Checks.Records.MediumVector\">MediumVector</a>
+     record, is built at the call site with explicit record constructors from the pressure <code>p</code> and
+     temperature <code>T</code> of every medium model <code>pipe2.mediums[i]</code>.</li>
 <li> The <code>inner</code> <a href=\"modelica://Requirements.Verify.PrintViolations\">PrintViolations</a> block prints
      the verdicts of the 10 requirements (2 per node of <code>pipe2</code>) at the end of the simulation and writes
      them to the log files.</li>
 </ul>
 <p>
-The example has no <code>experiment</code> annotation, so it runs with the tool's default stop time (1 s),
-which coincides with the default <code>evaluationTime</code> of PrintViolations.
-The binding passes the pipe instance to a function whose input is a record (record cast). Modelon Impact
-(checked 2026-12-03: \"Accesses to composite components other than records are not allowed\") and the
-OpenModelica 1.27 frontend (type mismatch) reject this call, so the example does not translate in these tools.
+The example runs for 1 s (StopTime), and <code>printViolations.evaluationTime</code> is set to the same instant.
 </p>
-</html>"));
+</html>", revisions="<html>
+<table border=1 cellspacing=0 cellpadding=2>
+<tr><th>Date</th> <th align=\"left\">Description</th></tr>
+
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> The pipe instance <code>pipe2</code> is no longer passed to <code>pipeObservation_from_DynamicPipe</code>; the call site builds the
+    <code>MediumVector</code> record with explicit record constructors from <code>pipe2.mediums[i].p</code> and <code>pipe2.mediums[i].T</code>.
+    Passing the instance (record cast) was rejected by Modelon Impact (\"Accesses to composite components other than records are not allowed\")
+    and OpenModelica 1.27 (type mismatch). <code>experiment(StopTime=1)</code> and <code>printViolations.evaluationTime=1</code> are now
+    explicit (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+</table>
+</html>"),
+    experiment(StopTime=1));
   end CheckAirCircuitSystem;
 
   package Components "Utility components needed for example"
@@ -218,7 +232,10 @@ the icon. Typical use is
 <blockquote><pre>
 Components.Checks.PipeRequirements pipe2Requirements(
   observationName=\"pipe2\",
-  observation=Components.Bindings.pipeObservation_from_DynamicPipe(pipe2),
+  observation=Components.Bindings.pipeObservation_from_DynamicPipe(
+    Components.Checks.Records.MediumVector(mediums={
+      Components.Checks.Records.Medium(p=pipe2.mediums[i].p, T=pipe2.mediums[i].T)
+      for i in 1:pipe2.nNodes})),
   pMax=200000);
 </pre></blockquote>
 </html>"),
@@ -258,7 +275,7 @@ Components.Checks.PipeRequirements pipe2Requirements(
 
         Requirements.Verify.BooleanRequirement R_pMax(text="The maximal pressure in a pipe of
 the air distribution circuit shall not
-exceed %pMax bars")
+exceed " + String(Modelica.Units.Conversions.to_bar(pMax)) + " bar")
           "Requirement: the pressure in the node does not exceed pMax"
           annotation (Placement(transformation(extent={{20,40},{80,60}})));
         Requirements.LogicalBlocks.LessThreshold lt1(threshold=
@@ -270,7 +287,7 @@ exceed %pMax bars")
 
          Requirements.Verify.BooleanRequirement R_InBand1(text="The operating temperature range
 of a pipe shall be between
-%Tmin°C to %Tmax°C
+" + String(Modelica.Units.Conversions.to_degC(Tmin)) + " °C and " + String(Modelica.Units.Conversions.to_degC(Tmax)) + " °C
 (cruising in ISA conditions).")
            "Requirement: the temperature of the node is between Tmin and Tmax"
            annotation (Placement(transformation(extent={{20,0},{80,20}})));
@@ -306,11 +323,21 @@ pressure <code>p</code> and temperature <code>T</code> of the node. Two requirem
 </ul>
 <p>
 Parameters: <code>pMax</code> (default 1e5 Pa), <code>Tmin</code> (default 255 K) and <code>Tmax</code>
-(default 300 K). Note that the requirement texts print <code>pMax</code> in \"bars\" and the temperature limits in
-\"&deg;C\", whereas the parameters are given in Pa and K.
+(default 300 K). The requirement texts print <code>pMax</code> converted to bar and the temperature limits converted
+to &deg;C (<code>Modelica.Units.Conversions.to_bar</code> and <code>to_degC</code>), for example
+\"exceed 2 bar\" for <code>pMax</code> = 200000 Pa and \"between -18.15 &deg;C and 26.85 &deg;C\" for the defaults.
 The block is instantiated once per pipe node by
 <a href=\"modelica://Requirements.Examples.AirCircuitSystem.Components.Checks.PipeRequirements\">PipeRequirements</a>.
 </p>
+</html>", revisions="<html>
+<table border=1 cellspacing=0 cellpadding=2>
+<tr><th>Date</th> <th align=\"left\">Description</th></tr>
+
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> The requirement texts print the limits in the units they name: <code>pMax</code> converted from Pa to bar and
+    <code>Tmin</code>, <code>Tmax</code> converted from K to &deg;C. Before, the texts read <code>%pMax bars</code> and
+    <code>%Tmin&deg;C to %Tmax&deg;C</code> while the parameters are given in Pa and K (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+</table>
 </html>"),
           Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                   -100},{100,100}}), graphics), Icon(coordinateSystem(
@@ -378,25 +405,32 @@ observation record
 <a href=\"modelica://Requirements.Examples.AirCircuitSystem.Components.Checks.Records.MediumVector\">MediumVector</a>
 that is the input of
 <a href=\"modelica://Requirements.Examples.AirCircuitSystem.Components.Checks.PipeRequirements\">PipeRequirements</a>.
-The input <code>dynamicPipe</code> is of the record type <code>MediumVector</code>, and the output is a copy of it:
-the actual mapping is done when the pipe instance is passed as argument, as in
+The input <code>dynamicPipe</code> is of the record type <code>MediumVector</code>, and the output is a copy of it.
+The input record is built at the call site with explicit record constructors from the medium models
+<code>pipe2.mediums[i]</code> of the pipe, as in
 </p>
 <blockquote><pre>
-observation = Components.Bindings.pipeObservation_from_DynamicPipe(pipe2)
+observation = Components.Bindings.pipeObservation_from_DynamicPipe(
+  Components.Checks.Records.MediumVector(mediums={
+    Components.Checks.Records.Medium(p=pipe2.mediums[i].p, T=pipe2.mediums[i].T)
+    for i in 1:pipe2.nNodes}))
 </pre></blockquote>
 <p>
-in <a href=\"modelica://Requirements.Examples.AirCircuitSystem.CheckAirCircuitSystem\">CheckAirCircuitSystem</a>:
-the vector <code>pipe2.mediums</code> of medium models (with their pressure <code>p</code> and temperature
-<code>T</code>) is cast to the vector <code>mediums</code> of
-<a href=\"modelica://Requirements.Examples.AirCircuitSystem.Components.Checks.Records.Medium\">Medium</a> records.
-Passing a model instance where a record is expected relies on the record cast of the Modelica Language
-Specification (section 12.6.1). Modelon Impact and the OpenModelica 1.27 frontend reject this call
-(checked 2026-12-03), see <a href=\"modelica://Requirements.Examples.AirCircuitSystem.CheckAirCircuitSystem\">CheckAirCircuitSystem</a>.
+in <a href=\"modelica://Requirements.Examples.AirCircuitSystem.CheckAirCircuitSystem\">CheckAirCircuitSystem</a>.
+Passing the pipe instance itself (<code>pipeObservation_from_DynamicPipe(pipe2)</code>) would rely on the record cast of
+the Modelica Language Specification (section 12.6.1), which Modelon Impact and OpenModelica 1.27 reject.
 </p>
 <p>
 The function is <code>Inline=true</code> and has no algorithm: it only documents and isolates the binding,
 so that the requirement blocks do not depend on the plant library.
 </p>
+</html>", revisions="<html>
+<table border=1 cellspacing=0 cellpadding=2>
+<tr><th>Date</th> <th align=\"left\">Description</th></tr>
+
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> Documentation: the argument is built at the call site with record constructors instead of passing the pipe instance (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+</table>
 </html>"),
           Inline=true);
       end pipeObservation_from_DynamicPipe;

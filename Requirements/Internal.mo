@@ -203,7 +203,6 @@ is always 1; it orders the write before the summary of
      Integer nUntested=0 "Number of untested requirements";
      Integer nSatisfied=0 "Number of satisfied requirements";
      Integer nRequirements "Number of requirements (violated, untested and satisfied)";
-     Integer index "Not used";
      String  fullHtmlFile=Modelica.Utilities.Files.fullPathName(htmlFile) "Absolute path of htmlFile, printed for the user";
   algorithm
      // A tool may evaluate the when-equation that calls this function more than once at the
@@ -507,7 +506,6 @@ use it to build the names of their result files from their instance name.
       "= path upto but not including the first \".\" (if \".\" not present, head=path)";
   protected
      Integer startIndex "Index of the first \".\" in path (0 if none)";
-     Integer endIndex "Not used";
   algorithm
      startIndex :=find(path, ".");
      if startIndex == 0 then
@@ -1069,13 +1067,16 @@ the signal is true then.
           end if;
         end if;
 
-        // Print warning if buffer too small
+        // Buffer too small: print warning and drop the oldest element to make room for the new one
+        newBuffer :=buffer;
         if nElem >= nBuffer then
            print("... warning: buffer of sliding window too small at time = " +String(t) + " s (results will be for smaller sliding time window)");
+           newBuffer.t0 :=buffer.t[last];
+           last :=if last + 1 <= nBuffer then last + 1 else 1;
+           nElem :=nElem - 1;
         end if;
 
         // Store time and value in buffer
-        newBuffer :=buffer;
         if nElem > 0 then
            first :=if first + 1 <= nBuffer then first + 1 else 1;
         else
@@ -1099,8 +1100,10 @@ written at the index after the newest one, wrapping around from nBuffer to 1.
 </p>
 <p>
 If the buffer is full (<code>nElem &ge; nBuffer</code> after the removal), the warning
-\"buffer of sliding window too small\" is printed and the element is written anyway; the results then hold for
-a shorter window. The function is impure because of this print. It is called by the blocks of
+\"buffer of sliding window too small\" is printed and the oldest element is dropped to make room, so that the
+buffer keeps at most nBuffer elements; <code>t0</code> is set to the time of the dropped element, so the
+duration functions count from there and the results hold for a shorter window. The function is impure because
+of this print. It is called by the blocks of
 <a href=\"modelica://Requirements.ChecksInSlidingWindow\">ChecksInSlidingWindow</a>: by the duration checks
 (MinDuration, MaxAccumulatedDuration, ...) at every change of the checked Boolean signal, with its new value, so
 consecutive elements alternate between true and false (which
@@ -1109,6 +1112,10 @@ consecutive elements alternate between true and false (which
 counting checks (MinRising, MaxFrequency, ...) at every rising edge, with the default <code>b = false</code>, where
 only the number of elements matters.
 </p>
+</html>", revisions="<html>
+<p>2026-12-03, Model Based Innovation LLC: a full buffer drops its oldest element before the new one is stored
+(before, the new element overwrote the oldest one without moving <code>last</code>, and <code>nElem</code> grew
+beyond nBuffer); tested by <a href=\"modelica://Requirements.Internal.TestSlidingWindow.testFullBuffer\">TestSlidingWindow.testFullBuffer</a>.</p>
 </html>"));
      end push;
 
@@ -1319,8 +1326,8 @@ instants at which the signal changed.
         annotation(Inline=true, Documentation(info="<html>
 <p>
 Returns the number of elements currently stored in the buffer, <code>buffer.nElem</code> (0 for an empty
-buffer, at most <a href=\"modelica://Requirements.Internal.SlidingWindow\">nBuffer</a> as long as the buffer is
-large enough). The counting checks of
+buffer, at most <a href=\"modelica://Requirements.Internal.SlidingWindow\">nBuffer</a>; when the buffer is
+full, <a href=\"modelica://Requirements.Internal.SlidingWindow.push\">push</a> drops the oldest element). The counting checks of
 <a href=\"modelica://Requirements.ChecksInSlidingWindow\">ChecksInSlidingWindow</a> (e.g.
 <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinRising\">MinRising</a>,
 <a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxFrequency\">MaxFrequency</a>) push one element per
@@ -1400,7 +1407,7 @@ current value <code>b</code> is true, else 0. Phases are not merged, and every d
 Used by <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinDuration\">ChecksInSlidingWindow.MinDuration</a>,
 <a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxDuration\">MaxDuration</a> and
 <a href=\"modelica://Requirements.ChecksInSlidingWindow.BandDuration\">BandDuration</a>; tested by
-<a href=\"modelica://Requirements.Internal.TestSlidingWindow.testMinDuration\">TestSlidingWindow.testMinDuration</a>.
+<a href=\"modelica://Requirements.Internal.TestSlidingWindow.testMaxDuration\">TestSlidingWindow.testMaxDuration</a>.
 The sum of the durations instead of their maximum is
 <a href=\"modelica://Requirements.Internal.SlidingWindow.accumulatedDuration\">accumulatedDuration</a>.
 </p>
@@ -1511,7 +1518,7 @@ be correct (as stated in the documentation of the <a href=\"modelica://Requireme
   package TestSlidingWindow "Test functions of package SlidingWindow (assert the durations of hand-computed cases)"
      extends Modelica.Icons.Package;
 
-    function testMinDuration "Test SlidingWindow.maxDuration on seven cases with known results"
+    impure function testMaxDuration "Test SlidingWindow.maxDuration on seven cases with known results"
        extends Modelica.Icons.Function;
        import Modelica.Utilities.Streams.print;
 
@@ -1578,8 +1585,8 @@ be correct (as stated in the documentation of the <a href=\"modelica://Requireme
        assert( abs(duration - 1.5)<=eps, "7: Wrong duration");
     annotation(__iti_Impure = true, Documentation(info="<html>
 <p>
-Tests <a href=\"modelica://Requirements.Internal.SlidingWindow.maxDuration\">SlidingWindow.maxDuration</a>
-(despite its name: maxDuration is the function the MinDuration check uses). Seven cases are built with
+Tests <a href=\"modelica://Requirements.Internal.SlidingWindow.maxDuration\">SlidingWindow.maxDuration</a>,
+the function the MinDuration check uses. Seven cases are built with
 <a href=\"modelica://Requirements.Internal.SlidingWindow.init\">init</a>,
 <a href=\"modelica://Requirements.Internal.SlidingWindow.push\">push</a> and
 <a href=\"modelica://Requirements.Internal.SlidingWindow.removeOldest\">removeOldest</a>, with window lengths of
@@ -1590,12 +1597,15 @@ window. For each case the computed duration is printed with the expected value a
 </p>
 <p>
 The function has no inputs or outputs; call it from the command line or a script of the tool, e.g.
-<code>Requirements.Internal.TestSlidingWindow.testMinDuration()</code>.
+<code>Requirements.Internal.TestSlidingWindow.testMaxDuration()</code>. The function is impure because
+<a href=\"modelica://Requirements.Internal.SlidingWindow.push\">push</a> and print are.
 </p>
+</html>", revisions="<html>
+<p>2026-12-03, Model Based Innovation LLC: renamed from testMinDuration (it tests maxDuration) and declared impure.</p>
 </html>"));
-    end testMinDuration;
+    end testMaxDuration;
 
-    function testAccumulatedDuration "Test SlidingWindow.accumulatedDuration on seven cases with known results"
+    impure function testAccumulatedDuration "Test SlidingWindow.accumulatedDuration on seven cases with known results"
        extends Modelica.Icons.Function;
        import Modelica.Utilities.Streams.print;
 
@@ -1666,7 +1676,7 @@ The function has no inputs or outputs; call it from the command line or a script
     annotation(__iti_Impure = true, Documentation(info="<html>
 <p>
 Tests <a href=\"modelica://Requirements.Internal.SlidingWindow.accumulatedDuration\">SlidingWindow.accumulatedDuration</a>
-on the same seven buffers as <a href=\"modelica://Requirements.Internal.TestSlidingWindow.testMinDuration\">testMinDuration</a>,
+on the same seven buffers as <a href=\"modelica://Requirements.Internal.TestSlidingWindow.testMaxDuration\">testMaxDuration</a>,
 built with <a href=\"modelica://Requirements.Internal.SlidingWindow.init\">init</a>,
 <a href=\"modelica://Requirements.Internal.SlidingWindow.push\">push</a> and
 <a href=\"modelica://Requirements.Internal.SlidingWindow.removeOldest\">removeOldest</a>; the expected values are
@@ -1676,17 +1686,58 @@ a failing case stops with the message \"&lt;case&gt;: Wrong duration\".
 </p>
 <p>
 The function has no inputs or outputs; call it from the command line or a script of the tool, e.g.
-<code>Requirements.Internal.TestSlidingWindow.testAccumulatedDuration()</code>.
+<code>Requirements.Internal.TestSlidingWindow.testAccumulatedDuration()</code>. The function is impure because
+<a href=\"modelica://Requirements.Internal.SlidingWindow.push\">push</a> and print are.
 </p>
+</html>", revisions="<html>
+<p>2026-12-03, Model Based Innovation LLC: declared impure.</p>
 </html>"));
     end testAccumulatedDuration;
+
+    impure function testFullBuffer "Test SlidingWindow.push on a buffer that overflows"
+       extends Modelica.Icons.Function;
+       import Modelica.Utilities.Streams.print;
+
+    protected
+       constant Integer nBuffer = SlidingWindow.nBuffer "Length of the buffer";
+       SlidingWindow.Buffer buffer "Sliding window buffer";
+      SI.Time duration "Duration computed by maxDuration";
+       constant Real eps = 1e-10 "Tolerance of the comparison with the expected duration";
+    algorithm
+       // nBuffer + 5 alternating changes at t = 1, 2, ..., all within a window of 100 s
+       buffer :=SlidingWindow.init(100, 0);
+       for k in 1:nBuffer + 5 loop
+          buffer :=SlidingWindow.push(buffer, k, mod(k, 2) == 1);
+       end for;
+       print("nElem = " + String(SlidingWindow.numberOfValues(buffer)) + " (should be " + String(nBuffer) + ")");
+       assert(SlidingWindow.numberOfValues(buffer) == nBuffer, "Full buffer: wrong number of elements");
+       assert(SlidingWindow.indexTime(buffer, 1) == nBuffer + 5, "Full buffer: wrong newest element");
+       assert(SlidingWindow.indexTime(buffer, nBuffer) == 6, "Full buffer: wrong oldest element");
+       duration :=SlidingWindow.maxDuration(buffer, nBuffer + 5.5, true);
+       print("duration = " + String(duration) + " (should be 1 s)");
+       assert(abs(duration - 1)<=eps, "Full buffer: wrong duration");
+    annotation(__iti_Impure = true, Documentation(info="<html>
+<p>
+Tests <a href=\"modelica://Requirements.Internal.SlidingWindow.push\">SlidingWindow.push</a> on a buffer that
+overflows: nBuffer + 5 alternating changes at t = 1, 2, ... s are pushed in a window of 100 s. The buffer must
+then hold nBuffer elements, the newest at t = nBuffer + 5 s and the oldest at t = 6 s, and
+<a href=\"modelica://Requirements.Internal.SlidingWindow.maxDuration\">maxDuration</a> must give 1 s. The
+warning \"buffer of sliding window too small\" is printed five times. The function has no inputs or outputs; call
+it with <code>Requirements.Internal.TestSlidingWindow.testFullBuffer()</code>.
+</p>
+</html>", revisions="<html>
+<p>2026-12-03, Model Based Innovation LLC: added.</p>
+</html>"));
+    end testFullBuffer;
     annotation (Documentation(info="<html>
 <p>
 Test functions of the sliding-window buffer <a href=\"modelica://Requirements.Internal.SlidingWindow\">SlidingWindow</a>:
-<a href=\"modelica://Requirements.Internal.TestSlidingWindow.testMinDuration\">testMinDuration</a> tests
+<a href=\"modelica://Requirements.Internal.TestSlidingWindow.testMaxDuration\">testMaxDuration</a> tests
 <code>maxDuration</code> and <a href=\"modelica://Requirements.Internal.TestSlidingWindow.testAccumulatedDuration\">testAccumulatedDuration</a>
-tests <code>accumulatedDuration</code>, each on seven buffers whose durations are computed by hand. Each function
-prints the computed and the expected duration of every case and stops with an assertion at the first wrong one.
+tests <code>accumulatedDuration</code>, each on seven buffers whose durations are computed by hand, and
+<a href=\"modelica://Requirements.Internal.TestSlidingWindow.testFullBuffer\">testFullBuffer</a> tests
+<code>push</code> on a buffer that overflows. Each function prints the computed and the expected values and stops
+with an assertion at the first wrong one.
 They are not models and are not run by the examples of the library; call them from the command line or a script of
 the tool after a change to SlidingWindow.
 </p>
@@ -1747,10 +1798,8 @@ afterwards.
 <code>File(fileNameResolved, realNames, booleanNames, integerNames, extrapolateHold, rowEvents)</code>, and passed to the
 access functions <a href=\"modelica://Requirements.Internal.CSV.getReal\">getReal</a>,
 <a href=\"modelica://Requirements.Internal.CSV.getBoolean\">getBoolean</a>,
-<a href=\"modelica://Requirements.Internal.CSV.getInteger\">getInteger</a>,
-<a href=\"modelica://Requirements.Internal.CSV.nextTimeEvent\">nextTimeEvent</a>,
-<a href=\"modelica://Requirements.Internal.CSV.getRows\">getRows</a> and
-<a href=\"modelica://Requirements.Internal.CSV.getTimeRange\">getTimeRange</a>; a column is addressed by its index in the
+<a href=\"modelica://Requirements.Internal.CSV.getInteger\">getInteger</a> and
+<a href=\"modelica://Requirements.Internal.CSV.nextTimeEvent\">nextTimeEvent</a>; a column is addressed by its index in the
 name list of its type. As an <code>ExternalObject</code>, the class contains only its constructor and destructor.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
@@ -1859,40 +1908,6 @@ error is raised (<code>extrapolateHold = false</code>). An extending block of
 output with it in <code>when {fileEvent, initial()}</code>, so that the output changes only at events.</p>
 </html>"));
     end getInteger;
-
-    pure function getRows "Number of data rows in the file"
-      extends Modelica.Icons.Function;
-      input File file "The file";
-      output Integer n "Number of data rows (the header row not counted)";
-      external "C" n = RequirementsCsv_getRows(file)
-        annotation(Include="#include \"RequirementsCsv.h\"", IncludeDirectory="modelica://Requirements/Resources/Include");
-      annotation(Documentation(info="<html>
-<p>Returns the number of data rows of the file, the header row not counted; a group of rows with the same time
-counts as several rows. A file with a header row only is rejected when it is opened, so the result of an open file
-is at least 1 (0 is returned for a file that is not open). The function is not called by the blocks of the library;
-it is provided, with <a href=\"modelica://Requirements.Internal.CSV.getTimeRange\">getTimeRange</a>, for a user
-block that needs to know the extent of the file read by
-<a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">Sources.PartialSignalsFromFile</a>.</p>
-</html>"));
-    end getRows;
-
-    pure function getTimeRange "First and last time of the file"
-      extends Modelica.Icons.Function;
-      input File file "The file";
-      output Real tMin "Time of the first data row";
-      output Real tMax "Time of the last data row";
-      external "C" RequirementsCsv_getTimeRange(file, tMin, tMax)
-        annotation(Include="#include \"RequirementsCsv.h\"", IncludeDirectory="modelica://Requirements/Resources/Include");
-      annotation(Documentation(info="<html>
-<p>Returns the time (the value of the first column) of the first and of the last data row of the file. Since the
-times are non-decreasing, this is the time range covered by the file; outside it the reader holds the first or last
-row, or raises an error (<code>extrapolateHold</code>). An error is raised for a file that is not open. The function
-is not called by the blocks of the library; it is provided, with
-<a href=\"modelica://Requirements.Internal.CSV.getRows\">getRows</a>, for a user block that needs to know the extent of
-the file read by <a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">Sources.PartialSignalsFromFile</a>,
-for example to compare the simulation stop time with <code>tMax</code>.</p>
-</html>"));
-    end getTimeRange;
     annotation(Documentation(info="<html>
 <p>The external object <code>File</code> and the functions
 <a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">Sources.PartialSignalsFromFile</a> and the blocks extending it call.

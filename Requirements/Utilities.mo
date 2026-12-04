@@ -75,7 +75,9 @@ package Utilities "Library of utility functions"
         distance :=-distance;
      end if;
 
-    annotation (Documentation(info="<html>
+    annotation (Documentation(revisions="<html>
+<p>2026-12-03, Model Based Innovation LLC: a point on the polygon gets distance +0 on every edge (isInsidePolygon reports it as inside).</p>
+</html>", info="<html>
 <h4>Syntax</h4>
 
 <blockquote><p>
@@ -117,8 +119,8 @@ For every edge from polygon[i,:] to polygon[i+1,:] (and from the last point back
 closest point on the edge is <code>p1 + lambda*(p2 - p1)</code>, with <code>lambda</code> the projection of
 <code>point - p1</code> onto the edge, limited to 0 &le; lambda &le; 1 (an edge whose squared length is below
 <code>100*Modelica.Constants.eps</code> is treated as the point p1). The least of these distances is returned, with its sign
-taken from <a href=\"modelica://Requirements.Utilities.isInsidePolygon\">isInsidePolygon</a>: a point
-exactly on the polygon may be classified either way, but its distance is 0 then. The polygon needs at
+taken from <a href=\"modelica://Requirements.Utilities.isInsidePolygon\">isInsidePolygon</a>, which reports a
+point on the polygon as inside, so its distance is +0 (it was -0 on some edges before 2026-12-03). The polygon needs at
 least 2 points (assert). The polygon need not be convex; for a self-intersecting polygon the sign follows
 the even-odd rule of isInsidePolygon.
 </p>
@@ -149,6 +151,7 @@ The signed distance is the margin of the region checks of the library:
     Real x_new "x-coordinate of the current polygon point", y_new "y-coordinate of the current polygon point";
     Real x1 "x-coordinate of the left end of the current edge", y1 "y-coordinate of the left end of the current edge";
     Real x2 "x-coordinate of the right end of the current edge", y2 "y-coordinate of the right end of the current edge";
+    constant Real eps = 100*Modelica.Constants.eps "Relative tolerance of the test whether point is on an edge";
 
   algorithm
     inside := false;
@@ -173,6 +176,14 @@ The signed distance is the margin of the region checks of the library:
         y2 := y_old;
       end if;
 
+      // A point on the edge (collinear with it, within its bounding box) is inside
+      if abs((x - x1)*(y2 - y1) - (y - y1)*(x2 - x1)) <=
+           eps*(abs(x2 - x1) + abs(y2 - y1))*(abs(x - x1) + abs(y - y1)) and
+         x1 <= x and x <= x2 and min(y1, y2) <= y and y <= max(y1, y2) then
+        inside := true;
+        return;
+      end if;
+
       if (x_new < x) == (x <= x_old) and
          (y - y1)*(x2 - x1) < (y2 - y1)*(x - x1) then
         /* first line: edge "open" at left end */
@@ -184,6 +195,8 @@ The signed distance is the margin of the region checks of the library:
 
     annotation (Documentation(revisions="<html>
 <pre>2009/12/04 creation by E. Thomas from c code INPOLY.C (Freeware source code http://www.visibone.com/inpoly/inpoly.c)</pre>
+<p>2026-12-03, Model Based Innovation LLC: a point on the boundary is reported as inside on every edge, as the
+description says (before, it was outside on an upper edge and inside on a lower one).</p>
 </html>",   info="<html>
 <h4>Syntax</h4>
 <blockquote><p>
@@ -202,9 +215,9 @@ The algorithm is a crossing-number (ray-casting) test after the C code INPOLY.C 
 every edge is oriented from its left to its right end (x1 &le; x2), and the result is toggled for
 every edge that spans the x-coordinate of the point (half-open, so that a vertex is counted once) and
 passes above the point. A point inside a self-intersecting polygon is inside according to the even-odd
-rule. The comparison with the edge is strict, so a point exactly on the boundary is not always reported
-as inside, as the description string suggests: on the upper edge of a rectangle it is reported outside,
-on the lower edge inside. The caller distancePointToPolygon returns a distance of 0 there in either case.
+rule. Before the crossing test of an edge, the point is tested to lie on it (collinear within the relative
+tolerance <code>100*Modelica.Constants.eps</code> and within the bounding box of the edge); a point on the
+boundary, an edge or a vertex, is reported as inside.
 </p>
 <p>
 Used by <a href=\"modelica://Requirements.Utilities.distancePointToPolygon\">distancePointToPolygon</a> to give

@@ -235,7 +235,7 @@ Requirement R_Violated (property = PropertyToBoolean(check));
 Requirement R_Undecided(property = Property.Undecided);
 Requirement R_Satisfied(property = during(check, check));
 </pre>
-</blockquote>v
+</blockquote>
 </html>"));
   end Requirement;
 

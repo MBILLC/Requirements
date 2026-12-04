@@ -13,6 +13,7 @@ package MotorsWithLosses
       annotation (Placement(transformation(extent={{-60,60},{-40,80}})));
 
     Components.Verify checkRequirements(
+       evaluationTime=2,
        dcmotorWatching={
          Components.watchDCMotor(name="DCPM_withLosses.dcpm1",
            obj=Components.MotorData(
@@ -55,7 +56,8 @@ with an explicit record constructor and mapped by
 <a href=\"modelica://Requirements.Examples.MotorsWithLosses.Components.DCMotorWatching\">DCMotorWatching</a> record.
 The example demonstrates that requirements can be attached to an existing model without modifying it.
 Simulate for 2 s; the PrintViolations block inside <code>checkRequirements</code> prints the verdicts at the end of the
-simulation.
+simulation. <code>checkRequirements.evaluationTime</code> is set to the StopTime (2 s), so that the verdicts are also
+taken at the end of the simulation when <code>useEvaluationTime</code> is switched on.
 </p>
 </html>", revisions="<html>
 <table border=1 cellspacing=0 cellpadding=2>
@@ -63,6 +65,8 @@ simulation.
 
 <tr><td valign=\"top\"> Sept. 14, 2026 </td>
     <td valign=\"top\"> The two motor instances are no longer passed to <code>watchDCMotor</code> themselves; the call site builds <code>Components.MotorData</code> with an explicit record constructor. Passing the instance is a Dymola extension, and the record cast <code>MotorData(dcpm1)</code> of the Modelica Language Specification (section 12.6.1) is implemented by Dymola alone; OpenModelica 1.27 and Modelon Impact run the explicit form (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> <code>checkRequirements.evaluationTime</code> set to the StopTime (2 s) like in every other example; the default 1 s took the verdict in the middle of the run when <code>useEvaluationTime</code> is set (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"));
   end CheckMotorWithLosses;

@@ -100,20 +100,6 @@ Property; Boolean4 is offered for user models only.
 </p>
 </html>"));
 
-   type Event = Boolean
-    "Boolean that is only used as edge-type to emulate event signals"
-    annotation (Documentation(info="<html>
-<p>
-A Boolean that marks a signal as an <em>event</em>: it is meant to be true only at isolated instants (as
-produced by <code>edge()</code> or <code>change()</code>) and false otherwise, so that a Boolean signal
-emulates the event signals of a requirement specification (\"when the pump is switched on ...\").
-The type adds no attribute or check to Boolean; it only documents the intent of a declaration. The
-connectors <a href=\"modelica://Requirements.Interfaces.EventInput\">Interfaces.EventInput</a> and
-<a href=\"modelica://Requirements.Interfaces.EventOutput\">Interfaces.EventOutput</a> carry such signals
-as plain Booleans in block diagrams.
-</p>
-</html>"));
-
   type StepTarget = enumeration(
       Stepping "The stepping signal after the step (the setpoint of a closed loop)",
       Reference "A reference signal's current value (a disturbance step measured against the setpoint)")
@@ -213,7 +199,6 @@ Type definitions used throughout the library:
 <li><a href=\"modelica://Requirements.Types.Property\">Property</a>: the four-valued logic
     (Violated, Undecided, Satisfied, Undefined) of every check block, property signal and requirement, with
     its alias <a href=\"modelica://Requirements.Types.Boolean4\">Boolean4</a> (CRML's name).</li>
-<li><a href=\"modelica://Requirements.Types.Event\">Event</a>: a Boolean used as an event signal.</li>
 <li>Enumerations that select a variant of a block: <a href=\"modelica://Requirements.Types.StepTarget\">StepTarget</a>
     and <a href=\"modelica://Requirements.Types.StepMetric\">StepMetric</a> for the step-response blocks,
     <a href=\"modelica://Requirements.Types.EigenMetric\">EigenMetric</a> for the eigenvalue checks of

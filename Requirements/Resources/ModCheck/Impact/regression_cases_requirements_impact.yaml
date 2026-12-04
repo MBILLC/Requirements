@@ -483,7 +483,7 @@ cases:
     # No Tolerance in the annotation: rtol defaults to 1e-6 here, not Dymola's 1e-4.
     # No top-level outputs: `variables:` is the --variables glob given to the generator.
     enabled: true
-    model: Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion1
+    model: Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion1
     start_time: 0.0
     final_time: 6.0
     ncp: 500
@@ -496,7 +496,7 @@ cases:
     # No Tolerance in the annotation: rtol defaults to 1e-6 here, not Dymola's 1e-4.
     # No top-level outputs: `variables:` is the --variables glob given to the generator.
     enabled: true
-    model: Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion2
+    model: Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion2
     start_time: 0.0
     final_time: 16.0
     ncp: 500

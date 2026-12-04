@@ -366,7 +366,7 @@ The amplitude of the base frequency is defined to be the largest amplitude of th
 
 <p>
 and the frequency difference <code>df</code> is computed from the advanced parameter
-<b>searchInterfal</b> (default = 5 %) as:
+<b>searchInterval</b> (default = 5 %) as:
 </p>
 
 <pre>   df = f_base*searchInterval/100</pre>
@@ -723,7 +723,7 @@ A plot of the FFT result file is shown in the next figure:
 
 <p>
 This block can be also used to compute several FFTs along a simulation as demonstrated with the following second
-<a href=\"modelica://Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion2\">example</a>: 
+<a href=\"modelica://Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion2\">example</a>: 
 </p>
 
 <p><blockquote>
@@ -826,7 +826,7 @@ As can be seen, the first FFT fulfills the check (THD &lt; THDmax), whereas the 
         "= true, if all periods for FFT computations have been long enough";
 
         final parameter Integer np = max(1,min(integer(ceil(f_max/f_resolution))+1,nf))
-        "Number of frequency points used for plotting (only up to interested frequency";
+        "Number of frequency points used for plotting (only up to interested frequency)";
       final parameter SI.Frequency f_max_plot=(np - 1)*
           f_resolution "Largest frequency shown in the icon plot and stored on file";
         Integer fillColor[3] = if scaledDistance >= 0 then {245,245,245} else {255,218,213}
@@ -1291,7 +1291,7 @@ computes efficiently. Requires <code>f_resolution &gt; 0</code> and <code>f_max 
        Integer nu = size(u,1) "Number of abscissa values to evaluate";
        Real u1 "Abscissa of left interval point", u2 "Abscissa of right interval point",
             y1 "Ordinate of left interval point", y2 "Ordinate of right interval point";
-       Integer j "Index of left interval point", k "Unused (the for-loop index k is local to the loop)";
+       Integer j "Index of left interval point";
     algorithm
        j :=1;
        for i in 1:nu loop
@@ -1337,6 +1337,8 @@ Used by <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.c
      The research leading to these results has received funding from the European Union’s Seventh
      Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> Unused protected variable <code>k</code> removed (shadowed by the for-loop index) (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"));
     end interpolate;
@@ -1376,8 +1378,8 @@ Used by <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.c
                 line[i,2] := line[i-1,2];
              end if;
           else
-             line[1,1] := 0;
-             line[1,2] := A_max;
+             line[1,1] := x_max;
+             line[1,2] := y_min + (y_max-y_min)*min(A[1,2],A_max)/A_max;
           end if;
        end for;
       annotation (Documentation(info="<html>
@@ -1386,7 +1388,8 @@ Converts the limit curve <code>A</code> ([frequency in Hz, amplitude]) into icon
 blocks (x from -260 to 260 for frequencies 0 .. <code>f_max</code>, y from -260 to 160 for amplitudes
 0 .. <code>A_max</code>, amplitudes clipped at <code>A_max</code>). A point beyond <code>f_max</code>
 that follows a point below <code>f_max</code> is replaced by the curve interpolated at <code>f_max</code>
-at the right border of the plot; further points repeat the previous point. The result is the red
+at the right border of the plot; further points repeat the previous point. If already the first point
+lies beyond <code>f_max</code>, it is drawn at the right border at its own (clipped) amplitude. The result is the red
 limit line in the icons of <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain\">WithinAbsoluteDomain</a> and <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain\">WithinRelativeDomain</a>.
 </p>
 </html>", revisions="<html>
@@ -1401,6 +1404,8 @@ limit line in the icons of <a href=\"modelica://Requirements.ChecksInFixedWindow
      The research leading to these results has received funding from the European Union’s Seventh
      Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> If the first point of the limit curve lies beyond <code>f_max</code>, it is now drawn at the right border of the plot in icon coordinates; before it was set to <code>{0, A_max}</code> in data units (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"));
     end maxAmplitudeCurveForIcon;
@@ -1410,7 +1415,7 @@ limit line in the icons of <a href=\"modelica://Requirements.ChecksInFixedWindow
        extends Modelica.Icons.Function;
        input String resultDirectory "Directory where results shall be stored";
        input String filePrefix
-        "First part of file name (= FFT.<instanceNamne>.)";
+        "First part of file name (= FFT.<instanceName>.)";
        input Integer fileIndex "Index of FFT computation";
       input SI.Frequency f_max "Maximum frequency";
        input Real    A[:] "Amplitude";
@@ -1466,38 +1471,6 @@ lines. Nothing is stored if <code>iTick &le; 1</code>. Called by
 </table>
 </html>"));
     end saveFFTonFile;
-
-    function set_u "Store one u value in buffer"
-       extends Modelica.Icons.Function;
-       input Real u_buf[:] "Buffer";
-       input Integer iu "Index of the element to set";
-       input Real u "Value to store";
-       output Real u_buf_modified[size(u_buf,1)] = u_buf "Buffer with u_buf_modified[iu] = u";
-    algorithm
-       u_buf_modified[iu] :=u;
-       annotation(Inline=true, Documentation(info="<html>
-<p>
-Returns a copy of the buffer <code>u_buf</code> in which element <code>iu</code> is replaced by
-<code>u</code>; all other elements are unchanged. This is a small helper to store one sampled value of a
-signal in a buffer within an equation. It is not used by the blocks of this package, which store the
-sampled values directly in an algorithm section of
-<a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.PartialFFT\">PartialFFT</a>.
-</p>
-</html>", revisions="<html>
-<table border=1 cellspacing=0 cellpadding=2>
-<tr><th>Date</th> <th align=\"left\">Description</th></tr>
-
-<tr><td valign=\"top\"> Nov. 29, 2015 </td>
-    <td valign=\"top\">
-     Initial version implemented by
-     Martin R. Kuhn and Martin Otter 
-     (<a href=\"http://www.dlr.de/rmc/sr/en\">DLR Institute of System Dynamics and Control</a>)<br>  
-     The research leading to these results has received funding from the European Union’s Seventh
-     Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
-     grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
-</table>
-</html>"));
-    end set_u;
 
     impure function fftScaled "Compute scaled FFT"
       import Modelica.Utilities.Streams.print;
@@ -1647,101 +1620,6 @@ result files of a new run (see <a href=\"modelica://Requirements.ChecksInFixedWi
 </html>"));
     end removeFFTresultFiles;
 
-    function prime235Factorization
-      "Factorization of an integer in prime numbers 2,3,5"
-      extends Modelica.Icons.Function;
-      input Integer n "Integer to factorize";
-      output Boolean success "= true, if factorization in 2,3,5 is possible";
-      output Integer e2 "n = 2^e2*3^e3*5^e5";
-      output Integer e3 "n = 2^e2*3^e3*5^e5";
-      output Integer e5 "n = 2^e2*3^e3*5^e5";
-    protected
-      Integer ns1 = n "Remainder of n after removing the factors found so far";
-    algorithm
-      e2:=0;
-      e3:=0;
-      e5:=0;
-      while mod(ns1,2) == 0 loop
-         ns1 :=div(ns1, 2);
-         e2 :=e2 + 1;
-      end while;
-
-      while mod(ns1,3) == 0 loop
-         ns1 :=div(ns1, 3);
-         e3 := e3+1;
-      end while;
-
-      while mod(ns1,5) == 0 loop
-         ns1 :=div(ns1, 5);
-         e5 :=e5 + 1;
-      end while;
-
-      success :=ns1 <= 1;
-      annotation (Documentation(info="<html>
-<p>
-Factorizes the integer <code>n</code> into the prime numbers 2, 3 and 5:
-<code>n = 2^e2*3^e3*5^e5</code>. The exponents are found by dividing <code>n</code> repeatedly by 2, 3
-and 5. <code>success = true</code> if nothing else remains, that is if <code>n</code> has no other prime
-factor; otherwise the exponents describe only the factors 2, 3, 5 of <code>n</code>. Such numbers are
-the buffer sizes for which the FFT is computed efficiently (see
-<a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.get_ns\">get_ns</a>). The function is not used by the blocks of this package.
-</p>
-</html>", revisions="<html>
-<table border=1 cellspacing=0 cellpadding=2>
-<tr><th>Date</th> <th align=\"left\">Description</th></tr>
-
-<tr><td valign=\"top\"> Nov. 29, 2015 </td>
-    <td valign=\"top\">
-     Initial version implemented by
-     Martin R. Kuhn and Martin Otter 
-     (<a href=\"http://www.dlr.de/rmc/sr/en\">DLR Institute of System Dynamics and Control</a>)<br>  
-     The research leading to these results has received funding from the European Union’s Seventh
-     Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
-     grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
-</table>
-</html>"));
-    end prime235Factorization;
-
-    function getLastName "Get last name of a Modelica path name"
-       import Modelica.Utilities.Strings;
-       extends Modelica.Icons.Function;
-       input String path "Modelica path name";
-       output String tail "= last part of path (after the last '.'";
-    protected
-       Integer startIndex "Index of the last '.' in path (0 if none)";
-       Integer endIndex "Unused";
-    algorithm
-       startIndex :=Strings.findLast(path, ".");
-       if startIndex == 0 or startIndex >= Strings.length(path) then
-          tail := path;
-       else
-          tail := Strings.substring(path, startIndex+1, Strings.length(path));
-       end if;
-      annotation (Documentation(info="<html>
-<p>
-Returns the last part of the Modelica path name <code>path</code>, i.e. the text after the last
-<code>'.'</code>. If <code>path</code> contains no <code>'.'</code>, or ends with it, <code>path</code> is
-returned unchanged. Example: <code>getLastName(\"a.b.c\")</code> returns <code>\"c\"</code>.
-The function is not used by the blocks of this package; the result file names are built with
-<a href=\"modelica://Requirements.Internal.getFirstName\">Requirements.Internal.getFirstName</a> and
-<a href=\"modelica://Requirements.Internal.removeFirstName\">Requirements.Internal.removeFirstName</a>.
-</p>
-</html>", revisions="<html>
-<table border=1 cellspacing=0 cellpadding=2>
-<tr><th>Date</th> <th align=\"left\">Description</th></tr>
-
-<tr><td valign=\"top\"> Nov. 29, 2015 </td>
-    <td valign=\"top\">
-     Initial version implemented by
-     Martin R. Kuhn and Martin Otter 
-     (<a href=\"http://www.dlr.de/rmc/sr/en\">DLR Institute of System Dynamics and Control</a>)<br>  
-     The research leading to these results has received funding from the European Union’s Seventh
-     Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
-     grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
-</table>
-</html>"));
-    end getLastName;
-
     function findBaseFrequency
       "Find real base frequency (search around an interval of f_base for the largest amplitude"
       import Modelica.Utilities.Streams.print;
@@ -1764,11 +1642,11 @@ The function is not used by the blocks of this package; the result file names ar
     algorithm
       f1 := (100 - searchInterval)/100*f_base;
       f2 := (100 + searchInterval)/100*f_base;
-      i1 := max(1,integer(floor(f1/f_resolution)) + 1);
-      i2 := min(nf,integer(ceil(f1/f_resolution)) + 1);
+      i1 := min(nf, max(1,integer(floor(f1/f_resolution)) + 1));
+      i2 := min(nf,integer(ceil(f2/f_resolution)) + 1);
       if i1 == i2 then
-         i1 := min(1, i1 - 1);
-         i2 := max(nf, i2 + 1);
+         i1 := max(1, i1 - 1);
+         i2 := min(nf, i2 + 1);
       end if;
 
       j  := i1;
@@ -1789,11 +1667,13 @@ Searches the amplitude spectrum <code>A_buf</code> (<code>A_buf[i]</code> at fre
 <code>(i-1)*f_resolution</code>) for the largest amplitude near the nominal base frequency
 <code>f_base</code> and returns this real base frequency <code>f_baseReal</code>, its amplitude
 <code>A_baseReal</code> and its index <code>index_baseReal</code>. The search interval is meant to be
-<code>f_base</code> &plusmn; <code>searchInterval</code> [%].
+<code>f_base</code> &plusmn; <code>searchInterval</code> [%], that is the indices from
+<code>floor(f1/f_resolution)+1</code> to <code>ceil(f2/f_resolution)+1</code> with
+<code>f1 = (1 - searchInterval/100)*f_base</code> and <code>f2 = (1 + searchInterval/100)*f_base</code>,
+limited to <code>1 .. size(A_buf,1)</code>. If both indices coincide, the range is widened by one
+frequency point on each side (again limited to <code>1 .. size(A_buf,1)</code>).
 </p>
 <p>
-Note: as implemented, the upper search index is computed from the lower interval end <code>f1</code>
-(not from <code>f2</code>), and if both indices coincide the range is widened to the whole spectrum.
 Used by <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.checkRelativeDomain\">checkRelativeDomain</a> and
 <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.checkTHD\">checkTHD</a>.
 </p>
@@ -1809,6 +1689,8 @@ Used by <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.c
      The research leading to these results has received funding from the European Union’s Seventh
      Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> Upper search index computed from <code>f2</code> instead of <code>f1</code> (the range above <code>f_base</code> was never searched); if both indices coincide, the range is widened by one point on each side instead of to the whole spectrum (which also gave index 0 or <code>nf+1</code>, out of range); the lower index is limited to <code>nf</code> (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"));
     end findBaseFrequency;
@@ -1834,11 +1716,14 @@ Used by <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.c
       for i in 2:n_harmonics loop
          j0  := i*(iBase-1) "Index of higher harmonics frequency";
          dj  := div(i,2);
-         j1  := 1 + max(j0-dj, j0-di);
-         j2  := 1 + min(j0+dj, j0+di);
-         thd := thd + max(A_buf[j1:min(j2,nf)])^2;
+         j1  := max(1, 1 + max(j0-dj, j0-di));
+         j2  := min(nf, 1 + min(j0+dj, j0+di));
+         if j1 <= j2 then
+            thd := thd + max(A_buf[j1:j2])^2;
+         end if;
       end for;
-      thd := sqrt(thd)/A_buf[iBase];
+      thd := if A_buf[iBase] > 0 then sqrt(thd)/A_buf[iBase] else
+               (if thd > 0 then Modelica.Constants.inf else 0);
 
       annotation (Documentation(info="<html>
 <p>
@@ -1851,8 +1736,10 @@ thd = sqrt(A_2^2 + A_3^2 + ... + A_n^2) / A_buf[iBase],   n = n_harmonics
 <p>
 <code>A_i</code> is the largest amplitude in a small window around the frequency index of the
 <code>i</code>-th harmonic, <code>1 + i*(iBase-1)</code>, of half width <code>min(div(i,2), max(1,div(iBase,4)))</code>,
-which tolerates a base frequency that is not exactly on the frequency grid. The window is cut at the end of
-<code>A_buf</code>. Used by <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.checkTHD\">checkTHD</a> for block
+which tolerates a base frequency that is not exactly on the frequency grid. The window is cut at both ends
+of <code>A_buf</code>; a harmonic whose window lies completely beyond the end of <code>A_buf</code> is
+ignored (it is outside the computed frequency band). If <code>A_buf[iBase] = 0</code>, <code>thd</code> is
+<code>Modelica.Constants.inf</code> if a harmonic is present and 0 otherwise. Used by <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.checkTHD\">checkTHD</a> for block
 <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion\">MaxTotalHarmonicDistortion</a>.
 </p>
 </html>", revisions="<html>
@@ -1867,6 +1754,8 @@ which tolerates a base frequency that is not exactly on the frequency grid. The 
      The research leading to these results has received funding from the European Union’s Seventh
      Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> Search window of a harmonic limited to <code>1 .. size(A_buf,1)</code> and a harmonic beyond the end of <code>A_buf</code> ignored (before, <code>max</code> was taken over an empty array); guarded against <code>A_buf[iBase] = 0</code> (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"));
     end calculateTHD;

@@ -48,8 +48,7 @@ package Elementary
           smooth=Smooth.None));
       connect(R_Satisfied.property, during1.y)
         annotation (Line(points={{-2,0},{-6,0},{-11,0}}, color={255,0,128}));
-      connect(check.y, during1.condition) annotation (Line(points={{-67,30},{
-              -67,30},{-60,30},{-60,0.1},{-54,0.1}}, color={255,0,255}));
+      connect(check.y, during1.condition) annotation (Line(points={{-67,30},{-60,30},{-60,0},{-54,0}}, color={255,0,255}));
       annotation (experiment(StopTime=5), Documentation(info="<html>
 <p>
 Using the <a href=\"modelica://Requirements.Verify.Requirement\">Requirement</a> block as
@@ -356,7 +355,7 @@ signal that marks the time ranges in which a requirement shall be evaluated, for
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, during.condition) annotation (Line(
-          points={{-59,50},{-50,50},{-50,50.1},{-42,50.1}},
+          points={{-59,50},{-42,50}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -408,7 +407,7 @@ condition phases the property is Undefined (not applicable).
               annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, minDuration.condition) annotation (Line(
-          points={{-59,50},{-50,50},{-50,50.1},{-42,50.1}},
+          points={{-59,50},{-42,50}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -461,7 +460,7 @@ condition phase; outside the condition phases it is Undefined.
               annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, maxDuration.condition) annotation (Line(
-          points={{-59,50},{-50,50},{-50,50.1},{-42,50.1}},
+          points={{-59,50},{-42,50}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -515,7 +514,7 @@ condition phase; outside the condition phases it is Undefined.
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, bandDuration1.condition) annotation (Line(
-          points={{-59,50},{-50,50},{-50,50.1},{-42,50.1}},
+          points={{-59,50},{-42,50}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -567,7 +566,7 @@ MinDuration and the upper bound of MaxDuration in one property.
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, noRising1.condition) annotation (Line(
-          points={{-59,50},{-50,50},{-50,50.1},{-42,50.1}},
+          points={{-59,50},{-42,50}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -622,11 +621,11 @@ first phase.
         annotation (Placement(transformation(extent={{-40,10},{0,30}})));
     equation
       connect(condition.y, fixedRising1.condition) annotation (Line(
-          points={{-59,50},{-50,50},{-50,50.1},{-42,50.1}},
+          points={{-59,50},{-42,50}},
           color={255,0,255},
           smooth=Smooth.None));
       connect(condition.y, fixedRising2.condition) annotation (Line(
-          points={{-59,50},{-50,50},{-50,20.1},{-42,20.1}},
+          points={{-59,50},{-50,50},{-50,20},{-42,20}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -678,7 +677,7 @@ phases has.
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, minRising1.condition) annotation (Line(
-          points={{-59,50},{-50,50},{-50,50.1},{-42,50.1}},
+          points={{-59,50},{-42,50}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -729,7 +728,7 @@ fulfils the requirement.
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, maxRising.condition) annotation (Line(
-          points={{-59,50},{-50,50},{-50,50.1},{-42,50.1}},
+          points={{-59,50},{-42,50}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -780,7 +779,7 @@ the requirement at its fourth edge, while the first and third phases fulfil it.
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, bandRising.condition) annotation (Line(
-          points={{-59,50},{-50,50},{-50,50.1},{-42,50.1}},
+          points={{-59,50},{-42,50}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
@@ -895,15 +894,15 @@ from 17 s on. The output interval of 1e-4 s resolves the fast edges in the plot.
     equation
 
       connect(condition1.y, whenRising1.condition) annotation (Line(
-          points={{-39,30},{-30,30},{-30,30.1},{18,30.1}},
+          points={{-39,30},{18,30}},
           color={255,0,255},
           smooth=Smooth.None));
       connect(condition2.u, whenRising1.condition) annotation (Line(
-          points={{-1.6,0},{-10,0},{-10,30.1},{18,30.1}},
+          points={{-1.6,0},{-10,0},{-10,30},{18,30}},
           color={255,0,255},
           smooth=Smooth.None));
       connect(whenRising3.condition, whenRising1.condition) annotation (Line(
-          points={{18,-29.9},{-10,-29.9},{-10,30.1},{18,30.1}},
+          points={{18,-30},{-10,-30},{-10,30},{18,30}},
           color={255,0,255},
           smooth=Smooth.None));
       connect(check1.y, check2.u) annotation (Line(
@@ -911,7 +910,7 @@ from 17 s on. The output interval of 1e-4 s resolves the fast edges in the plot.
           color={255,0,255},
           smooth=Smooth.None));
       connect(condition2.y, whenRising2.condition) annotation (Line(
-          points={{8.8,0},{14,0},{14,0.1},{18,0.1}},
+          points={{8.8,0},{18,0}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (experiment(StopTime=5), Documentation(info="<html>
@@ -972,15 +971,15 @@ Satisfied and Violated verdicts at the edge instants.
     equation
 
       connect(condition1.y, whenFalling1.condition) annotation (Line(
-          points={{-39,30},{-30,30},{-30,30.1},{18,30.1}},
+          points={{-39,30},{18,30}},
           color={255,0,255},
           smooth=Smooth.None));
       connect(condition2.u, whenFalling1.condition) annotation (Line(
-          points={{-1.6,0},{-10,0},{-10,30.1},{18,30.1}},
+          points={{-1.6,0},{-10,0},{-10,30},{18,30}},
           color={255,0,255},
           smooth=Smooth.None));
       connect(whenFalling3.condition, whenFalling1.condition) annotation (Line(
-          points={{18,-29.9},{-10,-29.9},{-10,30.1},{18,30.1}},
+          points={{18,-30},{-10,-30},{-10,30},{18,30}},
           color={255,0,255},
           smooth=Smooth.None));
       connect(check1.y, check2.u) annotation (Line(
@@ -988,7 +987,7 @@ Satisfied and Violated verdicts at the edge instants.
           color={255,0,255},
           smooth=Smooth.None));
       connect(condition2.y, whenFalling2.condition) annotation (Line(
-          points={{8.8,0},{14,0},{14,0.1},{18,0.1}},
+          points={{8.8,0},{18,0}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (experiment(StopTime=5), Documentation(info="<html>
@@ -1048,15 +1047,15 @@ The three outputs show the Satisfied and Violated verdicts at the edge instants.
     equation
 
       connect(condition1.y, whenChanging1.condition) annotation (Line(
-          points={{-39,30},{-30,30},{-30,30.1},{18,30.1}},
+          points={{-39,30},{18,30}},
           color={255,0,255},
           smooth=Smooth.None));
       connect(condition2.u, whenChanging1.condition) annotation (Line(
-          points={{-1.6,0},{-10,0},{-10,30.1},{18,30.1}},
+          points={{-1.6,0},{-10,0},{-10,30},{18,30}},
           color={255,0,255},
           smooth=Smooth.None));
       connect(whenChanging3.condition, whenChanging1.condition) annotation (Line(
-          points={{18,-29.9},{-10,-29.9},{-10,30.1},{18,30.1}},
+          points={{18,-30},{-10,-30},{-10,30},{18,30}},
           color={255,0,255},
           smooth=Smooth.None));
       connect(check1.y, check2.u) annotation (Line(
@@ -1064,7 +1063,7 @@ The three outputs show the Satisfied and Violated verdicts at the edge instants.
           color={255,0,255},
           smooth=Smooth.None));
       connect(condition2.y, whenChanging2.condition) annotation (Line(
-          points={{8.8,0},{14,0},{14,0.1},{18,0.1}},
+          points={{8.8,0},{18,0}},
           color={255,0,255},
           smooth=Smooth.None));
       annotation (experiment(StopTime=5), Documentation(info="<html>
@@ -1146,8 +1145,7 @@ verdicts at the change instants.
     equation
       connect(table.y, withinDomain.point) annotation (Line(points={{-59,10},{-42,
               10},{-22,10}}, color={0,0,127}));
-      connect(withinDomain.condition, const1.y) annotation (Line(points={{-22,
-              20.1},{-26,20.1},{-26,20},{-29,20}}, color={255,0,255}));
+      connect(withinDomain.condition, const1.y) annotation (Line(points={{-22,20},{-29,20}}, color={255,0,255}));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics={
             Text(
@@ -1503,7 +1501,7 @@ WithinBand, GreaterEqual and StableSignal also report the verdicts with
         connect(sine3.y, multiSum.u[3]) annotation (Line(points={{-59,-30},{-46,-30},{
                 -46,27.2},{-36,27.2}},         color={0,0,127}));
         connect(multiSum.y, fft_absoluteDomain1.u)
-          annotation (Line(points={{-22.98,30},{-4,30},{6,30}},
+          annotation (Line(points={{-23,30},{6,30}},
                                                          color={0,0,127}));
         connect(const1.y, fft_absoluteDomain1.condition) annotation (Line(
               points={{-19,70},{-10,70},{-10,50},{6,50}},  color={255,0,255}));
@@ -1601,16 +1599,12 @@ A plot of the FFT result file is shown in the next figure:
         Modelica.Blocks.Sources.BooleanTable booleanTable(table={1,1.5,9,9.5}) "Condition with rising edges at 1 s and 9 s: two FFT computations"
           annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
       equation
-        connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,50},{-48,
-                50},{-48,33.15},{-36,33.15}}, color={0,0,127}));
-        connect(sine2.y, multiSum.u[2]) annotation (Line(points={{-59,18},{-48,18},{-48,
-                31.05},{-36,31.05}},          color={0,0,127}));
-        connect(sine3.y, multiSum.u[3]) annotation (Line(points={{-59,-14},{-46,-14},{
-                -46,28.95},{-36,28.95}},       color={0,0,127}));
-        connect(sine5.y, multiSum.u[4]) annotation (Line(points={{-59,-46},{-44,-46},{
-                -44,26.85},{-36,26.85}},       color={0,0,127}));
+        connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,50},{-48,50},{-48,33},{-36,33}}, color={0,0,127}));
+        connect(sine2.y, multiSum.u[2]) annotation (Line(points={{-59,18},{-48,18},{-48,31},{-36,31}},          color={0,0,127}));
+        connect(sine3.y, multiSum.u[3]) annotation (Line(points={{-59,-14},{-46,-14},{-46,29},{-36,29}},       color={0,0,127}));
+        connect(sine5.y, multiSum.u[4]) annotation (Line(points={{-59,-46},{-44,-46},{-44,27},{-36,27}},       color={0,0,127}));
         connect(multiSum.y, fft_absoluteDomain1.u)
-          annotation (Line(points={{-22.98,30},{18,30}}, color={0,0,127}));
+          annotation (Line(points={{-23,30},{18,30}}, color={0,0,127}));
         connect(booleanTable.y, fft_absoluteDomain1.condition) annotation (Line(
               points={{-19,70},{-8,70},{-8,50},{18,50}}, color={255,0,255}));
         annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
@@ -1701,7 +1695,7 @@ As can be seen, the first FFT fulfills the check (scaledDistance = 0), whereas t
         connect(sine3.y, multiSum.u[3]) annotation (Line(points={{-59,-30},{-46,-30},{
                 -46,27.2},{-36,27.2}},         color={0,0,127}));
         connect(multiSum.y,fft_relativeDomain1. u)
-          annotation (Line(points={{-22.98,30},{2,30}},  color={0,0,127}));
+          annotation (Line(points={{-23,30},{2,30}},  color={0,0,127}));
         connect(const1.y,fft_relativeDomain1. condition) annotation (Line(
               points={{-19,70},{-10,70},{-10,50},{2,50}},  color={255,0,255}));
         connect(fft_relativeDomain1.FFT_computation, terminate1.u) annotation (
@@ -1800,16 +1794,12 @@ A plot of the FFT result file is shown in the next figure:
         Modelica.Blocks.Sources.BooleanTable booleanTable(table={1,1.5,9,9.5}) "Condition with rising edges at 1 s and 9 s: two FFT computations"
           annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
       equation
-        connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,50},{-48,
-                50},{-48,33.15},{-36,33.15}}, color={0,0,127}));
-        connect(sine2.y, multiSum.u[2]) annotation (Line(points={{-59,18},{-48,18},{-48,
-                31.05},{-36,31.05}},          color={0,0,127}));
-        connect(sine3.y, multiSum.u[3]) annotation (Line(points={{-59,-14},{-46,-14},{
-                -46,28.95},{-36,28.95}},       color={0,0,127}));
-        connect(sine5.y, multiSum.u[4]) annotation (Line(points={{-59,-46},{-44,-46},{
-                -44,26.85},{-36,26.85}},       color={0,0,127}));
+        connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,50},{-48,50},{-48,33},{-36,33}}, color={0,0,127}));
+        connect(sine2.y, multiSum.u[2]) annotation (Line(points={{-59,18},{-48,18},{-48,31},{-36,31}},          color={0,0,127}));
+        connect(sine3.y, multiSum.u[3]) annotation (Line(points={{-59,-14},{-46,-14},{-46,29},{-36,29}},       color={0,0,127}));
+        connect(sine5.y, multiSum.u[4]) annotation (Line(points={{-59,-46},{-44,-46},{-44,27},{-36,27}},       color={0,0,127}));
         connect(multiSum.y,fft_relativeDomain1. u)
-          annotation (Line(points={{-22.98,30},{18,30}}, color={0,0,127}));
+          annotation (Line(points={{-23,30},{18,30}}, color={0,0,127}));
         connect(booleanTable.y,fft_relativeDomain1. condition) annotation (Line(
               points={{-19,70},{-8,70},{-8,50},{18,50}}, color={255,0,255}));
         annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
@@ -1869,8 +1859,8 @@ As can be seen, the first FFT fulfills the check (scaledDistance = 0), whereas t
 </html>"));
       end WithinRelativeDomain2;
 
-      model MaxTotalHamonicDistortion1
-        "Example for MaxTotalHamonicDistortion block with one FFT computation (a rising condition input triggers an FFT calculation. The Total Harmonic Distortion (THD) of the FFTs must be below the given limit)"
+      model MaxTotalHarmonicDistortion1
+        "Example for MaxTotalHarmonicDistortion block with one FFT computation (a rising condition input triggers an FFT calculation. The Total Harmonic Distortion (THD) of the FFTs must be below the given limit)"
 
         extends Modelica.Icons.Example;
 
@@ -1896,18 +1886,16 @@ As can be seen, the first FFT fulfills the check (scaledDistance = 0), whereas t
       equation
         connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,80},{-46,80},{-46,
                 33.5},{-36,33.5}},            color={0,0,127}));
-        connect(sine1.y, multiSum.u[2]) annotation (Line(points={{-59,50},{-48,50},{-48,
-                32.1},{-36,32.1}},            color={0,0,127}));
+        connect(sine1.y, multiSum.u[2]) annotation (Line(points={{-59,50},{-48,50},{-48,32},{-36,32}},            color={0,0,127}));
         connect(sine2.y, multiSum.u[3]) annotation (Line(points={{-59,18},{-48,18},{-48,
                 30.7},{-36,30.7}},             color={0,0,127}));
         connect(multiSum.y, maxTHD1.u)
-          annotation (Line(points={{-22.98,30},{-4,30}}, color={0,0,127}));
+          annotation (Line(points={{-23,30},{-4,30}}, color={0,0,127}));
         connect(const1.y, maxTHD1.condition) annotation (Line(points={{-19,70},{-10,70},
                 {-10,50},{-4,50}},          color={255,0,255}));
         connect(sine3.y, multiSum.u[4]) annotation (Line(points={{-59,-16},{-46,-16},{
                 -46,29.3},{-36,29.3}}, color={0,0,127}));
-        connect(sine4.y, multiSum.u[5]) annotation (Line(points={{-35,-30},{-44,-30},{
-                -44,28},{-36,28},{-36,27.9}}, color={0,0,127}));
+        connect(sine4.y, multiSum.u[5]) annotation (Line(points={{-35,-30},{-44,-30},{-44,28},{-36,28}}, color={0,0,127}));
         connect(sine5.y, multiSum.u[6]) annotation (Line(points={{-35,4},{-42,4},{-42,
                 26.5},{-36,26.5}},     color={0,0,127}));
         annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
@@ -1966,10 +1954,10 @@ A plot of the FFT result file is shown in the next figure:
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
 </table>
 </html>"));
-      end MaxTotalHamonicDistortion1;
+      end MaxTotalHarmonicDistortion1;
 
-      model MaxTotalHamonicDistortion2
-        "Example for MaxTotalHamonicDistortion block with two FFT computations (a rising condition input triggers an FFT calculation. The Total Harmonic Distortion (THD) of the FFTs must be below the given limit)"
+      model MaxTotalHarmonicDistortion2
+        "Example for MaxTotalHarmonicDistortion block with two FFT computations (a rising condition input triggers an FFT calculation. The Total Harmonic Distortion (THD) of the FFTs must be below the given limit)"
 
         extends Modelica.Icons.Example;
 
@@ -1999,16 +1987,14 @@ A plot of the FFT result file is shown in the next figure:
       equation
         connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,80},{-46,80},{-46,
                 33.5},{-36,33.5}},            color={0,0,127}));
-        connect(sine1.y, multiSum.u[2]) annotation (Line(points={{-59,50},{-48,50},{-48,
-                32.1},{-36,32.1}},            color={0,0,127}));
+        connect(sine1.y, multiSum.u[2]) annotation (Line(points={{-59,50},{-48,50},{-48,32},{-36,32}},            color={0,0,127}));
         connect(sine2.y, multiSum.u[3]) annotation (Line(points={{-59,18},{-48,18},{-48,
                 30.7},{-36,30.7}},             color={0,0,127}));
         connect(multiSum.y, maxTHD1.u)
-          annotation (Line(points={{-22.98,30},{18,30}}, color={0,0,127}));
+          annotation (Line(points={{-23,30},{18,30}}, color={0,0,127}));
         connect(sine3.y, multiSum.u[4]) annotation (Line(points={{-59,-16},{-46,-16},{
                 -46,29.3},{-36,29.3}}, color={0,0,127}));
-        connect(sine4.y, multiSum.u[5]) annotation (Line(points={{-21,-24},{-44,-24},{
-                -44,28},{-36,28},{-36,27.9}}, color={0,0,127}));
+        connect(sine4.y, multiSum.u[5]) annotation (Line(points={{-21,-24},{-44,-24},{-44,28},{-36,28}}, color={0,0,127}));
         connect(sine5.y, multiSum.u[6]) annotation (Line(points={{-21,10},{-42,10},{-42,
                 26.5},{-36,26.5}},     color={0,0,127}));
         connect(booleanTable.y, maxTHD1.condition) annotation (Line(points={{-11,70},{
@@ -2065,7 +2051,7 @@ As can be seen, the first FFT fulfills the check (THD &lt; THDmax), whereas the 
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
 </table>
 </html>"));
-      end MaxTotalHamonicDistortion2;
+      end MaxTotalHarmonicDistortion2;
       annotation (Documentation(revisions="<html>
 <table border=1 cellspacing=0 cellpadding=2>
 <tr><th>Date</th> <th align=\"left\">Description</th></tr>
@@ -2159,7 +2145,7 @@ where this is the case.
                 -100},{100,100}}), graphics), experiment(StopTime=14),
         Documentation(info="<html>
 <p>
-Using sliding time window check block <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinAccumulatedDuration\">AccumulatedMinDuration</a> as
+Using sliding time window check block <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinAccumulatedDuration\">MinAccumulatedDuration</a> as
 </p>
 
 <p><blockquote>
@@ -2205,7 +2191,7 @@ true phases are added up, so a window may fulfil the requirement without contain
                 -100},{100,100}}), graphics), experiment(StopTime=14),
         Documentation(info="<html>
 <p>
-Using sliding time window check block <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinAccumulatedDuration\">AccumulatedMinDuration</a> as
+Using sliding time window check block <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinAccumulatedDuration2\">MinAccumulatedDuration2</a> as
 </p>
 
 <p><blockquote>
@@ -2232,6 +2218,13 @@ but with the block <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinAc
 whose output is a Boolean instead of a Property. The two examples can be compared to see how the verdicts map to
 the two output types.
 </p>
+</html>", revisions="<html>
+<table border=1 cellspacing=0 cellpadding=2>
+<tr><th>Date</th> <th align=\"left\">Description</th></tr>
+
+<tr><td valign=\"top\"> Dec. 3, 2026 </td>
+    <td valign=\"top\"> Documentation: the first paragraph names and links the block used, MinAccumulatedDuration2, instead of MinAccumulatedDuration (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+</table>
 </html>"));
     end MinAccumulatedDuration2;
 
@@ -3810,9 +3803,9 @@ Undecided from 6 s on. Such a table is useful to test blocks that operate on Pro
         annotation (Placement(transformation(extent={{-40,-60},{0,-40}})));
     equation
       connect(reader.T_cabin, band1.u) annotation (Line(points={{-59,16},{-50,16},{-50,30},{-42,30}}, color={0,0,127}));
-      connect(reader.packOn, during1.condition) annotation (Line(points={{-59,8},{-10,8},{-10,30.1},{18,30.1}}, color={255,0,255}));
-      connect(reader.packOn, whenRising1.condition) annotation (Line(points={{-59,8},{-10,8},{-10,-9.9},{18,-9.9}}, color={255,0,255}));
-      connect(inCruise.y, during2.condition) annotation (Line(points={{1,-50},{10,-50},{10,-49.9},{18,-49.9}}, color={255,0,255}));
+      connect(reader.packOn, during1.condition) annotation (Line(points={{-59,8},{-10,8},{-10,30},{18,30}}, color={255,0,255}));
+      connect(reader.packOn, whenRising1.condition) annotation (Line(points={{-59,8},{-10,8},{-10,-10},{18,-10}}, color={255,0,255}));
+      connect(inCruise.y, during2.condition) annotation (Line(points={{1,-50},{18,-50}}, color={255,0,255}));
       annotation (experiment(StopTime=300), Documentation(info="<html>
 <p>
 <a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">PartialSignalsFromFile</a> extended by a block with four named outputs
@@ -3855,7 +3848,7 @@ instantiated, in <a href=\"modelica://Requirements.Examples.Elementary.Sources.S
         annotation (Placement(transformation(extent={{0,0},{40,20}})));
       Boolean violated(start=false, fixed=true) "during1 has been Violated";
     equation
-      connect(always.y, during1.condition) annotation (Line(points={{-19,-10},{-10,-10},{-10,10.1},{-2,10.1}}, color={255,0,255}));
+      connect(always.y, during1.condition) annotation (Line(points={{-19,-10},{-10,-10},{-10,10},{-2,10}}, color={255,0,255}));
       when during1.y == Requirements.Types.Property.Violated then
         violated = true;
       end when;
@@ -4265,7 +4258,7 @@ by the solver). Satisfied throughout with one Hz of headroom.</p>
     equation
       connect(px.y, withinDomain.point[1]) annotation (Line(points={{-48,10},{-22,10}}, color={0,0,127}));
       connect(py.y, withinDomain.point[2]) annotation (Line(points={{-48,-20},{-30,-20},{-30,10},{-22,10}}, color={0,0,127}));
-      connect(always.y, withinDomain.condition) annotation (Line(points={{-39,40},{-30,40},{-30,20.1},{-22,20.1}}, color={255,0,255}));
+      connect(always.y, withinDomain.condition) annotation (Line(points={{-39,40},{-30,40},{-30,20},{-22,20}}, color={255,0,255}));
       when time >= 5 then
         assert(noEvent(abs(withinDomain.margin - 4) < 1e-6), "WithinDomain: at t = 5 s the point is 1 from every edge, four tolerances");
       end when;
@@ -4329,7 +4322,7 @@ the family that has no buffer (which was, until October 2026, the one OpenModeli
       connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,50},{-48,50},{-48,32.8},{-36,32.8}}, color={0,0,127}));
       connect(sine2.y, multiSum.u[2]) annotation (Line(points={{-59,10},{-48,10},{-48,30},{-36,30}}, color={0,0,127}));
       connect(sine3.y, multiSum.u[3]) annotation (Line(points={{-59,-30},{-46,-30},{-46,27.2},{-36,27.2}}, color={0,0,127}));
-      connect(multiSum.y, fft.u) annotation (Line(points={{-22.98,30},{6,30}}, color={0,0,127}));
+      connect(multiSum.y, fft.u) annotation (Line(points={{-23,30},{6,30}}, color={0,0,127}));
       connect(const1.y, fft.condition) annotation (Line(points={{-19,70},{-10,70},{-10,50},{6,50}}, color={255,0,255}));
       when time >= 5.5 then
         assert(noEvent(fft.y == Property.Satisfied and fft.margin > 0), "FFT: the spectrum is within the limit, the margin positive");

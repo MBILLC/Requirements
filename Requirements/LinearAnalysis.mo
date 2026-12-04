@@ -45,7 +45,6 @@ while the read itself must happen at initialization (the matrix is a parameter w
     Real mag[size(A, 1)] "Magnitudes of the modes kept (sort key)";
     Real r "Real part of the current eigenvalue";
     Real i "Imaginary part of the current eigenvalue";
-    Integer k "Unused (the for-loop index k is local to the loops)";
     Integer j "Insertion position in the sort";
     Real tr "Swap buffer for re";
     Real ti "Swap buffer for im";
@@ -230,7 +229,6 @@ positive inside -- over the requirement's scale. Evaluated once on parameters, c
     String header "The header row of the table";
     String line "The current row of the table";
     Integer col "Index of the column name in the header";
-    Integer k "Unused (the for-loop index k is local to the loop)";
     Integer i "Start index of the current field in line";
     Integer next "Index of the next comma in line (0: none)";
     Integer field "Number of the current field in line";
