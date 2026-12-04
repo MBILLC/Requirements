@@ -1199,7 +1199,6 @@ cases:
     modifiers: {}
     variables: [time, "R*_*.property", T_out1, T_out2, T_wall_max, Q_transferred, derT_out1.y, derT_out2.y, printViolations.satisfaction]
 
-
   # --- Verify.ViolationStatistics (library 0.12.0, ModCheck plan §24), added 2026-10-19. Each example
   # asserts its statistics against closed-form values; the stored statistics outputs are the
   # reference, so a count, a duration or a worst margin that moves is caught like a verdict.
@@ -1253,20 +1252,6 @@ cases:
     rtol: 1.0e-06
     modifiers: {}
     variables: [time, during1.y, during1.margin, during2.y, "*.statistics.nViolations", "*.statistics.totalDuration", "*.statistics.longestDuration", "*.statistics.worstMargin"]
-
-  - name: MR_OM_Examples_Elementary_ViolationStatistics_YearSmooth
-    # A year with hourly output: 366 episodes, the worst margin -2.99992 on 15 January; both methods.
-    # DISABLED: a stored result keeps every event row (about 134,000 here, 62,700 events), so even
-    # four variables make an 805 kB reference -- as much as the rest of the list. The example asserts
-    # its closed-form values itself; run it by hand (22 s on Impact) after a change to the blocks.
-    enabled: false
-    model: Requirements.Examples.Elementary.ViolationStatistics.YearSmooth
-    start_time: 0.0
-    final_time: 31536000.0
-    ncp: 8760
-    rtol: 1.0e-06
-    modifiers: {}
-    variables: [time, continuous.nViolations, continuous.totalDuration, continuous.worstMargin, ratchet.worstMargin]
 
   # Added 2026-10-20 with library 0.13.0: the check blocks ported from Buildings_Requirements
   # (modelica-buildings-requirements, M. Wetter, LBNL). The three Elementary examples are the
