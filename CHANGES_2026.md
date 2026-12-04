@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.21.1** (2026-12-03) in twenty-four releases.
+**0.7.0** (Feb. 2025) to **0.22.0** (2026-12-04) in twenty-five releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -35,10 +35,13 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.20.2 | 2026-12-02 | The mode-table example runs in Modelon Impact, and is a regression case in Dymola, OpenModelica and Impact |
 | 0.21.0 | 2026-12-03 | Ratios in percent: `Units.NonSI.Percent`, `Units.Conversions.to_percent` and `from_percent` |
 | 0.21.1 | 2026-12-03 | Documentation and coding practice: a description string on every class and component, documentation for every class |
+| 0.22.0 | 2026-12-04 | Bug fixes from the 0.21.1 review (FFT checks, sliding window, polygon boundary, OpenModelica); two examples renamed, unused classes removed |
 
-No release needs a model conversion. Each one declares `conversion(noneFromVersion=...)`
-for the version before it. One exception: from 0.8.0 on, code that reads a stored
-`Property` result has to accept the value 4.
+Up to 0.21.1 no release needs a model conversion: each one declares
+`conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
+code that reads a stored `Property` result has to accept the value 4. 0.22.0 renames two
+examples and removes unused classes: models of every earlier release are converted by
+`Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos`.
 
 ---
 
@@ -216,6 +219,31 @@ This release changes requirement semantics.
     tools.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
+
+## 0.22.0 — Bug fixes from the 0.21.1 review
+
+Fixes of [issue #40](https://github.com/MBILLC/Requirements/issues/40):
+
+- `ChecksInFixedWindow_withFFT`: `findBaseFrequency` searches the whole interval around
+  `f_base`; `calculateTHD` keeps every harmonic window inside the spectrum and no longer divides
+  by a zero base amplitude; the `MaxAmplitude` icon curve is drawn in icon coordinates. The
+  results of the examples are unchanged.
+- `Internal.SlidingWindow.push` drops the oldest element when the buffer is full.
+- `Utilities.isInsidePolygon` / `distancePointToPolygon`: every boundary point is inside.
+- `LogicalFunctions.PropertyToBoolean` gains the input `undefined` (default false), like the block.
+- `Interfaces.PartialRequirement`: initial equations one per variable, which OpenModelica 1.27.1
+  translates without internal errors; in OpenModelica `CheckPumpingSystem` moves slightly after
+  about 1280 s (no verdict changes).
+- Examples: `CheckAirCircuitSystem` translates in Modelon Impact and OpenModelica; `NbMin` and
+  `P_RoClim` are used; `CheckMotorWithLosses` sets `evaluationTime`; the pipe-node texts print
+  bar and °C; the documented output of `MainPowerSupplyRequirements` matches a simulation.
+- Documentation, typos, unused variables, redundant imports and diagram lines tidied.
+
+**Not backward compatible:** `Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion1/2`
+are renamed `MaxTotalHarmonicDistortion1/2`; `Types.Event`, `Internal.CSV.getRows`,
+`getTimeRange` and the FFT functions `set_u`, `prime235Factorization` and `getLastName` are
+removed. `Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos` converts models of
+every earlier release.
 
 ## 0.21.1 — Documentation and coding practice
 

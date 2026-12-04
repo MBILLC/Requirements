@@ -1,5 +1,5 @@
 within ;
-package Requirements "Requirements (Version 0.21.1) - Defining requirements formally and checking them when simulating"
+package Requirements "Requirements (Version 0.22.0) - Defining requirements formally and checking them when simulating"
   extends Modelica.Icons.Package;
 
 
@@ -14,7 +14,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.21.1</b> (2026-12-03) in twenty-four
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.22.0</b> (2026-12-04) in twenty-five
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -73,12 +73,15 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Ratios in percent: <code>Units.NonSI.Percent</code>, <code>Units.Conversions.to_percent</code> and <code>from_percent</code></td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_21_1\">0.21.1</a></td><td>2026-12-03</td>
     <td>Documentation and coding practice: a description string on every class and component, documentation for every class</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_22_0\">0.22.0</a></td><td>2026-12-04</td>
+    <td>Bug fixes from the 0.21.1 review (FFT checks, sliding window, polygon boundary, OpenModelica); two examples renamed, unused classes removed</td></tr>
 </table>
 
 <p>
-No release needs a model conversion. Each one declares <code>conversion(noneFromVersion=...)</code> for the
-version before it. One exception: from 0.8.0 on, code that reads a stored <code>Property</code> result
-has to accept the value 4.
+Up to 0.21.1 no release needs a model conversion: each one declares <code>conversion(noneFromVersion=...)</code>
+for the version before it. One exception: from 0.8.0 on, code that reads a stored <code>Property</code> result
+has to accept the value 4. 0.22.0 renames two examples and removes unused classes: models of every earlier
+release are converted by <code>Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos</code>.
 </p>
 
 <h4>Origin and rename (2026-09-14)</h4>
@@ -385,6 +388,54 @@ This release changes requirement semantics.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_22_0 "Version 0.22.0 (Dec. 4, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>Bug fixes from the review of 0.21.1</b>
+(<a href=\"https://github.com/MBILLC/Requirements/issues/40\">issue #40</a>).
+</p>
+<ul>
+<li> <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT\">ChecksInFixedWindow_withFFT</a>:
+     <code>findBaseFrequency</code> searches the whole interval around <code>f_base</code> (the upper end was
+     computed from the lower one); <code>calculateTHD</code> keeps every harmonic's search window inside the
+     spectrum and returns 0 (or a huge value) instead of dividing by a zero base amplitude; the icon curve of
+     <code>MaxAmplitude</code> is drawn in icon coordinates when the first limit point is beyond
+     <code>f_max</code>. The results of the examples are unchanged.</li>
+<li> <code>Internal.SlidingWindow.push</code> drops the oldest element when the buffer is full (it kept
+     counting past the buffer before), and the sliding-window checks count their durations from there.</li>
+<li> <a href=\"modelica://Requirements.Utilities.isInsidePolygon\">Utilities.isInsidePolygon</a> and
+     <code>distancePointToPolygon</code> treat every point on the boundary as inside, as documented (some edges
+     and vertices gave outside before).</li>
+<li> The function <a href=\"modelica://Requirements.LogicalFunctions.PropertyToBoolean\">LogicalFunctions.PropertyToBoolean</a>
+     gains the input <code>undefined</code> (default false, today's result), like the block of the same name.</li>
+<li> <a href=\"modelica://Requirements.Interfaces.PartialRequirement\">Interfaces.PartialRequirement</a> writes its
+     initial equations one per variable (same values), which OpenModelica 1.27.1 translates without internal errors.
+     In OpenModelica the generated equation order changes, which moves
+     <code>Examples.SimplePumpingSystem.CheckPumpingSystem</code> slightly after about 1280 s (no verdict changes).</li>
+<li> Examples: <code>AirCircuitSystem.CheckAirCircuitSystem</code> builds its observation record at the call site and
+     now translates in Modelon Impact and OpenModelica; <code>AircraftRequirements.TriggerAPUStartSequence</code> and
+     <code>MaximumCabinDissipatedPowerIncrease</code> use their parameters <code>NbMin</code> and <code>P_RoClim</code>
+     (same values); <code>MotorsWithLosses.CheckMotorWithLosses</code> sets <code>evaluationTime</code> to its stop time;
+     the pipe-node requirement texts print bar and &deg;C; the documented output of
+     <code>BackupPowerSupply.MainPowerSupplyRequirements</code> is the one a simulation prints.</li>
+<li> Documentation, typos, unused protected variables, redundant imports, the diagram position of the
+     <code>margin</code> input and 48 connection lines of the elementary examples are tidied.</li>
+</ul>
+<p>
+<b>Not backward compatible.</b>
+<code>Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion1</code> and <code>...2</code> are
+renamed <code>MaxTotalHarmonicDistortion1</code> and <code>...2</code>. Removed because nothing used them:
+<code>Types.Event</code>, <code>Internal.CSV.getRows</code> and <code>getTimeRange</code>, and the functions
+<code>set_u</code>, <code>prime235Factorization</code> and <code>getLastName</code> of ChecksInFixedWindow_withFFT.
+Models of every earlier release are converted by
+<code>Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos</code>:
+<code>conversion(from(version={\"0.7.1\", ..., \"0.21.1\"}, script=...))</code>.
+</p>
+</html>"));
+  end Version_0_22_0;
 
   class Version_0_21_1 "Version 0.21.1 (Dec. 3, 2026)"
   extends Modelica.Icons.ReleaseNotes;
@@ -1854,8 +1905,8 @@ end UsersGuide;
 
   annotation (preferredView="info",
   uses(Modelica(version="4.1.0")),
-version="0.21.1",
-versionDate="2026-12-03",
+version="0.22.0",
+versionDate="2026-12-04",
 dateModified = "2026-11-19",
 conversion(from(version={"0.7.1", "0.8.0", "0.9.0", "0.9.1", "0.10.0", "0.11.0", "0.11.1", "0.12.0", "0.12.1", "0.13.0", "0.13.1", "0.13.2", "0.14.0", "0.15.0", "0.16.0", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.20.0", "0.20.1", "0.20.2", "0.21.0", "0.21.1"}, script="modelica://Requirements/Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos")),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
