@@ -17,7 +17,7 @@ of [MBILLC/Requirements-site](https://github.com/MBILLC/Requirements-site), whic
 local paths first. The Dymola and OpenModelica lists are the cross-checks.
 
 Regression baselines for the library's `Examples`, established with
-[ModCheck](https://github.com/MBILLC/ModCheck) by two Modelica
+ModCheck by two Modelica
 tools. Both case lists were generated from the models' own `experiment()`
 annotations (`generate_cases_from_experiment.py`, `--variables '*.y'`: every
 block output, which for this library is the requirement `Property` signals);
