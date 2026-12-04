@@ -33,7 +33,7 @@ For vectors of <a href=\"modelica://Requirements.Types.Property\">Property</a> v
 <h4>Example</h4>
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.card\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.card\">example</a> calling the function as:
 </p>
 
 <blockquote>
@@ -84,11 +84,11 @@ Otherwise, the function returns false.
 
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.exists\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.exists\">example</a> calling the function as:
 </p>
 
 <blockquote>
-Boolean atleastOnePumpActive = exists({p.isActive <b>for</b> p <b>in</b> pumps})
+Boolean atleastOnePumpActive = exists({pumps[i].isActive <b>for</b> i <b>in</b> 1:size(pumps,1)})
 </blockquote>
 
 <p>
@@ -110,7 +110,7 @@ Note, the same result can be achieved with the max(..) built-in operator:
 
 <p>
 <blockquote>
-Boolean atleastOnePumpActive2 = max(p.isActive <b>for</b> p <b>in</b> pumps)
+Boolean atleastOnePumpActive2 = max(pumps[i].isActive <b>for</b> i <b>in</b> 1:size(pumps,1))
 </blockquote>
 </p>
 </html>"));
@@ -141,12 +141,12 @@ Otherwise, the function returns false.
 
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.forall\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.forall\">example</a> calling the function as:
 </p>
 
 <blockquote>
 <p>
-Boolean noCavitation = forall({p.p_a > p_cavitate <b>for</b> p <b>in</b> pumps})
+Boolean noCavitation = forall({pumps[i].p_a > p_cavitate <b>for</b> i <b>in</b> 1:size(pumps,1)})
 </p>
 </blockquote>
 
@@ -170,7 +170,7 @@ Note, the same result can be achieved with the min(..) built-in operator:
 
 <p>
 <blockquote>
-Boolean noCavitation2 = min(p.p_a > p_cavitate <b>for</b> p <b>in</b> pumps);
+Boolean noCavitation2 = min(pumps[i].p_a > p_cavitate <b>for</b> i <b>in</b> 1:size(pumps,1));
 </blockquote>
 </p>
 </html>"));
@@ -208,7 +208,7 @@ while the condition is false.
 <h4>Example</h4>
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.implies\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.implies\">example</a> calling the function as:
 </p>
 
 <blockquote>
@@ -250,7 +250,7 @@ whose elements are ordered in time or in sequence, together with
 <h4>Example</h4>
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.first\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.first\">example</a> calling the function as:
 </p>
 
 <blockquote>
@@ -292,7 +292,7 @@ whose elements are ordered in time or in sequence, together with
 <h4>Example</h4>
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.last\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.last\">example</a> calling the function as:
 </p>
 
 <blockquote>
@@ -332,7 +332,7 @@ The function returns  true if exactly one element of a Boolean vector is true ('
 <h4>Example</h4>
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.oneTrue\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.oneTrue\">example</a> calling the function as:
 </p>
 
 <blockquote>
@@ -462,7 +462,7 @@ Satisfied and Violated are elements of enumeration
 <h4>Example</h4>
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.toProperty\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.toProperty\">example</a> calling the function as:
 </p>
 
 <blockquote>
@@ -556,7 +556,7 @@ Violated, Undecided, Satisfied and Undefined are the elements of enumeration
 <h4>Example</h4>
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.during\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.during\">example</a> calling the function as:
 </p>
 
 <blockquote>
@@ -611,7 +611,7 @@ returned Undecided here).
 <h4>Example</h4>
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.during3\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.during3\">example</a> calling the function as:
 </p>
 
 <blockquote>
@@ -672,11 +672,11 @@ and4All returns Undefined.
 
 <p>
 The property is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.forall3\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.forall3\">example</a> calling the function as:
 </p>
 
 <blockquote>
-properties = {during(p.isActive, check=p.p_a > p_cavitate) for p in pumps};<br>
+properties = {during(pumps[i].isActive, check=pumps[i].p_a > p_cavitate) for i in 1:size(pumps,1)};<br>
 result = forall3(properties);
 </blockquote>
 
@@ -727,7 +727,7 @@ Violated, Undecided, Satisfied and Undefined are elements of enumeration
 <h4>Example</h4>
 <p>
 This function is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.cardSatisfied\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.CardProperties\">example</a> calling the function as:
 </p>
 
 <blockquote>
@@ -781,7 +781,7 @@ Violated, Undecided, Satisfied and Undefined are elements of enumeration
 <h4>Example</h4>
 <p>
 This function is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.cardUndecided\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.CardProperties\">example</a> calling the function as:
 </p>
 
 <blockquote>
@@ -835,7 +835,7 @@ Violated, Undecided, Satisfied and Undefined are elements of enumeration
 <h4>Example</h4>
 <p>
 This function is demonstrated with the following
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.LogicalFunctions.cardViolated\">example</a> calling the function as:
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.CardProperties\">example</a> calling the function as:
 </p>
 
 <blockquote>
