@@ -5,22 +5,29 @@ model MinimumAirDistributionPerformance
    import Requirements.LogicalFunctions.*;
 
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=3)
+    "Prints the requirement verdicts and writes the log files at the end of the simulation"
     annotation (Placement(transformation(extent={{-88,20},{-68,40}})));
   Requirements.Verify.Requirement Requirement_AirCircuitOneEngine(text="In flight, with only one engine 
 running, the air distribution circuit 
 shall provide nominal performances.")
+    "Requirement: in flight with only one engine running the air distribution circuit provides nominal performance"
     annotation (Placement(transformation(extent={{32,20},{90,40}})));
   Modelica.Blocks.Sources.BooleanStep EngineOff(startTime=2, startValue=false)
+    "Becomes true at 2 s when one engine is switched off"
     annotation (Placement(transformation(extent={{-50,60},{-30,80}})));
   Requirements.ChecksInFixedWindow.During during1(check=
         NominalPerformance.y)
+    "Checks that NominalPerformance holds while the aircraft is in flight with one engine off"
     annotation (Placement(transformation(extent={{-20,20},{20,40}})));
   Modelica.Blocks.Sources.BooleanStep InFlight(startValue=false, startTime=1)
+    "Becomes true at 1 s when the aircraft is in flight"
     annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
   Modelica.Blocks.MathBoolean.And
                         allTrue1(nu=2)
+    "True if the aircraft is in flight and one engine is off"
     annotation (Placement(transformation(extent={{-46,25},{-36,35}})));
   Modelica.Blocks.Sources.BooleanPulse NominalPerformance(period=5)
+    "Test signal: true while the air distribution circuit provides nominal performance"
     annotation (Placement(transformation(extent={{-14,60},{6,80}})));
 equation
   connect(during1.condition, allTrue1.y) annotation (Line(

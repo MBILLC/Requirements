@@ -1,6 +1,7 @@
 within Requirements;
 package LogicalBlocks
   "Library of logical blocks (2-/3-valued logical operators with and without memory)"
+  import SI = Modelica.Units.SI;
   extends Modelica.Icons.Package;
 
   block BooleanToProperty
@@ -50,6 +51,14 @@ The Boolean input u is converted to a Property output y according to the followi
     <td align=\"center\">Violated</td> </tr>
 </table>
 </p></blockquote>
+
+<p>
+The block never outputs Undecided or Undefined. It is the block version of function
+<a href=\"modelica://Requirements.LogicalFunctions.BooleanToProperty\">LogicalFunctions.BooleanToProperty</a>
+and is typically used to feed a Boolean condition (for example the output of a
+<a href=\"modelica://Requirements.LogicalBlocks.GreaterThreshold\">threshold comparison</a>) into blocks
+with a Property input, such as <a href=\"modelica://Requirements.Verify.Requirement\">Verify.Requirement</a>.
+</p>
 
 <p>
 This block is demonstrated with example
@@ -108,12 +117,16 @@ The Integer input u is converted to a Property output y according to the followi
 
 <tr><td align=\"center\">3</td>
     <td align=\"center\">Satisfied</td> </tr>
-</table>
+
+<tr><td align=\"center\">4</td>
+    <td align=\"center\">Undefined</td> </tr>
 </table>
 </p></blockquote>
 
 <p>
-An assert is triggered if the input is not 1, 2 or 3.
+An assert is triggered if the input is not 1, 2, 3 or 4.
+The inverse conversion is <a href=\"modelica://Requirements.LogicalBlocks.PropertyToInteger\">PropertyToInteger</a>;
+the function version is <a href=\"modelica://Requirements.LogicalFunctions.IntegerToProperty\">LogicalFunctions.IntegerToProperty</a>.
 </p>
 
 <p>
@@ -196,6 +209,9 @@ and a Property.Undefined value shall be mapped to a Boolean; both default to fal
 
 <tr><td align=\"center\">Satisfied</td>
     <td align=\"center\">true</td> </tr>
+
+<tr><td align=\"center\">Undefined</td>
+    <td align=\"center\">undefined</td> </tr>
 </table>
 </p></blockquote>
 
@@ -213,7 +229,7 @@ This block is demonstrated with example
     Requirements.Interfaces.PropertyInput u "Property input signal"
       annotation (Placement(transformation(extent={{-90,-20},{-50,20}})));
       Modelica.Blocks.Interfaces.IntegerOutput y
-      "Integer output signal (values 1,2,3)"
+      "Integer output signal (values 1,2,3,4)"
       annotation (Placement(transformation(extent={{50,-10},{70,10}})));
   equation
     y = Integer(u);
@@ -254,9 +270,18 @@ The Property input u is converted to an Integer output y according to the follow
 
 <tr><td align=\"center\">Satisfied</td>
     <td align=\"center\">3</td> </tr>
-</table>
+
+<tr><td align=\"center\">Undefined</td>
+    <td align=\"center\">4</td> </tr>
 </table>
 </p></blockquote>
+
+<p>
+The output is the ordinal number <code>Integer(u)</code> of the enumeration value, which is, for example,
+convenient to plot a Property signal. The inverse conversion is
+<a href=\"modelica://Requirements.LogicalBlocks.IntegerToProperty\">IntegerToProperty</a>;
+the function version is <a href=\"modelica://Requirements.LogicalFunctions.PropertyToInteger\">LogicalFunctions.PropertyToInteger</a>.
+</p>
 
 <p>
 This block is demonstrated with example
@@ -279,6 +304,15 @@ This block is demonstrated with example
 The output is <b>true</b> if the Real input is greater than
 parameter <b>threshold</b>, otherwise
 the output is <b>false</b>.
+</p>
+
+<p>
+The block extends <a href=\"modelica://Requirements.Interfaces.partialThresholdComparison\">Interfaces.partialThresholdComparison</a>
+(Real input u, Boolean output y, parameter threshold with default 0). The comparison is evaluated
+continuously; a change of the output generates a state event. The Boolean output is typically used as condition
+or check of a requirement, e.g., converted with
+<a href=\"modelica://Requirements.LogicalBlocks.BooleanToProperty\">BooleanToProperty</a>.
+See also <a href=\"modelica://Requirements.LogicalBlocks.GreaterEqualThreshold\">GreaterEqualThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.LessThreshold\">LessThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.LessEqualThreshold\">LessEqualThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.WithinBand\">WithinBand</a>.
 </p>
 
 <p>
@@ -309,6 +343,15 @@ the output is <b>false</b>.
 </p>
 
 <p>
+The block extends <a href=\"modelica://Requirements.Interfaces.partialThresholdComparison\">Interfaces.partialThresholdComparison</a>
+(Real input u, Boolean output y, parameter threshold with default 0). The comparison is evaluated
+continuously; a change of the output generates a state event. The Boolean output is typically used as condition
+or check of a requirement, e.g., converted with
+<a href=\"modelica://Requirements.LogicalBlocks.BooleanToProperty\">BooleanToProperty</a>.
+See also <a href=\"modelica://Requirements.LogicalBlocks.GreaterThreshold\">GreaterThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.LessThreshold\">LessThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.LessEqualThreshold\">LessEqualThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.WithinBand\">WithinBand</a>.
+</p>
+
+<p>
 This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.ThresholdComparisons\">ThresholdComparisons</a>.
 </p>
@@ -332,6 +375,15 @@ This block is demonstrated with example
 The output is <b>true</b> if the Real input is less than
 parameter <b>threshold</b>, otherwise
 the output is <b>false</b>.
+</p>
+
+<p>
+The block extends <a href=\"modelica://Requirements.Interfaces.partialThresholdComparison\">Interfaces.partialThresholdComparison</a>
+(Real input u, Boolean output y, parameter threshold with default 0). The comparison is evaluated
+continuously; a change of the output generates a state event. The Boolean output is typically used as condition
+or check of a requirement, e.g., converted with
+<a href=\"modelica://Requirements.LogicalBlocks.BooleanToProperty\">BooleanToProperty</a>.
+See also <a href=\"modelica://Requirements.LogicalBlocks.GreaterThreshold\">GreaterThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.GreaterEqualThreshold\">GreaterEqualThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.LessEqualThreshold\">LessEqualThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.WithinBand\">WithinBand</a>.
 </p>
 
 <p>
@@ -362,6 +414,15 @@ the output is <b>false</b>.
 </p>
 
 <p>
+The block extends <a href=\"modelica://Requirements.Interfaces.partialThresholdComparison\">Interfaces.partialThresholdComparison</a>
+(Real input u, Boolean output y, parameter threshold with default 0). The comparison is evaluated
+continuously; a change of the output generates a state event. The Boolean output is typically used as condition
+or check of a requirement, e.g., converted with
+<a href=\"modelica://Requirements.LogicalBlocks.BooleanToProperty\">BooleanToProperty</a>.
+See also <a href=\"modelica://Requirements.LogicalBlocks.GreaterThreshold\">GreaterThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.GreaterEqualThreshold\">GreaterEqualThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.LessThreshold\">LessThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.WithinBand\">WithinBand</a>.
+</p>
+
+<p>
 This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.ThresholdComparisons\">ThresholdComparisons</a>.
 </p>
@@ -373,7 +434,7 @@ This block is demonstrated with example
     parameter Real u_max = 1 "Upper threshold";
     parameter Real u_min = -u_max "Lower threshold";
 
-    Modelica.Blocks.Interfaces.RealInput u "Connector of Boolean input signal"
+    Modelica.Blocks.Interfaces.RealInput u "Connector of Real input signal"
       annotation (Placement(transformation(extent={{-240,-20},{-200,20}},
             rotation=0), iconTransformation(extent={{-240,-20},{-200,20}})));
     Modelica.Blocks.Interfaces.BooleanOutput y
@@ -460,13 +521,13 @@ This block is demonstrated with example
   block DelayedRising
     "Output y is true after a duration of a rising input edge and false after a falling input edge"
     input Boolean u "Boolean input" annotation(Dialog);
-    parameter Modelica.Units.SI.Time duration(start=1)
+    parameter SI.Time duration(start=1)
       "Duration after rising edge of u";
     Modelica.Blocks.Interfaces.BooleanOutput y
       "= true, after rising edge of u for given duration"
       annotation (Placement(transformation(extent={{200,-10},{220,10}})));
   protected
-    discrete Modelica.Units.SI.Time startTime "Instant of the last rising edge of u (the start time while u is true initially)";
+    discrete SI.Time startTime "Instant of the last rising edge of u (the start time while u is true initially)";
   initial equation
     startTime = time;
   equation
@@ -1027,14 +1088,14 @@ results in
     "Terminate simulation when a falling edge of the input u occurs"
     parameter String text = "Simulation terminated explicitely"
       "Shown when simulation is terminated";
-    parameter Modelica.Units.SI.Time delay = 0
+    parameter SI.Time delay = 0
       "> 0: terminate this long after the edge instead of at it (a tool that does not store the edge's own event values at termination, e.g. Modelon Impact, then still records them)"
       annotation(Dialog(tab="Advanced"));
     Modelica.Blocks.Interfaces.BooleanInput u
       "Falling edge of this input terminates the simulation"
       annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
   protected
-    discrete Modelica.Units.SI.Time t_stop(start=-1, fixed=true) "Termination instant when delay > 0";
+    discrete SI.Time t_stop(start=-1, fixed=true) "Termination instant when delay > 0";
   equation
     when not u then
       t_stop = time + delay;
@@ -1099,5 +1160,40 @@ Dymola and OpenModelica record the values at the edge and need no delay.
   annotation (Icon(graphics={
                           Line(
           points={{-86,-12},{-50,-12},{-50,32},{48,32},{48,-12},{88,-12}},
-          color={135,135,135})}));
+          color={135,135,135})}), Documentation(info="<html>
+<p>
+This package contains input/output blocks that operate on Boolean and
+<a href=\"modelica://Requirements.Types.Property\">Property</a> signals
+(4-valued logic: Violated, Undecided, Satisfied, Undefined). The blocks are used to build the
+condition and check signals of requirements graphically. The package contains:
+</p>
+<ul>
+<li> Conversion blocks between Boolean, Integer and Property:
+     <a href=\"modelica://Requirements.LogicalBlocks.BooleanToProperty\">BooleanToProperty</a>,
+     <a href=\"modelica://Requirements.LogicalBlocks.IntegerToProperty\">IntegerToProperty</a>,
+     <a href=\"modelica://Requirements.LogicalBlocks.PropertyToBoolean\">PropertyToBoolean</a>,
+     <a href=\"modelica://Requirements.LogicalBlocks.PropertyToInteger\">PropertyToInteger</a>.</li>
+<li> Comparisons of a Real signal with thresholds:
+     <a href=\"modelica://Requirements.LogicalBlocks.GreaterThreshold\">GreaterThreshold</a>,
+     <a href=\"modelica://Requirements.LogicalBlocks.GreaterEqualThreshold\">GreaterEqualThreshold</a>,
+     <a href=\"modelica://Requirements.LogicalBlocks.LessThreshold\">LessThreshold</a>,
+     <a href=\"modelica://Requirements.LogicalBlocks.LessEqualThreshold\">LessEqualThreshold</a>,
+     <a href=\"modelica://Requirements.LogicalBlocks.WithinBand\">WithinBand</a>.</li>
+<li> Boolean operators over a vector of inputs:
+     <a href=\"modelica://Requirements.LogicalBlocks.AnyTrue\">AnyTrue</a> (or),
+     <a href=\"modelica://Requirements.LogicalBlocks.AllTrue\">AllTrue</a> (and).</li>
+<li> 4-valued Property operators:
+     <a href=\"modelica://Requirements.LogicalBlocks.PropertyNot\">PropertyNot</a>,
+     <a href=\"modelica://Requirements.LogicalBlocks.PropertyOr\">PropertyOr</a>,
+     <a href=\"modelica://Requirements.LogicalBlocks.PropertyAnd\">PropertyAnd</a>
+     (based on the functions in <a href=\"modelica://Requirements.LogicalFunctions\">LogicalFunctions</a>).</li>
+<li> Blocks with memory:
+     <a href=\"modelica://Requirements.LogicalBlocks.DelayedRising\">DelayedRising</a> and
+     <a href=\"modelica://Requirements.LogicalBlocks.FallingEdgeTerminate\">FallingEdgeTerminate</a>.</li>
+</ul>
+<p>
+The blocks are demonstrated in
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks\">Examples.Elementary.LogicalBlocks</a>.
+</p>
+</html>"));
 end LogicalBlocks;

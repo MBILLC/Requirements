@@ -2,22 +2,27 @@ within Requirements.Examples.AircraftRequirements;
 model LimitedControlFrequency
   "Requirement: The frequency of the control signal is limited"
    extends Modelica.Icons.Example;
-  constant Real pi = Modelica.Constants.pi;
+  constant Real pi = Modelica.Constants.pi "Ratio of circumference to diameter of a circle";
   Requirements.SignalAnalysis.CrossingMonitoring crossing(threshold=
-        0.4) annotation (Placement(transformation(extent={{-4,60},{16,80}})));
+        0.4)
+    "Detects the crossings of the control signal through the threshold 0.4" annotation (Placement(transformation(extent={{-4,60},{16,80}})));
   Requirements.ChecksInSlidingWindow.MaxFrequency meanFreq(
     check=crossing.y,
     window=2,
     freqHzMeanMax=1.5)
+    "Checks that the mean crossing frequency in a 2 s sliding window does not exceed 1.5 Hz"
     annotation (Placement(transformation(extent={{-52,10},{-12,30}})));
   Requirements.Sources.RealExpression expr1(y=2*exp(-0.2*
         time)*sin(2*pi*(0.15*time)*time))
+    "Control signal of the valve (damped chirp with increasing frequency)"
     annotation (Placement(transformation(extent={{-80,60},{-18,80}})));
   Requirements.Verify.BooleanRequirement requirement(text="The frequency of the control signal
 of the valve should not exceed 1.5 Hz
 during more than 2 seconds")
+    "Requirement: the control signal frequency does not exceed 1.5 Hz during more than 2 s"
     annotation (Placement(transformation(extent={{2,10},{62,30}})));
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=8)
+    "Prints the requirement verdicts and writes the log files at the end of the simulation"
     annotation (Placement(transformation(extent={{-80,12},{-60,32}})));
 equation
   connect(meanFreq.y, requirement.u) annotation (Line(points={{-11,20},{-11,20},
@@ -60,7 +65,7 @@ end if;
 </blockquote>
 <p>
 This requirement can be modelled with the 
-<a href=\"modelica://Requirements.ChecksInSlidingWindow.MeanFrequency\">ChecksInSlidingWindow.MeanFrequency</a>
+<a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxFrequency\">ChecksInSlidingWindow.MaxFrequency</a>
 block. 
 </p>
 

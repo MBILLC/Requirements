@@ -5,15 +5,19 @@ model MaximumCabinTemperatureIncrease
    import Requirements.LogicalFunctions.*;
 
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=10800)
+    "Prints the requirement verdicts and writes the log files at the end of the simulation"
     annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
   Verify.BooleanRequirement                R_TCabin(text="In the cabin area, the temperature
 increase should not exceed 3°C
-per hour.") annotation (Placement(transformation(extent={{-6,20},{46,40}})));
+per hour.")
+    "Requirement: the cabin temperature increases by at most 3 degC per hour" annotation (Placement(transformation(extent={{-6,20},{46,40}})));
   Modelica.Blocks.Sources.CombiTimeTable T_cabin(table=[0,20; 3600,22.5; 7200,
         27; 11800,28])
+    "Test trajectory of the cabin temperature in degC"
     annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
   ChecksInSlidingWindow.MaxIncrease maxIncrease(window(displayUnit="h") = 3600,
       upperLimit=3)
+    "Checks that the increase within a 1 h sliding window is at most 3"
     annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
 equation
   connect(maxIncrease.y, R_TCabin.u)

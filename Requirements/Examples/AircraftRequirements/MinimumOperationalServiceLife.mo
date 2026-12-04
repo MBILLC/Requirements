@@ -5,23 +5,30 @@ model MinimumOperationalServiceLife
    import Requirements.LogicalFunctions.*;
 
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=1e+007)
+    "Prints the requirement verdicts and writes the log files at the end of the simulation"
     annotation (Placement(transformation(extent={{-84,-6},{-64,14}})));
   Requirements.Verify.Requirement R_OpLife(text="The aircraft shall be designed for an
 operational service life of 150 flight
 cycles and 800 flight hours,
 whichever is more stringent.")
+    "Requirement: operational service life of at least 150 flight cycles and 800 flight hours"
     annotation (Placement(transformation(extent={{21,5},{73,23}})));
   Modelica.Blocks.Sources.BooleanPulse InFlight(period(displayUnit="h") = 3600)
+    "Test signal: true while the aircraft is in flight (one flight per hour)"
     annotation (Placement(transformation(extent={{-50,60},{-30,80}})));
   Requirements.ChecksInFixedWindow.MinDuration minDuration1(check=
         InFlight.y, durationMin(displayUnit="h") = 2880000)
+    "Checks that InFlight is true for at least 800 h in the operation phase"
     annotation (Placement(transformation(extent={{-46,-6},{-6,14}})));
   Requirements.ChecksInFixedWindow.MinRising minRising1(check=
         InFlight.y, nRisingMin=150)
+    "Checks that at least 150 flight cycles (rising edges of InFlight) occur in the operation phase"
     annotation (Placement(transformation(extent={{-46,22},{-6,42}})));
   Modelica.Blocks.Sources.BooleanStep InOperation(startTime=1)
+    "Becomes true at 1 s when the aircraft enters operation"
     annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
   Requirements.LogicalBlocks.PropertyAnd and1(nu=2)
+    "Both service life conditions must be satisfied"
     annotation (Placement(transformation(extent={{-2,4},{18,24}})));
 equation
 

@@ -6,19 +6,24 @@ package BackupPowerSupply
     "Evaluating the requirement definitions for the Main Power Supply system"
     extends Modelica.Icons.Example;
     inner Verify.PrintViolations printViolations(printSatisfied=true, evaluationTime=70)
+      "Prints the requirement verdicts and writes the log files at the end of the simulation"
       annotation (Placement(transformation(extent={{40,60},{60,80}})));
 
     Modelica.Blocks.Sources.CombiTimeTable MPSVoltageTable(table=[0,240; 10,
           220; 20,165; 30,150; 40,165; 50,190; 60,220; 70,210])
+      "Test trajectory of the MPS voltage in V"
       annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
     Modelica.Blocks.Sources.BooleanTable onTable(table={0,10,15,18,25,30,40,50,
           60,70})
+      "Test signal: MPS declared On (toggles at the table instants, starting false)"
       annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
     Modelica.Blocks.Sources.BooleanTable availableTable(table={0,15,25,35,45,55,65,
           70})
+      "Test signal: MPS declared Available (toggles at the table instants, starting false)"
       annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
 
     Components.MPS MPS
+      "Requirements R1 to R8 of the Main Power Supply"
       annotation (Placement(transformation(extent={{-20,0},{20,40}})));
     equation
 
@@ -165,24 +170,30 @@ Requirements untested:
             origin={122,-210})));
 
       Modelica.Blocks.MathBoolean.Not Off
+        "= true, if MPS is not on"
         annotation (Placement(transformation(extent={{-190,-64},{-182,-56}})));
       Verify.Requirement R1(text="MPS CAN be declared Off
 when the voltage
 gets below 170 V")
+        "Requirement R1: Off is true when the voltage falls below 170 V"
         annotation (Placement(transformation(extent={{-60,140},{20,160}})));
       Verify.Requirement R2(text="MPS MUST be declared Off
 when the voltage
 gets below 160 V")
+        "Requirement R2: Off is true while the voltage is below 160 V"
         annotation (Placement(transformation(extent={{-60,110},{20,130}})));
       Verify.Requirement R3(text="MPS CAN be declared On again
 when the voltage
 gets above 200 V")
+        "Requirement R3: On is true when the voltage rises above 200 V"
         annotation (Placement(transformation(extent={{-60,80},{20,100}})));
       Verify.Requirement R4(text="MPS MUST be declared On again
 when the voltage
 gets above 210 V")
+        "Requirement R4: On is true while the voltage is above 210 V"
         annotation (Placement(transformation(extent={{-60,50},{20,70}})));
       Modelica.Blocks.MathBoolean.Not Unavailable
+        "= true, if MPS is not available"
         annotation (Placement(transformation(extent={{-164,-4},{-156,4}})));
       LogicalBlocks.DelayedRising
                     duringAny1(duration=4, u=Off.y)
@@ -196,6 +207,7 @@ gets above 210 V")
         "= true, when MPS has been Off for more than 4 accumulated seconds during any 10 seconds time window"
         annotation (Placement(transformation(extent={{-120,-60},{-80,-40}})));
       Modelica.Blocks.Logical.Or or1
+        "= true, when MPS has been Off for more than 4 consecutive or 4 accumulated seconds in a 10 s window"
         annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
       Verify.Requirement R5(text=
     "MPS CAN be declared Unavailable
@@ -203,6 +215,7 @@ when it has been Off
 for more than 4 consecutive seconds or
 for more than 4 accumulated seconds
 during any 10 seconds time window")
+        "Requirement R5: Unavailable is true when the 4 s Off condition becomes true"
         annotation (Placement(transformation(extent={{40,-44},{120,-16}})));
       LogicalBlocks.DelayedRising
                     duringAny2(duration=6, u=Off.y)
@@ -215,10 +228,12 @@ during any 10 seconds time window")
         check=Off.y)
         "= true, when MPS has been Off for more than 6 accumulated seconds during any 10 seconds time window"
         annotation (Placement(transformation(extent={{-120,-140},{-80,-120}})));
-      Modelica.Blocks.Logical.Or or2 annotation (Placement(transformation(
+      Modelica.Blocks.Logical.Or or2
+        "= true, when MPS has been Off for more than 6 consecutive or 6 accumulated seconds in a 10 s window" annotation (Placement(transformation(
               extent={{-60,-120},{-40,-100}})));
       ChecksInFixedWindow.During
                  during3(check=Unavailable.y)
+        "Checks that Unavailable is true while the 6 s Off condition holds"
         annotation (Placement(transformation(extent={{-20,-120},{20,-100}})));
       Verify.Requirement R6(text=
     "MPS MUST be declared Unavailable
@@ -226,51 +241,67 @@ when it has been Off
 for more than 6 consecutive seconds or
 for more than 6 accumulated seconds
 during any 10 seconds time window")
+        "Requirement R6: Unavailable is true while the 6 s Off condition holds"
         annotation (Placement(transformation(extent={{40,-126},{120,-94}})));
       LogicalBlocks.DelayedRising
                     duringAny3(duration=8, u=On)
-        "= true, when MPS has been Off for more than 6 consecutive seconds"
+        "= true, when MPS has been On for more than 8 consecutive seconds"
         annotation (Placement(transformation(extent={{-120,-180},{-80,-160}})));
       Verify.Requirement R7(text=
     "MPS CAN be declared Available again
 when On for more than
 8 consecutive seconds")
+        "Requirement R7: when MPS becomes Available, it has been On for more than 8 consecutive seconds"
         annotation (Placement(transformation(extent={{20,-180},{100,-160}})));
       LogicalBlocks.DelayedRising
                     duringAny4(duration=10, u=On)
-        "= true, when MPS has been Off for more than 6 consecutive seconds"
+        "= true, when MPS has been On for more than 10 consecutive seconds"
         annotation (Placement(transformation(extent={{-120,-220},{-80,-200}})));
       ChecksInFixedWindow.During
                  during4(check=Available)
+        "Checks that Available is true while MPS has been On for more than 10 consecutive seconds"
         annotation (Placement(transformation(extent={{-60,-220},{-20,-200}})));
       Verify.Requirement R8(text=
     "MPS MUST be declared Available again
 when On for more than
 10 consecutive seconds")
+        "Requirement R8: Available is true while MPS has been On for more than 10 consecutive seconds"
         annotation (Placement(transformation(extent={{20,-220},{100,-200}})));
-      Modelica.Blocks.Logical.Edge edge1 annotation (Placement(transformation(
+      Modelica.Blocks.Logical.Edge edge1
+        "Rising edge of Unavailable (loss of availability)" annotation (Placement(transformation(
               extent={{-120,-260},{-100,-240}})));
-      Modelica.Blocks.Logical.Edge edge2 annotation (Placement(transformation(
+      Modelica.Blocks.Logical.Edge edge2
+        "Rising edge of Available (restoration of availability)" annotation (Placement(transformation(
               extent={{-40,-260},{-20,-240}})));
       ChecksInFixedWindow.WhenRising whenRising1(check=Off.y)
+        "Checks that Off is true when the voltage falls below 170 V"
         annotation (Placement(transformation(extent={{-120,140},{-80,160}})));
       Sources.BooleanExpression expr1(y=MPSVoltage < 170)
+        "= true, if the voltage is below 170 V"
         annotation (Placement(transformation(extent={{-180,140},{-140,160}})));
       ChecksInFixedWindow.During during1(check=Off.y)
+        "Checks that Off is true while the voltage is below 160 V"
         annotation (Placement(transformation(extent={{-120,110},{-80,130}})));
       Sources.BooleanExpression expr2(y=MPSVoltage < 160)
+        "= true, if the voltage is below 160 V"
         annotation (Placement(transformation(extent={{-180,110},{-140,130}})));
       ChecksInFixedWindow.WhenRising whenRising2(check=On)
+        "Checks that On is true when the voltage rises above 200 V"
         annotation (Placement(transformation(extent={{-120,80},{-80,100}})));
       Sources.BooleanExpression expr3(y=MPSVoltage > 200)
+        "= true, if the voltage is above 200 V"
         annotation (Placement(transformation(extent={{-180,80},{-140,100}})));
       ChecksInFixedWindow.During during2(check=On)
+        "Checks that On is true while the voltage is above 210 V"
         annotation (Placement(transformation(extent={{-120,50},{-80,70}})));
       Sources.BooleanExpression expr4(y=MPSVoltage > 210)
+        "= true, if the voltage is above 210 V"
         annotation (Placement(transformation(extent={{-180,50},{-140,70}})));
       ChecksInFixedWindow.WhenRising whenRising3(check=Unavailable.y)
+        "Checks that Unavailable is true when the 4 s Off condition becomes true"
         annotation (Placement(transformation(extent={{-20,-40},{20,-20}})));
       ChecksInFixedWindow.WhenRising whenRising4(check=duringAny3.y)
+        "Checks that MPS has been On for more than 8 s when it becomes Available"
         annotation (Placement(transformation(extent={{-40,-180},{0,-160}})));
     equation
       connect(On, Off.u) annotation (Line(
@@ -380,7 +411,48 @@ when On for more than
           smooth=Smooth.None));
       connect(or1.y, whenRising3.condition) annotation (Line(points={{-39,-30},{-22,
               -30},{-22,-29.9}}, color={255,0,255}));
-      annotation (
+      annotation (Documentation(info="<html>
+<p>
+Requirements for the Main Power Supply (MPS) of the EDF Backup Power Supply benchmark, defined in graphical form.
+The FORM-L formulation of the benchmark is kept as a comment in the class. The block extends
+<a href=\"modelica://Requirements.Interfaces.PartialEnvironment\">PartialEnvironment</a>.
+</p>
+<p>
+Inputs: the voltage <code>MPSVoltage</code> (V), and the Boolean status signals <code>On</code> and
+<code>Available</code> of the MPS. Outputs: the events <code>eLoss</code> (rising edge of <code>not Available</code>)
+and <code>eRestore</code> (rising edge of <code>Available</code>).
+</p>
+<p>
+Requirements (Set 1, voltage and On/Off):
+</p>
+<ul>
+<li> <b>R1</b>: MPS CAN be declared Off when the voltage gets below 170 V
+     (<a href=\"modelica://Requirements.ChecksInFixedWindow.WhenRising\">WhenRising</a>: Off at the instant the voltage falls below 170 V).</li>
+<li> <b>R2</b>: MPS MUST be declared Off when the voltage gets below 160 V
+     (<a href=\"modelica://Requirements.ChecksInFixedWindow.During\">During</a>: Off while the voltage is below 160 V).</li>
+<li> <b>R3</b>: MPS CAN be declared On again when the voltage gets above 200 V (WhenRising).</li>
+<li> <b>R4</b>: MPS MUST be declared On again when the voltage gets above 210 V (During).</li>
+</ul>
+<p>
+Requirements (Set 2, availability):
+</p>
+<ul>
+<li> <b>R5</b>: MPS CAN be declared Unavailable when it has been Off for more than 4 consecutive seconds
+     (<a href=\"modelica://Requirements.LogicalBlocks.DelayedRising\">DelayedRising</a>) or for more than 4 accumulated
+     seconds during any 10 s window
+     (<a href=\"modelica://Requirements.ChecksInSlidingWindow.MinAccumulatedDuration2\">MinAccumulatedDuration2</a>).</li>
+<li> <b>R6</b>: the same with 6 s: then MPS MUST be declared Unavailable.</li>
+<li> <b>R7</b>: MPS CAN be declared Available again when On for more than 8 consecutive seconds (checked at the
+     instant Available becomes true).</li>
+<li> <b>R8</b>: MPS MUST be declared Available again when On for more than 10 consecutive seconds.</li>
+</ul>
+<p>
+The block is used in
+<a href=\"modelica://Requirements.Examples.BackupPowerSupply.MainPowerSupplyRequirements\">MainPowerSupplyRequirements</a>,
+which drives its inputs with tables.
+</p>
+</html>"),
+        
          Icon(coordinateSystem(preserveAspectRatio=false,extent={{-200,-200},
                 {200,200}}),  graphics={
             Text(
@@ -409,5 +481,28 @@ when On for more than
               preserveAspectRatio=false, extent={{-200,-260},{120,180}})));
     end MPS;
 
+    annotation (Documentation(info="<html>
+<p>
+Utility components of the Backup Power Supply examples. The block
+<a href=\"modelica://Requirements.Examples.BackupPowerSupply.Components.MPS\">MPS</a> contains the eight requirements of
+the Main Power Supply, formulated graphically with blocks of the Requirements library from the FORM-L definition of the
+EDF benchmark. It has the MPS voltage and the On and Available status signals as inputs and the loss and restore events
+as outputs, so that it can be connected to a model or to test signals.
+</p>
+</html>"));
   end Components;
+  annotation (Documentation(info="<html>
+<p>
+Example package that evaluates the requirements of the EDF Backup Power Supply benchmark. The requirements of the Main
+Power Supply (MPS), given in the benchmark in the FORM-L language, are formulated graphically in the block
+<a href=\"modelica://Requirements.Examples.BackupPowerSupply.Components.MPS\">Components.MPS</a>: when the MPS may or must
+be declared Off or On depending on its voltage, and when it may or must be declared Unavailable or Available depending
+on how long it has been Off or On.
+</p>
+<p>
+<a href=\"modelica://Requirements.Examples.BackupPowerSupply.MainPowerSupplyRequirements\">MainPowerSupplyRequirements</a>
+drives this block with tables of the voltage and of the On and Available signals over 70 s and prints the verdicts.
+Its documentation shows the simulation results and the list of violated and untested requirements.
+</p>
+</html>"));
 end BackupPowerSupply;

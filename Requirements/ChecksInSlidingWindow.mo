@@ -1,6 +1,7 @@
 within Requirements;
 package ChecksInSlidingWindow
   "Library of check blocks that inspect a property in a sliding time window"
+  import SI = Modelica.Units.SI;
   extends Modelica.Icons.Package;
 
   block MinDuration
@@ -9,7 +10,7 @@ package ChecksInSlidingWindow
     import Requirements.Internal.SlidingWindow;
     extends Interfaces.PartialCheckInSlidingWindowWithPropertyOutput;
 
-    parameter Modelica.Units.SI.Time lowerLimit(min=Modelica.Constants.eps)
+    parameter SI.Time lowerLimit(min=Modelica.Constants.eps)
       "In sliding time window, maxDuration(check=true) >= lowerLimit required";
 
     Modelica.Blocks.Interfaces.RealOutput maxDuration(final unit="s")
@@ -18,8 +19,8 @@ package ChecksInSlidingWindow
 
   protected
     SlidingWindow.Buffer buffer "Buffer for sliding window";
-    discrete Modelica.Units.SI.Time t_first;
-    Boolean first;
+    discrete SI.Time t_first "Instant at which the first sliding time window is complete (start time + window)";
+    Boolean first "= true, until the first sliding time window is complete (verdict Undecided instead of Violated)";
 
   initial equation
     buffer = SlidingWindow.push(SlidingWindow.init(window,time), time, check);
@@ -145,7 +146,7 @@ Before the end of the first window the margin is provisional; a consumer takes t
     import Requirements.Internal.SlidingWindow;
     extends Interfaces.PartialCheckInSlidingWindowWithPropertyOutput;
 
-    parameter Modelica.Units.SI.Time lowerLimit(min=Modelica.Constants.eps)
+    parameter SI.Time lowerLimit(min=Modelica.Constants.eps)
       "In sliding time window, accumulatedDuration(check=true) >= lowerLimit required";
 
     Modelica.Blocks.Interfaces.RealOutput accumulatedDuration(final unit="s")
@@ -154,8 +155,8 @@ Before the end of the first window the margin is provisional; a consumer takes t
 
   protected
     SlidingWindow.Buffer buffer "Buffer for sliding window";
-    discrete Modelica.Units.SI.Time t_first;
-    Boolean first;
+    discrete SI.Time t_first "Instant at which the first sliding time window is complete (start time + window)";
+    Boolean first "= true, until the first sliding time window is complete (verdict Undecided instead of Violated)";
 
   initial equation
     buffer = SlidingWindow.push(SlidingWindow.init(window,time), time, check);
@@ -279,7 +280,7 @@ Before the end of the first window the margin is provisional; a consumer takes t
     import Requirements.Internal.SlidingWindow;
     extends Interfaces.PartialCheckInSlidingWindowWithBooleanOutput;
 
-    parameter Modelica.Units.SI.Time lowerLimit(min=Modelica.Constants.eps)
+    parameter SI.Time lowerLimit(min=Modelica.Constants.eps)
       "In sliding time window, accumulatedDuration(check=true) >= lowerLimit required";
 
     Modelica.Blocks.Interfaces.RealOutput accumulatedDuration(final unit="s")
@@ -399,7 +400,7 @@ Before the end of the first window the margin is provisional; a consumer takes t
     import Requirements.Internal.SlidingWindow;
     extends Interfaces.PartialCheckInSlidingWindowWithBooleanOutput;
 
-    parameter Modelica.Units.SI.Time upperLimit(min=Modelica.Constants.eps)
+    parameter SI.Time upperLimit(min=Modelica.Constants.eps)
       "In sliding time window, maxDuration(check=true) <= upperLimit required";
 
     Modelica.Blocks.Interfaces.RealOutput maxDuration(final unit="s")
@@ -522,7 +523,7 @@ Before the end of the first window the margin is provisional; a consumer takes t
     import Requirements.Internal.SlidingWindow;
     extends Interfaces.PartialCheckInSlidingWindowWithBooleanOutput;
 
-    parameter Modelica.Units.SI.Time upperLimit(min=Modelica.Constants.eps)
+    parameter SI.Time upperLimit(min=Modelica.Constants.eps)
       "In sliding time window, accumulatedDuration(check=true) <= upperLimit required";
 
     Modelica.Blocks.Interfaces.RealOutput accumulatedDuration(final unit="s")
@@ -646,9 +647,9 @@ Before the end of the first window the margin is provisional; a consumer takes t
     import Requirements.Internal.SlidingWindow;
     extends Interfaces.PartialCheckInSlidingWindowWithPropertyOutput;
 
-    parameter Modelica.Units.SI.Time lowerLimit(min=Modelica.Constants.eps)
+    parameter SI.Time lowerLimit(min=Modelica.Constants.eps)
       "In sliding time window, maxDuration(check=true) >= lowerLimit required";
-    parameter Modelica.Units.SI.Time upperLimit(min=Modelica.Constants.eps)
+    parameter SI.Time upperLimit(min=Modelica.Constants.eps)
       "In sliding time window, maxDuration(check=true) <= upperLimit required";
 
     Modelica.Blocks.Interfaces.RealOutput maxDuration(final unit="s")
@@ -657,8 +658,8 @@ Before the end of the first window the margin is provisional; a consumer takes t
 
   protected
     SlidingWindow.Buffer buffer "Buffer for sliding window";
-    discrete Modelica.Units.SI.Time t_first;
-    Boolean first;
+    discrete SI.Time t_first "Instant at which the first sliding time window is complete (start time + window)";
+    Boolean first "= true, until the first sliding time window is complete (verdict Undecided instead of Violated)";
 
   initial equation
     buffer = SlidingWindow.push(SlidingWindow.init(window,time), time, check);
@@ -783,9 +784,9 @@ Before the end of the first window the margin is provisional; a consumer takes t
     import Requirements.Internal.SlidingWindow;
     extends Interfaces.PartialCheckInSlidingWindowWithPropertyOutput;
 
-    parameter Modelica.Units.SI.Time lowerLimit(min=Modelica.Constants.eps)
+    parameter SI.Time lowerLimit(min=Modelica.Constants.eps)
       "In sliding time window, maxDuration(check=true) >= lowerLimit required";
-    parameter Modelica.Units.SI.Time upperLimit(min=Modelica.Constants.eps)
+    parameter SI.Time upperLimit(min=Modelica.Constants.eps)
       "In sliding time window, maxDuration(check=true) <= upperLimit required";
 
     Modelica.Blocks.Interfaces.RealOutput accumulatedDuration(final unit="s")
@@ -794,8 +795,8 @@ Before the end of the first window the margin is provisional; a consumer takes t
 
   protected
     SlidingWindow.Buffer buffer "Buffer for sliding window";
-    discrete Modelica.Units.SI.Time t_first;
-    Boolean first;
+    discrete SI.Time t_first "Instant at which the first sliding time window is complete (start time + window)";
+    Boolean first "= true, until the first sliding time window is complete (verdict Undecided instead of Violated)";
 
   initial equation
     buffer = SlidingWindow.push(SlidingWindow.init(window,time), time, check);
@@ -930,11 +931,11 @@ Before the end of the first window the margin is provisional; a consumer takes t
 
   protected
     SlidingWindow.Buffer buffer "Buffer for sliding window";
-    discrete Modelica.Units.SI.Time t_first;
-    discrete Modelica.Units.SI.Time t_next
+    discrete SI.Time t_first "Instant at which the first sliding time window is complete (start time + window)";
+    discrete SI.Time t_next
       "Next time instant where a rising edge of check is leaving the sliding time window";
-    Boolean first;
-    Boolean checkRising;
+    Boolean first "= true, until the first sliding time window is complete (verdict Undecided instead of Violated)";
+    Boolean checkRising "= true at a rising edge of check";
 
   initial equation
     buffer = if check then SlidingWindow.push(SlidingWindow.init(window,time), time) else
@@ -1079,9 +1080,9 @@ Before the end of the first window the margin is provisional; a consumer takes t
 
   protected
     SlidingWindow.Buffer buffer "Buffer for sliding window";
-    discrete Modelica.Units.SI.Time t_next
+    discrete SI.Time t_next
       "Next time instant where a rising edge of check is leaving the sliding time window";
-    Boolean checkRising;
+    Boolean checkRising "= true at a rising edge of check";
 
   initial equation
     buffer = if check then SlidingWindow.push(SlidingWindow.init(window,time), time) else
@@ -1210,11 +1211,11 @@ Before the end of the first window the margin is provisional; a consumer takes t
 
   protected
     SlidingWindow.Buffer buffer "Buffer for sliding window";
-    discrete Modelica.Units.SI.Time t_first;
-    discrete Modelica.Units.SI.Time t_next
+    discrete SI.Time t_first "Instant at which the first sliding time window is complete (start time + window)";
+    discrete SI.Time t_next
       "Next time instant where a rising edge of check is leaving the sliding time window";
-    Boolean first;
-    Boolean checkRising;
+    Boolean first "= true, until the first sliding time window is complete (verdict Undecided instead of Violated)";
+    Boolean checkRising "= true at a rising edge of check";
 
   initial equation
     buffer = if check then SlidingWindow.push(SlidingWindow.init(window,time), time) else
@@ -1352,7 +1353,7 @@ Before the end of the first window the margin is provisional; a consumer takes t
     import Requirements.Internal.SlidingWindow;
     extends Interfaces.PartialCheckInSlidingWindowWithBooleanOutput;
 
-    parameter Modelica.Units.SI.Frequency freqHzMeanMax(min=0.0)
+    parameter SI.Frequency freqHzMeanMax(min=0.0)
       "Maximum allowed mean frequency of check in sliding time window";
     Modelica.Blocks.Interfaces.RealOutput freqHzMean(final quantity="Frequency",final unit="Hz")
       "Mean frequency of check in sliding time window"
@@ -1360,8 +1361,8 @@ Before the end of the first window the margin is provisional; a consumer takes t
   protected
     function meanFrequency "Return mean frequency"
        input Integer nCrossing "Number of crossing edges in the last window";
-      input Modelica.Units.SI.Time window "Length of sliding time window";
-      output Modelica.Units.SI.Frequency freqHzMean
+      input SI.Time window "Length of sliding time window";
+      output SI.Frequency freqHzMean
         "Mean frequency in sliding time window";
     algorithm
        freqHzMean :=if nCrossing > 1 then 1/(window/((nCrossing - 1)/2)) else 0;
@@ -1370,10 +1371,10 @@ Before the end of the first window the margin is provisional; a consumer takes t
     SlidingWindow.Buffer buffer "Buffer for sliding window";
     constant Real eps = 100*Modelica.Constants.eps
       "Small number to guard against division of zero";
-    Modelica.Units.SI.Time t_next
+    SI.Time t_next
       "Next time instant where a rising edge of check is leaving the sliding time window";
-    Integer nCrossing;
-    Boolean checkChanging;
+    Integer nCrossing "Number of changes of check in the sliding time window";
+    Boolean checkChanging "= true at a rising or falling edge of check";
 
   initial equation
     pre(check) = check;
@@ -1527,7 +1528,7 @@ Before the end of the first window the margin is provisional; a consumer takes t
     import Requirements.Internal.SlidingWindow;
     extends Interfaces.PartialCheckInSlidingWindowWithBooleanOutput;
 
-    parameter Modelica.Units.SI.Frequency freqHzMeanMax(min=0.0)
+    parameter SI.Frequency freqHzMeanMax(min=0.0)
       "Maximum allowed mean frequency of rising edges in sliding time window";
     Modelica.Blocks.Interfaces.RealOutput freqHzMean(final quantity="Frequency",final unit="Hz")
       "Mean frequency of the rising edges in sliding time window"
@@ -1535,8 +1536,8 @@ Before the end of the first window the margin is provisional; a consumer takes t
   protected
     function meanFrequency "Return mean frequency"
        input Integer nRising "Number of rising edges in the last window";
-      input Modelica.Units.SI.Time window "Length of sliding time window";
-      output Modelica.Units.SI.Frequency freqHzMean
+      input SI.Time window "Length of sliding time window";
+      output SI.Frequency freqHzMean
         "Mean frequency in sliding time window";
     algorithm
        freqHzMean :=if nRising > 1 then 1/(window/(nRising - 1)) else 0;
@@ -1545,10 +1546,10 @@ Before the end of the first window the margin is provisional; a consumer takes t
     SlidingWindow.Buffer buffer "Buffer for sliding window";
     constant Real eps = 100*Modelica.Constants.eps
       "Small number to guard against division of zero";
-    Modelica.Units.SI.Time t_next
+    SI.Time t_next
       "Next time instant where a rising edge of check is leaving the sliding time window";
-    Integer nRising;
-    Boolean checkRising;
+    Integer nRising "Number of rising edges of check in the sliding time window";
+    Boolean checkRising "= true at a rising edge of check";
 
   initial equation
     pre(check) = check;
@@ -1687,7 +1688,7 @@ Before the end of the first window the margin is provisional; a consumer takes t
   block MaxIncrease
     "In every sliding time window, the increase of the input is limited"
 
-    parameter Modelica.Units.SI.Time window(min=Modelica.Constants.eps)
+    parameter SI.Time window(min=Modelica.Constants.eps)
       "Length of sliding time window (> 0)";
     parameter Real upperLimit(min=Modelica.Constants.eps)
       "In sliding time window, increase <= upperLimit of input u required";
@@ -1843,7 +1844,7 @@ over a run and the instant it occurs are taken from the stored trajectory.
   block MaxPercentageIncrease
     "In every sliding time window, the percentage increase of the input is limited"
 
-    parameter Modelica.Units.SI.Time window(min=Modelica.Constants.eps)
+    parameter SI.Time window(min=Modelica.Constants.eps)
       "Length of sliding time window (> 0)";
     parameter Real upperPercentageLimit(min=Modelica.Constants.eps)
       "(in [%]) In sliding time window, percentageIncrease <= upperPercentageLimit of input u required";
@@ -1869,7 +1870,7 @@ over a run and the instant it occurs are taken from the stored trajectory.
     Modelica.Blocks.Interfaces.RealInput u "Real input signal"
       annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
   protected
-    Real u_delayed;
+    Real u_delayed "Input u delayed by window (value at the start of the sliding time window)";
   equation
     assert(u_small > 0, "u_small > 0 required");
     u_delayed = delay(u, window);

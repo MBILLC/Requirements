@@ -5,22 +5,27 @@ model LimitedFreshECSFlow
    import Requirements.LogicalFunctions.*;
 
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=10)
+    "Prints the requirement verdicts and writes the log files at the end of the simulation"
     annotation (Placement(transformation(extent={{-88,74},{-68,94}})));
   Requirements.Verify.Requirement R_FreshECSFlow(text="The fresh airflow entering the pressurized
 area (including air dedicated to equipment
 cooling) shall be contained within the
 the given domain.")
+    "Requirement: the fresh airflow into the pressurized area stays within the given domain"
     annotation (Placement(transformation(extent={{24,30},{90,50}})));
   Modelica.Blocks.Sources.CombiTimeTable
                                signal(table=[0.0,0,0; 1,0.5,1; 2,1,1.5; 3,1.5,3;
         4,2,5; 5,2.5,6; 6,3,7; 7,3.5,7.5; 8,4,8])
+    "Test trajectory of the two coordinates of the checked fresh airflow operating point"
     annotation (Placement(transformation(extent={{-82,20},{-62,40}})));
 
   Requirements.Sources.BooleanConstant const1
+    "Domain check is always active"
     annotation (Placement(transformation(extent={{-82,42},{-62,62}})));
   Requirements.ChecksInFixedWindow.WithinDomain withinDomain1(polygon=[
         0.0155762,-0.0421935; 0.00936511,8.10129; 0.554531,8.09669; 3.89943,
         4.60856; 4.64519,2.9567; 4.65728,-0.0813639; 0.0311038,-0.0845185])
+    "Checks whether the operating point lies inside the allowed domain polygon"
     annotation (Placement(transformation(extent={{-34,20},{6,60}})));
 equation
   connect(const1.y, withinDomain1.condition) annotation (Line(points={{-61,52},{

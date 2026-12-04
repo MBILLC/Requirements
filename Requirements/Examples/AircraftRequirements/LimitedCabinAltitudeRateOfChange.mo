@@ -5,33 +5,44 @@ model LimitedCabinAltitudeRateOfChange
    import Requirements.LogicalFunctions.*;
 
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=100)
+    "Prints the requirement verdicts and writes the log files at the end of the simulation"
     annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
   Requirements.Verify.Requirement R_FreshECSFlow(text="The cabin altitude rate of change
 should not be out of the cabin
 pressure domain, more than 5s.")
+    "Requirement: the cabin altitude rate of change is outside the cabin pressure domain for at most 5 s"
     annotation (Placement(transformation(extent={{-10,-50},{50,-30}})));
 
   Requirements.SignalAnalysis.ExactDerivative derP
+    "Rate of change of the cabin pressure altitude"
     annotation (Placement(transformation(extent={{-36,60},{-16,80}})));
   Modelica.Blocks.Sources.ContinuousClock clock
+    "Simulation time, used as first coordinate of the checked point"
     annotation (Placement(transformation(extent={{-72,-3},{-60,9}})));
   Requirements.ChecksInFixedWindow.MaxDuration maxDuration1(check=
         true, durationMax(displayUnit="s") = 5)
+    "Checks that the point is outside the domain for at most 5 s at a time"
     annotation (Placement(transformation(extent={{-70,-50},{-30,-30}})));
   Requirements.ChecksInFixedWindow.WithinDomain withinDomain1(polygon=[
         0.589706,138.824; 100,100; 100,2507.06; 87.2676,2507.06; 83.1051,
         2701.18; 71.5971,3865.88; 18.9537,10000; 0.344853,9961.18; 0.344853,
         138.824])
+    "Checks whether the point (time, altitude rate of change) lies inside the cabin pressure domain polygon"
     annotation (Placement(transformation(extent={{-16,0},{24,40}})));
   Requirements.Sources.BooleanConstant const1
+    "Domain check is always active"
     annotation (Placement(transformation(extent={{-50,10},{-30,30}})));
   Sources.RealExpression PressureAltitude(y=20*time^2 + 150*time)
+    "Cabin pressure altitude test signal (quadratic in time)"
     annotation (Placement(transformation(extent={{-80,60},{-40,80}})));
   Modelica.Blocks.Routing.Multiplex2 multiplex
+    "Builds the 2-D point (time, altitude rate of change)"
     annotation (Placement(transformation(extent={{-44,-5},{-34,5}})));
   LogicalBlocks.PropertyToBoolean toBoolean(undecided=true)
+    "Converts the domain property to Boolean (undecided is treated as true)"
     annotation (Placement(transformation(extent={{34,10},{54,30}})));
   Modelica.Blocks.MathBoolean.Not not1
+    "True when the point is outside the domain"
     annotation (Placement(transformation(extent={{62,16},{70,24}})));
 equation
   connect(PressureAltitude.y, derP.u)
@@ -91,11 +102,11 @@ results in (the first figure shows the domain at the end of the simulation)
 
 <table border=0 cellspacing=0 cellpadding=2>
 <tr><td width=\"50\"></td>
-    <td align=\"center\" valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/AircraftRequirements/LimitedCabinAltitudeRateOfChange2\">
+    <td align=\"center\" valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/AircraftRequirements/LimitedCabinAltitudeRateOfChange2.png\">
 </td>
     </tr>
 <tr><td width=\"50\"></td>
-    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/AircraftRequirements/LimitedCabinAltitudeRateOfChange3\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/AircraftRequirements/LimitedCabinAltitudeRateOfChange3.png\"></td>
     </tr>
 <tr><td></td>
     <td align=\"center\">simulation result</td>

@@ -20,7 +20,14 @@ package LogicalFunctions
 
 <h4>Description</h4>
 <p>
-The function returns the number of true-elements of Boolean vector b.
+The function returns the number of true-elements of Boolean vector b
+(0, if no element is true; size(b,1), if all elements are true).
+It is used, for example, by <a href=\"modelica://Requirements.LogicalFunctions.oneTrue\">oneTrue</a>.
+For vectors of <a href=\"modelica://Requirements.Types.Property\">Property</a> values use
+<a href=\"modelica://Requirements.LogicalFunctions.cardSatisfied\">cardSatisfied</a>,
+<a href=\"modelica://Requirements.LogicalFunctions.cardViolated\">cardViolated</a>,
+<a href=\"modelica://Requirements.LogicalFunctions.cardUndecided\">cardUndecided</a> or
+<a href=\"modelica://Requirements.LogicalFunctions.cardUndefined\">cardUndefined</a>.
 </p>
 
 <h4>Example</h4>
@@ -172,9 +179,9 @@ Boolean noCavitation2 = min(p.p_a > p_cavitate <b>for</b> p <b>in</b> pumps);
   function implies
     "Returns check as long as the condition is true, otherwise returns true"
     extends Modelica.Icons.Function;
-    input Boolean condition;
-    input Boolean check;
-    output Boolean result;
+    input Boolean condition "Condition under which check must hold";
+    input Boolean check "Value that must be true while condition is true";
+    output Boolean result "= check, if condition is true, otherwise true (logical implication condition => check)";
   algorithm
     result :=if condition then check else true;
 
@@ -189,6 +196,12 @@ Boolean noCavitation2 = min(p.p_a > p_cavitate <b>for</b> p <b>in</b> pumps);
 <h4>Description</h4>
 <p>
 If condition is true, the function returns check. Otherwise, it returns true.
+This is the Boolean (2-valued) logical implication <code>condition =&gt; check</code>,
+i.e., <code>not condition or check</code>. A false condition makes the result true, so
+the function cannot distinguish \"not applicable\" from \"satisfied\". If this distinction
+is needed, use <a href=\"modelica://Requirements.LogicalFunctions.during\">during</a>, which
+returns a <a href=\"modelica://Requirements.Types.Property\">Property</a> that is Undefined
+while the condition is false.
 </p>
 
 
@@ -228,7 +241,10 @@ property = implies(condition,check)<br>
 
 <h4>Description</h4>
 <p>
-The function returns the value of the first element of a Boolean vector b.
+The function returns the value of the first element of a Boolean vector b, i.e., b[1].
+The vector must have at least one element. It is typically used with Boolean vectors
+whose elements are ordered in time or in sequence, together with
+<a href=\"modelica://Requirements.LogicalFunctions.last\">last</a>.
 </p>
 
 <h4>Example</h4>
@@ -267,7 +283,10 @@ firstBooleanElement = first( b ) <br>
 
 <h4>Description</h4>
 <p>
-The function returns the value of the last element of a Boolean vector b.
+The function returns the value of the last element of a Boolean vector b, i.e., b[size(b,1)].
+The vector must have at least one element. It is typically used with Boolean vectors
+whose elements are ordered in time or in sequence, together with
+<a href=\"modelica://Requirements.LogicalFunctions.first\">first</a>.
 </p>
 
 <h4>Example</h4>
@@ -346,6 +365,28 @@ oneTrueElement = oneTrue( b )<br>
        then undecided else false);
 
     annotation (Documentation(info="<html>
+<h4>Syntax</h4>
+
+<blockquote><p>
+y = <b>PropertyToBoolean</b>(u);<br>
+y = <b>PropertyToBoolean</b>(u, undecided);
+</p></blockquote>
+
+<h4>Description</h4>
+<p>
+The function converts a value u of enumeration
+<a href=\"modelica://Requirements.Types.Property\">Property</a> to a Boolean:
+</p>
+<ul>
+<li> Satisfied is mapped to true.</li>
+<li> Undecided is mapped to the value of input <code>undecided</code> (default: false).</li>
+<li> Violated and Undefined are mapped to false.</li>
+</ul>
+<p>
+The reverse conversion is <a href=\"modelica://Requirements.LogicalFunctions.BooleanToProperty\">BooleanToProperty</a>.
+The block version of this conversion (with an additional choice for Undefined) is
+<a href=\"modelica://Requirements.LogicalBlocks.PropertyToBoolean\">LogicalBlocks.PropertyToBoolean</a>.
+</p>
 </html>"));
   end PropertyToBoolean;
 
@@ -355,12 +396,35 @@ oneTrueElement = oneTrue( b )<br>
      extends Modelica.Icons.Function;
 
      input Requirements.Types.Property u
-      "Property to be mapped to Boolean";
+      "Property to be mapped to Integer";
     output Integer y "Integer as Property";
   algorithm
     y :=Integer(u);
 
     annotation (Documentation(info="<html>
+<h4>Syntax</h4>
+
+<blockquote><p>
+y = <b>PropertyToInteger</b>(u);
+</p></blockquote>
+
+<h4>Description</h4>
+<p>
+The function converts a value u of enumeration
+<a href=\"modelica://Requirements.Types.Property\">Property</a> to its ordinal number
+<code>Integer(u)</code>:
+</p>
+<ul>
+<li> Violated = 1,</li>
+<li> Undecided = 2,</li>
+<li> Satisfied = 3,</li>
+<li> Undefined = 4.</li>
+</ul>
+<p>
+This is, for example, useful to plot a Property or to store it in an Integer signal.
+The reverse conversion is <a href=\"modelica://Requirements.LogicalFunctions.IntegerToProperty\">IntegerToProperty</a>;
+the block version is <a href=\"modelica://Requirements.LogicalBlocks.PropertyToInteger\">LogicalBlocks.PropertyToInteger</a>.
+</p>
 </html>"));
   end PropertyToInteger;
 
@@ -429,6 +493,29 @@ results in
        else Property.Violated));
 
     annotation (Documentation(info="<html>
+<h4>Syntax</h4>
+
+<blockquote><p>
+y = <b>IntegerToProperty</b>(u);
+</p></blockquote>
+
+<h4>Description</h4>
+<p>
+The function converts an Integer u to the corresponding value of enumeration
+<a href=\"modelica://Requirements.Types.Property\">Property</a>:
+</p>
+<ul>
+<li> 1 is mapped to Violated,</li>
+<li> 2 is mapped to Undecided,</li>
+<li> 3 is mapped to Satisfied,</li>
+<li> 4 is mapped to Undefined.</li>
+</ul>
+<p>
+Any other value of u triggers an assertion. This is the inverse of
+<a href=\"modelica://Requirements.LogicalFunctions.PropertyToInteger\">PropertyToInteger</a>.
+The function extends <a href=\"modelica://Requirements.Interfaces.PropertyFunction\">Interfaces.PropertyFunction</a>
+and therefore has the icon of a function returning a Property.
+</p>
 </html>"));
   end IntegerToProperty;
 
@@ -438,7 +525,7 @@ results in
     extends Requirements.Interfaces.PropertyFunction;
     input Boolean condition "Verify check as long as condition = true";
     input Boolean check "As long as condition is true, check should be true";
-    output Requirements.Types.Property result;
+    output Requirements.Types.Property result "Satisfied/Violated (check) if condition is true, otherwise Undefined";
   algorithm
     result :=if condition then
                 (if check then Property.Satisfied else Property.Violated) else Property.Undefined;
@@ -495,7 +582,7 @@ results in
     input Boolean condition "Verify check as long as condition = true";
     input Requirements.Types.Property check
       "As long as condition is true, check should be Satisfied";
-    output Requirements.Types.Property result;
+    output Requirements.Types.Property result "check, if condition is true, otherwise Undefined";
   algorithm
     result :=if condition then check else Property.Undefined;
 
@@ -1058,7 +1145,7 @@ Undefined, or the empty vector). Elements that are Undefined do not affect the r
     input Property p[size(m,1)] "The properties the margins belong to";
     output Real result "min of m[i] over i with p[i] <> Undefined; 0 when no element is applicable";
   protected
-    Boolean any = false;
+    Boolean any = false "= true, once an applicable element has been found";
   algorithm
     result := 0;
     for i in 1:size(m,1) loop
@@ -1095,7 +1182,7 @@ masks the margin with it); no NaN is produced.
     input Property p[size(m,1)] "The properties the margins belong to";
     output Real result "max of m[i] over i with p[i] <> Undefined; 0 when no element is applicable";
   protected
-    Boolean any = false;
+    Boolean any = false "= true, once an applicable element has been found";
   algorithm
     result := 0;
     for i in 1:size(m,1) loop
@@ -1132,7 +1219,7 @@ masks the margin with it); no NaN is produced.
     input Property p[size(b,1)] "The properties the bands belong to";
     output Boolean result "Violated: no element certainly violated; Satisfied: some element in band; else false";
   protected
-    Property a = Requirements.LogicalFunctions.and4All(p);
+    Property a = Requirements.LogicalFunctions.and4All(p) "Combined property of the conjunction";
   algorithm
     result := false;
     if a == Property.Violated then
@@ -1183,7 +1270,7 @@ violation beside an in-band element is certain.
     input Property p[size(b,1)] "The properties the bands belong to";
     output Boolean result "Satisfied: no element certainly satisfied; Violated: some element in band; else false";
   protected
-    Property a = Requirements.LogicalFunctions.or4All(p);
+    Property a = Requirements.LogicalFunctions.or4All(p) "Combined property of the disjunction";
   algorithm
     result := false;
     if a == Property.Satisfied then

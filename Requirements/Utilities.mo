@@ -4,6 +4,7 @@ package Utilities "Library of utility functions"
 
   function distancePointToPolygon
     "Return minimum distance between a point and a polygon"
+     extends Modelica.Icons.Function;
      import Modelica.Math.Vectors.length;
 
      input Real polygon[:,2] "Polygon points (x,y)";
@@ -12,15 +13,15 @@ package Utilities "Library of utility functions"
      output Real polygonPoint[2] "Point on polygon that is closest to point";
   protected
      Integer nPoly = size(polygon,1) "Number of polygon points";
-     Real p1[2];
-     Real p2[2];
-     Real p1p[2];
-     Real p12[2];
-     Real p12_squared;
-     Real eps = 100*Modelica.Constants.eps;
-     Real polygonPoint_temp[2];
-     Real d_temp;
-     Real lambda;
+     Real p1[2] "Start point of the current polygon edge";
+     Real p2[2] "End point of the current polygon edge (the first point for the last edge)";
+     Real p1p[2] "Vector from p1 to point";
+     Real p12[2] "Vector from p1 to p2 (the current edge)";
+     Real p12_squared "Squared length of the current edge";
+     Real eps = 100*Modelica.Constants.eps "Squared edge length below which an edge is treated as a single point";
+     Real polygonPoint_temp[2] "Point on the current edge closest to point";
+     Real d_temp "Distance of point to the current edge";
+     Real lambda "Position of polygonPoint_temp on the edge (0: at p1, 1: at p2)";
   algorithm
      assert(nPoly > 1, "Polygon must have at least 2 points");
 
@@ -78,7 +79,7 @@ package Utilities "Library of utility functions"
 <h4>Syntax</h4>
 
 <blockquote><p>
-(distance, polygonPoint) = <b>minimumDistanceToPolygon</b>(polygon, point);
+(distance, polygonPoint) = <b>distancePointToPolygon</b>(polygon, point);
 </p></blockquote>
 
 <h4>Description</h4>
@@ -109,22 +110,45 @@ Furthermore, the point polygonPoint[2] is returned, which is a point
 on polygon (either on an edge or a vertex of the polygon) 
 that is closest to input argument point.
 </p>
+
+<h4>Algorithm</h4>
+<p>
+For every edge from polygon[i,:] to polygon[i+1,:] (and from the last point back to the first) the
+closest point on the edge is <code>p1 + lambda*(p2 - p1)</code>, with <code>lambda</code> the projection of
+<code>point - p1</code> onto the edge, limited to 0 &le; lambda &le; 1 (an edge whose squared length is below
+<code>100*Modelica.Constants.eps</code> is treated as the point p1). The least of these distances is returned, with its sign
+taken from <a href=\"modelica://Requirements.Utilities.isInsidePolygon\">isInsidePolygon</a>: a point
+exactly on the polygon may be classified either way, but its distance is 0 then. The polygon needs at
+least 2 points (assert). The polygon need not be convex; for a self-intersecting polygon the sign follows
+the even-odd rule of isInsidePolygon.
+</p>
+
+<h4>Use</h4>
+<p>
+The signed distance is the margin of the region checks of the library:
+<a href=\"modelica://Requirements.ChecksInFixedWindow.WithinDomain\">ChecksInFixedWindow.WithinDomain</a>
+(a point of two signals inside a polygonal domain) and
+<a href=\"modelica://Requirements.LinearAnalysis.regionMargins\">LinearAnalysis.regionMargins</a>, used by
+<a href=\"modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion\">LinearAnalysis.EigenvaluesWithinRegion</a>
+(every eigenvalue inside a polygon of the complex plane).
+</p>
 </html>"));
   end distancePointToPolygon;
 
   function isInsidePolygon
     "Return true if a point is inside or on a polygon (otherwise return false)"
+    extends Modelica.Icons.Function;
     input Real polygon[:, 2] "Polygon points (x,y)";
     input Real point[2] "Point inside, outside or on polygon";
     output Boolean inside
       "= true, if point is inside or on polygon, otherwise point is outside of polygon";
 
   protected
-    Real x,y;
-    Real x_old, y_old;
-    Real x_new, y_new;
-    Real x1, y1;
-    Real x2, y2;
+    Real x "x-coordinate of point", y "y-coordinate of point";
+    Real x_old "x-coordinate of the previous polygon point", y_old "y-coordinate of the previous polygon point";
+    Real x_new "x-coordinate of the current polygon point", y_new "y-coordinate of the current polygon point";
+    Real x1 "x-coordinate of the left end of the current edge", y1 "y-coordinate of the left end of the current edge";
+    Real x2 "x-coordinate of the right end of the current edge", y2 "y-coordinate of the right end of the current edge";
 
   algorithm
     inside := false;
@@ -161,7 +185,43 @@ that is closest to input argument point.
     annotation (Documentation(revisions="<html>
 <pre>2009/12/04 creation by E. Thomas from c code INPOLY.C (Freeware source code http://www.visibone.com/inpoly/inpoly.c)</pre>
 </html>",   info="<html>
+<h4>Syntax</h4>
+<blockquote><p>
+inside = <b>isInsidePolygon</b>(polygon, point);
+</p></blockquote>
 
+<h4>Description</h4>
+<p>
+Returns <code>inside = true</code> if the vector <b>point</b> (point[1] = x, point[2] = y) lies inside the
+polygon defined by the points <b>polygon</b>[:,2] (polygon[i,1] = x, polygon[i,2] = y), otherwise false.
+As in <a href=\"modelica://Requirements.Utilities.distancePointToPolygon\">distancePointToPolygon</a>, the
+last point is implicitly connected to the first one; it may also repeat the first point.
+</p>
+<p>
+The algorithm is a crossing-number (ray-casting) test after the C code INPOLY.C (see the revisions):
+every edge is oriented from its left to its right end (x1 &le; x2), and the result is toggled for
+every edge that spans the x-coordinate of the point (half-open, so that a vertex is counted once) and
+passes above the point. A point inside a self-intersecting polygon is inside according to the even-odd
+rule. The comparison with the edge is strict, so a point exactly on the boundary is not always reported
+as inside, as the description string suggests: on the upper edge of a rectangle it is reported outside,
+on the lower edge inside. The caller distancePointToPolygon returns a distance of 0 there in either case.
+</p>
+<p>
+Used by <a href=\"modelica://Requirements.Utilities.distancePointToPolygon\">distancePointToPolygon</a> to give
+the distance its sign.
+</p>
 </html>"));
   end isInsidePolygon;
+  annotation (Documentation(info="<html>
+<p>
+Utility functions of the library that are not specific to requirements: the geometric functions
+<a href=\"modelica://Requirements.Utilities.distancePointToPolygon\">distancePointToPolygon</a> (the signed
+minimum distance of a point to a polygon, positive inside) and
+<a href=\"modelica://Requirements.Utilities.isInsidePolygon\">isInsidePolygon</a> (whether a point is
+inside a polygon). The signed distance is the margin of the polygonal-region checks,
+<a href=\"modelica://Requirements.ChecksInFixedWindow.WithinDomain\">ChecksInFixedWindow.WithinDomain</a> and
+<a href=\"modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion\">LinearAnalysis.EigenvaluesWithinRegion</a>:
+positive while a point stays inside its domain, negative when it leaves it.
+</p>
+</html>"));
 end Utilities;

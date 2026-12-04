@@ -35,21 +35,21 @@ while the read itself must happen at initialization (the matrix is a parameter w
     output Real im[size(A, 1)] "Imaginary parts (>= 0) of the modes kept";
     output Integer n "The number of modes kept";
   protected
-    Real evRe[size(A, 1)];
-    Real evIm[size(A, 1)];
-    Real evec[size(A, 1), size(A, 1)];
-    Integer info;
-    Real eps;
-    Real slowEps;
-    Real fastLim;
-    Real mag[size(A, 1)];
-    Real r;
-    Real i;
-    Integer k;
-    Integer j;
-    Real tr;
-    Real ti;
-    Real tm;
+    Real evRe[size(A, 1)] "Real parts of the eigenvalues from dgeev";
+    Real evIm[size(A, 1)] "Imaginary parts of the eigenvalues from dgeev";
+    Real evec[size(A, 1), size(A, 1)] "Eigenvectors from dgeev (not used)";
+    Integer info "Return code of dgeev (0 = success)";
+    Real eps "Roundoff threshold: 1e-12 of the largest eigenvalue magnitude (at least 1e-12)";
+    Real slowEps "Integrator threshold on |Re|: max(eps, 1/tauSlow)";
+    Real fastLim "Parasitic cut on |lambda|: 1/tauFast, or inf";
+    Real mag[size(A, 1)] "Magnitudes of the modes kept (sort key)";
+    Real r "Real part of the current eigenvalue";
+    Real i "Imaginary part of the current eigenvalue";
+    Integer k "Unused (the for-loop index k is local to the loops)";
+    Integer j "Insertion position in the sort";
+    Real tr "Swap buffer for re";
+    Real ti "Swap buffer for im";
+    Real tm "Swap buffer for mag";
   algorithm
     n := 0;
     if size(A, 1) == 0 then
@@ -144,9 +144,9 @@ damping ratio of a mode is <code>-Re/|&lambda;|</code> (1 for a real non-positiv
     Requirements.Interfaces.MarginOutput margin "Normalized margin: the least over the modes, constant"
       annotation (Placement(transformation(extent={{200,-100},{220,-80}})));
   protected
-    parameter Real modesRe[nx](each fixed=false);
-    parameter Real modesIm[nx](each fixed=false);
-    parameter Integer modesN(fixed=false);
+    parameter Real modesRe[nx](each fixed=false) "Real parts of the modes, computed at initialization by modes()";
+    parameter Real modesIm[nx](each fixed=false) "Imaginary parts of the modes, computed at initialization by modes()";
+    parameter Integer modesN(fixed=false) "Number of modes kept, computed at initialization by modes()";
   initial equation
     (modesRe, modesIm, modesN) = modes(A, tauSlow, tauFast);
   equation
@@ -186,21 +186,22 @@ of the run.</p>
     parameter Real tauSlow = 0 "The slowest expected time constant [s] (the integrator rule); 0 = roundoff";
     parameter Real tauFast = 0 "The fastest expected time constant [s] (the parasitic cut); 0 = none";
     parameter Real scale(min=Modelica.Constants.eps) = 1 "Scale of the margin: margin = robustness/scale, the requirement's tolerance in 1/s";
-    final parameter Real re[nx] = modesRe;
-    final parameter Real im[nx] = modesIm;
-    final parameter Integer n = modesN;
+    final parameter Real re[nx] = modesRe "Real parts of the modes kept";
+    final parameter Real im[nx] = modesIm "Imaginary parts of the modes kept";
+    final parameter Integer n = modesN "The number of modes kept";
     final parameter Real m[nx] = regionMargins(polygon, re, im, n) "The signed distance to the polygon per mode (the least of the mode and its conjugate)";
-    final parameter Property p[nx] = {if k <= n then (if m[k] >= 0 then Property.Satisfied else Property.Violated) else Property.Undefined for k in 1:nx};
-    final parameter Property yFixed = Requirements.LogicalFunctions.and4All(p);
-    final parameter Real marginFixed = worstMargin(p, m)/scale;
+    final parameter Property p[nx] = {if k <= n then (if m[k] >= 0 then Property.Satisfied else Property.Violated) else Property.Undefined for k in 1:nx}
+      "The property per mode (Satisfied inside the polygon, Undefined beyond n)";
+    final parameter Property yFixed = Requirements.LogicalFunctions.and4All(p) "The fold over the modes";
+    final parameter Real marginFixed = worstMargin(p, m)/scale "The least signed distance over the modes, over scale";
     Requirements.Interfaces.PropertyOutput y "Property output signal: the fold over the modes, constant"
       annotation (Placement(transformation(extent={{200,-10},{220,10}})));
     Requirements.Interfaces.MarginOutput margin "Normalized margin: the least signed distance over the modes, constant"
       annotation (Placement(transformation(extent={{200,-100},{220,-80}})));
   protected
-    parameter Real modesRe[nx](each fixed=false);
-    parameter Real modesIm[nx](each fixed=false);
-    parameter Integer modesN(fixed=false);
+    parameter Real modesRe[nx](each fixed=false) "Real parts of the modes, computed at initialization by modes()";
+    parameter Real modesIm[nx](each fixed=false) "Imaginary parts of the modes, computed at initialization by modes()";
+    parameter Integer modesN(fixed=false) "Number of modes kept, computed at initialization by modes()";
   initial equation
     (modesRe, modesIm, modesN) = modes(A, tauSlow, tauFast);
   equation
@@ -226,15 +227,15 @@ positive inside -- over the requirement's scale. Evaluated once on parameters, c
     input String name "The column's header name: f [Hz], zeta [1], meff_x, meff_y, meff_z [1]";
     output Real values[nModes] "The column, one value per mode";
   protected
-    String header;
-    String line;
-    Integer col;
-    Integer k;
-    Integer i;
-    Integer next;
-    Integer field;
-    Boolean found;
-    Boolean endOfFile;
+    String header "The header row of the table";
+    String line "The current row of the table";
+    Integer col "Index of the column name in the header";
+    Integer k "Unused (the for-loop index k is local to the loop)";
+    Integer i "Start index of the current field in line";
+    Integer next "Index of the next comma in line (0: none)";
+    Integer field "Number of the current field in line";
+    Boolean found "= true, when the field of column col has been read";
+    Boolean endOfFile "= true, if the requested line is beyond the end of the file";
   algorithm
     (header, endOfFile) := Modelica.Utilities.Streams.readLine(filePath, 1);
     assert(not endOfFile, "readModeColumn: " + filePath + " is empty");
@@ -277,27 +278,34 @@ column is there.</p>
     extends Modelica.Icons.Function;
     input String filePath "The file's path (loadResource of the URI)";
     input String name "The column's header name";
-    output Boolean has;
+    output Boolean has "= true, if the header row contains the column name";
   protected
-    String header;
-    Boolean endOfFile;
+    String header "The header row of the table";
+    Boolean endOfFile "= true, if the file is empty";
   algorithm
     (header, endOfFile) := Modelica.Utilities.Streams.readLine(filePath, 1);
     has := not endOfFile and columnIndex(header, name) > 0;
     Modelica.Utilities.Streams.close(filePath);
-    annotation(Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+    annotation(Documentation(info="<html>
+<p>Returns <code>true</code> if the first (header) row of the comma-separated mode table <code>filePath</code>
+contains the column name <code>name</code>, and <code>false</code> if it does not or if the file is empty. The
+header is read with <code>Modelica.Utilities.Streams.readLine</code> and searched with
+<a href=\"modelica://Requirements.LinearAnalysis.columnIndex\">columnIndex</a>; the file is closed afterwards. Use it to decide whether an optional column such as
+<code>zeta</code> or <code>meff_z</code> can be read with <a href=\"modelica://Requirements.LinearAnalysis.readModeColumn\">readModeColumn</a>, for example to set parameter
+<code>damped</code> of <a href=\"modelica://Requirements.LinearAnalysis.ModeTableCheck\">ModeTableCheck</a> or <a href=\"modelica://Requirements.LinearAnalysis.ModesWithinRegion\">ModesWithinRegion</a>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
   end hasModeColumn;
 
   function columnIndex "The 1-based index of a name in a comma-separated header (quotes and blanks ignored: a name holds neither), 0 when it is not there"
     extends Modelica.Icons.Function;
-    input String header;
-    input String name;
-    output Integer index;
+    input String header "Comma-separated header row";
+    input String name "Column name to search for";
+    output Integer index "1-based index of name in header (0: not found)";
   protected
-    Integer i;
-    Integer next;
-    Integer field;
-    String cell;
+    Integer i "Start index of the current cell in header";
+    Integer next "Index of the next comma in header (0: none)";
+    Integer field "Number of the current cell";
+    String cell "The current cell with blanks and quotes removed";
   algorithm
     index := 0;
     i := 1;
@@ -316,17 +324,23 @@ column is there.</p>
         field := field + 1;
       end if;
     end while;
-    annotation(Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+    annotation(Documentation(info="<html>
+<p>Returns the 1-based position of <code>name</code> among the comma-separated cells of <code>header</code>, or 0
+if no cell matches. Before the comparison, blanks and double quotes are removed from each cell, so
+<code>\"f\"</code>, <code> f </code> and <code>f</code> all match the name <code>f</code> (a column name must
+therefore contain neither). The first matching cell is returned. Used by <a href=\"modelica://Requirements.LinearAnalysis.readModeColumn\">readModeColumn</a> and
+<a href=\"modelica://Requirements.LinearAnalysis.hasModeColumn\">hasModeColumn</a> to locate a column of a mode table.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
   end columnIndex;
 
   function eigenvaluesOfModes "The eigenvalue (Im >= 0 member of the pair) of each mode of a table: (-zeta w, w sqrt(1 - zeta^2)), w = 2 pi f"
     extends Modelica.Icons.Function;
     input Real f[:] "Natural frequencies [Hz]";
     input Real zeta[size(f, 1)] "Damping ratios [1], each in [0, 1)";
-    output Real re[size(f, 1)];
-    output Real im[size(f, 1)];
+    output Real re[size(f, 1)] "Real parts -zeta*w of the eigenvalues";
+    output Real im[size(f, 1)] "Imaginary parts w*sqrt(1 - zeta^2) of the eigenvalues";
   protected
-    Real w;
+    Real w "Angular natural frequency 2*pi*f of the current mode";
   algorithm
     for k in 1:size(f, 1) loop
       assert(f[k] > 0, "eigenvaluesOfModes: a mode's frequency is not positive");
@@ -350,9 +364,9 @@ and damping back exactly, and the two routes give the same margins on the same m
     extends Modelica.Icons.Function;
     input Real f[:] "Natural frequencies [Hz]";
     input Real zeta[size(f, 1)] "Damping ratios [1]";
-    output Real A[2*size(f, 1), 2*size(f, 1)];
+    output Real A[2*size(f, 1), 2*size(f, 1)] "Block-diagonal state matrix";
   protected
-    Real w;
+    Real w "Angular natural frequency 2*pi*f of the current mode";
   algorithm
     A := zeros(2*size(f, 1), 2*size(f, 1));
     for k in 1:size(f, 1) loop
@@ -385,7 +399,8 @@ kept for comparing the two routes and for a model that needs the matrix.</p>
     parameter Real scale(min=Modelica.Constants.eps) = 1 "Scale of the margin: margin = robustness/scale";
     final parameter Boolean known = damped or metric == EigenMetric.FrequencyMin or metric == EigenMetric.FrequencyMax "The predicate is decided by the table (false: a damping-dependent predicate on an undamped table)";
     final parameter Real re[nModes] = eigenvaluesOfModes(f, if damped then zeta else zeros(nModes)) "-zeta w (0 for an undamped table: never read)";
-    final parameter Real im[nModes] = {2*Modelica.Constants.pi*f[k]*sqrt(1 - (if damped then zeta[k]^2 else 0)) for k in 1:nModes};
+    final parameter Real im[nModes] = {2*Modelica.Constants.pi*f[k]*sqrt(1 - (if damped then zeta[k]^2 else 0)) for k in 1:nModes}
+      "Imaginary parts w*sqrt(1 - zeta^2) of the modes";
     final parameter Property pAll[nModes] = propertyPerMode(metric, bound, fBandLo, fBandHi, re, im, nModes) "The property per mode before the mass filter";
     final parameter Property p[nModes] = {if known and meff[k] >= meffMin then pAll[k] else Property.Undefined for k in 1:nModes} "The property per mode (Undefined outside the band, below the mass fraction, or not decided by the table)";
     final parameter Real m[nModes] = marginPerMode(metric, bound, fBandLo, fBandHi, re, im, nModes) "The raw margin per mode";
@@ -427,12 +442,16 @@ column <code>meff</code> holds (the others Undefined), which a state matrix cann
     parameter Real zeta[nModes] = zeros(nModes) "Damping ratios [1]";
     parameter Real polygon[:, 2] "The region's vertices (Re [1/s], Im [rad/s])";
     parameter Real scale(min=Modelica.Constants.eps) = 1 "Scale of the margin: margin = robustness/scale, in 1/s";
-    final parameter Real re[nModes] = eigenvaluesOfModes(f, if damped then zeta else zeros(nModes));
-    final parameter Real im[nModes] = {2*Modelica.Constants.pi*f[k]*sqrt(1 - (if damped then zeta[k]^2 else 0)) for k in 1:nModes};
-    final parameter Real m[nModes] = regionMargins(polygon, re, im, nModes);
-    final parameter Property p[nModes] = {if not damped then Property.Undefined elseif m[k] >= 0 then Property.Satisfied else Property.Violated for k in 1:nModes};
-    final parameter Property yFixed = Requirements.LogicalFunctions.and4All(p);
-    final parameter Real marginFixed = worstMargin(p, m)/scale;
+    final parameter Real re[nModes] = eigenvaluesOfModes(f, if damped then zeta else zeros(nModes))
+      "Real parts -zeta*w of the modes (0 for an undamped table)";
+    final parameter Real im[nModes] = {2*Modelica.Constants.pi*f[k]*sqrt(1 - (if damped then zeta[k]^2 else 0)) for k in 1:nModes}
+      "Imaginary parts w*sqrt(1 - zeta^2) of the modes";
+    final parameter Real m[nModes] = regionMargins(polygon, re, im, nModes)
+      "The signed distance to the polygon per mode (the least of the mode and its conjugate)";
+    final parameter Property p[nModes] = {if not damped then Property.Undefined elseif m[k] >= 0 then Property.Satisfied else Property.Violated for k in 1:nModes}
+      "The property per mode (Undefined for an undamped table)";
+    final parameter Property yFixed = Requirements.LogicalFunctions.and4All(p) "The fold over the modes";
+    final parameter Real marginFixed = worstMargin(p, m)/scale "The least signed distance over the modes, over scale";
     Requirements.Interfaces.PropertyOutput y "Property output signal: the fold over the modes, constant"
       annotation (Placement(transformation(extent={{200,-10},{220,10}})));
     Requirements.Interfaces.MarginOutput margin "Normalized margin: the least signed distance over the modes, constant"
@@ -448,6 +467,13 @@ column <code>meff</code> holds (the others Undefined), which a state matrix cann
 <p><a href=\"modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion\">EigenvaluesWithinRegion</a> over a
 mode table: each mode's eigenvalue <code>-&zeta;&omega; &plusmn; j&omega;&radic;(1-&zeta;&sup2;)</code> and its
 signed distance to the polygon, positive inside. Undefined for a table without damping.</p>
+<p>The eigenvalues are computed with <a href=\"modelica://Requirements.LinearAnalysis.eigenvaluesOfModes\">eigenvaluesOfModes</a> from the natural frequencies <code>f</code> [Hz] and
+damping ratios <code>zeta</code>, which are typically read from the table with <a href=\"modelica://Requirements.LinearAnalysis.readModeColumn\">readModeColumn</a>. The distances
+are computed by <a href=\"modelica://Requirements.LinearAnalysis.regionMargins\">regionMargins</a> for each mode and its conjugate (the smaller counts), so a polygon need not
+be symmetric about the real axis. A mode with <code>m &ge; 0</code> is Satisfied, otherwise Violated; the fold over
+the modes is <code>and4All</code> and the <code>margin</code> output is the least distance over the decided modes
+(see <a href=\"modelica://Requirements.LinearAnalysis.worstMargin\">worstMargin</a>) divided by <code>scale</code>, both constant over the run. Connect <code>y</code> to a
+<a href=\"modelica://Requirements.Verify.Requirement\">Verify.Requirement</a>.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
   end ModesWithinRegion;
@@ -456,19 +482,19 @@ signed distance to the polygon, positive inside. Undefined for a table without d
     extends Modelica.Icons.Function;
     import Requirements.Types.Property;
     import Requirements.Types.EigenMetric;
-    input EigenMetric metric;
-    input Real bound;
-    input Real fBandLo;
-    input Real fBandHi;
-    input Real re[:];
-    input Real im[size(re, 1)];
-    input Integer n;
-    output Property p[size(re, 1)];
+    input EigenMetric metric "The predicate";
+    input Real bound "The bound in the metric's unit (as for EigenvalueCheck)";
+    input Real fBandLo "The band's lower frequency [Hz] (0 = none)";
+    input Real fBandHi "The band's upper frequency [Hz] (0 = none)";
+    input Real re[:] "Real parts of the modes";
+    input Real im[size(re, 1)] "Imaginary parts (>= 0) of the modes";
+    input Integer n "The number of valid modes (entries beyond n are ignored)";
+    output Property p[size(re, 1)] "The property per mode";
   protected
-    Real f;
-    Real mag;
-    Real zeta;
-    Boolean holds;
+    Real f "Frequency |lambda|/(2*pi) of the current mode [Hz]";
+    Real mag "Magnitude |lambda| of the current mode";
+    Real zeta "Damping ratio -Re/|lambda| of the current mode (1 for lambda = 0)";
+    Boolean holds "= true, if the current mode satisfies the predicate";
   algorithm
     for k in 1:size(re, 1) loop
       p[k] := Property.Undefined;
@@ -494,24 +520,38 @@ signed distance to the polygon, positive inside. Undefined for a table without d
         end if;
       end if;
     end for;
-    annotation(Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+    annotation(Documentation(info="<html>
+<p>Evaluates one eigenvalue predicate for each of the first <code>n</code> modes <code>re[k] + j im[k]</code>. With
+<code>|&lambda;| = sqrt(re^2 + im^2)</code>, the frequency <code>f = |&lambda;|/2&pi;</code> [Hz] and the damping
+ratio <code>&zeta; = -re/|&lambda;|</code> (1 for <code>&lambda; = 0</code>), the mode holds if</p>
+<ul>
+<li><code>RealPart</code>: <code>re &lt; bound</code>;</li>
+<li><code>Damping</code>: <code>&zeta; &ge; bound</code>;</li>
+<li><code>FrequencyMin</code> / <code>FrequencyMax</code>: <code>f &ge; bound</code> / <code>f &le; bound</code>;</li>
+<li><code>TimeConstant</code>: <code>re &lt; 0</code> and <code>-1/re &le; bound</code> (a non-decaying mode violates it).</li>
+</ul>
+<p>A mode that holds is Satisfied, otherwise Violated. Modes outside the open band
+(<code>fBandLo</code>, <code>fBandHi</code>) (a bound &le; 0 means no limit) and entries beyond <code>n</code> are
+Undefined. The matching margins are computed by <a href=\"modelica://Requirements.LinearAnalysis.marginPerMode\">marginPerMode</a>. Used by <a href=\"modelica://Requirements.LinearAnalysis.EigenvalueCheck\">EigenvalueCheck</a> and
+<a href=\"modelica://Requirements.LinearAnalysis.ModeTableCheck\">ModeTableCheck</a>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
   end propertyPerMode;
 
   function marginPerMode "The raw margin of one eigenvalue predicate per mode (0 outside the band, -inf for a non-decaying mode against a time constant)"
     extends Modelica.Icons.Function;
     import Requirements.Types.EigenMetric;
-    input EigenMetric metric;
-    input Real bound;
-    input Real fBandLo;
-    input Real fBandHi;
-    input Real re[:];
-    input Real im[size(re, 1)];
-    input Integer n;
-    output Real m[size(re, 1)];
+    input EigenMetric metric "The predicate";
+    input Real bound "The bound in the metric's unit (as for EigenvalueCheck)";
+    input Real fBandLo "The band's lower frequency [Hz] (0 = none)";
+    input Real fBandHi "The band's upper frequency [Hz] (0 = none)";
+    input Real re[:] "Real parts of the modes";
+    input Real im[size(re, 1)] "Imaginary parts (>= 0) of the modes";
+    input Integer n "The number of valid modes (entries beyond n are ignored)";
+    output Real m[size(re, 1)] "The raw margin per mode (>= 0 where the predicate holds)";
   protected
-    Real f;
-    Real mag;
-    Real zeta;
+    Real f "Frequency |lambda|/(2*pi) of the current mode [Hz]";
+    Real mag "Magnitude |lambda| of the current mode";
+    Real zeta "Damping ratio -Re/|lambda| of the current mode (1 for lambda = 0)";
   algorithm
     for k in 1:size(re, 1) loop
       m[k] := 0;
@@ -536,32 +576,51 @@ signed distance to the polygon, positive inside. Undefined for a table without d
         end if;
       end if;
     end for;
-    annotation(Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+    annotation(Documentation(info="<html>
+<p>The raw (unscaled) margin of one eigenvalue predicate for each of the first <code>n</code> modes, in the
+metric's unit, with the same definitions of <code>f</code> and <code>&zeta;</code> as in <a href=\"modelica://Requirements.LinearAnalysis.propertyPerMode\">propertyPerMode</a>:</p>
+<ul>
+<li><code>RealPart</code>: <code>bound - re</code> [1/s];</li>
+<li><code>Damping</code>: <code>&zeta; - bound</code>;</li>
+<li><code>FrequencyMin</code> / <code>FrequencyMax</code>: <code>f - bound</code> / <code>bound - f</code> [Hz];</li>
+<li><code>TimeConstant</code>: <code>bound + 1/re</code> [s] for a decaying mode (<code>re &lt; 0</code>),
+    <code>-inf</code> for a non-decaying one (it has no time constant and no finite margin).</li>
+</ul>
+<p>Modes outside the band and entries beyond <code>n</code> get 0; they are excluded from the fold by their
+Undefined property (see <a href=\"modelica://Requirements.LinearAnalysis.worstMargin\">worstMargin</a>). Used by <a href=\"modelica://Requirements.LinearAnalysis.EigenvalueCheck\">EigenvalueCheck</a> and <a href=\"modelica://Requirements.LinearAnalysis.ModeTableCheck\">ModeTableCheck</a>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
   end marginPerMode;
 
   function regionMargins "The signed distance of every mode (and its conjugate) to a polygon, positive inside"
     extends Modelica.Icons.Function;
-    input Real polygon[:, 2];
-    input Real re[:];
-    input Real im[size(re, 1)];
-    input Integer n;
-    output Real m[size(re, 1)];
+    input Real polygon[:, 2] "The region's vertices (Re [1/s], Im [rad/s])";
+    input Real re[:] "Real parts of the modes";
+    input Real im[size(re, 1)] "Imaginary parts of the modes";
+    input Integer n "The number of valid modes (entries beyond n get 0)";
+    output Real m[size(re, 1)] "Signed distance per mode to the polygon (positive inside)";
   algorithm
     for k in 1:size(re, 1) loop
       m[k] := if k <= n then min(Requirements.Utilities.distancePointToPolygon(polygon, {re[k], im[k]}),
                                  Requirements.Utilities.distancePointToPolygon(polygon, {re[k], -im[k]})) else 0;
     end for;
-    annotation(Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+    annotation(Documentation(info="<html>
+<p>For each of the first <code>n</code> modes, the signed distance of the eigenvalue <code>re + j im</code> and of its
+conjugate <code>re - j im</code> to the polygon <code>polygon</code> in the (Re, Im) plane, computed with
+<a href=\"modelica://Requirements.Utilities.distancePointToPolygon\">Utilities.distancePointToPolygon</a>
+(positive inside, negative outside); the smaller of the two is returned, so a mode is inside only if both members
+of its pair are. Entries beyond <code>n</code> are 0. Used by <a href=\"modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion\">EigenvaluesWithinRegion</a> and
+<a href=\"modelica://Requirements.LinearAnalysis.ModesWithinRegion\">ModesWithinRegion</a>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
   end regionMargins;
 
   function worstMargin "The least margin over the decided modes (-inf where a violated mode has none, 0 when no mode is decided)"
     extends Modelica.Icons.Function;
     import Requirements.Types.Property;
-    input Property p[:];
-    input Real m[size(p, 1)];
-    output Real worst;
+    input Property p[:] "The property per mode";
+    input Real m[size(p, 1)] "The margin per mode";
+    output Real worst "The least margin over the decided modes (0 if none is decided)";
   protected
-    Boolean any;
+    Boolean any "= true, once a decided mode has been found";
   algorithm
     worst := 0;
     any := false;
@@ -571,7 +630,15 @@ signed distance to the polygon, positive inside. Undefined for a table without d
         any := true;
       end if;
     end for;
-    annotation(Documentation(info="<html><p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
+    annotation(Documentation(info="<html>
+<p>Returns the smallest margin <code>m[k]</code> over the modes whose property <code>p[k]</code> is decided
+(Satisfied or Violated); modes with an Undefined or Undecided property (outside the band, beyond the number of
+modes, below the effective-mass fraction) are ignored. If no mode is decided, the result is 0. A violated mode
+with no finite margin (<code>-inf</code> from <a href=\"modelica://Requirements.LinearAnalysis.marginPerMode\">marginPerMode</a>) makes the result <code>-inf</code>. The check
+blocks <a href=\"modelica://Requirements.LinearAnalysis.EigenvalueCheck\">EigenvalueCheck</a>, <a href=\"modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion\">EigenvaluesWithinRegion</a>, <a href=\"modelica://Requirements.LinearAnalysis.ModeTableCheck\">ModeTableCheck</a> and
+<a href=\"modelica://Requirements.LinearAnalysis.ModesWithinRegion\">ModesWithinRegion</a> divide the result by their <code>scale</code> to obtain the normalized
+<code>margin</code> output.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p></html>"));
   end worstMargin;
 
   annotation (Documentation(info="<html>

@@ -1,5 +1,6 @@
 within Requirements;
 package Verify "Library of components to verify requirements"
+  import SI = Modelica.Units.SI;
   extends Modelica.Icons.Package;
 
   model PrintViolations
@@ -13,7 +14,7 @@ package Verify "Library of components to verify requirements"
       parameter Boolean useEvaluationTime = false
         "= true: take the verdict at evaluationTime instead of at terminal() (tools without terminal())"
         annotation(Dialog(tab="Advanced"));
-      parameter Modelica.Units.SI.Time evaluationTime = 1
+      parameter SI.Time evaluationTime = 1
         "Instant the verdict is taken at when useEvaluationTime = true"
         annotation(Dialog(tab="Advanced", enable=useEvaluationTime));
       parameter Boolean printViolated = true
@@ -30,8 +31,10 @@ package Verify "Library of components to verify requirements"
      final output Real satisfaction = noEvent(if abs(sortingPort.one) < 0.5 then 100.0 else 100*abs(sortingPort.status/(2*sortingPort.one)))
       "Satisfaction of all requirements in % (0% ... 100%)";
   protected
-    constant String rootName = Internal.getFirstName( getInstanceName());
-    Real ok annotation(HideResult=true);
+    constant String rootName = Internal.getFirstName( getInstanceName())
+      "Name of the root model (first name of the instance path), printed in the heading of the summary";
+    Real ok "Dummy value of the log-file initialization; orders the requirements' writes after it"
+      annotation(HideResult=true);
   equation
     when initial() then
        ok = Internal.initializeLogFile(logFile, time, htmlFile);
@@ -328,14 +331,14 @@ For an example to use the Requirement block in textual form, see
     parameter Boolean useMargin = true
       "= true, if the margin input is enabled: the worst margin over the run and per violation episode"
       annotation(Evaluate=true, choices(checkBox=true));
-    parameter Modelica.Units.SI.Time minDuration(min=0) = 0
+    parameter SI.Time minDuration(min=0) = 0
       "Violation episodes shorter than this are not counted (0: every one is)";
-    parameter Modelica.Units.SI.Time mergeGap(min=0) = 0
+    parameter SI.Time mergeGap(min=0) = 0
       "A violation that starts within this time after the previous one ended continues that episode (0: only at the same instant)";
     parameter Requirements.Types.WorstMarginMethod method = WorstMarginMethod.Continuous
       "How the worst margin is found"
       annotation(Dialog(group="Worst margin", enable=useMargin), Evaluate=true);
-    parameter Modelica.Units.SI.Time T(min=Modelica.Constants.small) = 0.01
+    parameter SI.Time T(min=Modelica.Constants.small) = 0.01
       "Continuous: time constant of the derivative filter, about a thousandth of the margin's time scale (60 s for a year)"
       annotation(Dialog(group="Worst margin", enable=useMargin and method == WorstMarginMethod.Continuous));
     parameter Real resolution(min=Modelica.Constants.small) = 0.01
@@ -390,12 +393,14 @@ For an example to use the Requirement block in textual form, see
       final decided=decided,
       final violated=violated,
       final episode=episode) if useMargin and method == WorstMarginMethod.Continuous
+      "Worst margin at every local extremum of the margin (method = Continuous)"
       annotation (Placement(transformation(extent={{-40,-50},{-20,-30}})));
     Requirements.Internal.RatchetWorst ratchetWorst(
       final resolution=resolution,
       final decided=decided,
       final violated=violated,
       final episode=episode) if useMargin and method == WorstMarginMethod.Ratchet
+      "Worst margin at every new low by more than resolution (method = Ratchet)"
       annotation (Placement(transformation(extent={{-40,-80},{-20,-60}})));
     Requirements.Internal.StatisticsLogger logger(
       final requirementName=requirementName,
@@ -409,6 +414,7 @@ For an example to use the Requirement block in textual form, see
       final tLongestStart=tLongestStart,
       final worst=worstMargin,
       final tWorst=tWorst) if logStatistics
+      "Writes the statistics to the log file of the inner printViolations (logStatistics = true)"
       annotation (Placement(transformation(extent={{40,60},{60,80}})));
 
   protected
@@ -416,25 +422,29 @@ For an example to use the Requirement block in textual form, see
     Boolean decided = property == Property.Violated or property == Property.Satisfied
       "= true while the property is decided (its margin final)";
     Boolean applicable = property <> Property.Undefined "= true while the property is not Undefined";
-    discrete Modelica.Units.SI.Time tViolatedStart "Start of the running violation";
-    discrete Modelica.Units.SI.Time closedViolated "Violated time of the violations that have ended";
-    discrete Modelica.Units.SI.Time tApplicableStart "Start of the running applicable phase";
-    discrete Modelica.Units.SI.Time closedApplicable "Applicable time of the phases that have ended";
+    discrete SI.Time tViolatedStart "Start of the running violation";
+    discrete SI.Time closedViolated "Violated time of the violations that have ended";
+    discrete SI.Time tApplicableStart "Start of the running applicable phase";
+    discrete SI.Time closedApplicable "Applicable time of the phases that have ended";
     discrete Integer episode "Number of violation episodes started (a merged violation does not start one)";
-    discrete Modelica.Units.SI.Time tEpisodeStart "Start of the current (or last) episode";
-    discrete Modelica.Units.SI.Time tEpisodeEnd "End of the last violation of the current episode";
+    discrete SI.Time tEpisodeStart "Start of the current (or last) episode";
+    discrete SI.Time tEpisodeEnd "End of the last violation of the current episode";
     discrete Integer nClosed "Counted episodes before the current one";
-    discrete Modelica.Units.SI.Time longestClosed "Longest counted episode before the current one";
-    discrete Modelica.Units.SI.Time tLongestClosed "Its start";
-    Modelica.Units.SI.Time episodeDuration = if episode == 0 then 0 elseif violated then time - tEpisodeStart
+    discrete SI.Time longestClosed "Longest counted episode before the current one";
+    discrete SI.Time tLongestClosed "Its start";
+    SI.Time episodeDuration = if episode == 0 then 0 elseif violated then time - tEpisodeStart
       else tEpisodeEnd - tEpisodeStart "Duration of the current (or last) episode, gaps of a merge included";
     Boolean episodeCounts = episode > 0 and episodeDuration >= minDuration "= true, if the current episode is counted";
-    Modelica.Units.SI.Time applicableDuration = closedApplicable + (if applicable then time - tApplicableStart else 0)
+    SI.Time applicableDuration = closedApplicable + (if applicable then time - tApplicableStart else 0)
       "Time in which the property was applicable";
-    Modelica.Blocks.Interfaces.RealOutput worst_internal(unit="1") "Needed for the conditional worst-margin blocks";
-    Modelica.Blocks.Interfaces.RealOutput tWorst_internal(unit="s") "Needed for the conditional worst-margin blocks";
-    Modelica.Blocks.Interfaces.RealOutput episodeWorst_internal(unit="1") "Needed for the conditional worst-margin blocks";
-    Modelica.Blocks.Interfaces.RealOutput tEpisodeWorst_internal(unit="s") "Needed for the conditional worst-margin blocks";
+    Modelica.Blocks.Interfaces.RealOutput worst_internal(unit="1") "Needed for the conditional worst-margin blocks"
+      annotation (Placement(transformation(extent={{36,-34},{44,-26}})));
+    Modelica.Blocks.Interfaces.RealOutput tWorst_internal(unit="s") "Needed for the conditional worst-margin blocks"
+      annotation (Placement(transformation(extent={{36,-46},{44,-38}})));
+    Modelica.Blocks.Interfaces.RealOutput episodeWorst_internal(unit="1") "Needed for the conditional worst-margin blocks"
+      annotation (Placement(transformation(extent={{36,-58},{44,-50}})));
+    Modelica.Blocks.Interfaces.RealOutput tEpisodeWorst_internal(unit="s") "Needed for the conditional worst-margin blocks"
+      annotation (Placement(transformation(extent={{36,-70},{44,-62}})));
 
   initial equation
     tViolatedStart = time;
@@ -484,16 +494,26 @@ For an example to use the Requirement block in textual form, see
     longestDuration = if episodeCounts and noEvent(episodeDuration > longestClosed) then episodeDuration else longestClosed;
     tLongestStart = if episodeCounts and noEvent(episodeDuration > longestClosed) then tEpisodeStart else tLongestClosed;
 
-    connect(margin, continuousWorst.u);
-    connect(margin, ratchetWorst.u);
-    connect(continuousWorst.worst, worst_internal);
-    connect(continuousWorst.tWorst, tWorst_internal);
-    connect(continuousWorst.episodeWorst, episodeWorst_internal);
-    connect(continuousWorst.tEpisodeWorst, tEpisodeWorst_internal);
-    connect(ratchetWorst.worst, worst_internal);
-    connect(ratchetWorst.tWorst, tWorst_internal);
-    connect(ratchetWorst.episodeWorst, episodeWorst_internal);
-    connect(ratchetWorst.tEpisodeWorst, tEpisodeWorst_internal);
+    connect(margin, continuousWorst.u)
+      annotation (Line(points={{-120,-40},{-42,-40}}, color={0,0,127}));
+    connect(margin, ratchetWorst.u)
+      annotation (Line(points={{-120,-40},{-60,-40},{-60,-70},{-42,-70}}, color={0,0,127}));
+    connect(continuousWorst.worst, worst_internal)
+      annotation (Line(points={{-19,-38},{0,-38},{0,-30},{40,-30}}, color={0,0,127}));
+    connect(continuousWorst.tWorst, tWorst_internal)
+      annotation (Line(points={{-19,-42},{40,-42}}, color={0,0,127}));
+    connect(continuousWorst.episodeWorst, episodeWorst_internal)
+      annotation (Line(points={{-19,-48},{4,-48},{4,-54},{40,-54}}, color={0,0,127}));
+    connect(continuousWorst.tEpisodeWorst, tEpisodeWorst_internal)
+      annotation (Line(points={{-19,-50},{2,-50},{2,-66},{40,-66}}, color={0,0,127}));
+    connect(ratchetWorst.worst, worst_internal)
+      annotation (Line(points={{-19,-64},{24,-64},{24,-30},{40,-30}}, color={0,0,127}));
+    connect(ratchetWorst.tWorst, tWorst_internal)
+      annotation (Line(points={{-19,-68},{20,-68},{20,-42},{40,-42}}, color={0,0,127}));
+    connect(ratchetWorst.episodeWorst, episodeWorst_internal)
+      annotation (Line(points={{-19,-72},{16,-72},{16,-54},{40,-54}}, color={0,0,127}));
+    connect(ratchetWorst.tEpisodeWorst, tEpisodeWorst_internal)
+      annotation (Line(points={{-19,-76},{12,-76},{12,-66},{40,-66}}, color={0,0,127}));
     if not useMargin then
       worst_internal = 0;
       tWorst_internal = 0;
@@ -622,6 +642,26 @@ does the same for a stand-alone instance). Examples:
 Sublibrary Verify contains components to evaluate whether requirements are
 satisfied, violated, or not tested and to print the result of this assessment after
 the simulation run to the output window.
+</p>
+<ul>
+<li><a href=\"modelica://Requirements.Verify.Requirement\">Requirement</a> takes the verdict on a
+    <a href=\"modelica://Requirements.Types.Property\">Property</a> signal (the output of a check block),
+    <a href=\"modelica://Requirements.Verify.BooleanRequirement\">BooleanRequirement</a> on a Boolean signal
+    that shall be true. Each instance writes one line with its verdict (violated, untested or satisfied) and
+    the number of attempts to the log file.</li>
+<li><a href=\"modelica://Requirements.Verify.PrintViolations\">PrintViolations</a> must be present once, as
+    <code>inner printViolations</code>, in the top level of the model: it names the log file, collects the
+    lines of all requirements, prints the summary to the output window and writes it as an HTML report, and
+    outputs the percentage of satisfied requirements.</li>
+<li><a href=\"modelica://Requirements.Verify.ViolationStatistics\">ViolationStatistics</a> counts how often,
+    how long and how badly a property was violated over a run; the requirement blocks contain it when
+    <code>computeStatistics = true</code>.</li>
+</ul>
+<p>
+The verdict is taken when <code>terminal()</code> becomes true, or at <code>evaluationTime</code> of
+PrintViolations for tools without <code>terminal()</code>. Examples are in
+<a href=\"modelica://Requirements.Examples.Elementary.Verify\">Examples.Elementary.Verify</a> and
+<a href=\"modelica://Requirements.Examples.Elementary.ViolationStatistics\">Examples.Elementary.ViolationStatistics</a>.
 </p>
 </html>"));
 end Verify;
