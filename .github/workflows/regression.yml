@@ -12,7 +12,9 @@
 #
 # The library at the commit the run was started on is imported into a throwaway Impact
 # workspace (ci-requirements-<run>-<attempt>) and its examples are checked against the
-# references in Requirements/Resources/ModCheck/Impact/ by ModCheck (MBILLC/ModCheck, private,
+# library's one reference set, Requirements/Resources/ModCheck/ReferenceResults/ (stored by
+# Impact; the case list's `reference_dir:` points at it, which needs ModCheck with that key,
+# MBILLC/ModCheck#53), by ModCheck (MBILLC/ModCheck, private,
 # read with the MODCHECK_READ_TOKEN secret) at `modcheck_ref`. The workspace and its projects
 # are deleted again, also when the run failed or was cancelled.
 #
@@ -32,7 +34,6 @@ on:
         type: choice
         options:
           - regression_cases_requirements_impact.yaml
-          - ImpactOnly/regression_cases_requirements_impact_only.yaml
         default: regression_cases_requirements_impact.yaml
       case:
         description: Only these cases, space-separated (empty = every enabled case)
@@ -103,7 +104,7 @@ jobs:
           CONFIG=${CONFIG:-regression_cases_requirements_impact.yaml}
           RTOL_FACTOR=${RTOL_FACTOR:-100}
           src="$GITHUB_WORKSPACE/Requirements/Requirements/Resources/ModCheck/Impact/$CONFIG"
-          # A copy beside the original, so --ref-dir still finds ReferenceResults/ there.
+          # A copy beside the original, so its `reference_dir: ../ReferenceResults` still resolves.
           ci="$(dirname "$src")/ci_$(basename "$src")"
           python ModCheck/impact_ci_workspace.py point "$WORKSPACE" "$src" "$ci"
           args=(--config "$ci" --rtol-factor "$RTOL_FACTOR"
