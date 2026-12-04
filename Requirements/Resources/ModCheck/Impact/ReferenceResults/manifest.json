@@ -3185,5 +3185,83 @@
       }
     },
     "reference_from": "dymola"
+  },
+  {
+    "name": "MR_Examples_Elementary_ChecksInFixedWindow_RegionFraction",
+    "model": "Requirements.Examples.Elementary.ChecksInFixedWindow.RegionFraction",
+    "variables": [
+      "cool.fraction",
+      "cool.margin",
+      "cool.y",
+      "hot.fraction",
+      "hot.margin",
+      "hot.y",
+      "on.y",
+      "reqCool.margin",
+      "reqCool.statistics.margin",
+      "reqHot.margin",
+      "reqHot.statistics.margin",
+      "reqTight.margin",
+      "reqTight.statistics.margin",
+      "tight.fraction",
+      "tight.margin",
+      "tight.y",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 0.053,
+      "steps": 995,
+      "function_evaluations": 1429,
+      "jacobian_evaluations": 22,
+      "state_events": 18,
+      "time_events": 1,
+      "result_points": 538,
+      "kind": "dynamic",
+      "solver": "Cvode",
+      "rtol": 1e-06,
+      "wall_time": 8.086316100001568,
+      "samples": 538,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.1.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 6467,
+    "record": {
+      "schema": 1,
+      "record_id": "cbab722e38ce1efa0c28663561b3fcf542b76cb21bf7e4a4ff4bc1db3b5da7c7",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "9d002efcafeecdfc98564bbd6114ec0d03beaff8cd5a1bd6b19eaf6d6c76a543",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.ChecksInFixedWindow.RegionFraction",
+        "libraries": [
+          {
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 6467,
+        "file": "MR_Examples_Elementary_ChecksInFixedWindow_RegionFraction.npz",
+        "format": "npz",
+        "sha256": "4a9b97bf5cd4d8c35637004c0e312d9d8b7d3a99ef29f141502a712bbe5916e7"
+      },
+      "run": {
+        "utc": "2026-12-04T02:21:35+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    },
+    "reference_from": "dymola"
   }
 ]

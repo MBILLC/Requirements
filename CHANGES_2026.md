@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.22.0** (2026-12-04) in twenty-five releases.
+**0.7.0** (Feb. 2025) to **0.23.0** (2026-12-04) in twenty-six releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -36,12 +36,14 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.21.0 | 2026-12-03 | Ratios in percent: `Units.NonSI.Percent`, `Units.Conversions.to_percent` and `from_percent` |
 | 0.21.1 | 2026-12-03 | Documentation and coding practice: a description string on every class and component, documentation for every class |
 | 0.22.0 | 2026-12-04 | Bug fixes from the 0.21.1 review (FFT checks, sliding window, polygon boundary, OpenModelica); two examples renamed, unused classes removed |
+| 0.23.0 | 2026-12-04 | A fraction of a region: `ChecksInFixedWindow.RegionFraction` |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
 code that reads a stored `Property` result has to accept the value 4. 0.22.0 renames two
 examples and removes unused classes: models of every earlier release are converted by
-`Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos`.
+`Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos`. 0.23.0 only adds a block:
+`conversion(noneFromVersion="0.22.0")`.
 
 ---
 
@@ -219,6 +221,23 @@ This release changes requirement semantics.
     tools.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
+
+## 0.23.0 — A fraction of a region
+
+[Issue #43](https://github.com/MBILLC/Requirements/issues/43): a new requirement shape, in lock-step with
+Chaperone and ChaperoneRequirements.
+
+- `ChecksInFixedWindow.RegionFraction` holds the weighted fraction of `n` places where `checks[i]` holds, at every
+  instant, to `fractionMin` .. `fractionMax` (0 and 1 by default). The weights are the places' measures (a
+  discretized model's cell volumes, a mesh's tributary volumes or face areas), equal by default. Its `robustness` is
+  the distance of `fraction` from the limits it is held to. A limit left at 0 below or 1 above is no limit and
+  stays out of the margin. It states requirements such as *the wall temperature shall be at most 600 K over at
+  least 95 % of the wall*.
+- `Examples.Elementary.ChecksInFixedWindow.RegionFraction`: a rod of ten cells under a travelling hot spot, with
+  three requirements (satisfied, violated, satisfied). It is a regression case in the three tools' lists:
+  Dymola 2027x's and OpenModelica 1.27.1's references (equal), Dymola's in Impact's composite, 16/16 on Impact.
+
+No existing block changed, and no result of any example. No model conversion is needed.
 
 ## 0.22.0 — Bug fixes from the 0.21.1 review
 
