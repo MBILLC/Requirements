@@ -9,9 +9,12 @@
 > load the library as `../../package.mo`; the case names carry the prefix `MR_`.
 
 **Default engine: Modelon Impact.** The published test report of a release, on the library
-website, is the report of `Impact/regression_cases_requirements_impact.yaml` run by the
-`regression` workflow on the release's tag with `release_tag` set: the workflow attaches it to
-the release as `modcheck-report.zip`. The Dymola and OpenModelica lists are the cross-checks.
+website, is the report of `Impact/regression_cases_requirements_impact.yaml` run with ModCheck on
+the release's tag. The Impact server needs an interactive login, so this run is made by hand on a
+logged-in machine (Impact's own Python, ModCheck's HOWTO §1a), not by CI. Its `HtmlReports`
+folder is then attached to the release as `modcheck-report.zip` with `tools/attach_report.py`
+of [MBILLC/Requirements-site](https://github.com/MBILLC/Requirements-site), which removes the
+local paths first. The Dymola and OpenModelica lists are the cross-checks.
 
 Regression baselines for the library's `Examples`, established with
 [ModCheck](https://github.com/MBILLC/ModCheck) by two Modelica
