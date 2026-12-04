@@ -7,7 +7,9 @@
 
 **One reference set, stored by Modelon Impact** (ModCheck's rule since 2026-12-04, its
 Documentation.md §2f). `ReferenceResults/` holds it; every tool's case list points at it with
-`reference_dir: ../ReferenceResults` and keeps its own `Results/`:
+`reference_dir: ../ReferenceResults` and keeps its own `Results/`. Reports go to the library's
+`Resources/{HtmlReports,InteractiveReports,NotebookReports}/<tool folder>/` (ModCheck's
+`report_root:`, stated as `../..` in each list), outside this folder and ignored by git. Per tool:
 
 | folder | case list | tool | role |
 |---|---|---|---|
@@ -28,7 +30,8 @@ had one. They are in the repository's history (before PR #50).
 
 **Release report.** The published test report of a release, on the library website, is the report
 of the Impact list run with ModCheck on the release's tag. It is made by hand on a logged-in machine
-(ModCheck's HOWTO §1a), or from this repository's Actions tab, and its `HtmlReports` folder is
+(ModCheck's HOWTO §1a), or from this repository's Actions tab, and its report folder
+(`Requirements/Resources/HtmlReports/Impact/` by default) is
 attached to the release as `modcheck-report.zip` with `tools/attach_report.py` of
 [MBILLC/Requirements-site](https://github.com/MBILLC/Requirements-site), which removes the local paths
 first.
@@ -170,19 +173,17 @@ What it says:
 No verdict is issued by that comparison — there is no reference, only two
 runs — but nothing in it points at a disagreement about the models.
 
-Rendered reports (`HtmlReports*/`) are gitignored. To read the two tools'
-reports side by side, render both with `--aligned-batches`: pages are then cut
+Rendered reports are gitignored; they go to `Requirements/Resources/HtmlReports/<tool folder>/`
+(and `InteractiveReports/`, `NotebookReports/`) without any flag. To read the tools'
+reports side by side, render them with `--aligned-batches`: pages are then cut
 by each case's slot in the list, so the same model sits on the same page at
 the same position in both, with a DISABLED or SKIPPED card where one tool
 could not run it:
 
     R=<this folder>      # Requirements/Resources/ModCheck; run from ModCheck/Resources of a ModCheck checkout
-    python3 ModCheck/regression_testing.py --config $R/Impact/regression_cases_requirements_impact.yaml \
-        --aligned-batches --html-report-dir $R/Impact/HtmlReports
-    python3 ModCheck/regression_testing.py --config $R/Dymola/regression_cases_requirements_dymola.yaml \
-        --aligned-batches --html-report-dir $R/Dymola/HtmlReports
-    python3 ModCheck/regression_testing.py --config $R/OpenModelica/regression_cases_requirements_openmodelica.yaml \
-        --aligned-batches --html-report-dir $R/OpenModelica/HtmlReports
+    python3 ModCheck/regression_testing.py --config $R/Impact/regression_cases_requirements_impact.yaml --aligned-batches
+    python3 ModCheck/regression_testing.py --config $R/Dymola/regression_cases_requirements_dymola.yaml --aligned-batches
+    python3 ModCheck/regression_testing.py --config $R/OpenModelica/regression_cases_requirements_openmodelica.yaml --aligned-batches
 
 To store the reference set again after a verified change (Impact only; `--case` for single cases):
 

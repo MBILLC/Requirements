@@ -16,6 +16,9 @@ tolerance: 0.001
 # The library's one reference set, stored by Modelon Impact and shared by the Impact, Dymola and
 # OpenModelica case lists (ModCheck's rule: one set per library, from Impact).
 reference_dir: ../ReferenceResults
+# Reports go to the library's Resources/{HtmlReports,InteractiveReports,NotebookReports}/<this
+# folder>/ (ModCheck checks this against the Resources/ it finds above the case list).
+report_root: ../..
 
 sources:
   default:

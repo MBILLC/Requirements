@@ -1,5 +1,7 @@
-# Rendered reports are reproducible from a run; the case list, ReferenceResults/
-# and Results/ beside this file are the data. See ModCheck/Resources/HOWTO.md.
+# Rendered reports are reproducible from a run; the case lists, ReferenceResults/ and each tool's
+# Results/ in this folder are the data. Reports go to the library's Resources/HtmlReports/ etc.
+# (ignored in the repository's .gitignore); these patterns catch a report written here with
+# --html-report-dir. See ModCheck's HOWTO.md.
 HtmlReports*/
 InteractiveReports/
 NotebookReports/
