@@ -8,6 +8,11 @@
 > on ModCheck: only this folder uses it, as the test harness. The Dymola and OpenModelica case lists
 > load the library as `../../package.mo`; the case names carry the prefix `MR_`.
 
+**Default engine: Modelon Impact.** The published test report of a release, on the library
+website, is the report of `Impact/regression_cases_requirements_impact.yaml` run by the
+`regression` workflow on the release's tag with `release_tag` set: the workflow attaches it to
+the release as `modcheck-report.zip`. The Dymola and OpenModelica lists are the cross-checks.
+
 Regression baselines for the library's `Examples`, established with
 [ModCheck](https://github.com/MBILLC/ModCheck) by two Modelica
 tools. Both case lists were generated from the models' own `experiment()`

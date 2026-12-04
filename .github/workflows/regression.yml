@@ -7,8 +7,14 @@
 #
 # Start it from the Actions tab (regression -> Run workflow) or from a shell:
 #   gh workflow run regression.yml --repo MBILLC/Requirements
+#   gh workflow run regression.yml --repo MBILLC/Requirements --ref v0.22.0 -f release_tag=v0.22.0
 #   gh workflow run regression.yml --repo MBILLC/Requirements --ref <branch> -f modcheck_ref=<branch> \
 #       -f case=MR_Examples_AircraftRequirements_LimitedControlFrequency
+#
+# Modelon Impact is the library's default engine for the published test report: with
+# release_tag set, the HTML report is attached to that release as modcheck-report.zip, which
+# the library website (MBILLC/Requirements-site) shows as its test report. Start such a run on
+# the release's tag, so that the report is of the released library.
 #
 # The library at the commit the run was started on is imported into a throwaway Impact
 # workspace (ci-requirements-<run>-<attempt>) and its examples are checked against the
@@ -46,6 +52,10 @@ on:
         description: ModCheck branch, tag or commit
         type: string
         default: main
+      release_tag:
+        description: Attach the report to this release as modcheck-report.zip (empty = do not attach)
+        type: string
+        default: ""
 
 concurrency:
   group: impact-regression
@@ -54,6 +64,8 @@ concurrency:
 jobs:
   regression:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only used to attach the report to a release (release_tag)
     timeout-minutes: 120
     env:
       MODELON_IMPACT_CLIENT_URL: https://impact.modelon.cloud
@@ -130,6 +142,17 @@ jobs:
             regression.log
             errors.log
             reports/
+
+      - name: Attach the report to the release
+        # A report with failing checks is attached too: the site shows what the run found.
+        if: always() && inputs.release_tag != '' && hashFiles('reports/report_state.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          (cd reports && zip -qr "$GITHUB_WORKSPACE/modcheck-report.zip" .)
+          gh release upload "$TAG" modcheck-report.zip --clobber --repo "$GITHUB_REPOSITORY"
+          echo "Report attached to release $TAG" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Delete the workspace and its projects
         if: always()
