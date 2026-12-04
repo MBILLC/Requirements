@@ -1485,7 +1485,7 @@ results in
 Note, the check signal has first a frequency of 2 Hz, then of 4 Hz, then of 2 Hz and finally of 0 Hz.
 The MaxFrequency block can reproduce these frequencies approximately. It is not exact, because
 the frequency is only determined based on the rising and falling edges of check. However, it is slightly
-more precise as using the <a href=\"modelica://Requirements.ChecksInSlidingWindow.MeanRisingFrequency\">MeanRisingFrequency</a> block that takes only the
+more precise as using the <a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxRisingFrequency\">MaxRisingFrequency</a> block that takes only the
 rising edges of check into account.
 </p>
 <h4>Margin</h4>

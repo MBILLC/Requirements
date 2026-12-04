@@ -2923,7 +2923,7 @@ needs some time until the approximation of the derivative is fine.
                 -100},{100,100}}), graphics),
                 Documentation(info="<html>
 <p>
-Using signal analysis block <a href=\"modelica://Requirements.SignalAnalysis.Integrator\">Integrator</a> as
+Using signal analysis block <a href=\"modelica://Requirements.SignalAnalysis.TriggeredIntegrator\">TriggeredIntegrator</a> as
 </p>
 
 <p><blockquote>
@@ -3773,6 +3773,458 @@ and those that fail.
 </p>
 </html>"));
   end LogicalBlocks;
+
+  package LogicalFunctions "Library of examples using the functions of LogicalFunctions"
+    extends Modelica.Icons.ExamplesPackage;
+
+    record PumpState "State of a pump, as seen by the requirement functions of these examples"
+      extends Modelica.Icons.Record;
+      Boolean isActive "= true, if the pump is running";
+      SI.Pressure p_a "Pressure at the pump inlet";
+      annotation (Documentation(info="<html>
+<p>
+A stand-in for a pump model in the examples
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.exists\">exists</a>,
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.forall\">forall</a> and
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.forall3\">forall3</a>: it carries the two
+values a requirement on a pump group looks at, whether the pump runs (<code>isActive</code>) and its inlet pressure
+(<code>p_a</code>), so that the requirements can be written with array comprehensions over the pumps, such as
+<code>{pumps[i].isActive for i in 1:size(pumps,1)}</code>. The examples set both values as functions of time.
+</p>
+</html>"));
+    end PumpState;
+
+    model card "Example for card (number of true elements of a Boolean vector)"
+      extends Modelica.Icons.Example;
+      Boolean b[3] = {time >= 1 and time < 2 or time >= 3 and time < 4,
+                      time < 1.5 or time >= 3.3 and time < 4.2,
+                      true} "Boolean vector";
+      Integer nTrueElements = Requirements.LogicalFunctions.card(b) "Number of true elements of b";
+      annotation (experiment(StopTime=5), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.card\">card</a> as
+</p>
+<blockquote><pre>
+nTrueElements = card(b);
+</pre></blockquote>
+<p>
+on a vector of three Boolean signals: <code>b[1]</code> is true from 1 s to 2 s and from 3 s to 4 s, <code>b[2]</code>
+until 1.5 s and from 3.3 s to 4.2 s, and <code>b[3]</code> is always true. <code>nTrueElements</code> counts the true
+elements: 2 at the start, 3 from 1 s to 1.5 s and from 3.3 s to 4 s, and 1 from 2 s to 3 s and after 4.2 s.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/card.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+</html>"));
+    end card;
+
+    model exists "Example for exists (at least one element of a Boolean vector is true)"
+      extends Modelica.Icons.Example;
+      PumpState pumps[3] "The three pumps of a pump group";
+      Boolean atleastOnePumpActive = Requirements.LogicalFunctions.exists({pumps[i].isActive for i in 1:size(pumps,1)})
+        "= true, if at least one pump is running";
+    equation
+      pumps[1].isActive = time < 1 or time >= 2 and time < 3;
+      pumps[2].isActive = time < 0.5 or time >= 2.5;
+      pumps[3].isActive = time >= 1.5 and time < 1.9;
+      pumps.p_a = fill(2e5, 3);
+      annotation (experiment(StopTime=3.5), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.exists\">exists</a> as
+</p>
+<blockquote><pre>
+atleastOnePumpActive = exists({pumps[i].isActive <b>for</b> i <b>in</b> 1:size(pumps,1)});
+</pre></blockquote>
+<p>
+on a group of three pumps (<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.PumpState\">PumpState</a>):
+pump 1 runs until 1 s and from 2 s to 3 s, pump 2 until 0.5 s and from 2.5 s, and pump 3 from 1.5 s to 1.9 s.
+<code>atleastOnePumpActive</code> is false while no pump runs, from 1 s to 1.5 s and from 1.9 s to 2 s, and true
+otherwise. The pump pressures are not used here.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/exists.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+</html>"));
+    end exists;
+
+    model forall "Example for forall (all elements of a Boolean vector are true)"
+      extends Modelica.Icons.Example;
+      parameter SI.Pressure p_cavitate = 1 "Inlet pressure below which a pump cavitates";
+      PumpState pumps[3] "The three pumps of a pump group";
+      Boolean noCavitation = Requirements.LogicalFunctions.forall({pumps[i].p_a > p_cavitate for i in 1:size(pumps,1)})
+        "= true, if no pump cavitates";
+    equation
+      pumps.isActive = fill(true, 3);
+      pumps[1].p_a = 2 + 1.5*sin(2*Modelica.Constants.pi*time/2.1);
+      pumps[2].p_a = 5 + 4.5*cos(2*time);
+      pumps[3].p_a = 2.5;
+      annotation (experiment(StopTime=4), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.forall\">forall</a> as
+</p>
+<blockquote><pre>
+noCavitation = forall({pumps[i].p_a &gt; p_cavitate <b>for</b> i <b>in</b> 1:size(pumps,1)});
+</pre></blockquote>
+<p>
+on a group of three pumps (<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.PumpState\">PumpState</a>)
+whose inlet pressures are <code>2 + 1.5*sin(2*pi*time/2.1)</code>, <code>5 + 4.5*cos(2*time)</code> and
+<code>2.5</code> (in Pa, small values to keep the plot readable), against <code>p_cavitate = 1</code>.
+<code>noCavitation</code> is false while at least one pressure is at or below <code>p_cavitate</code>: from about
+1.29 s to 1.86 s (the first pressure, and from 1.33 s to 1.81 s the second one too) and from about 3.39 s to 3.96 s
+(the first one).
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/forall.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+</html>"));
+    end forall;
+
+    model implies "Example for implies (logical implication condition => check)"
+      extends Modelica.Icons.Example;
+      Boolean condition = time >= 1 and time < 2 or time >= 3 and time < 4 "Condition under which check must hold";
+      Boolean check = time < 1.5 or time >= 3.3 and time < 4.2 "Value that must be true while condition is true";
+      Boolean property = Requirements.LogicalFunctions.implies(condition, check) "= condition => check";
+      annotation (experiment(StopTime=5), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.implies\">implies</a> as
+</p>
+<blockquote><pre>
+property = implies(condition, check);
+</pre></blockquote>
+<p>
+<code>condition</code> is true from 1 s to 2 s and from 3 s to 4 s; <code>check</code> is true until 1.5 s and from
+3.3 s to 4.2 s. <code>property</code> is false only where <code>condition</code> is true and <code>check</code> is
+false, from 1.5 s to 2 s and from 3 s to 3.3 s. Compare with
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.during\">during</a>, which on the same signals
+returns Undefined instead of true while the condition is false.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/implies.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+</html>"));
+    end implies;
+
+    model first "Example for first (first element of a Boolean vector)"
+      extends Modelica.Icons.Example;
+      Boolean b[3] = {time >= 1 and time < 2 or time >= 3 and time < 4,
+                      true,
+                      time < 1.5 or time >= 3.3 and time < 4.2} "Boolean vector";
+      Boolean firstBooleanElement = Requirements.LogicalFunctions.first(b) "First element of b";
+      annotation (experiment(StopTime=5), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.first\">first</a> as
+</p>
+<blockquote><pre>
+firstBooleanElement = first(b);
+</pre></blockquote>
+<p>
+on a vector of three Boolean signals; <code>firstBooleanElement</code> equals <code>b[1]</code>, which is true from
+1 s to 2 s and from 3 s to 4 s. <a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.last\">last</a>
+uses the same vector.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/first.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+</html>"));
+    end first;
+
+    model last "Example for last (last element of a Boolean vector)"
+      extends Modelica.Icons.Example;
+      Boolean b[3] = {time >= 1 and time < 2 or time >= 3 and time < 4,
+                      true,
+                      time < 1.5 or time >= 3.3 and time < 4.2} "Boolean vector";
+      Boolean lastBooleanElement = Requirements.LogicalFunctions.last(b) "Last element of b";
+      annotation (experiment(StopTime=5), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.last\">last</a> as
+</p>
+<blockquote><pre>
+lastBooleanElement = last(b);
+</pre></blockquote>
+<p>
+on the vector of <a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.first\">first</a>;
+<code>lastBooleanElement</code> equals <code>b[3]</code>, which is true until 1.5 s and from 3.3 s to 4.2 s.
+The function takes the last element whatever the size of the vector, which is useful when the vector is built by an
+array comprehension and its size depends on parameters.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/last.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+</html>"));
+    end last;
+
+    model oneTrue "Example for oneTrue (exactly one element of a Boolean vector is true)"
+      extends Modelica.Icons.Example;
+      Boolean b[4] = {time >= 1 and time < 2 or time >= 3 and time < 4,
+                      true,
+                      time < 1.5 or time >= 3.3 and time < 4.2,
+                      false} "Boolean vector";
+      Boolean oneTrueElement = Requirements.LogicalFunctions.oneTrue(b) "= true, if exactly one element of b is true";
+      annotation (experiment(StopTime=5), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.oneTrue\">oneTrue</a> as
+</p>
+<blockquote><pre>
+oneTrueElement = oneTrue(b);
+</pre></blockquote>
+<p>
+on a vector of four Boolean signals: <code>b[1]</code> is true from 1 s to 2 s and from 3 s to 4 s, <code>b[2]</code>
+is always true, <code>b[3]</code> is true until 1.5 s and from 3.3 s to 4.2 s, and <code>b[4]</code> is always false.
+<code>oneTrueElement</code> is true only where <code>b[2]</code> is the only true element: from 2 s to 3 s and after
+4.2 s.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/oneTrue.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+</html>"));
+    end oneTrue;
+
+    model toProperty "Example for BooleanToProperty (Boolean to Property conversion)"
+      extends Modelica.Icons.Example;
+      Boolean check = time < 1.5 or time >= 3.3 and time < 4.2 "Boolean signal";
+      Requirements.Types.Property property = Requirements.LogicalFunctions.BooleanToProperty(check)
+        "check as a Property";
+      annotation (experiment(StopTime=5), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.BooleanToProperty\">BooleanToProperty</a> as
+</p>
+<blockquote><pre>
+property = BooleanToProperty(check);
+</pre></blockquote>
+<p>
+<code>check</code> is true until 1.5 s and from 3.3 s to 4.2 s; <code>property</code> is Satisfied where it is true and
+Violated where it is false. The conversion never gives Undecided or Undefined.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/toProperty.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+</html>"));
+    end toProperty;
+
+    model during "Example for during (check is true as long as condition is true)"
+      extends Modelica.Icons.Example;
+      Boolean condition = time >= 1 and time < 2 or time >= 3 and time < 4 "Verify check as long as condition = true";
+      Boolean check = time < 1.5 or time >= 3.3 and time < 4.2 "As long as condition is true, check should be true";
+      Requirements.Types.Property property = Requirements.LogicalFunctions.during(condition, check)
+        "Satisfied/Violated (check) while condition is true, otherwise Undefined";
+      annotation (experiment(StopTime=5), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.during\">during</a> as
+</p>
+<blockquote><pre>
+property = during(condition, check);
+</pre></blockquote>
+<p>
+with the signals of <a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.implies\">implies</a>.
+While <code>condition</code> is true (1 s to 2 s and 3 s to 4 s), <code>property</code> is Satisfied where
+<code>check</code> is true (1 s to 1.5 s, 3.3 s to 4 s) and Violated where it is false (1.5 s to 2 s, 3 s to 3.3 s).
+While <code>condition</code> is false it is Undefined: the property does not apply.
+</p>
+<p>
+The screenshot below dates from version 0.6, when <code>during</code> returned Undecided instead of Undefined
+while the condition is false; the current result is Undefined there.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/during.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result (version 0.6)</td>
+   </tr>
+</table>
+</html>"));
+    end during;
+
+    model during3 "Example for during3 (check is Satisfied as long as condition is true, check in 4-valued logic)"
+      extends Modelica.Icons.Example;
+      import Requirements.Types.Property;
+      Boolean condition = time >= 1 and time < 2 or time >= 3 and time < 4 "Verify check as long as condition = true";
+      Property check = if time < 1.5 then Property.Satisfied
+                       elseif time < 3.3 then Property.Violated
+                       elseif time < 4.2 then Property.Satisfied
+                       else Property.Violated "As long as condition is true, check should be Satisfied";
+      Property property = Requirements.LogicalFunctions.during3(condition, check)
+        "check while condition is true, otherwise Undefined";
+      annotation (experiment(StopTime=5), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.during3\">during3</a> as
+</p>
+<blockquote><pre>
+property = during3(condition, check);
+</pre></blockquote>
+<p>
+<code>condition</code> is true from 1 s to 2 s and from 3 s to 4 s; <code>check</code> is a Property that is Satisfied
+until 1.5 s, Violated until 3.3 s, Satisfied until 4.2 s and Violated after. While <code>condition</code> is true,
+<code>property</code> follows <code>check</code>; while it is false, <code>property</code> is Undefined.
+</p>
+<p>
+The screenshot below dates from version 0.6, when <code>during3</code> returned Undecided instead of Undefined
+while the condition is false; the current result is Undefined there.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/during3.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result (version 0.6)</td>
+   </tr>
+</table>
+</html>"));
+    end during3;
+
+    model forall3 "Example for forall3 (4-valued and of a Property vector, superseded by and4All)"
+      extends Modelica.Icons.Example;
+      import Requirements.LogicalFunctions.during;
+      parameter SI.Pressure p_cavitate = 1 "Inlet pressure below which a pump cavitates";
+      PumpState pumps[3] "The three pumps of a pump group";
+      Requirements.Types.Property properties[3] = {during(pumps[i].isActive, check=pumps[i].p_a > p_cavitate) for i in 1:size(pumps,1)}
+        "No cavitation while the pump runs, per pump";
+      Requirements.Types.Property result = Requirements.LogicalFunctions.forall3(properties)
+        "No pump that runs cavitates";
+    equation
+      pumps[1].isActive = time >= 0.5;
+      pumps[2].isActive = time < 0.7 or time >= 1.2;
+      pumps[3].isActive = time >= 0.5;
+      pumps[1].p_a = 2 + 1.5*sin(2*Modelica.Constants.pi*time/2.1);
+      pumps[2].p_a = 5 + 4.5*cos(2*time);
+      pumps[3].p_a = 2.5;
+      annotation (experiment(StopTime=2), Documentation(info="<html>
+<p>
+Calls function <a href=\"modelica://Requirements.LogicalFunctions.forall3\">forall3</a> as
+</p>
+<blockquote><pre>
+properties = {during(pumps[i].isActive, check=pumps[i].p_a &gt; p_cavitate) <b>for</b> i <b>in</b> 1:size(pumps,1)};
+result = forall3(properties);
+</pre></blockquote>
+<p>
+on the pressures of <a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.forall\">forall</a>, now
+with the pumps switching: pumps 1 and 3 run from 0.5 s, pump 2 is off from 0.7 s to 1.2 s. Each element of
+<code>properties</code> is Undefined while its pump is off, otherwise Satisfied or Violated by its pressure: pump 1
+cavitates from about 1.29 s to 1.86 s, pump 2 from about 1.33 s to 1.81 s, pump 3 never. <code>result</code> is
+Violated from about 1.29 s to 1.86 s, while at least one element is Violated, and Satisfied otherwise: at the start
+only pump 2 runs, and the Undefined elements of the pumps that are off do not affect the result.
+</p>
+<p>
+The screenshots below date from version 0.6, when <code>during</code> returned Undecided instead of Undefined
+while the condition is false, and use slightly different pressures.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/forall3_1.png\"></td>
+    </tr>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/forall3_2.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result (version 0.6)</td>
+   </tr>
+</table>
+</html>"));
+    end forall3;
+
+    model CardProperties "Example for cardSatisfied, cardUndecided and cardViolated (counting the values of a Property vector)"
+      extends Modelica.Icons.Example;
+      import Requirements.Types.Property;
+      import Requirements.LogicalFunctions.cardSatisfied;
+      import Requirements.LogicalFunctions.cardUndecided;
+      import Requirements.LogicalFunctions.cardViolated;
+      Property p[3] = {
+        if time < 3 then Property.Violated elseif time < 6 then Property.Undecided elseif time < 9 then Property.Satisfied
+          elseif time < 12 then Property.Undecided else Property.Violated,
+        if time < 1 then Property.Violated elseif time < 4 then Property.Undecided elseif time < 7 then Property.Satisfied
+          elseif time < 10 then Property.Violated elseif time < 13 then Property.Undecided else Property.Satisfied,
+        if time < 2 then Property.Violated elseif time < 5 then Property.Satisfied elseif time < 8 then Property.Violated
+          elseif time < 11 then Property.Undecided else Property.Satisfied} "Property vector";
+      Integer nSatisfied = cardSatisfied(p) "Number of Satisfied elements of p";
+      Integer nUndecided = cardUndecided(p) "Number of Undecided elements of p";
+      Integer nViolated = cardViolated(p) "Number of Violated elements of p";
+      annotation (experiment(StopTime=14), Documentation(info="<html>
+<p>
+Calls the functions <a href=\"modelica://Requirements.LogicalFunctions.cardSatisfied\">cardSatisfied</a>,
+<a href=\"modelica://Requirements.LogicalFunctions.cardUndecided\">cardUndecided</a> and
+<a href=\"modelica://Requirements.LogicalFunctions.cardViolated\">cardViolated</a> as
+</p>
+<blockquote><pre>
+nSatisfied = cardSatisfied(p);
+nUndecided = cardUndecided(p);
+nViolated  = cardViolated(p);
+</pre></blockquote>
+<p>
+on a vector of three Property signals that step between Violated, Undecided and Satisfied every 3 s, offset from each
+other: <code>p[1]</code> is Violated until 3 s, Undecided until 6 s, Satisfied until 9 s, Undecided until 12 s and
+Violated after; <code>p[2]</code> is Violated until 1 s, Undecided until 4 s, Satisfied until 7 s, Violated until 10 s,
+Undecided until 13 s and Satisfied after; <code>p[3]</code> is Violated until 2 s, Satisfied until 5 s, Violated until
+8 s, Undecided until 11 s and Satisfied after. At every instant the three counts add up to 3, since no element is
+Undefined.
+</p>
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/cardSatisfied.png\"></td>
+    </tr>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/cardUndecided.png\"></td>
+    </tr>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Textual/Elementary/LogicalFunctions/cardViolated.png\"></td>
+    </tr>
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+</html>"));
+    end CardProperties;
+    annotation (Documentation(info="<html>
+<p>
+Examples of the functions of package <a href=\"modelica://Requirements.LogicalFunctions\">LogicalFunctions</a>, written
+as equations rather than block diagrams: requirements over Boolean vectors (card, exists, forall, oneTrue, first, last),
+the implication, the conversion of a Boolean into a Property, the four-valued <code>during</code> and
+<code>during3</code>, and the counting and combining of Property vectors (cardSatisfied, cardUndecided, cardViolated,
+forall3). The examples on pump groups use array comprehensions over a vector of
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalFunctions.PumpState\">PumpState</a> records. Each example
+reproduces the simulation result shown in the documentation of its function.
+</p>
+</html>"));
+  end LogicalFunctions;
 
   package Sources "Library of examples using Sources blocks"
     extends Modelica.Icons.ExamplesPackage;

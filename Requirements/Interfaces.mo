@@ -1267,7 +1267,7 @@ If the Requirement instance is not tested:
 For an example to use the Requirement block in graphical form, see
 <a href=\"modelica://Requirements.Examples.Elementary.Verify.Requirement\">Examples.Elementary.Verify.Requirement</a>.<br>
 For an example to use the Requirement block in textual form, see
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.Verify.Requirement\">Examples.Textual.Elementary.Verify.Requirement</a>.
+<a href=\"modelica://Requirements.Examples.Elementary.Verify.Requirement\">Examples.Elementary.Verify.Requirement</a>.
 </p>
 </html>", revisions="<html>
 <table border=1 cellspacing=0 cellpadding=2>

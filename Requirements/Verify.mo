@@ -224,7 +224,7 @@ printed in the summary of PrintViolations. Example:
 </p>
 <p>
 In a textual definition, the Requirements block can be used as shown in this
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.Verify.Requirement\">example</a>: 
+<a href=\"modelica://Requirements.Examples.Elementary.Verify.Requirement\">example</a>: 
 </p>
 
 <blockquote>
@@ -317,7 +317,7 @@ If the Requirement instance is not tested:
 For an example to use the Requirement block in graphical form, see
 <a href=\"modelica://Requirements.Examples.Elementary.Verify.Requirement\">Examples.Elementary.Verify.Requirement</a>.<br>
 For an example to use the Requirement block in textual form, see
-<a href=\"modelica://Requirements.Examples.Textual.Elementary.Verify.Requirement\">Examples.Textual.Elementary.Verify.Requirement</a>.<br>
+<a href=\"modelica://Requirements.Examples.Elementary.Verify.Requirement\">Examples.Textual.Elementary.Verify.Requirement</a>.<br>
 
 </p>
 </html>"));
