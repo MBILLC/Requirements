@@ -1,29 +1,38 @@
 within Requirements.Examples.AircraftRequirements;
 model PreventHeatExchangerClogging
   "Requirement: Cold heat exchanger clogging shall not occur"
+   import SI = Modelica.Units.SI;
    extends Modelica.Icons.Example;
    import Requirements.LogicalFunctions.*;
 
-  parameter Modelica.Units.SI.Mass Mmax=8e-4;
+  parameter SI.Mass Mmax=8e-4 "Maximum allowed time integral of the product of air humidity and mass air flow";
 
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=3)
+    "Prints the requirement verdicts and writes the log files at the end of the simulation"
     annotation (Placement(transformation(extent={{-88,14},{-74,28}})));
   Requirements.Verify.BooleanRequirement R_Clogging(text="To prevent clogging of the cold heat
 exchanger, the time integral of the product
 of AirHumidity and MassAirFlow, 
 is limited by %Mmax kg.")
+    "Requirement: the time integral of air humidity times mass air flow stays below Mmax"
     annotation (Placement(transformation(extent={{8,30},{68,50}})));
   Sources.RealConstant             massAirFlow(c=2e-3)
+    "Mass air flow through the cold heat exchanger (constant test value)"
                annotation (Placement(transformation(extent={{-80,66},{-60,86}})));
   Sources.RealConstant             airHumidity(c=10/60)
+    "Air humidity (constant test value)"
     annotation (Placement(transformation(extent={{-40,66},{-20,86}})));
   Requirements.SignalAnalysis.TriggeredIntegrator integrator1
+    "Time integral of the product of air humidity and mass air flow"
     annotation (Placement(transformation(extent={{-50,30},{-30,50}})));
   Requirements.LogicalBlocks.LessThreshold less(threshold=
-        Mmax) annotation (Placement(transformation(extent={{-20,30},{0,50}})));
+        Mmax)
+    "True while the integral is below Mmax" annotation (Placement(transformation(extent={{-20,30},{0,50}})));
   Requirements.Sources.BooleanConstant const1
+    "Integration is always active"
     annotation (Placement(transformation(extent={{-66,10},{-46,30}})));
   Modelica.Blocks.Math.MultiProduct product(nu=2)
+    "Product of air humidity and mass air flow"
     annotation (Placement(transformation(extent={{-72,34},{-60,46}})));
 equation
   connect(less.u, integrator1.y) annotation (Line(

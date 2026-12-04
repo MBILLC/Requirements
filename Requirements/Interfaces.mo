@@ -1,5 +1,6 @@
 within Requirements;
 package Interfaces "Library of interfaces and of partial blocks"
+  import SI = Modelica.Units.SI;
   extends Modelica.Icons.InterfacesPackage;
   connector PropertyInput =   input Requirements.Types.Property
     "'input Property' as connector"
@@ -29,6 +30,13 @@ package Interfaces "Library of interfaces and of partial blocks"
 <p>
 Connector with one input signal of type Requirements.Types.Property.
 </p>
+<p>
+The connector is the input counterpart of <a href=\"modelica://Requirements.Interfaces.PropertyOutput\">PropertyOutput</a> and carries the 4-valued
+<a href=\"modelica://Requirements.Types.Property\">Property</a> of a requirement (Violated, Undecided, Satisfied or Undefined).
+It is drawn as a filled pink triangle. It is used, for example, as input of
+<a href=\"modelica://Requirements.LogicalBlocks.PropertyToBoolean\">PropertyToBoolean</a> and of the requirement blocks in <a href=\"modelica://Requirements.Verify\">Verify</a>.
+For a vector of Property inputs with connectorSizing use <a href=\"modelica://Requirements.Interfaces.PropertyVectorInput\">PropertyVectorInput</a>.
+</p>
 </html>"));
 
   connector PropertyOutput = output Requirements.Types.Property
@@ -55,6 +63,12 @@ Connector with one input signal of type Requirements.Types.Property.
     Documentation(info="<html>
 <p>
 Connector with one output signal of type Requirements.Types.Property.
+</p>
+<p>
+The connector is the output counterpart of <a href=\"modelica://Requirements.Interfaces.PropertyInput\">PropertyInput</a> and carries the 4-valued
+<a href=\"modelica://Requirements.Types.Property\">Property</a> computed by a block (Violated, Undecided, Satisfied or Undefined).
+It is drawn as an unfilled pink triangle. It is, for example, the output y of all check blocks
+(<a href=\"modelica://Requirements.Interfaces.PartialCheck\">PartialCheck</a>, <a href=\"modelica://Requirements.Interfaces.PartialCheckInSlidingWindowWithPropertyOutput\">PartialCheckInSlidingWindowWithPropertyOutput</a>) and of the Property logic blocks in <a href=\"modelica://Requirements.LogicalBlocks\">LogicalBlocks</a>.
 </p>
 </html>"));
 
@@ -152,6 +166,13 @@ Property input connector that is used for a vector of connectors,
 for example <a href=\"modelica://Requirements.Interfaces.PartialPropertyVISO\">PartialPropertyVISO</a>,
 and has therefore a different icon as PropertyInput connector.
 </p>
+<p>
+It carries one signal of type <a href=\"modelica://Requirements.Types.Property\">Property</a> and is drawn as a filled pink circle, so that the
+individual elements of a vector <code>u[nu]</code> can be placed compactly on one side of a block.
+Together with parameter <code>nu</code> and <code>Dialog(connectorSizing=true)</code> a tool
+can increase the vector dimension automatically when a new connection is drawn, as done in
+<a href=\"modelica://Requirements.LogicalBlocks.PropertyAnd\">PropertyAnd</a> and <a href=\"modelica://Requirements.LogicalBlocks.PropertyOr\">PropertyOr</a>.
+</p>
 </html>"));
   connector EventInput =   input Boolean "'input Event' as connector"
     annotation (
@@ -180,6 +201,13 @@ and has therefore a different icon as PropertyInput connector.
 <p>
 Connector with one input signal of type Boolean.
 </p>
+<p>
+The connector is intended for Boolean signals that represent events (for example the occurrence of a
+fault or of a mode change), in contrast to the Property signals of
+<a href=\"modelica://Requirements.Interfaces.PropertyInput\">PropertyInput</a>. It is drawn as a filled light-pink triangle to distinguish it
+from the Boolean connectors of the Modelica Standard Library. The output counterpart is
+<a href=\"modelica://Requirements.Interfaces.EventOutput\">EventOutput</a>.
+</p>
 </html>"));
   connector EventOutput =   output Boolean "'output Event' as connector"
     annotation (
@@ -205,9 +233,15 @@ Connector with one input signal of type Boolean.
 <p>
 Connector with one output signal of type Boolean.
 </p>
+<p>
+The connector is intended for Boolean signals that represent events (for example the loss and the
+restoration of a power supply in example <a href=\"modelica://Requirements.Examples.BackupPowerSupply\">BackupPowerSupply</a>), in contrast to the
+Property signals of <a href=\"modelica://Requirements.Interfaces.PropertyOutput\">PropertyOutput</a>. It is drawn as an unfilled light-pink
+triangle. The input counterpart is <a href=\"modelica://Requirements.Interfaces.EventInput\">EventInput</a>.
+</p>
 </html>"));
 
-  partial block PartialSystem "Block defining properties2 of a system"
+  partial block PartialSystem "Block defining properties of a system"
 
     annotation (
       Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-200},{200,200}}),
@@ -227,14 +261,21 @@ Connector with one output signal of type Boolean.
           lineColor={0,0,0})}),
     Documentation(info="<html>
 <p>
-Block that defines properties2 of a system
+Block that defines properties of a system
+</p>
+<p>
+This partial block has no declarations and no equations. It only provides an icon
+(a light-green box with a dark-green title bar showing the instance name) and is intended as
+base class of blocks that collect the properties of a system under investigation, i.e., the
+signals of the system that are needed to formulate requirements. The counterpart for the environment
+of the system is <a href=\"modelica://Requirements.Interfaces.PartialEnvironment\">PartialEnvironment</a>.
 </p>
 </html>"));
 
   end PartialSystem;
 
   partial block PartialEnvironment
-    "Block defining properties2 of the environment"
+    "Block defining properties of the environment"
 
     annotation (
       Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-200},{200,200}}),
@@ -254,7 +295,14 @@ Block that defines properties2 of a system
           lineColor={0,0,0})}),
     Documentation(info="<html>
 <p>
-Block that defines properties2 of the environment
+Block that defines properties of the environment
+</p>
+<p>
+This partial block has no declarations and no equations. It only provides an icon
+(a light-yellow box with an orange title bar showing the instance name) and is intended as
+base class of blocks that model or describe the environment of a system, for example the
+external events acting on it. It is used in example <a href=\"modelica://Requirements.Examples.BackupPowerSupply\">BackupPowerSupply</a>.
+The counterpart for the system itself is <a href=\"modelica://Requirements.Interfaces.PartialSystem\">PartialSystem</a>.
 </p>
 </html>"));
 
@@ -279,6 +327,14 @@ Block that defines properties2 of the environment
             textString="f")}),
   Documentation(info="<html>
 <p>This icon indicates Modelica functions.</p>
+<p>
+It is the icon of functions that return a value of enumeration <a href=\"modelica://Requirements.Types.Property\">Property</a>,
+for example <a href=\"modelica://Requirements.LogicalFunctions.BooleanToProperty\">BooleanToProperty</a>, <a href=\"modelica://Requirements.LogicalFunctions.IntegerToProperty\">IntegerToProperty</a>,
+<a href=\"modelica://Requirements.LogicalFunctions.during\">during</a> and <a href=\"modelica://Requirements.LogicalFunctions.and4\">and4</a>.
+The partial function has no inputs and no outputs; a function that extends from it declares its own
+inputs and its Property output. Functions with other return types use
+<a href=\"modelica://Modelica.Icons.Function\">Modelica.Icons.Function</a> instead.
+</p>
 </html>"));
   end PropertyFunction;
 
@@ -319,7 +375,21 @@ Block that defines properties2 of the environment
           Diagram(coordinateSystem(
           preserveAspectRatio=false,
           extent={{-100,-100},{100,100}},
-          grid={1,1})));
+          grid={1,1})),
+      Documentation(info="<html>
+<p>
+Partial block with a <b>V</b>ector of Boolean <b>I</b>nputs and a <b>S</b>ingle Boolean <b>O</b>utput (VISO).
+The dimension <code>nu</code> of input vector <code>u</code> has <code>Dialog(connectorSizing=true)</code>,
+so a tool can set it automatically when connections are drawn to the block. The initial values
+<code>pre(u)</code> are set to false. The icon shows a small lamp that is green while output y is true.
+</p>
+<p>
+The block has no equation for y; a block that extends from it defines y as function of u,
+for example <a href=\"modelica://Requirements.LogicalBlocks.AnyTrue\">AnyTrue</a> (y is true if at least one input is true) and
+<a href=\"modelica://Requirements.LogicalBlocks.AllTrue\">AllTrue</a> (y is true if all inputs are true).
+The Property version is <a href=\"modelica://Requirements.Interfaces.PartialPropertyVISO\">PartialPropertyVISO</a>.
+</p>
+</html>"));
   end PartialBooleanVISO;
 
   partial block PartialPropertyVISO
@@ -328,7 +398,7 @@ Block that defines properties2 of the environment
     parameter Integer nu(min=0) = 0 "Number of input connections"
       annotation (Dialog(connectorSizing=true), HideResult=true);
     Requirements.Interfaces.PropertyVectorInput u[nu]
-      "Vector of Boolean input signals"
+      "Vector of Property input signals"
       annotation (Placement(transformation(extent={{-60,40},{-40,-40}})));
     Requirements.Interfaces.PropertyOutput y "Property output signal"
       annotation (Placement(transformation(extent={{50,-10},{70,10}})));
@@ -350,7 +420,20 @@ Block that defines properties2 of the environment
           Diagram(coordinateSystem(
           preserveAspectRatio=false,
           extent={{-100,-100},{100,100}},
-          grid={1,1})));
+          grid={1,1})),
+      Documentation(info="<html>
+<p>
+Partial block with a <b>V</b>ector of Property <b>I</b>nputs and a <b>S</b>ingle Property <b>O</b>utput (VISO).
+The inputs <code>u[nu]</code> are <a href=\"modelica://Requirements.Interfaces.PropertyVectorInput\">PropertyVectorInput</a> connectors; the dimension
+<code>nu</code> has <code>Dialog(connectorSizing=true)</code>, so a tool can set it automatically when
+connections are drawn to the block. Output <code>y</code> is a <a href=\"modelica://Requirements.Interfaces.PropertyOutput\">PropertyOutput</a>.
+</p>
+<p>
+The block has no equation for y; a block that extends from it defines y as a 4-valued logic function of u,
+for example <a href=\"modelica://Requirements.LogicalBlocks.PropertyAnd\">PropertyAnd</a> (y = and4All(u)) and <a href=\"modelica://Requirements.LogicalBlocks.PropertyOr\">PropertyOr</a> (y = or4All(u)).
+The Boolean version is <a href=\"modelica://Requirements.Interfaces.PartialBooleanVISO\">PartialBooleanVISO</a>.
+</p>
+</html>"));
   end PartialPropertyVISO;
 
   partial block PartialExpression "Icon for expression block"
@@ -379,7 +462,19 @@ Block that defines properties2 of the environment
           Text(
             extent={{-200,100},{200,60}},
             lineColor={175,175,175},
-            textString="%name")}));
+            textString="%name")}),
+      Documentation(info="<html>
+<p>
+Partial block that only provides the icon of an expression block: a wide raised box (coordinate system
+{-200,-100} .. {200,100}) with a sunken field in which the extending block displays its expression, and
+the instance name above. It has no declarations and no equations.
+</p>
+<p>
+It is extended by the source blocks <a href=\"modelica://Requirements.Sources.RealExpression\">RealExpression</a>, <a href=\"modelica://Requirements.Sources.IntegerExpression\">IntegerExpression</a>
+and <a href=\"modelica://Requirements.Sources.BooleanExpression\">BooleanExpression</a>, which declare the expression as input and its output connector.
+The icon of blocks with a constant output is <a href=\"modelica://Requirements.Interfaces.PartialConstant\">PartialConstant</a>.
+</p>
+</html>"));
   end PartialExpression;
 
   partial block PartialConstant "Icon for Constant block"
@@ -408,7 +503,19 @@ Block that defines properties2 of the environment
           Text(
             extent={{-150,100},{150,60}},
             lineColor={175,175,175},
-            textString="%name")}));
+            textString="%name")}),
+      Documentation(info="<html>
+<p>
+Partial block that only provides the icon of a constant source block: a raised box with a sunken field in
+which the extending block displays its constant value, and the instance name above. It has no
+declarations and no equations.
+</p>
+<p>
+It is extended by the source blocks <a href=\"modelica://Requirements.Sources.RealConstant\">RealConstant</a>, <a href=\"modelica://Requirements.Sources.IntegerConstant\">IntegerConstant</a>,
+<a href=\"modelica://Requirements.Sources.BooleanConstant\">BooleanConstant</a> and <a href=\"modelica://Requirements.Sources.PropertyConstant\">PropertyConstant</a>, which declare the parameter c and the output y.
+The icon of blocks with a time-varying expression is <a href=\"modelica://Requirements.Interfaces.PartialExpression\">PartialExpression</a>.
+</p>
+</html>"));
   end PartialConstant;
 
   partial block partialThresholdComparison
@@ -416,15 +523,22 @@ Block that defines properties2 of the environment
 
     parameter Real threshold=0 "Comparison with respect to threshold";
 
-    Modelica.Blocks.Interfaces.RealInput u
+    Modelica.Blocks.Interfaces.RealInput u "Real input signal that is compared with threshold"
       annotation (Placement(transformation(extent={{-240,-20},{-200,20}})));
-    Modelica.Blocks.Interfaces.BooleanOutput y
+    Modelica.Blocks.Interfaces.BooleanOutput y "Boolean output signal (result of the comparison)"
       annotation (Placement(transformation(extent={{200,-10},{220,10}})));
 
     annotation (Documentation(info="<html>
 <p>
 Block has one continuous Real input and one continuous Boolean output signal
 as well as a 3D icon (e.g., used in Blocks.Logical library).
+</p>
+<p>
+The block declares parameter <code>threshold</code> (default 0), input <code>u</code> and output
+<code>y</code>, and displays the value of threshold in its icon. It has no equation; a block that extends
+from it defines y as comparison of u with threshold and adds the comparison symbol to the icon:
+<a href=\"modelica://Requirements.LogicalBlocks.GreaterThreshold\">GreaterThreshold</a>, <a href=\"modelica://Requirements.LogicalBlocks.GreaterEqualThreshold\">GreaterEqualThreshold</a>,
+<a href=\"modelica://Requirements.LogicalBlocks.LessThreshold\">LessThreshold</a> and <a href=\"modelica://Requirements.LogicalBlocks.LessEqualThreshold\">LessEqualThreshold</a>.
 </p>
 </html>"),
      Diagram(coordinateSystem(
@@ -463,15 +577,15 @@ as well as a 3D icon (e.g., used in Blocks.Logical library).
   end partialThresholdComparison;
 
   partial block PartialTriggeredMovingWindow
-    "Icon and equationns for a block with a trigger signal and a moving time window"
-    parameter Modelica.Units.SI.Time T(min=Modelica.Constants.eps)
+    "Icon and equations for a block with a trigger signal and a moving time window"
+    parameter SI.Time T(min=Modelica.Constants.eps)
       "Length of sliding time window";
 
     Modelica.Blocks.Interfaces.RealInput u "Real input signal"
       annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
     Modelica.Blocks.Interfaces.RealOutput y "Real output signal"
       annotation (Placement(transformation(extent={{100,-10},{120,10}})));
-    Modelica.Blocks.Interfaces.BooleanInput active "Boolean input signal" annotation (Placement(
+    Modelica.Blocks.Interfaces.BooleanInput active "Boolean input signal (= true: the block is active)" annotation (Placement(
           transformation(
           extent={{-20,-20},{20,20}},
           rotation=90,
@@ -509,7 +623,20 @@ as well as a 3D icon (e.g., used in Blocks.Logical library).
             extent={{-80,0},{90,-20}},
             lineColor={102,102,102},
             textString="T",
-            horizontalAlignment=TextAlignment.Left)}));
+            horizontalAlignment=TextAlignment.Left)}),
+      Documentation(info="<html>
+<p>
+Partial block for signal analysis over a moving time window that is enabled by a trigger.
+It declares the length <code>T</code> of the time window, the Real input <code>u</code>, the Real output
+<code>y</code> and the Boolean trigger input <code>active</code> at the bottom of the icon, and displays the
+value of T in its icon. It has no equations: the extending block defines how y is computed from the
+values of u in the last T seconds while active is true.
+</p>
+<p>
+It is extended by <a href=\"modelica://Requirements.SignalAnalysis.MovingAverage\">MovingAverage</a>, whose output is the moving
+average of u over the window while active = true, and 0 otherwise.
+</p>
+</html>"));
   end PartialTriggeredMovingWindow;
 
   partial block PartialCheck "Interfaces and icon for check block"
@@ -565,7 +692,29 @@ as well as a 3D icon (e.g., used in Blocks.Logical library).
           Text(
             extent={{-190,-30},{190,-60}},
             lineColor={0,0,0},
-            textString="%check")}));
+            textString="%check")}),
+      Documentation(info="<html>
+<p>
+Interfaces and icon of the check blocks in <a href=\"modelica://Requirements.ChecksInFixedWindow\">ChecksInFixedWindow</a>.
+It declares
+</p>
+<ul>
+<li> the Boolean input connector <b>condition</b>, which defines when (or at which events) the property is applicable,</li>
+<li> the Boolean input <b>check</b> (entered in the parameter dialog and displayed in the icon), the expression that must hold,</li>
+<li> the <a href=\"modelica://Requirements.Interfaces.PropertyOutput\">Property output</a> <b>y</b>, the verdict of the check
+     (Violated, Undecided, Satisfied or Undefined, see <a href=\"modelica://Requirements.Types.Property\">Property</a>),</li>
+<li> the optional <a href=\"modelica://Requirements.Interfaces.MarginOutput\">MarginOutput</a> <b>margin</b> = robustness/scale
+     (present if <code>computeMargin</code> = true), and the parameter <b>scale</b> of the margin (tab \"Margin\"),</li>
+<li> the protected variable <b>robustness</b>, the signed distance of the check to its limit in the quantity's unit,
+     &ge; 0 exactly when the check holds.</li>
+</ul>
+<p>
+An extending block must provide the equations for y and robustness. Check blocks with a comparison against fixed
+limits additionally extend <a href=\"modelica://Requirements.Interfaces.PartialUncertaintyBand\">PartialUncertaintyBand</a>. The equivalent base classes for
+checks in a sliding time window are <a href=\"modelica://Requirements.Interfaces.PartialCheckInSlidingWindowWithPropertyOutput\">PartialCheckInSlidingWindowWithPropertyOutput</a> and
+<a href=\"modelica://Requirements.Interfaces.PartialCheckInSlidingWindowWithBooleanOutput\">PartialCheckInSlidingWindowWithBooleanOutput</a>.
+</p>
+</html>"));
   end PartialCheck;
 
   partial block PartialUncertaintyBand
@@ -626,7 +775,7 @@ The band of a combination of checks: <a href=\"modelica://Requirements.LogicalFu
 
     input Boolean check(start = false) "Boolean to check"
        annotation(Dialog);
-    parameter Modelica.Units.SI.Time window(min=Modelica.Constants.eps)
+    parameter SI.Time window(min=Modelica.Constants.eps)
       "Length of sliding time window (> 0)";
     Modelica.Blocks.Interfaces.BooleanOutput y
       "= true if property satisfied, otherwise false"
@@ -713,7 +862,27 @@ The band of a combination of checks: <a href=\"modelica://Requirements.LogicalFu
           Line(
             points={{0,10},{10,10}},
             color={0,0,0},
-            smooth=Smooth.None)}));
+            smooth=Smooth.None)}),
+      Documentation(info="<html>
+<p>
+Interfaces and icon of the check blocks in <a href=\"modelica://Requirements.ChecksInSlidingWindow\">ChecksInSlidingWindow</a> that evaluate a property in a
+sliding time window and return the result as Boolean. It declares
+</p>
+<ul>
+<li> the Boolean input <b>check</b> (entered in the parameter dialog and displayed in the icon), the signal that is inspected,</li>
+<li> the parameter <b>window</b> &gt; 0, the length of the sliding time window, displayed in the icon,</li>
+<li> the Boolean output <b>y</b>, which is true if the property is satisfied in the window and false otherwise,</li>
+<li> the optional <a href=\"modelica://Requirements.Interfaces.MarginOutput\">MarginOutput</a> <b>margin</b> = robustness/scale
+     (present if <code>computeMargin</code> = true), and the parameter <b>scale</b> of the margin (tab \"Margin\"),</li>
+<li> the protected variable <b>robustness</b>, the signed distance of the check to its limit in the quantity's unit,
+     &ge; 0 exactly when the check holds.</li>
+</ul>
+<p>
+An extending block must provide the equations for y and robustness. It is extended, for example, by
+<a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxDuration\">MaxDuration</a>, <a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxAccumulatedDuration\">MaxAccumulatedDuration</a>, <a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxRising\">MaxRising</a>, <a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxFrequency\">MaxFrequency</a>, <a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxRisingFrequency\">MaxRisingFrequency</a>. The variant with Property output is
+<a href=\"modelica://Requirements.Interfaces.PartialCheckInSlidingWindowWithPropertyOutput\">PartialCheckInSlidingWindowWithPropertyOutput</a>; the base class of checks in a fixed window is <a href=\"modelica://Requirements.Interfaces.PartialCheck\">PartialCheck</a>.
+</p>
+</html>"));
   end PartialCheckInSlidingWindowWithBooleanOutput;
 
   partial block PartialCheckInSlidingWindowWithPropertyOutput
@@ -721,7 +890,7 @@ The band of a combination of checks: <a href=\"modelica://Requirements.LogicalFu
 
     input Boolean check(start = false) "Boolean to check"
        annotation(Dialog);
-    parameter Modelica.Units.SI.Time window(min=Modelica.Constants.eps)
+    parameter SI.Time window(min=Modelica.Constants.eps)
       "Length of sliding time window (> 0)";
     Requirements.Interfaces.PropertyOutput y "Property output signal"
       annotation (Placement(transformation(extent={{200,-10},{220,10}})));
@@ -807,7 +976,27 @@ The band of a combination of checks: <a href=\"modelica://Requirements.LogicalFu
           Line(
             points={{0,10},{10,10}},
             color={0,0,0},
-            smooth=Smooth.None)}));
+            smooth=Smooth.None)}),
+      Documentation(info="<html>
+<p>
+Interfaces and icon of the check blocks in <a href=\"modelica://Requirements.ChecksInSlidingWindow\">ChecksInSlidingWindow</a> that evaluate a property in a
+sliding time window and return the result as <a href=\"modelica://Requirements.Types.Property\">Property</a>. It declares
+</p>
+<ul>
+<li> the Boolean input <b>check</b> (entered in the parameter dialog and displayed in the icon), the signal that is inspected,</li>
+<li> the parameter <b>window</b> &gt; 0, the length of the sliding time window, displayed in the icon,</li>
+<li> the <a href=\"modelica://Requirements.Interfaces.PropertyOutput\">Property output</a> <b>y</b>, the verdict in the window (Violated, Undecided or Satisfied; for example Undecided while the first window is not yet complete),</li>
+<li> the optional <a href=\"modelica://Requirements.Interfaces.MarginOutput\">MarginOutput</a> <b>margin</b> = robustness/scale
+     (present if <code>computeMargin</code> = true), and the parameter <b>scale</b> of the margin (tab \"Margin\"),</li>
+<li> the protected variable <b>robustness</b>, the signed distance of the check to its limit in the quantity's unit,
+     &ge; 0 exactly when the check holds.</li>
+</ul>
+<p>
+An extending block must provide the equations for y and robustness. It is extended, for example, by
+<a href=\"modelica://Requirements.ChecksInSlidingWindow.MinDuration\">MinDuration</a>, <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinAccumulatedDuration\">MinAccumulatedDuration</a>, <a href=\"modelica://Requirements.ChecksInSlidingWindow.BandDuration\">BandDuration</a>, <a href=\"modelica://Requirements.ChecksInSlidingWindow.BandAccumulatedDuration\">BandAccumulatedDuration</a>, <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinRising\">MinRising</a>, <a href=\"modelica://Requirements.ChecksInSlidingWindow.BandRising\">BandRising</a>. The variant with Boolean output is
+<a href=\"modelica://Requirements.Interfaces.PartialCheckInSlidingWindowWithBooleanOutput\">PartialCheckInSlidingWindowWithBooleanOutput</a>; the base class of checks in a fixed window is <a href=\"modelica://Requirements.Interfaces.PartialCheck\">PartialCheck</a>.
+</p>
+</html>"));
   end PartialCheckInSlidingWindowWithPropertyOutput;
 
   partial block PartialConversion "Icon for conversion block"
@@ -832,7 +1021,16 @@ The band of a combination of checks: <a href=\"modelica://Requirements.LogicalFu
             smooth=Smooth.None)}), Diagram(coordinateSystem(
           preserveAspectRatio=false,
           extent={{-100,-100},{100,100}},
-          grid={1,1})));
+          grid={1,1})),
+      Documentation(info="<html>
+<p>
+Partial block that only provides the icon of a conversion block: a small raised square with a diagonal line
+and the instance name above. It has no declarations and no equations. A block that extends from it declares
+an input u and an output y of different types, defines y from u, and writes the abbreviations of the two
+types into the two halves of the icon. It is extended by <a href=\"modelica://Requirements.LogicalBlocks.BooleanToProperty\">BooleanToProperty</a>,
+<a href=\"modelica://Requirements.LogicalBlocks.IntegerToProperty\">IntegerToProperty</a> and <a href=\"modelica://Requirements.LogicalBlocks.PropertyToInteger\">PropertyToInteger</a>.
+</p>
+</html>"));
   end PartialConversion;
 
   record ObservationID
@@ -847,7 +1045,17 @@ The band of a combination of checks: <a href=\"modelica://Requirements.LogicalFu
    missingInnerMessage="No \"observationID\" component is defined. A default
 observationID component with name=\"\" will be used. 
 If this is not desired, drag Requirements.Interfaces.ObservationID
-into the top level of your model.");
+into the top level of your model.",
+   Documentation(info="<html>
+<p>
+Record that identifies the instance from which the observed variables of a set of requirements are taken.
+Its only element is the String parameter <b>name</b>. The record is used as an <code>inner</code>/<code>outer</code>
+pair: <a href=\"modelica://Requirements.Interfaces.PartialRequirements\">PartialRequirements</a> declares <code>inner ObservationID observationID(name=observationName)</code>,
+and every requirement block (<a href=\"modelica://Requirements.Interfaces.PartialRequirement\">PartialRequirement</a>) accesses it as <code>outer</code> and writes
+<code>observationID.name</code> together with its verdict to the log file. If no inner instance exists, a default
+one with name = \"\" is used and a corresponding message is given.
+</p>
+</html>"));
   end ObservationID;
 
   partial block PartialRequirement
@@ -865,16 +1073,16 @@ into the top level of your model.");
     parameter Boolean useMargin = false
       "= true, if the margin input is enabled: the worst margin is computed and logged as well"
       annotation(Dialog(tab="Statistics", enable=computeStatistics), Evaluate=true, choices(checkBox=true));
-    parameter Modelica.Units.SI.Time minDuration(min=0) = 0
+    parameter SI.Time minDuration(min=0) = 0
       "Violation episodes shorter than this are not counted (0: every one is)"
       annotation(Dialog(tab="Statistics", enable=computeStatistics));
-    parameter Modelica.Units.SI.Time mergeGap(min=0) = 0
+    parameter SI.Time mergeGap(min=0) = 0
       "A violation that starts within this time after the previous one ended continues that episode"
       annotation(Dialog(tab="Statistics", enable=computeStatistics));
     parameter Requirements.Types.WorstMarginMethod method = Requirements.Types.WorstMarginMethod.Continuous
       "How the worst margin is found"
       annotation(Dialog(tab="Statistics", group="Worst margin", enable=computeStatistics and useMargin), Evaluate=true);
-    parameter Modelica.Units.SI.Time T(min=Modelica.Constants.small) = 0.01
+    parameter SI.Time T(min=Modelica.Constants.small) = 0.01
       "Continuous: time constant of the derivative filter, about a thousandth of the margin's time scale (60 s for a year)"
       annotation(Dialog(tab="Statistics", group="Worst margin", enable=computeStatistics and useMargin));
     parameter Real resolution(min=Modelica.Constants.small) = 0.01
@@ -897,8 +1105,10 @@ into the top level of your model.");
       annotation (Placement(transformation(extent={{-60,-60},{-20,-20}})));
 
   protected
-    outer Requirements.Verify.PrintViolations printViolations;
-    outer Requirements.Interfaces.ObservationID observationID;
+    outer Requirements.Verify.PrintViolations printViolations
+      "Inner block that collects the verdicts and defines log file and evaluation instant";
+    outer Requirements.Interfaces.ObservationID observationID
+      "Identification of the instance from which the observed variables are used";
 
     /*
   outer parameter String observationName 
@@ -914,24 +1124,24 @@ into the top level of your model.");
     Integer attempts
       "Number of times the property became applicable (maximal phases with property <> Property.Undefined)";
     Boolean applicable "= true while property <> Property.Undefined";
-    Real firstFailureTime;
-    Real firstTestedTime;
-    parameter Real startTime(fixed=false);
+    Real firstFailureTime "Instant of the first violation (startTime if never violated)";
+    Real firstTestedTime "Instant at which the property was first Satisfied or Violated (startTime if untested)";
+    parameter Real startTime(fixed=false) "Start time of the simulation";
 
     /* Declarations used to enforce that the printViolationsToFile function is
   called before the printViolationsToOutput in the inner printViolations model.
   */
-    model Dummy
-      input Real one=1.0;
-      input Real status=3.0;
-      Requirements.Internal.SortingPort sortingPort;
+    model Dummy "Passes ok and status to printViolations through a sorting port"
+      input Real one=1.0 "Value that is 1 once the log line is written";
+      input Real status=3.0 "Status of the requirement";
+      Requirements.Internal.SortingPort sortingPort "Port connected to printViolations.sortingPort";
     equation
       sortingPort.one = one;
       sortingPort.status = status;
     end Dummy;
-    Real ok;
+    Real ok "Result of writing the log line; orders the write before the summary of printViolations";
     Real status "= 0 (Violated), =1 (Undecided), ... =2 (Satisfied)";
-    Dummy dummy(one=ok,status=status);
+    Dummy dummy(one=ok,status=status) "Connects ok and status to printViolations (equation sorting)";
   initial equation
     pre(localProperty)    = Property.Undecided;
     startTime             = time;
@@ -993,7 +1203,8 @@ into the top level of your model.");
 
   equation
     connect(dummy.sortingPort, printViolations.sortingPort);
-    connect(margin, statistics.margin);
+    connect(margin, statistics.margin)
+      annotation (Line(points={{-320,-70},{-200,-70},{-200,-48},{-64,-48}}, color={0,0,127}));
 
     // attempts: the number of phases in which the property was applicable
     applicable = localProperty <> Property.Undefined;
@@ -1028,9 +1239,9 @@ records beside the verdict the number of <em>attempts</em>, the phases in which 
 applicable (not Undefined); an untested requirement with 0 attempts was never applicable.
 A Boolean signal can be casted to the three-valued logic required by \"property\"
 by cast blocks, such as 
-<a href=\"modelica://Requirements.LogicalBlocks.ToProperty\">ToProperty</a>,
-<a href=\"modelica://Requirements.LogicalBlocks.During\">During</a>, or
-<a href=\"modelica://Requirements.Temporal.WhenRising\">WhenRising</a>
+<a href=\"modelica://Requirements.LogicalBlocks.BooleanToProperty\">BooleanToProperty</a>,
+<a href=\"modelica://Requirements.ChecksInFixedWindow.During\">During</a>, or
+<a href=\"modelica://Requirements.ChecksInFixedWindow.WhenRising\">WhenRising</a>
 </p>
 
 <p>
@@ -1085,6 +1296,14 @@ For an example to use the Requirement block in textual form, see
     "Partial definition of watch record to observe the signals from a source"
     extends Modelica.Icons.Record;
     String name = "Unknown" "Full path name of data source";
+    annotation (Documentation(info="<html>
+<p>
+Partial record that is the base class of watch records: records that collect the signals of a data
+source (for example the instance of a component in a system model) that are needed to formulate requirements.
+It only declares the String <b>name</b>, the full path name of the data source; an extending record adds the
+observed signals. It is used, for example, in <a href=\"modelica://Requirements.Examples.MotorsWithLosses\">MotorsWithLosses</a>.
+</p>
+</html>"));
   end PartialWatching;
 
   partial block PartialRequirements "Partial requirements block"
@@ -1093,7 +1312,8 @@ For an example to use the Requirement block in textual form, see
       "Name of instance from which variables are used for observation"
       annotation(Dialog(group="Observation variables"));
   protected
-    inner Requirements.Interfaces.ObservationID observationID(name=observationName);
+    inner Requirements.Interfaces.ObservationID observationID(name=observationName)
+      "Identification of the observed instance, used by all requirement blocks inside";
 
     annotation (
       Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
@@ -1115,10 +1335,17 @@ For an example to use the Requirement block in textual form, see
             textString="%observationName")}),
     Documentation(info="<html>
 <p>
-Block that has only the basic icon for an input/output
-block (no declarations, no equations). Most blocks
-of package Modelica.Blocks inherit directly or indirectly
-from this block.
+Partial block to collect a set of requirements that observe the variables of one instance of a model.
+It declares the parameter <b>observationName</b>, the name of the instance from which the observed variables
+are used, and passes it to the protected <code>inner</code> record
+<a href=\"modelica://Requirements.Interfaces.ObservationID\">ObservationID</a>. Every requirement block inside (extending
+<a href=\"modelica://Requirements.Interfaces.PartialRequirement\">PartialRequirement</a>) writes this name with its verdict to the log file,
+so that the log identifies which instance was observed. The icon shows a white box with a check mark and the
+value of observationName below.
+</p>
+<p>
+It is used, for example, in <a href=\"modelica://Requirements.Examples.MotorsWithLosses\">MotorsWithLosses</a>,
+<a href=\"modelica://Requirements.Examples.AirCircuitSystem\">AirCircuitSystem</a> and <a href=\"modelica://Requirements.Examples.SimplePumpingSystem\">SimplePumpingSystem</a>.
 </p>
 </html>"));
   end PartialRequirements;
@@ -1137,7 +1364,7 @@ from this block.
       parameter Boolean useEvaluationTime = false
       "= true: take the verdict at evaluationTime instead of at terminal() (tools without terminal())"
        annotation(Dialog(tab="Advanced"));
-      parameter Modelica.Units.SI.Time evaluationTime = 1
+      parameter SI.Time evaluationTime = 1
       "Instant the verdict is taken at when useEvaluationTime = true"
        annotation(Dialog(tab="Advanced", enable=useEvaluationTime));
     final output Real satisfaction = printViolations.satisfaction
@@ -1146,6 +1373,7 @@ from this block.
     inner Verify.PrintViolations printViolations(final printViolated=printViolated,
        final printUntested=printUntested, final printSatisfied=printSatisfied,
        final useEvaluationTime=useEvaluationTime, final evaluationTime=evaluationTime)
+      "Inner block that collects and prints the verdicts of all requirements inside"
       annotation (Placement(transformation(extent={{-100,80},{-80,100}})));
 
     annotation (
@@ -1185,6 +1413,12 @@ Base class of a model that verifies requirements: it carries the inner
 exposes its parameters. <code>useEvaluationTime</code> and <code>evaluationTime</code> are passed
 through for tools that do not support <code>terminal()</code>; see PrintViolations.
 </p>
+<p>
+The output <b>satisfaction</b> is the percentage of satisfied requirements as computed by printViolations,
+and is displayed in the icon during and after a simulation. A model that extends from this block contains the
+requirement blocks (for example from <a href=\"modelica://Requirements.Verify\">Verify</a>); they access printViolations as
+<code>outer</code>. It is used, for example, in <a href=\"modelica://Requirements.Examples.MotorsWithLosses\">MotorsWithLosses</a>.
+</p>
 </html>", revisions="<html>
 <table border=1 cellspacing=0 cellpadding=2>
 <tr><th>Date</th> <th align=\"left\">Description</th></tr>
@@ -1195,4 +1429,34 @@ through for tools that do not support <code>terminal()</code>; see PrintViolatio
 </html>"));
   end PartialVerify;
 
+  annotation (Documentation(info="<html>
+<p>
+This package contains the connectors and the partial blocks, records and functions from which the
+blocks of the library are built:
+</p>
+<ul>
+<li> <b>Connectors</b> for signals of the 4-valued <a href=\"modelica://Requirements.Types.Property\">Property</a> type
+     (<a href=\"modelica://Requirements.Interfaces.PropertyInput\">PropertyInput</a>, <a href=\"modelica://Requirements.Interfaces.PropertyOutput\">PropertyOutput</a>, <a href=\"modelica://Requirements.Interfaces.PropertyVectorInput\">PropertyVectorInput</a>),
+     for normalized margins (<a href=\"modelica://Requirements.Interfaces.MarginInput\">MarginInput</a>, <a href=\"modelica://Requirements.Interfaces.MarginOutput\">MarginOutput</a>) and
+     for Boolean events (<a href=\"modelica://Requirements.Interfaces.EventInput\">EventInput</a>, <a href=\"modelica://Requirements.Interfaces.EventOutput\">EventOutput</a>).</li>
+<li> <b>Partial check blocks</b> that define the interface, the margin output and the icon of the check blocks:
+     <a href=\"modelica://Requirements.Interfaces.PartialCheck\">PartialCheck</a> (checks in a fixed window, see <a href=\"modelica://Requirements.ChecksInFixedWindow\">ChecksInFixedWindow</a>),
+     <a href=\"modelica://Requirements.Interfaces.PartialCheckInSlidingWindowWithPropertyOutput\">PartialCheckInSlidingWindowWithPropertyOutput</a> and
+     <a href=\"modelica://Requirements.Interfaces.PartialCheckInSlidingWindowWithBooleanOutput\">PartialCheckInSlidingWindowWithBooleanOutput</a> (checks in a sliding time window, see <a href=\"modelica://Requirements.ChecksInSlidingWindow\">ChecksInSlidingWindow</a>),
+     and the optional uncertainty band <a href=\"modelica://Requirements.Interfaces.PartialUncertaintyBand\">PartialUncertaintyBand</a>.</li>
+<li> <b>Partial requirement and verification classes</b>:
+     <a href=\"modelica://Requirements.Interfaces.PartialRequirement\">PartialRequirement</a> (base class of the requirement blocks in <a href=\"modelica://Requirements.Verify\">Verify</a>),
+     <a href=\"modelica://Requirements.Interfaces.PartialRequirements\">PartialRequirements</a>, <a href=\"modelica://Requirements.Interfaces.PartialVerify\">PartialVerify</a>, <a href=\"modelica://Requirements.Interfaces.PartialWatching\">PartialWatching</a> and the
+     inner/outer record <a href=\"modelica://Requirements.Interfaces.ObservationID\">ObservationID</a>.</li>
+<li> <b>Icon-only partial classes</b> for the other blocks and functions of the library:
+     <a href=\"modelica://Requirements.Interfaces.PropertyFunction\">PropertyFunction</a>, <a href=\"modelica://Requirements.Interfaces.PartialBooleanVISO\">PartialBooleanVISO</a>, <a href=\"modelica://Requirements.Interfaces.PartialPropertyVISO\">PartialPropertyVISO</a>,
+     <a href=\"modelica://Requirements.Interfaces.PartialConversion\">PartialConversion</a>, <a href=\"modelica://Requirements.Interfaces.PartialConstant\">PartialConstant</a>, <a href=\"modelica://Requirements.Interfaces.PartialExpression\">PartialExpression</a>,
+     <a href=\"modelica://Requirements.Interfaces.partialThresholdComparison\">partialThresholdComparison</a>, <a href=\"modelica://Requirements.Interfaces.PartialTriggeredMovingWindow\">PartialTriggeredMovingWindow</a>, <a href=\"modelica://Requirements.Interfaces.PartialSystem\">PartialSystem</a> and
+     <a href=\"modelica://Requirements.Interfaces.PartialEnvironment\">PartialEnvironment</a>.</li>
+</ul>
+<p>
+A user normally does not use these classes directly, except the connectors and, for building own
+requirement models, <a href=\"modelica://Requirements.Interfaces.PartialRequirements\">PartialRequirements</a>, <a href=\"modelica://Requirements.Interfaces.PartialVerify\">PartialVerify</a> and <a href=\"modelica://Requirements.Interfaces.PartialWatching\">PartialWatching</a>.
+</p>
+</html>"));
 end Interfaces;

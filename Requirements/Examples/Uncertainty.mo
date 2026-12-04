@@ -14,6 +14,7 @@ package Uncertainty
     parameter Boolean satisfied[9] = {true, false, true, false, true, true, true, false, false} "The nominal verdicts";
     parameter Boolean band[9] = {false, false, true, true, false, false, true, false, true} "The expected bands";
     Requirements.Sources.BooleanConstant always
+      "Condition that is always true, so that the checks are active over the whole run"
       annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
     Requirements.ChecksInFixedWindow.During check[9](
       each useUncertainty=true,
@@ -71,6 +72,7 @@ useUncertainty = false: no output inBand, and its verdict and margin are what th
     Modelica.Blocks.Sources.Ramp level(height=10, duration=10) "u = time on [0, 10]"
       annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
     Requirements.Sources.BooleanConstant always
+      "Condition that is always true, so that the checks are active over the whole run"
       annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
     Requirements.ChecksInFixedWindow.During during1(
       useUncertainty=true,
@@ -147,6 +149,7 @@ with the decision and kept with it: certainly satisfied at 0, 2 and 4 s (u + 1 &
     parameter Real u[5] = {7.5, 6, 6, 10, 8.5}
       "1-3: an in-band and two certain satisfactions; 4: a certain violation; 5: a violation in band (+-1, against 8)";
     Requirements.Sources.BooleanConstant always
+      "Condition that is always true, so that the checks are active over the whole run"
       annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
     Requirements.ChecksInFixedWindow.During check[5](
       each useUncertainty=true,

@@ -1,18 +1,19 @@
 within Requirements;
 package TimeLocators
   "Library of continuous time locators (output is true, if within time locator)"
+  import SI = Modelica.Units.SI;
   extends Modelica.Icons.Package;
   block Every "Output is true, during every interval for a defined duration"
-    parameter Modelica.Units.SI.Time interval(start=1) "Length of interval"
+    parameter SI.Time interval(start=1) "Length of interval"
       annotation (Dialog);
-    parameter Modelica.Units.SI.Time duration(start=0.5)
+    parameter SI.Time duration(start=0.5)
       "Duration within interval (< interval)";
     Modelica.Blocks.Interfaces.BooleanOutput y
       "= true, during every interval for defined duration"
       annotation (Placement(transformation(extent={{200,-10},{220,10}})));
   protected
-    discrete Real durationStart;
-    constant Real startTime = 0;
+    discrete Real durationStart "Start instant of the current interval (or end of the current duration)";
+    constant Real startTime = 0 "Start instant of the first interval";
   initial equation
     if time >= startTime then
        durationStart = startTime + interval*mod(time-startTime,interval);
@@ -321,14 +322,14 @@ results in
   block AfterFor
     "Output is true, after rising edge of input for defined duration (flat version)"
     input Boolean u "Boolean input" annotation(Dialog);
-    parameter Modelica.Units.SI.Time duration(start=1)
+    parameter SI.Time duration(start=1)
       "Duration after rising edge of u";
     Modelica.Blocks.Interfaces.BooleanOutput y
       "= true, after rising edge of u for given duration"
       annotation (Placement(transformation(extent={{200,-10},{220,10}})));
   protected
-    discrete Boolean startDuration;
-    discrete Real startTime;
+    discrete Boolean startDuration "= true, while the duration after the last rising edge of u is running";
+    discrete Real startTime "Instant of the last rising edge of u (or of the end of the duration)";
   initial equation
     startDuration = u;
     startTime = time;

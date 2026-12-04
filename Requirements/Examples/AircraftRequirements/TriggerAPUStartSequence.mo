@@ -4,21 +4,26 @@ model TriggerAPUStartSequence
    extends Modelica.Icons.Example;
    import Requirements.LogicalFunctions.*;
 
-  parameter Integer NbMin= 3;
+  parameter Integer NbMin= 3 "Number of successive engine start failures after which the APU start sequence shall begin (not used in the equations; maxRising1 uses the literal 3)";
 
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=8)
+    "Prints the requirement verdicts and writes the log files at the end of the simulation"
     annotation (Placement(transformation(extent={{-88,74},{-68,94}})));
   Requirements.Verify.Requirement R_APUTriggering(text="APU (Auxiliar Power Unit) start 
 sequence shall start after three 
 succesive start failures of one 
 of the engines.")
+    "Requirement: the APU start sequence starts after three successive engine start failures"
     annotation (Placement(transformation(extent={{26,26},{86,46}})));
   Requirements.ChecksInFixedWindow.MaxRising maxRising1(
       nRisingMax=3, check=EngineStart.y)
+    "Checks that EngineStart has at most 3 rising edges while the APU start sequence is active"
     annotation (Placement(transformation(extent={{-34,26},{6,46}})));
   Modelica.Blocks.Sources.BooleanPulse EngineStart(startTime=1, period=1.5)
+    "Test signal: engine start attempts (rising edges every 1.5 s from 1 s)"
     annotation (Placement(transformation(extent={{-40,-4},{-20,16}})));
   Modelica.Blocks.Sources.BooleanStep APUSeqStarted(startTime=6)
+    "Becomes true at 6 s when the APU start sequence starts"
     annotation (Placement(transformation(extent={{-70,26},{-50,46}})));
 equation
   connect(maxRising1.y, R_APUTriggering.property) annotation (Line(

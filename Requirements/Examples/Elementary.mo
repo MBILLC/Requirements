@@ -1,6 +1,7 @@
 within Requirements.Examples;
 package Elementary
   "Library of examples to demonstrate the features of single property functions/blocks using a graphical description"
+  import SI = Modelica.Units.SI;
     extends Modelica.Icons.ExamplesPackage;
 
   package Verify "Library of examples using Verify blocks"
@@ -11,25 +12,25 @@ package Elementary
       import Requirements;
        extends Modelica.Icons.Example;
 
-      Modelica.Blocks.Sources.BooleanTable check(startValue=true, table={1.5,3.3,4.2})
+      Modelica.Blocks.Sources.BooleanTable check(startValue=true, table={1.5,3.3,4.2}) "Boolean signal true until 1.5 s, toggling at 1.5, 3.3 and 4.2 s"
         annotation (Placement(transformation(extent={{-88,20},{-68,40}})));
-      Requirements.Sources.PropertyConstant propertyConstant(c=Requirements.Types.Property.Undecided)
+      Requirements.Sources.PropertyConstant propertyConstant(c=Requirements.Types.Property.Undecided) "Constant Undecided property, so R_Undecided stays untested"
         annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
-      inner Requirements.Verify.PrintViolations printViolations(evaluationTime=5)
+      inner Requirements.Verify.PrintViolations printViolations(evaluationTime=5) "Prints the requirement summary at 5 s"
         annotation (Placement(transformation(extent={{40,62},{60,82}})));
       Requirements.Verify.Requirement R_violated(text=
-            "Input gives a violated requirement")
+            "Input gives a violated requirement") "Requirement fed by the converted check signal: violated when check becomes false"
         annotation (Placement(transformation(extent={{0,20},{60,40}})));
       Requirements.Verify.Requirement R_Satisfied(text=
-            "Input gives a satisfied requirement")
+            "Input gives a satisfied requirement") "Requirement fed by a During check whose condition equals its check: always satisfied"
         annotation (Placement(transformation(extent={{0,-10},{60,10}})));
       Requirements.Verify.Requirement R_Undecided(text=
-            "Input gives an undecided requirement")
+            "Input gives an undecided requirement") "Requirement fed by a constant Undecided property"
         annotation (Placement(transformation(extent={{0,-40},{60,-20}})));
 
-      Requirements.LogicalBlocks.BooleanToProperty BtoP1
+      Requirements.LogicalBlocks.BooleanToProperty BtoP1 "Converts check to a property (false is Violated, true is Satisfied)"
         annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
-      Requirements.ChecksInFixedWindow.During during1(check=check.y)
+      Requirements.ChecksInFixedWindow.During during1(check=check.y) "While check is true, check must be true: never violated"
         annotation (Placement(transformation(extent={{-52,-10},{-12,10}})));
     equation
 
@@ -90,6 +91,16 @@ Requirements satisfied (1 of 3):
         Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},
                 {100,100}})));
     end Requirement;
+    annotation (Documentation(info="<html>
+<p>
+Examples of the blocks of package <a href=\"modelica://Requirements.Verify\">Verify</a>, which turn the Property output of a check into a
+reported requirement. <a href=\"modelica://Requirements.Examples.Elementary.Verify.Requirement\">Requirement</a> feeds three
+<a href=\"modelica://Requirements.Verify.Requirement\">Requirement</a> blocks with a violated, a satisfied and an undecided property and
+shows the summary that the inner <a href=\"modelica://Requirements.Verify.PrintViolations\">PrintViolations</a> block prints at the end of
+the simulation. Further uses of Verify blocks, including the violation statistics, are found in the packages
+ChecksInFixedWindow and ViolationStatistics of this package.
+</p>
+</html>"));
   end Verify;
 
   package TimeLocators "Library of examples using TimeLocators blocks"
@@ -99,7 +110,7 @@ Requirements satisfied (1 of 3):
       "Example for Every (output is true, during every interval for a defined duration)"
        extends Modelica.Icons.Example;
 
-      Requirements.TimeLocators.Every every(interval=2, duration=0.5)
+      Requirements.TimeLocators.Every every(interval=2, duration=0.5) "True for 0.5 s at the start of every 2 s interval"
         annotation (Placement(transformation(extent={{-80,40},{-40,60}})));
       annotation (experiment(StopTime=11),Documentation(info="<html>
 <p>
@@ -123,6 +134,12 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The block <code>every</code> is parameterized with <code>interval</code> = 2 s and <code>duration</code> = 0.5 s, so its
+Boolean output is true for the first 0.5 s of every 2 s interval: on [0, 0.5), [2, 2.5), [4, 4.5) s and so on up to the
+stop time of 11 s. The block has no input; such a time locator is typically connected to the <code>condition</code>
+input of a check block, so that a requirement is only evaluated in these periodically recurring time windows.
+</p>
 </html>
 "),     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics));
@@ -132,14 +149,14 @@ results in
       "Example for Until (output is true, until first rising edge of input)"
        extends Modelica.Icons.Example;
 
-      Modelica.Blocks.Sources.BooleanPulse pulse1(period=2)
+      Modelica.Blocks.Sources.BooleanPulse pulse1(period=2) "Boolean pulse with period 2 s, first rising edge at 0 s"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-      Modelica.Blocks.Sources.BooleanPulse pulse2(period=2, startTime=3)
+      Modelica.Blocks.Sources.BooleanPulse pulse2(period=2, startTime=3) "Boolean pulse with period 2 s, first rising edge at 3 s"
         annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
 
-      Requirements.TimeLocators.Until until1(u=pulse1.y)
+      Requirements.TimeLocators.Until until1(u=pulse1.y) "True until the first rising edge of pulse1"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
-      Requirements.TimeLocators.Until until2(u=pulse2.y)
+      Requirements.TimeLocators.Until until2(u=pulse2.y) "True until the first rising edge of pulse2"
         annotation (Placement(transformation(extent={{-40,0},{0,20}})));
       annotation (experiment(StopTime=8), Documentation(info="<html>
 <p>
@@ -163,6 +180,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+Two <a href=\"modelica://Requirements.TimeLocators.Until\">Until</a> blocks receive Boolean pulses with a period of 2 s
+through their input <code>u</code>: <code>pulse1</code> rises first at 0 s, <code>pulse2</code> at 3 s. The output of
+<code>until1</code> and <code>until2</code> is true from the start of the simulation until the first rising edge of the
+respective input and false afterwards, whatever the input does later. Since <code>pulse1</code> rises at the start time,
+<code>until1</code> shows how the block treats an edge at the initial time.
+</p>
 </html>
 "),     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics));
@@ -172,14 +196,14 @@ results in
       "Example for After (output is true, after first rising edge of input)"
        extends Modelica.Icons.Example;
 
-      Modelica.Blocks.Sources.BooleanPulse pulse1(period=2)
+      Modelica.Blocks.Sources.BooleanPulse pulse1(period=2) "Boolean pulse with period 2 s, first rising edge at 0 s"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-      Modelica.Blocks.Sources.BooleanPulse pulse2(period=2, startTime=3)
+      Modelica.Blocks.Sources.BooleanPulse pulse2(period=2, startTime=3) "Boolean pulse with period 2 s, first rising edge at 3 s"
         annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
 
-      Requirements.TimeLocators.After after1(u=pulse1.y)
+      Requirements.TimeLocators.After after1(u=pulse1.y) "True from the first rising edge of pulse1 on"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
-      Requirements.TimeLocators.After after2(u=pulse2.y)
+      Requirements.TimeLocators.After after2(u=pulse2.y) "True from the first rising edge of pulse2 on"
         annotation (Placement(transformation(extent={{-40,0},{0,20}})));
       annotation (experiment(StopTime=8), Documentation(info="<html>
 <p>
@@ -203,6 +227,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+Two <a href=\"modelica://Requirements.TimeLocators.After\">After</a> blocks receive Boolean pulses with a period of 2 s
+through their input <code>u</code>: <code>pulse1</code> rises first at 0 s, <code>pulse2</code> at 3 s. The output of
+<code>after1</code> and <code>after2</code> is false until the first rising edge of the respective input and true from
+then on, so <code>after2</code> switches to true at 3 s. Later edges of the input have no effect. Since
+<code>pulse1</code> rises at the start time, <code>after1</code> shows how the block treats an edge at the initial time.
+</p>
 </html>
 "),     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics));
@@ -212,10 +243,10 @@ results in
       "Example for AfterFor (output is true, after rising edge of input for defined duration)"
        extends Modelica.Icons.Example;
 
-      Requirements.TimeLocators.AfterFor afterFor(duration=1, u=timeTable.y)
+      Requirements.TimeLocators.AfterFor afterFor(duration=1, u=timeTable.y) "True for 1 s after every rising edge of timeTable"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       Modelica.Blocks.Sources.BooleanTable timeTable(table={1,3,5,5.2,9,9.2,9.5,9.7},
-          startValue=false)
+          startValue=false) "Boolean signal with rising edges at 1, 5, 9 and 9.5 s"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       annotation (experiment(StopTime=12),Documentation(info="<html>
 <p>
@@ -239,6 +270,12 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The input <code>u</code> of <code>afterFor</code> is the Boolean table <code>timeTable</code>, which is true on
+[1, 3), [5, 5.2), [9, 9.2) and [9.5, 9.7) s, i.e. it has rising edges at 1, 5, 9 and 9.5 s. With <code>duration</code>
+= 1 s, the output is true for 1 s after every rising edge, independently of how long the input stays true. The edges at
+9 s and 9.5 s are closer together than the duration, which shows how overlapping time windows are handled.
+</p>
 </html>
 "),     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics));
@@ -248,12 +285,12 @@ results in
       "Example for AfterUntil (output is true, after rising edge of input u1 until rising edge of input u2)"
        extends Modelica.Icons.Example;
 
-      Modelica.Blocks.Sources.BooleanPulse pulse1(period=2)
+      Modelica.Blocks.Sources.BooleanPulse pulse1(period=2) "Start signal: Boolean pulse with period 2 s"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-      Modelica.Blocks.Sources.BooleanPulse pulse2(          startTime=3, period=1.5)
+      Modelica.Blocks.Sources.BooleanPulse pulse2(          startTime=3, period=1.5) "Stop signal: Boolean pulse with period 1.5 s, starting at 3 s"
         annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
 
-      Requirements.TimeLocators.AfterUntil afterUntil1(u1=pulse1.y,u2=pulse2.y)
+      Requirements.TimeLocators.AfterUntil afterUntil1(u1=pulse1.y,u2=pulse2.y) "True from a rising edge of pulse1 until the next rising edge of pulse2"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (experiment(StopTime=8), Documentation(info="<html>
 <p>
@@ -277,11 +314,30 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The input <code>u1</code> of <code>afterUntil1</code> is the start signal <code>pulse1</code> (period 2 s, rising
+edges at 0, 2, 4, 6 s), the input <code>u2</code> is the stop signal <code>pulse2</code> (period 1.5 s, rising edges
+from 3 s on). The output becomes true at a rising edge of <code>u1</code> and false again at the next rising edge of
+<code>u2</code>. Before 3 s there is no stop edge, so once the output has become true it remains true until the
+first rising edge of <code>pulse2</code> at 3 s.
+</p>
 </html>
 "),     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics));
 
     end AfterUntil;
+    annotation (Documentation(info="<html>
+<p>
+Examples of the blocks of package <a href=\"modelica://Requirements.TimeLocators\">TimeLocators</a>. A time locator produces a Boolean
+signal that marks the time ranges in which a requirement shall be evaluated, for example every interval
+(<a href=\"modelica://Requirements.Examples.Elementary.TimeLocators.Every\">Every</a>), until or after the first rising edge of a signal
+(<a href=\"modelica://Requirements.Examples.Elementary.TimeLocators.Until\">Until</a>,
+<a href=\"modelica://Requirements.Examples.Elementary.TimeLocators.After\">After</a>), for a duration after every rising edge
+(<a href=\"modelica://Requirements.Examples.Elementary.TimeLocators.AfterFor\">AfterFor</a>) or between the rising edges of two signals
+(<a href=\"modelica://Requirements.Examples.Elementary.TimeLocators.AfterUntil\">AfterUntil</a>). The output is typically connected to the
+<code>condition</code> input of a check block. Each example plots the inputs and the output.
+</p>
+</html>"));
   end TimeLocators;
 
   package ChecksInFixedWindow
@@ -291,12 +347,12 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable condition(table={1,3,5,7,9,9.5,11,13},
-          startValue=false)
+          startValue=false) "Condition phases [1,3), [5,7), [9,9.5) and [11,13) s"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={0.5,2.5,5.5,8,9.1,10.5,11.5,12})
+            table={0.5,2.5,5.5,8,9.1,10.5,11.5,12}) "Signal that must be true during every condition phase"
         annotation (Placement(transformation(extent={{-80,12},{-60,32}})));
-      Requirements.ChecksInFixedWindow.During during(check=check.y)
+      Requirements.ChecksInFixedWindow.During during(check=check.y) "Check that check is true throughout every condition phase"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, during.condition) annotation (Line(
@@ -327,6 +383,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The condition phases of the Boolean table <code>condition</code> are [1, 3), [5, 7), [9, 9.5) and [11, 13) s. The
+signal <code>check</code> is true on [0.5, 2.5), [5.5, 8), [9.1, 10.5) and [11.5, 12) s. Within a condition phase,
+the property output <code>during.y</code> is Satisfied while check is true and Violated while it is false; every phase
+contains an interval in which check is false (from 2.5 s, before 5.5 s, before 9.1 s and before 11.5 s). Outside the
+condition phases the property is Undefined (not applicable).
+</p>
 </html>"));
     end During;
 
@@ -335,13 +398,13 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable condition(table={1,3,5,7,9,9.5,11,13},
-          startValue=false)
+          startValue=false) "Condition phases [1,3), [5,7), [9,9.5) and [11,13) s"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={0.5,2.5,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12})
+            table={0.5,2.5,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12}) "Signal whose true phases are checked against the minimum duration"
         annotation (Placement(transformation(extent={{-80,12},{-60,32}})));
       Requirements.ChecksInFixedWindow.MinDuration minDuration(durationMin=1,
-                check=check.y)
+                check=check.y) "In every condition phase, check must be true for at least 1 s"
               annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, minDuration.condition) annotation (Line(
@@ -372,6 +435,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The condition phases of the Boolean table <code>condition</code> are [1, 3), [5, 7), [9, 9.5) and [11, 13) s. The
+signal <code>check</code> is true on [0.5, 2.5), [5.2, 5.4), [5.6, 5.8), [6, 8), [9.1, 10.5) and [11.5, 12) s, so the
+true phases of check inside the condition phases have different lengths, some shorter and some longer than the
+required <code>durationMin</code> = 1 s. The property output <code>minDuration.y</code> shows the verdict in every
+condition phase; outside the condition phases it is Undefined.
+</p>
 </html>"));
     end MinDuration;
     extends Modelica.Icons.ExamplesPackage;
@@ -381,13 +451,13 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable condition(table={1,3,5,7,9,9.5,11,13},
-          startValue=false)
+          startValue=false) "Condition phases [1,3), [5,7), [9,9.5) and [11,13) s"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={0.5,2.5,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12})
+            table={0.5,2.5,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12}) "Signal whose true phases are checked against the maximum duration"
         annotation (Placement(transformation(extent={{-80,12},{-60,32}})));
       Requirements.ChecksInFixedWindow.MaxDuration maxDuration(durationMax=1,
-                check=check.y)
+                check=check.y) "In every condition phase, check may be true for at most 1 s"
               annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, maxDuration.condition) annotation (Line(
@@ -418,6 +488,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The condition phases of the Boolean table <code>condition</code> are [1, 3), [5, 7), [9, 9.5) and [11, 13) s. The
+signal <code>check</code> is true on [0.5, 2.5), [5.2, 5.4), [5.6, 5.8), [6, 8), [9.1, 10.5) and [11.5, 12) s, so the
+true phases of check inside the condition phases have different lengths, some shorter and some longer than the
+permitted <code>durationMax</code> = 1 s. The property output <code>maxDuration.y</code> shows the verdict in every
+condition phase; outside the condition phases it is Undefined.
+</p>
 </html>"));
     end MaxDuration;
 
@@ -426,15 +503,15 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable condition(table={1,3,5,7,9,9.5,11,13},
-          startValue=false)
+          startValue=false) "Condition phases [1,3), [5,7), [9,9.5) and [11,13) s"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={0.5,2.5,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12})
+            table={0.5,2.5,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12}) "Signal whose true phases are checked against the duration band"
         annotation (Placement(transformation(extent={{-80,12},{-60,32}})));
       Requirements.ChecksInFixedWindow.BandDuration bandDuration1(
         check=check.y,
         durationMin=0.9,
-        durationMax=1.3)
+        durationMax=1.3) "In every condition phase, check must be true for between 0.9 s and 1.3 s"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, bandDuration1.condition) annotation (Line(
@@ -465,6 +542,14 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The condition and check signals are those of
+<a href=\"modelica://Requirements.Examples.Elementary.ChecksInFixedWindow.MinDuration\">MinDuration</a>: condition
+phases [1, 3), [5, 7), [9, 9.5) and [11, 13) s, check true on [0.5, 2.5), [5.2, 5.4), [5.6, 5.8), [6, 8),
+[9.1, 10.5) and [11.5, 12) s. <code>bandDuration1</code> requires check to be true for at least
+<code>durationMin</code> = 0.9 s and at most <code>durationMax</code> = 1.3 s, so it combines the lower bound of
+MinDuration and the upper bound of MaxDuration in one property.
+</p>
 </html>"));
     end BandDuration;
 
@@ -473,12 +558,12 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable condition(table={1,2,3,3.5,4},
-          startValue=false)
+          startValue=false) "Condition phases [1,2), [3,3.5) and from 4 s on"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=true, table={0.2,0.3,0.4,
-            1.1,1.2,1.3,1.4,2.2,2.5,2.8,3.4,3.6,3.8})
+            1.1,1.2,1.3,1.4,2.2,2.5,2.8,3.4,3.6,3.8}) "Signal whose rising edges are counted"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-      Requirements.ChecksInFixedWindow.NoRising noRising1(check=check.y)
+      Requirements.ChecksInFixedWindow.NoRising noRising1(check=check.y) "No rising edge of check is allowed in a condition phase"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, noRising1.condition) annotation (Line(
@@ -509,6 +594,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The condition phases are [1, 2), [3, 3.5) and from 4 s to the stop time of 5 s. The signal <code>check</code> starts
+true and toggles at the table times, so it has rising edges at 0.3, 1.1, 1.3, 2.2, 2.8 and 3.6 s. Counted
+within the condition phases, there are two rising edges in [1, 2) (at 1.1 and 1.3 s), none in [3, 3.5) (check rose at
+2.8 s, before the phase started) and none from 4 s on, so <code>noRising1</code> is expected to be Violated only in the
+first phase.
+</p>
 </html>"));
     end NoRising;
 
@@ -517,16 +609,16 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable condition(table={1,2,3,3.5,4},
-          startValue=false)
+          startValue=false) "Condition phases [1,2), [3,3.5) and from 4 s on"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=true, table={0.2,0.3,0.4,
             1.1,1.2,1.3,1.4,2.2,2.5,3.1,3.15,3.2,3.25,3.3, 3.35,3.4,3.45,
-            4.1,4.15,4.3,4.35,4.5,4.55,4.7,4.75,4.9,4.95})
+            4.1,4.15,4.3,4.35,4.5,4.55,4.7,4.75,4.9,4.95}) "Signal whose rising edges are counted"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-      Requirements.ChecksInFixedWindow.FixedRising fixedRising1(check=check.y, nRising=4)
+      Requirements.ChecksInFixedWindow.FixedRising fixedRising1(check=check.y, nRising=4) "Exactly 4 rising edges of check per condition phase"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       Requirements.ChecksInFixedWindow.FixedRising fixedRising2(check=check.y, nRising=
-            0)
+            0) "Exactly 0 rising edges of check per condition phase"
         annotation (Placement(transformation(extent={{-40,10},{0,30}})));
     equation
       connect(condition.y, fixedRising1.condition) annotation (Line(
@@ -561,6 +653,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The condition phases are [1, 2), [3, 3.5) and from 4 s to the stop time of 5 s. The signal <code>check</code> has two
+rising edges in the first phase (1.1 and 1.3 s), four in the second (3.1, 3.2, 3.3 and 3.4 s) and five in the third
+(4.1, 4.3, 4.5, 4.7 and 4.9 s). <code>fixedRising1</code> requires exactly <code>nRising</code> = 4 rising edges per
+phase, which only the second phase has; <code>fixedRising2</code> requires exactly 0 rising edges, which none of the
+phases has.
+</p>
 </html>"));
     end FixedRising;
 
@@ -569,13 +668,13 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable condition(table={1,2,3,3.5,4},
-          startValue=false)
+          startValue=false) "Condition phases [1,2), [3,3.5) and from 4 s on"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=true, table={0.2,0.3,0.4,
-            1.1,1.2,1.3,1.4,2.2,2.5,3.1,3.15,3.2,3.25,3.3, 3.35,3.4,3.45})
+            1.1,1.2,1.3,1.4,2.2,2.5,3.1,3.15,3.2,3.25,3.3, 3.35,3.4,3.45}) "Signal whose rising edges are counted"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
       Requirements.ChecksInFixedWindow.MinRising minRising1(check=check.y,
-          nRisingMin=3)
+          nRisingMin=3) "At least 3 rising edges of check per condition phase"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, minRising1.condition) annotation (Line(
@@ -606,6 +705,12 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The condition phases are [1, 2), [3, 3.5) and from 4 s to the stop time of 5 s. The signal <code>check</code> has two
+rising edges in the first phase (1.1 and 1.3 s), four in the second (3.1, 3.2, 3.3 and 3.4 s) and none in the third.
+<code>minRising1</code> requires at least <code>nRisingMin</code> = 3 rising edges per phase, so only the second phase
+fulfils the requirement.
+</p>
 </html>"));
     end MinRising;
 
@@ -614,13 +719,13 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable condition(table={1,2,3,3.5,4},
-          startValue=false)
+          startValue=false) "Condition phases [1,2), [3,3.5) and from 4 s on"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=true, table={0.2,0.3,0.4,
-            1.1,1.2,1.3,1.4,2.2,2.5,3.1,3.15,3.2,3.25,3.3, 3.35,3.4,3.45})
+            1.1,1.2,1.3,1.4,2.2,2.5,3.1,3.15,3.2,3.25,3.3, 3.35,3.4,3.45}) "Signal whose rising edges are counted"
         annotation (Placement(transformation(extent={{-80,12},{-60,32}})));
       Requirements.ChecksInFixedWindow.MaxRising maxRising(nRisingMax=3, check=
-            check.y)
+            check.y) "At most 3 rising edges of check per condition phase"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, maxRising.condition) annotation (Line(
@@ -651,6 +756,12 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The condition phases are [1, 2), [3, 3.5) and from 4 s to the stop time of 5 s. The signal <code>check</code> has two
+rising edges in the first phase (1.1 and 1.3 s), four in the second (3.1, 3.2, 3.3 and 3.4 s) and none in the third.
+<code>maxRising</code> permits at most <code>nRisingMax</code> = 3 rising edges per phase, so the second phase violates
+the requirement at its fourth edge, while the first and third phases fulfil it.
+</p>
 </html>"));
     end MaxRising;
 
@@ -659,13 +770,13 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable condition(table={1,2,3,3.5,4},
-          startValue=false)
+          startValue=false) "Condition phases [1,2), [3,3.5) and from 4 s on"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=true, table={0.2,0.3,0.4,
-            1.1,1.2,1.3,1.4,2.2,2.5,3.1,3.15,3.2,3.25,3.3, 3.35,3.4,3.45})
+            1.1,1.2,1.3,1.4,2.2,2.5,3.1,3.15,3.2,3.25,3.3, 3.35,3.4,3.45}) "Signal whose rising edges are counted"
         annotation (Placement(transformation(extent={{-80,12},{-60,32}})));
       Requirements.ChecksInFixedWindow.BandRising bandRising(nRisingMax=3, check=check.y,
-        nRisingMin=2)
+        nRisingMin=2) "Between 2 and 3 rising edges of check per condition phase"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(condition.y, bandRising.condition) annotation (Line(
@@ -696,24 +807,30 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The condition phases are [1, 2), [3, 3.5) and from 4 s to the stop time of 5 s. The signal <code>check</code> has two
+rising edges in the first phase (1.1 and 1.3 s), four in the second (3.1, 3.2, 3.3 and 3.4 s) and none in the third.
+<code>bandRising</code> requires between <code>nRisingMin</code> = 2 and <code>nRisingMax</code> = 3 rising edges per
+phase: the first phase lies within the band, the second has too many and the third too few edges.
+</p>
 </html>"));
     end BandRising;
 
     model MaxRisingFrequency
       "Example for MaxRisingFrequency (in every true condition phase, the frequency of the check rising edges is limited)"
        extends Modelica.Icons.Example;
-      constant Real pi = Modelica.Constants.pi;
+      constant Real pi = Modelica.Constants.pi "Circle constant";
 
       Modelica.Blocks.Sources.BooleanTable condition(
-          startValue=false, table={1,3,5,7,9,9.5,11,13,17})
+          startValue=false, table={1,3,5,7,9,9.5,11,13,17}) "Condition phases [1,3), [5,7), [9,9.5), [11,13) s and from 17 s on"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-      Requirements.SignalAnalysis.CrossingMonitoring crossing
+      Requirements.SignalAnalysis.CrossingMonitoring crossing "True while expr1 is above the zero threshold: a rising edge per sine period"
         annotation (Placement(transformation(extent={{36,10},{56,30}})));
       Requirements.ChecksInFixedWindow.MaxRisingFrequency maxFrequency1(
-          freqHzMax=3, check=crossing.y)
+          freqHzMax=3, check=crossing.y) "In every condition phase, the rising edges of crossing.y may occur with at most 3 Hz"
                        annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       Requirements.Sources.RealExpression expr1(y=sin(2*pi*(if time < 5
-             then 2 elseif time < 10 then 4 elseif time < 15 then 2 else 0)*time))
+             then 2 elseif time < 10 then 4 elseif time < 15 then 2 else 0)*time)) "Sine whose frequency switches between 2 Hz and 4 Hz and is zero after 15 s"
         annotation (Placement(transformation(extent={{-92,10},{16,30}})));
     equation
       connect(condition.y, maxFrequency1.condition)
@@ -745,6 +862,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>expr1</code> is a sine whose frequency is 2 Hz before 5 s, 4 Hz between 5 s and 10 s, 2 Hz between
+10 s and 15 s and zero afterwards. <a href=\"modelica://Requirements.SignalAnalysis.CrossingMonitoring\">CrossingMonitoring</a>
+turns it into a Boolean signal with one rising edge per period. <code>maxFrequency1</code> permits a frequency of the
+rising edges of at most <code>freqHzMax</code> = 3 Hz in the condition phases [1, 3), [5, 7), [9, 9.5), [11, 13) s and
+from 17 s on. The output interval of 1e-4 s resolves the fast edges in the plot.
+</p>
 </html>"));
     end MaxRisingFrequency;
 
@@ -753,20 +877,20 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check1(startValue=true, table={1.5,
-            3.3,4.2})
+            3.3,4.2}) "Check signal, true until 1.5 s, toggling at 1.5, 3.3 and 4.2 s"
         annotation (Placement(transformation(extent={{-60,-20},{-40,0}})));
       Modelica.Blocks.Sources.BooleanTable condition1(table={1,2,3,3.5,4},
-          startValue=false)
+          startValue=false) "Condition signal with rising edges at 1, 3 and 4 s"
         annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
-      Requirements.ChecksInFixedWindow.WhenRising whenRising1(check=check1.y)
+      Requirements.ChecksInFixedWindow.WhenRising whenRising1(check=check1.y) "check1 must be true at every rising edge of condition1"
         annotation (Placement(transformation(extent={{20,20},{60,40}})));
-      Requirements.ChecksInFixedWindow.WhenRising whenRising2(check=check1.y)
+      Requirements.ChecksInFixedWindow.WhenRising whenRising2(check=check1.y) "check1 must be true at every rising edge of the negated condition"
         annotation (Placement(transformation(extent={{20,-10},{60,10}})));
-      Modelica.Blocks.MathBoolean.Not condition2
+      Modelica.Blocks.MathBoolean.Not condition2 "Negated condition1"
         annotation (Placement(transformation(extent={{0,-4},{8,4}})));
-      Requirements.ChecksInFixedWindow.WhenRising whenRising3(check=check2.y)
+      Requirements.ChecksInFixedWindow.WhenRising whenRising3(check=check2.y) "The negated check must be true at every rising edge of condition1"
         annotation (Placement(transformation(extent={{20,-40},{60,-20}})));
-      Modelica.Blocks.MathBoolean.Not check2
+      Modelica.Blocks.MathBoolean.Not check2 "Negated check1"
         annotation (Placement(transformation(extent={{-28,-14},{-20,-6}})));
     equation
 
@@ -812,6 +936,14 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+<code>check1</code> is true until 1.5 s, false until 3.3 s, true until 4.2 s and false afterwards;
+<code>condition1</code> has rising edges at 1, 3 and 4 s. <code>whenRising1</code> checks <code>check1</code> at the
+rising edges of <code>condition1</code>, <code>whenRising2</code> checks <code>check1</code> at the rising edges of the
+negated condition <code>condition2</code> (the falling edges of <code>condition1</code>), and <code>whenRising3</code>
+checks the negated check <code>check2</code> at the rising edges of <code>condition1</code>. The three outputs show the
+Satisfied and Violated verdicts at the edge instants.
+</p>
 </html>"),
         Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
                 100}}), graphics));
@@ -822,20 +954,20 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check1(startValue=true, table={1.5,
-            3.3,4.2})
+            3.3,4.2}) "Check signal, true until 1.5 s, toggling at 1.5, 3.3 and 4.2 s"
         annotation (Placement(transformation(extent={{-60,-20},{-40,0}})));
       Modelica.Blocks.Sources.BooleanTable condition1(table={1,2,3,3.5,4},
-          startValue=false)
+          startValue=false) "Condition signal with falling edges at 2 and 3.5 s"
         annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
-      Requirements.ChecksInFixedWindow.WhenFalling whenFalling1(check=check1.y)
+      Requirements.ChecksInFixedWindow.WhenFalling whenFalling1(check=check1.y) "check1 must be true at every falling edge of condition1"
         annotation (Placement(transformation(extent={{20,20},{60,40}})));
-      Requirements.ChecksInFixedWindow.WhenFalling whenFalling2(check=check1.y)
+      Requirements.ChecksInFixedWindow.WhenFalling whenFalling2(check=check1.y) "check1 must be true at every falling edge of the negated condition"
         annotation (Placement(transformation(extent={{20,-10},{60,10}})));
-      Modelica.Blocks.MathBoolean.Not condition2
+      Modelica.Blocks.MathBoolean.Not condition2 "Negated condition1"
         annotation (Placement(transformation(extent={{0,-4},{8,4}})));
-      Requirements.ChecksInFixedWindow.WhenFalling whenFalling3(check=check2.y)
+      Requirements.ChecksInFixedWindow.WhenFalling whenFalling3(check=check2.y) "The negated check must be true at every falling edge of condition1"
         annotation (Placement(transformation(extent={{20,-40},{60,-20}})));
-      Modelica.Blocks.MathBoolean.Not check2
+      Modelica.Blocks.MathBoolean.Not check2 "Negated check1"
         annotation (Placement(transformation(extent={{-28,-14},{-20,-6}})));
     equation
 
@@ -880,6 +1012,14 @@ results in
 <tr><td></td>
     <td align=\"center\">simulation result</td></tr>
 </table>
+<p>
+<code>check1</code> is true until 1.5 s, false until 3.3 s, true until 4.2 s and false afterwards;
+<code>condition1</code> has falling edges at 2 and 3.5 s. <code>whenFalling1</code> checks <code>check1</code> at the
+falling edges of <code>condition1</code>, <code>whenFalling2</code> checks <code>check1</code> at the falling edges of
+the negated condition <code>condition2</code> (the rising edges of <code>condition1</code>), and
+<code>whenFalling3</code> checks the negated check <code>check2</code> at the falling edges of <code>condition1</code>.
+The three outputs show the Satisfied and Violated verdicts at the edge instants.
+</p>
 </html>"),
         Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
                 100}}), graphics));
@@ -890,20 +1030,20 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check1(startValue=true, table={1.5,
-            3.3,4.2})
+            3.3,4.2}) "Check signal, true until 1.5 s, toggling at 1.5, 3.3 and 4.2 s"
         annotation (Placement(transformation(extent={{-60,-20},{-40,0}})));
       Modelica.Blocks.Sources.BooleanTable condition1(table={1,2,3,3.5,4},
-          startValue=false)
+          startValue=false) "Condition signal changing at 1, 2, 3, 3.5 and 4 s"
         annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
-      Requirements.ChecksInFixedWindow.WhenChanging whenChanging1(check=check1.y)
+      Requirements.ChecksInFixedWindow.WhenChanging whenChanging1(check=check1.y) "check1 must be true at every change of condition1"
         annotation (Placement(transformation(extent={{20,20},{60,40}})));
-      Requirements.ChecksInFixedWindow.WhenChanging whenChanging2(check=check1.y)
+      Requirements.ChecksInFixedWindow.WhenChanging whenChanging2(check=check1.y) "check1 must be true at every change of the negated condition"
         annotation (Placement(transformation(extent={{20,-10},{60,10}})));
-      Modelica.Blocks.MathBoolean.Not condition2
+      Modelica.Blocks.MathBoolean.Not condition2 "Negated condition1"
         annotation (Placement(transformation(extent={{0,-4},{8,4}})));
-      Requirements.ChecksInFixedWindow.WhenChanging whenChanging3(check=check2.y)
+      Requirements.ChecksInFixedWindow.WhenChanging whenChanging3(check=check2.y) "The negated check must be true at every change of condition1"
         annotation (Placement(transformation(extent={{20,-40},{60,-20}})));
-      Modelica.Blocks.MathBoolean.Not check2
+      Modelica.Blocks.MathBoolean.Not check2 "Negated check1"
         annotation (Placement(transformation(extent={{-28,-14},{-20,-6}})));
     equation
 
@@ -949,6 +1089,14 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+<code>check1</code> is true until 1.5 s, false until 3.3 s, true until 4.2 s and false afterwards;
+<code>condition1</code> changes at 1, 2, 3, 3.5 and 4 s. <code>whenChanging1</code> checks <code>check1</code> at every
+change of <code>condition1</code>, <code>whenChanging2</code> at every change of the negated condition
+<code>condition2</code> (the same instants), and <code>whenChanging3</code> checks the negated check
+<code>check2</code> at every change of <code>condition1</code>. The three outputs show the Satisfied and Violated
+verdicts at the change instants.
+</p>
 </html>"),
         Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
                 100}}), graphics));
@@ -973,7 +1121,7 @@ results in
             1.15796; 1.48661,1.1383; 1.44375,1.12488; 1.38575,1.11143; 1.31012,
             1.08728; 1.24708,1.07294; 1.19289,1.05238; 1.15004,1.0354; 1.11854,
             1.022; 1.09965,1.01129; 1.08581,1.00059; 0.200006,0.99911; 0.200003,
-            1]) annotation (Placement(transformation(extent={{-20,0},{20,40}})));
+            1]) "The point (x, y) must stay inside the polygon while the condition is true" annotation (Placement(transformation(extent={{-20,0},{20,40}})));
 
       Modelica.Blocks.Sources.CombiTimeTable table(table=[0,0.26,1; 0.023,
             0.262864,1.02; 0.046,0.31059,1.02; 0.069,0.328082,1.03; 0.092,
@@ -990,10 +1138,10 @@ results in
             0.805,1.31012,1.12; 0.828,1.38575,1.11; 0.851,1.44375,1.1; 0.874,
             1.48661,1.09; 0.897,1.53575,1.08; 0.92,1.56474,1.07; 0.943,1.6114,
             1.06; 0.966,1.65676,1.05; 0.989,1.70086,1.04; 1.012,1.74873,1.03;
-            1.035,1.79787,1.02; 1.058,1.79731,1.01])
+            1.035,1.79787,1.02; 1.058,1.79731,1.01]) "Trajectory of the point: columns 2 and 3 are x and y over time"
         annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
 
-      Requirements.Sources.BooleanConstant const1
+      Requirements.Sources.BooleanConstant const1 "Condition, always true"
         annotation (Placement(transformation(extent={{-50,10},{-30,30}})));
     equation
       connect(table.y, withinDomain.point) annotation (Line(points={{-59,10},{-42,
@@ -1075,19 +1223,19 @@ Note, that the point is outside of the domain defined by the polygon if distance
         annotation (Placement(transformation(extent={{-40,-60},{0,-40}})));
       Requirements.ChecksInFixedWindow.WithinBand con3(u_max=0.5, u_min=-0.5) "Constant on the lower limit: satisfied, margin 0"
         annotation (Placement(transformation(extent={{-40,-90},{0,-70}})));
-      Requirements.Verify.Requirement reqWitBan(text="Test whether signal is within band", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqWitBan(text="Test whether signal is within band", computeStatistics=true, useMargin=true) "Requirement on witBan, with statistics and margin"
         annotation (Placement(transformation(extent={{30,80},{90,100}})));
-      Requirements.Verify.Requirement reqWitBan1(text="Test whether signal is within band", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqWitBan1(text="Test whether signal is within band", computeStatistics=true, useMargin=true) "Requirement on witBan1, with statistics and margin"
         annotation (Placement(transformation(extent={{30,50},{90,70}})));
-      Requirements.Verify.Requirement reqWitBan2(text="Test whether signal is within band", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqWitBan2(text="Test whether signal is within band", computeStatistics=true, useMargin=true) "Requirement on witBan2, with statistics and margin"
         annotation (Placement(transformation(extent={{30,20},{90,40}})));
-      Requirements.Verify.Requirement reqCon1(text="Test whether signal is within band", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqCon1(text="Test whether signal is within band", computeStatistics=true, useMargin=true) "Requirement on con1, with statistics and margin"
         annotation (Placement(transformation(extent={{30,-30},{90,-10}})));
-      Requirements.Verify.Requirement reqCon2(text="Test whether signal is within band", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqCon2(text="Test whether signal is within band", computeStatistics=true, useMargin=true) "Requirement on con2, with statistics and margin"
         annotation (Placement(transformation(extent={{30,-60},{90,-40}})));
-      Requirements.Verify.Requirement reqCon3(text="Test whether signal is within band", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqCon3(text="Test whether signal is within band", computeStatistics=true, useMargin=true) "Requirement on con3, with statistics and margin"
         annotation (Placement(transformation(extent={{30,-90},{90,-70}})));
-      inner Requirements.Verify.PrintViolations printViolations(useEvaluationTime=true, evaluationTime=1)
+      inner Requirements.Verify.PrintViolations printViolations(useEvaluationTime=true, evaluationTime=1) "Prints the requirement summary at 1 s"
         annotation (Placement(transformation(extent={{30,-130},{90,-110}})));
     equation
       connect(sin.y, witBan.u) annotation (Line(points={{-79,80},{-60,80},{-60,96},{-42,96}}, color={0,0,127}));
@@ -1163,15 +1311,15 @@ and contributors; see <a href=\"modelica://Requirements.UsersGuide.BuildingsLice
         annotation (Placement(transformation(extent={{-40,0},{0,20}})));
       Requirements.ChecksInFixedWindow.GreaterEqual greAct3 "0 >= 0, sometimes active: satisfied, margin 0"
         annotation (Placement(transformation(extent={{-40,-40},{0,-20}})));
-      Requirements.Verify.Requirement reqGreAct(text="sin >= 0", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqGreAct(text="sin >= 0", computeStatistics=true, useMargin=true) "Requirement on greAct, with statistics and margin"
         annotation (Placement(transformation(extent={{30,80},{90,100}})));
-      Requirements.Verify.Requirement reqGreAct1(text="sin >= 0 (never active)", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqGreAct1(text="sin >= 0 (never active)", computeStatistics=true, useMargin=true) "Requirement on greAct1, with statistics and margin"
         annotation (Placement(transformation(extent={{30,40},{90,60}})));
-      Requirements.Verify.Requirement reqGreAct2(text="sin >= 0 (sometimes active)", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqGreAct2(text="sin >= 0 (sometimes active)", computeStatistics=true, useMargin=true) "Requirement on greAct2, with statistics and margin"
         annotation (Placement(transformation(extent={{30,0},{90,20}})));
-      Requirements.Verify.Requirement reqGreAct3(text="0 >= 0 (sometimes active)", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqGreAct3(text="0 >= 0 (sometimes active)", computeStatistics=true, useMargin=true) "Requirement on greAct3, with statistics and margin"
         annotation (Placement(transformation(extent={{30,-40},{90,-20}})));
-      inner Requirements.Verify.PrintViolations printViolations(useEvaluationTime=true, evaluationTime=1)
+      inner Requirements.Verify.PrintViolations printViolations(useEvaluationTime=true, evaluationTime=1) "Prints the requirement summary at 1 s"
         annotation (Placement(transformation(extent={{30,-90},{90,-70}})));
     equation
       connect(sin.y, greAct.u_max) annotation (Line(points={{-79,80},{-60,80},{-60,96},{-42,96}}, color={0,0,127}));
@@ -1240,15 +1388,15 @@ and contributors; see <a href=\"modelica://Requirements.UsersGuide.BuildingsLice
         annotation (Placement(transformation(extent={{-40,-10},{0,10}})));
       Requirements.ChecksInFixedWindow.StableSignal staSigPul1(Td=1) "Fast sine, sometimes active: violated"
         annotation (Placement(transformation(extent={{-40,-50},{0,-30}})));
-      Requirements.Verify.Requirement reqStaSigOn(method=Requirements.Types.WorstMarginMethod.Ratchet, text="Slow sine is stable", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqStaSigOn(method=Requirements.Types.WorstMarginMethod.Ratchet, text="Slow sine is stable", computeStatistics=true, useMargin=true) "Requirement on staSigOn, ratchet worst margin"
         annotation (Placement(transformation(extent={{30,80},{90,100}})));
-      Requirements.Verify.Requirement reqStaSigPul(method=Requirements.Types.WorstMarginMethod.Ratchet, text="Slow sine is stable while active", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqStaSigPul(method=Requirements.Types.WorstMarginMethod.Ratchet, text="Slow sine is stable while active", computeStatistics=true, useMargin=true) "Requirement on staSigPul, ratchet worst margin"
         annotation (Placement(transformation(extent={{30,40},{90,60}})));
-      Requirements.Verify.Requirement reqStaSigOn1(method=Requirements.Types.WorstMarginMethod.Ratchet, text="Fast sine is stable", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqStaSigOn1(method=Requirements.Types.WorstMarginMethod.Ratchet, text="Fast sine is stable", computeStatistics=true, useMargin=true) "Requirement on staSigOn1, ratchet worst margin"
         annotation (Placement(transformation(extent={{30,-10},{90,10}})));
-      Requirements.Verify.Requirement reqStaSigPul1(method=Requirements.Types.WorstMarginMethod.Ratchet, text="Fast sine is stable while active", computeStatistics=true, useMargin=true)
+      Requirements.Verify.Requirement reqStaSigPul1(method=Requirements.Types.WorstMarginMethod.Ratchet, text="Fast sine is stable while active", computeStatistics=true, useMargin=true) "Requirement on staSigPul1, ratchet worst margin"
         annotation (Placement(transformation(extent={{30,-50},{90,-30}})));
-      inner Requirements.Verify.PrintViolations printViolations(useEvaluationTime=true, evaluationTime=3600)
+      inner Requirements.Verify.PrintViolations printViolations(useEvaluationTime=true, evaluationTime=3600) "Prints the requirement summary at 3600 s"
         annotation (Placement(transformation(extent={{30,-90},{90,-70}})));
     equation
       connect(sin.y, staSigOn.u) annotation (Line(points={{-79,80},{-60,80},{-60,96},{-42,96}}, color={0,0,127}));
@@ -1305,6 +1453,19 @@ and contributors; see <a href=\"modelica://Requirements.UsersGuide.BuildingsLice
 <p>Copyright &copy; 2026 Model Based Innovation LLC (the port). All rights reserved.</p>
 </html>"));
     end StableSignal;
+    annotation (Documentation(info="<html>
+<p>
+Examples of the blocks of package <a href=\"modelica://Requirements.ChecksInFixedWindow\">ChecksInFixedWindow</a>. These blocks check a
+property in every time window in which the Boolean input <code>condition</code> is true: whether <code>check</code> is
+true during the window (During), for how long (MinDuration, MaxDuration, BandDuration), how often it rises
+(NoRising, FixedRising, MinRising, MaxRising, BandRising, MaxRisingFrequency), whether it holds at the edges of the
+condition (WhenRising, WhenFalling, WhenChanging), or whether a Real signal or point stays within limits
+(WithinBand, GreaterEqual, StableSignal, WithinDomain).
+Most examples use Boolean tables as inputs, so that the verdicts can be followed in the plots of the documentation;
+WithinBand, GreaterEqual and StableSignal also report the verdicts with
+<a href=\"modelica://Requirements.Verify.Requirement\">Verify.Requirement</a> blocks.
+</p>
+</html>"));
   end ChecksInFixedWindow;
 
     package ChecksInFixedWindow_withFFT
@@ -1319,20 +1480,20 @@ and contributors; see <a href=\"modelica://Requirements.UsersGuide.BuildingsLice
           fft_absoluteDomain1(
           f_max=4,
           f_resolution=0.2,
-          maxAmplitude=[0,6; 1,6; 2,4; 3,1.5; 4,1.5])
+          maxAmplitude=[0,6; 1,6; 2,4; 3,1.5; 4,1.5]) "FFT of u up to 4 Hz, resolution 0.2 Hz; the amplitudes must stay below the maxAmplitude curve"
           annotation (Placement(transformation(extent={{8,0},{68,60}})));
-      Modelica.Blocks.Sources.Sine sine2(amplitude=3, f=2)
+      Modelica.Blocks.Sources.Sine sine2(amplitude=3, f=2) "Sine of amplitude 3 at 2 Hz"
         annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
-      Modelica.Blocks.Sources.Sine sine3(amplitude=1.5, f=3)
+      Modelica.Blocks.Sources.Sine sine3(amplitude=1.5, f=3) "Sine of amplitude 1.5 at 3 Hz"
         annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
-        Modelica.Blocks.Sources.Constant const(k=5)
+        Modelica.Blocks.Sources.Constant const(k=5) "Constant offset 5"
           annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-        Modelica.Blocks.Math.MultiSum multiSum(nu=3)
+        Modelica.Blocks.Math.MultiSum multiSum(nu=3) "Sum of offset and sines: the analysed signal"
           annotation (Placement(transformation(extent={{-36,24},{-24,36}})));
-        Requirements.Sources.BooleanConstant const1
+        Requirements.Sources.BooleanConstant const1 "Condition, always true: one FFT at the start"
           annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
         Requirements.LogicalBlocks.FallingEdgeTerminate terminate1(text=
-              "Terminated since FFT computation finished")
+              "Terminated since FFT computation finished") "Terminates the simulation when the FFT computation has finished"
           annotation (Placement(transformation(extent={{78,40},{98,60}})));
       equation
         connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,50},{-48,50},{-48,
@@ -1422,22 +1583,22 @@ A plot of the FFT result file is shown in the next figure:
           fft_absoluteDomain1(
           f_resolution=0.2,
           f_max=6,
-          maxAmplitude=[0,6; 1,6; 2,4; 3,1.5; 10,1.5])
+          maxAmplitude=[0,6; 1,6; 2,4; 3,1.5; 10,1.5]) "FFT of u up to 6 Hz, resolution 0.2 Hz; the amplitudes must stay below the maxAmplitude curve"
           annotation (Placement(transformation(extent={{20,0},{80,60}})));
-      Modelica.Blocks.Sources.Sine sine2(amplitude=3, f=2)
+      Modelica.Blocks.Sources.Sine sine2(amplitude=3, f=2) "Sine of amplitude 3 at 2 Hz"
         annotation (Placement(transformation(extent={{-80,8},{-60,28}})));
-      Modelica.Blocks.Sources.Sine sine3(amplitude=1.5, f=3)
+      Modelica.Blocks.Sources.Sine sine3(amplitude=1.5, f=3) "Sine of amplitude 1.5 at 3 Hz"
         annotation (Placement(transformation(extent={{-80,-24},{-60,-4}})));
-        Modelica.Blocks.Sources.Constant const(k=5)
+        Modelica.Blocks.Sources.Constant const(k=5) "Constant offset 5"
           annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.Sine sine5(
         f=5,
         startTime=7,
-        amplitude=2)
+        amplitude=2) "Sine of amplitude 2 at 5 Hz, starting at 7 s"
         annotation (Placement(transformation(extent={{-80,-56},{-60,-36}})));
-        Modelica.Blocks.Math.MultiSum multiSum(nu=4)
+        Modelica.Blocks.Math.MultiSum multiSum(nu=4) "Sum of offset and sines: the analysed signal"
           annotation (Placement(transformation(extent={{-36,24},{-24,36}})));
-        Modelica.Blocks.Sources.BooleanTable booleanTable(table={1,1.5,9,9.5})
+        Modelica.Blocks.Sources.BooleanTable booleanTable(table={1,1.5,9,9.5}) "Condition with rising edges at 1 s and 9 s: two FFT computations"
           annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
       equation
         connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,50},{-48,
@@ -1516,21 +1677,21 @@ As can be seen, the first FFT fulfills the check (scaledDistance = 0), whereas t
           f_max=4,
           f_resolution=0.2,
           f_base=2,
-          maxAmplitude=[0,120; 1,120; 2,100; 3,50; 4,50])
+          maxAmplitude=[0,120; 1,120; 2,100; 3,50; 4,50]) "FFT of u up to 4 Hz, resolution 0.2 Hz; the amplitudes relative to the 2 Hz base amplitude must stay below the maxAmplitude curve"
           annotation (Placement(transformation(extent={{4,0},{64,60}})));
-      Modelica.Blocks.Sources.Sine sine2(amplitude=3, f=2)
+      Modelica.Blocks.Sources.Sine sine2(amplitude=3, f=2) "Base frequency: sine of amplitude 3 at 2 Hz"
         annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
-      Modelica.Blocks.Sources.Sine sine3(amplitude=1.5, f=3)
+      Modelica.Blocks.Sources.Sine sine3(amplitude=1.5, f=3) "Sine of amplitude 1.5 at 3 Hz"
         annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
-        Modelica.Blocks.Sources.Constant const(k=3)
+        Modelica.Blocks.Sources.Constant const(k=3) "Constant offset 3"
           annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-        Modelica.Blocks.Math.MultiSum multiSum(nu=3)
+        Modelica.Blocks.Math.MultiSum multiSum(nu=3) "Sum of offset and sines: the analysed signal"
           annotation (Placement(transformation(extent={{-36,24},{-24,36}})));
-        Requirements.Sources.BooleanConstant const1
+        Requirements.Sources.BooleanConstant const1 "Condition, always true: one FFT at the start"
           annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
         Requirements.LogicalBlocks.FallingEdgeTerminate
                                            terminate1(text=
-              "Terminated since FFT computation finished")
+              "Terminated since FFT computation finished") "Terminates the simulation when the FFT computation has finished"
           annotation (Placement(transformation(extent={{74,40},{94,60}})));
       equation
         connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,50},{-48,50},{-48,
@@ -1621,22 +1782,22 @@ A plot of the FFT result file is shown in the next figure:
           f_resolution=0.2,
           f_max=6,
           f_base=2,
-          maxAmplitude=[0,120; 1,120; 2,100; 3,50; 10,50])
+          maxAmplitude=[0,120; 1,120; 2,100; 3,50; 10,50]) "FFT of u up to 6 Hz, resolution 0.2 Hz; the amplitudes relative to the 2 Hz base amplitude must stay below the maxAmplitude curve"
           annotation (Placement(transformation(extent={{20,0},{80,60}})));
-      Modelica.Blocks.Sources.Sine sine2(amplitude=3, f=2)
+      Modelica.Blocks.Sources.Sine sine2(amplitude=3, f=2) "Base frequency: sine of amplitude 3 at 2 Hz"
         annotation (Placement(transformation(extent={{-80,8},{-60,28}})));
-      Modelica.Blocks.Sources.Sine sine3(amplitude=1.5, f=3)
+      Modelica.Blocks.Sources.Sine sine3(amplitude=1.5, f=3) "Sine of amplitude 1.5 at 3 Hz"
         annotation (Placement(transformation(extent={{-80,-24},{-60,-4}})));
-        Modelica.Blocks.Sources.Constant const(k=3)
+        Modelica.Blocks.Sources.Constant const(k=3) "Constant offset 3"
           annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.Sine sine5(
         f=5,
         startTime=7,
-        amplitude=2)
+        amplitude=2) "Sine of amplitude 2 at 5 Hz, starting at 7 s"
         annotation (Placement(transformation(extent={{-80,-56},{-60,-36}})));
-        Modelica.Blocks.Math.MultiSum multiSum(nu=4)
+        Modelica.Blocks.Math.MultiSum multiSum(nu=4) "Sum of offset and sines: the analysed signal"
           annotation (Placement(transformation(extent={{-36,24},{-24,36}})));
-        Modelica.Blocks.Sources.BooleanTable booleanTable(table={1,1.5,9,9.5})
+        Modelica.Blocks.Sources.BooleanTable booleanTable(table={1,1.5,9,9.5}) "Condition with rising edges at 1 s and 9 s: two FFT computations"
           annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
       equation
         connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,50},{-48,
@@ -1714,23 +1875,23 @@ As can be seen, the first FFT fulfills the check (scaledDistance = 0), whereas t
         extends Modelica.Icons.Example;
 
         Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion
-          maxTHD1(f_resolution=0.2, f_base=2)
+          maxTHD1(f_resolution=0.2, f_base=2) "FFT of u with base frequency 2 Hz; the total harmonic distortion must stay below THDmax"
           annotation (Placement(transformation(extent={{-2,0},{58,60}})));
-      Modelica.Blocks.Sources.Sine sine1(amplitude=3, f=2)
+      Modelica.Blocks.Sources.Sine sine1(amplitude=3, f=2) "Fundamental: sine of amplitude 3 at 2 Hz"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-      Modelica.Blocks.Sources.Sine sine2(f=4, amplitude=0.2)
+      Modelica.Blocks.Sources.Sine sine2(f=4, amplitude=0.2) "Second harmonic: amplitude 0.2 at 4 Hz"
         annotation (Placement(transformation(extent={{-80,8},{-60,28}})));
-        Modelica.Blocks.Sources.Constant const(k=2.5)
+        Modelica.Blocks.Sources.Constant const(k=2.5) "Constant offset 2.5"
           annotation (Placement(transformation(extent={{-80,70},{-60,90}})));
-        Modelica.Blocks.Math.MultiSum multiSum(nu=6)
+        Modelica.Blocks.Math.MultiSum multiSum(nu=6) "Sum of offset, fundamental and harmonics: the analysed signal"
           annotation (Placement(transformation(extent={{-36,24},{-24,36}})));
-        Requirements.Sources.BooleanConstant const1
+        Requirements.Sources.BooleanConstant const1 "Condition, always true: one FFT at the start"
           annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
-      Modelica.Blocks.Sources.Sine sine3(f=6, amplitude=0.15)
+      Modelica.Blocks.Sources.Sine sine3(f=6, amplitude=0.15) "Third harmonic: amplitude 0.15 at 6 Hz"
         annotation (Placement(transformation(extent={{-80,-26},{-60,-6}})));
-      Modelica.Blocks.Sources.Sine sine4(f=8, amplitude=0.1)
+      Modelica.Blocks.Sources.Sine sine4(f=8, amplitude=0.1) "Fourth harmonic: amplitude 0.1 at 8 Hz"
         annotation (Placement(transformation(extent={{-14,-40},{-34,-20}})));
-      Modelica.Blocks.Sources.Sine sine5(f=10, amplitude=0.08)
+      Modelica.Blocks.Sources.Sine sine5(f=10, amplitude=0.08) "Fifth harmonic: amplitude 0.08 at 10 Hz"
         annotation (Placement(transformation(extent={{-14,-6},{-34,14}})));
       equation
         connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,80},{-46,80},{-46,
@@ -1814,26 +1975,26 @@ A plot of the FFT result file is shown in the next figure:
 
         Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion
           maxTHD1(f_resolution=0.2, f_base=2,
-          THDmax=0.1)
+          THDmax=0.1) "FFT of u with base frequency 2 Hz; the total harmonic distortion must stay below 0.1"
           annotation (Placement(transformation(extent={{20,0},{80,60}})));
-      Modelica.Blocks.Sources.Sine sine1(amplitude=3, f=2)
+      Modelica.Blocks.Sources.Sine sine1(amplitude=3, f=2) "Fundamental: sine of amplitude 3 at 2 Hz"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-      Modelica.Blocks.Sources.Sine sine2(f=4, amplitude=0.2)
+      Modelica.Blocks.Sources.Sine sine2(f=4, amplitude=0.2) "Second harmonic: amplitude 0.2 at 4 Hz"
         annotation (Placement(transformation(extent={{-80,8},{-60,28}})));
-        Modelica.Blocks.Sources.Constant const(k=2.5)
+        Modelica.Blocks.Sources.Constant const(k=2.5) "Constant offset 2.5"
           annotation (Placement(transformation(extent={{-80,70},{-60,90}})));
-        Modelica.Blocks.Math.MultiSum multiSum(nu=6)
+        Modelica.Blocks.Math.MultiSum multiSum(nu=6) "Sum of offset, fundamental and harmonics: the analysed signal"
           annotation (Placement(transformation(extent={{-36,24},{-24,36}})));
       Modelica.Blocks.Sources.Sine sine3(
         f=6,
         amplitude=0.3,
-        startTime=7)
+        startTime=7) "Third harmonic: amplitude 0.3 at 6 Hz, starting at 7 s"
         annotation (Placement(transformation(extent={{-80,-26},{-60,-6}})));
-      Modelica.Blocks.Sources.Sine sine4(amplitude=0.15, f=8)
+      Modelica.Blocks.Sources.Sine sine4(amplitude=0.15, f=8) "Fourth harmonic: amplitude 0.15 at 8 Hz"
         annotation (Placement(transformation(extent={{0,-34},{-20,-14}})));
-      Modelica.Blocks.Sources.Sine sine5(f=10, amplitude=0.1)
+      Modelica.Blocks.Sources.Sine sine5(f=10, amplitude=0.1) "Fifth harmonic: amplitude 0.1 at 10 Hz"
         annotation (Placement(transformation(extent={{0,0},{-20,20}})));
-        Modelica.Blocks.Sources.BooleanTable booleanTable(table={1,1.5,9,9.5})
+        Modelica.Blocks.Sources.BooleanTable booleanTable(table={1,1.5,9,9.5}) "Condition with rising edges at 1 s and 9 s: two FFT computations"
           annotation (Placement(transformation(extent={{-32,60},{-12,80}})));
       equation
         connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,80},{-46,80},{-46,
@@ -1918,6 +2079,17 @@ As can be seen, the first FFT fulfills the check (THD &lt; THDmax), whereas the 
      Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
 </table>
+</html>", info="<html>
+<p>
+Examples of the blocks of package <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT\">ChecksInFixedWindow_withFFT</a>.
+A rising edge of the Boolean input <code>condition</code> triggers a Fast Fourier Transform of the Real input
+<code>u</code>, whose amplitude spectrum is then checked. The analysed signal is the sum of a constant and sines of
+known amplitude and frequency, so the expected spectrum is known. WithinAbsoluteDomain checks the amplitudes against a
+frequency-dependent limit, WithinRelativeDomain against a limit relative to the amplitude of the base frequency, and
+MaxTotalHarmonicDistortion checks the total harmonic distortion. The examples ending in 1 perform one FFT (the
+WithinAbsoluteDomain1 and WithinRelativeDomain1 examples terminate the simulation when it has finished), those ending
+in 2 perform two FFTs, the second one after a further sine has been switched on.
+</p>
 </html>"));
     end ChecksInFixedWindow_withFFT;
 
@@ -1930,12 +2102,12 @@ As can be seen, the first FFT fulfills the check (THD &lt; THDmax), whereas the 
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12})
+            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12}) "Signal whose true phases are monitored"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInSlidingWindow.MinDuration minDuration(
         lowerLimit=1,
         check=check.y,
-        window=2)
+        window=2) "In every 2 s window, check must be true without interruption for at least 1 s"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics), experiment(StopTime=14),
@@ -1961,20 +2133,27 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>check</code> is true on [1, 3.3), [5.2, 5.4), [5.6, 5.8), [6, 8), [9.1, 10.5) and [11.5, 12) s.
+<code>minDuration</code> uses a sliding time window of <code>window</code> = 2 s and requires that, within every
+window, check was permanently true for at least <code>lowerLimit</code> = 1 s. Windows that cover only the short
+true phases around 5.5 s or the gaps between the phases do not contain such a phase, and the property output shows
+where this is the case.
+</p>
 </html>"));
     end MinDuration;
 
     model MinAccumulatedDuration
-      "Example for AccumulatedMinDuration (in every sliding time window, the accumulated time duration where check was true must be above a lower limit)"
+      "Example for MinAccumulatedDuration (in every sliding time window, the accumulated time duration where check was true must be above a lower limit)"
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12})
+            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12}) "Signal whose true phases are monitored"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInSlidingWindow.MinAccumulatedDuration minAccDuration(
         lowerLimit=1,
         check=check.y,
-        window=2)
+        window=2) "In every 2 s window, check must be true for at least 1 s in total"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics), experiment(StopTime=14),
@@ -2000,20 +2179,27 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>check</code> is true on [1, 3.3), [5.2, 5.4), [5.6, 5.8), [6, 8), [9.1, 10.5) and [11.5, 12) s.
+<code>minAccDuration</code> uses a sliding time window of <code>window</code> = 2 s and requires that, within every
+window, check was true for at least <code>lowerLimit</code> = 1 s in total. In contrast to
+<a href=\"modelica://Requirements.Examples.Elementary.ChecksInSlidingWindow.MinDuration\">MinDuration</a>, the short
+true phases are added up, so a window may fulfil the requirement without containing one long true phase.
+</p>
 </html>"));
     end MinAccumulatedDuration;
 
     model MinAccumulatedDuration2
-      "Example for AccumulatedMinDuration (in every sliding time window, the accumulated time duration where check was true must be above a lower limit)"
+      "Example for MinAccumulatedDuration2 (in every sliding time window, the accumulated time duration where check was true must be above a lower limit)"
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12})
+            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,9.1,10.5,11.5,12}) "Signal whose true phases are monitored"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInSlidingWindow.MinAccumulatedDuration2 minAccDuration(
         lowerLimit=1,
         check=check.y,
-        window=2)
+        window=2) "In every 2 s window, check must be true for at least 1 s in total (Boolean output)"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics), experiment(StopTime=14),
@@ -2039,6 +2225,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The same test as <a href=\"modelica://Requirements.Examples.Elementary.ChecksInSlidingWindow.MinAccumulatedDuration\">MinAccumulatedDuration</a>
+(check true on [1, 3.3), [5.2, 5.4), [5.6, 5.8), [6, 8), [9.1, 10.5) and [11.5, 12) s, window 2 s, lower limit 1 s),
+but with the block <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinAccumulatedDuration2\">MinAccumulatedDuration2</a>,
+whose output is a Boolean instead of a Property. The two examples can be compared to see how the verdicts map to
+the two output types.
+</p>
 </html>"));
     end MinAccumulatedDuration2;
 
@@ -2047,11 +2240,11 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,8.2,8.4,8.6,9.1,10.5,11.5,12})
+            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,8.2,8.4,8.6,9.1,10.5,11.5,12}) "Signal whose true phases are monitored"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInSlidingWindow.MaxDuration maxDuration1(check=
             check.y, upperLimit=1,
-        window=2)
+        window=2) "In every 2 s window, check may be true without interruption for at most 1 s"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics), experiment(StopTime=14),
@@ -2077,20 +2270,27 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>check</code> is true on [1, 3.3), [5.2, 5.4), [5.6, 5.8), [6, 8), [8.2, 8.4), [8.6, 9.1),
+[10.5, 11.5) s and from 12 s on. <code>maxDuration1</code> uses a sliding time window of <code>window</code> = 2 s and
+requires that, within every window, the longest phase in which check was permanently true lasts at most
+<code>upperLimit</code> = 1 s. The long true phases from 1 s, from 6 s and from 12 s (until the stop time of 14 s)
+exceed this limit, while the short ones do not.
+</p>
 </html>"));
     end MaxDuration;
 
     model MaxAccumulatedDuration
-      "Example for MaxDuration (in every sliding time window, the accumulated time duration where check was true must be below an upper limit)"
+      "Example for MaxAccumulatedDuration (in every sliding time window, the accumulated time duration where check was true must be below an upper limit)"
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,8.2,8.4,8.6,9.1,10.5,11.5,12})
+            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,8.2,8.4,8.6,9.1,10.5,11.5,12}) "Signal whose true phases are monitored"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInSlidingWindow.MaxAccumulatedDuration maxAccDuration(
         check=check.y,
         upperLimit=1,
-        window=2)
+        window=2) "In every 2 s window, check may be true for at most 1 s in total"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics), experiment(StopTime=14),
@@ -2116,6 +2316,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>check</code> is true on [1, 3.3), [5.2, 5.4), [5.6, 5.8), [6, 8), [8.2, 8.4), [8.6, 9.1),
+[10.5, 11.5) s and from 12 s on. <code>maxAccDuration</code> uses a sliding time window of <code>window</code> = 2 s
+and requires that, within every window, check was true for at most <code>upperLimit</code> = 1 s in total. In contrast
+to <a href=\"modelica://Requirements.Examples.Elementary.ChecksInSlidingWindow.MaxDuration\">MaxDuration</a>, several
+short true phases in one window are added up and can together exceed the limit.
+</p>
 </html>"));
     end MaxAccumulatedDuration;
 
@@ -2124,13 +2331,13 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={1,3.5,5.2,5.4,5.6,5.8,6.0,8.5,9.1,10.5,11.5,12})
+            table={1,3.5,5.2,5.4,5.6,5.8,6.0,8.5,9.1,10.5,11.5,12}) "Signal whose true phases are monitored"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInSlidingWindow.BandDuration bandDuration(
         lowerLimit=1,
         upperLimit=2,
         check=check.y,
-        window=3)
+        window=3) "In every 3 s window, the longest true phase of check must last between 1 s and 2 s"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics), experiment(StopTime=14),
@@ -2156,6 +2363,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>check</code> is true on [1, 3.5), [5.2, 5.4), [5.6, 5.8), [6, 8.5), [9.1, 10.5) and [11.5, 12) s.
+<code>bandDuration</code> uses a sliding time window of <code>window</code> = 3 s and requires that, within every
+window, the longest phase in which check was permanently true lasts at least <code>lowerLimit</code> = 1 s and at most
+<code>upperLimit</code> = 2 s. The phases of 2.5 s length violate the upper limit, windows with only short phases the
+lower limit.
+</p>
 </html>"));
     end BandDuration;
 
@@ -2164,13 +2378,13 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={1,3.5,5.2,5.4,5.6,5.8,6.0,8.5,9.1,10.5,11.5,12})
+            table={1,3.5,5.2,5.4,5.6,5.8,6.0,8.5,9.1,10.5,11.5,12}) "Signal whose true phases are monitored"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInSlidingWindow.BandAccumulatedDuration bandAccDuration(
         lowerLimit=1,
         upperLimit=2,
         check=check.y,
-        window=3)
+        window=3) "In every 3 s window, check must be true for between 1 s and 2 s in total"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics), experiment(StopTime=14),
@@ -2196,6 +2410,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>check</code> is true on [1, 3.5), [5.2, 5.4), [5.6, 5.8), [6, 8.5), [9.1, 10.5) and [11.5, 12) s.
+<code>bandAccDuration</code> uses a sliding time window of <code>window</code> = 3 s and requires that, within every
+window, check was true for at least <code>lowerLimit</code> = 1 s and at most <code>upperLimit</code> = 2 s in total.
+In contrast to <a href=\"modelica://Requirements.Examples.Elementary.ChecksInSlidingWindow.BandDuration\">BandDuration</a>,
+the durations of all true phases in a window are added up.
+</p>
 </html>"));
     end BandAccumulatedDuration;
 
@@ -2204,12 +2425,12 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,9.1,9.3,9.5,9.7,10,10.5,11.5,12})
+            table={1,3.3,5.2,5.4,5.6,5.8,6.0,8,9.1,9.3,9.5,9.7,10,10.5,11.5,12}) "Signal whose rising edges are counted"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInSlidingWindow.MinRising minRising(
         nRisingMin=1,
         check=check.y,
-        window=2)
+        window=2) "At least 1 rising edge of check in every 2 s window"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics), experiment(StopTime=14),
@@ -2235,6 +2456,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>check</code> is true on [1, 3.3), [5.2, 5.4), [5.6, 5.8), [6, 8), [9.1, 9.3), [9.5, 9.7),
+[10, 10.5) and [11.5, 12) s, so it has rising edges at 1, 5.2, 5.6, 6, 9.1, 9.5, 10 and 11.5 s.
+<code>minRising</code> requires at least <code>nRisingMin</code> = 1 rising edge in every sliding window of
+<code>window</code> = 2 s; the gaps without an edge, e.g. between 1 s and 5.2 s, are longer than the window and are
+reported by the property output.
+</p>
 </html>"));
     end MinRising;
 
@@ -2243,12 +2471,12 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={1,3.3,5.2,5.4,5.6,5.8,6.0,6.2,6.4,8,9.1,9.3,9.5,9.7,10,10.5,11.5,12})
+            table={1,3.3,5.2,5.4,5.6,5.8,6.0,6.2,6.4,8,9.1,9.3,9.5,9.7,10,10.5,11.5,12}) "Signal whose rising edges are counted"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInSlidingWindow.MaxRising maxRising(
         nRisingMax=2,
         check=check.y,
-        window=2)
+        window=2) "At most 2 rising edges of check in every 2 s window"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics), experiment(StopTime=14),
@@ -2274,6 +2502,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>check</code> is true on [1, 3.3), [5.2, 5.4), [5.6, 5.8), [6, 6.2), [6.4, 8), [9.1, 9.3),
+[9.5, 9.7), [10, 10.5) and [11.5, 12) s, so it has rising edges at 1, 5.2, 5.6, 6, 6.4, 9.1, 9.5, 10 and 11.5 s.
+<code>maxRising</code> permits at most <code>nRisingMax</code> = 2 rising edges in every sliding window of
+<code>window</code> = 2 s. The bursts of edges between 5.2 s and 6.4 s and between 9.1 s and 10 s put more than two
+edges into one window.
+</p>
 </html>"));
     end MaxRising;
 
@@ -2282,13 +2517,13 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable check(startValue=false,
-            table={1,3.3,5.2,5.4,5.6,5.8,6.0,6.2,6.4,8,9.1,9.3,9.5,9.7,10,10.2,10.4,10.6,11.5,12})
+            table={1,3.3,5.2,5.4,5.6,5.8,6.0,6.2,6.4,8,9.1,9.3,9.5,9.7,10,10.2,10.4,10.6,11.5,12}) "Signal whose rising edges are counted"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInSlidingWindow.BandRising bandRising(
         nRisingMin=1,
         nRisingMax=3,
         check=check.y,
-        window=2)
+        window=2) "Between 1 and 3 rising edges of check in every 2 s window"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
                 -100},{100,100}}), graphics), experiment(StopTime=14),
@@ -2314,6 +2549,14 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>check</code> has rising edges at 1, 5.2, 5.6, 6, 6.4, 9.1, 9.5, 10, 10.4 and 11.5 s.
+<code>bandRising</code> requires between <code>nRisingMin</code> = 1 and <code>nRisingMax</code> = 3 rising edges in
+every sliding window of <code>window</code> = 2 s. The long gap between 1 s and 5.2 s violates the lower limit, the
+bursts of edges around 5 to 6.5 s and 9 to 10.5 s test the upper limit. The block thus combines
+<a href=\"modelica://Requirements.Examples.Elementary.ChecksInSlidingWindow.MinRising\">MinRising</a> and
+<a href=\"modelica://Requirements.Examples.Elementary.ChecksInSlidingWindow.MaxRising\">MaxRising</a>.
+</p>
 </html>"));
     end BandRising;
 
@@ -2321,17 +2564,17 @@ results in
       "Example for MaxFrequency (in every sliding time window, the mean frequency of check is limited)"
       import Requirements;
        extends Modelica.Icons.Example;
-      constant Real pi = Modelica.Constants.pi;
+      constant Real pi = Modelica.Constants.pi "Circle constant";
 
-      Requirements.SignalAnalysis.CrossingMonitoring crossing
+      Requirements.SignalAnalysis.CrossingMonitoring crossing "True while expr1 is above the zero threshold"
         annotation (Placement(transformation(extent={{34,10},{54,30}})));
       Requirements.ChecksInSlidingWindow.MaxFrequency maxFrequency(
         check=crossing.y,
         freqHzMeanMax=3,
-        window=2)
+        window=2) "In every 2 s window, the mean frequency of crossing.y may be at most 3 Hz"
         annotation (Placement(transformation(extent={{-60,40},{-20,60}})));
       Requirements.Sources.RealExpression expr1(
-        y=sin(2*pi*(if time < 5 then 2 elseif time < 10 then 4 elseif time < 15 then 2 else 0)*time))
+        y=sin(2*pi*(if time < 5 then 2 elseif time < 10 then 4 elseif time < 15 then 2 else 0)*time)) "Sine whose frequency switches between 2 Hz and 4 Hz and is zero after 15 s"
         annotation (Placement(transformation(extent={{-88,10},{20,30}})));
     equation
       connect(expr1.y, crossing.u)
@@ -2374,17 +2617,17 @@ more precise as using the <a href=\"modelica://Requirements.Examples.Elementary.
       "Example for MaxRisingFrequency (in every sliding time window, the frequency of the check rising edges is limited)"
       import Requirements;
        extends Modelica.Icons.Example;
-      constant Real pi = Modelica.Constants.pi;
+      constant Real pi = Modelica.Constants.pi "Circle constant";
 
-      Requirements.SignalAnalysis.CrossingMonitoring crossing
+      Requirements.SignalAnalysis.CrossingMonitoring crossing "True while expr1 is above the zero threshold"
         annotation (Placement(transformation(extent={{34,10},{54,30}})));
       Requirements.ChecksInSlidingWindow.MaxRisingFrequency maxRisingFrequency(
         check=crossing.y,
         freqHzMeanMax=3,
-        window=2)
+        window=2) "In every 2 s window, the mean frequency of the rising edges of crossing.y may be at most 3 Hz"
         annotation (Placement(transformation(extent={{-60,40},{-20,60}})));
       Requirements.Sources.RealExpression expr1(
-        y=sin(2*pi*(if time < 5 then 2 elseif time < 10 then 4 elseif time < 15 then 2 else 0)*time))
+        y=sin(2*pi*(if time < 5 then 2 elseif time < 10 then 4 elseif time < 15 then 2 else 0)*time)) "Sine whose frequency switches between 2 Hz and 4 Hz and is zero after 15 s"
         annotation (Placement(transformation(extent={{-88,10},{20,30}})));
     equation
       connect(expr1.y, crossing.u)
@@ -2413,6 +2656,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal <code>expr1</code> is a sine whose frequency is 2 Hz before 5 s, 4 Hz between 5 s and 10 s, 2 Hz between
+10 s and 15 s and zero afterwards. <a href=\"modelica://Requirements.SignalAnalysis.CrossingMonitoring\">CrossingMonitoring</a>
+turns it into a Boolean signal with one rising edge per period. <code>maxRisingFrequency</code> requires that the mean
+frequency of the rising edges in every sliding window of <code>window</code> = 2 s is at most
+<code>freqHzMeanMax</code> = 3 Hz, so the 4 Hz section between 5 s and 10 s violates the requirement.
+</p>
 </html>"));
     end MaxRisingFrequency;
 
@@ -2422,10 +2672,10 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.CombiTimeTable signal(table=[0,20; 4,22.5; 6,27;
-            8,28; 12,28])
+            8,28; 12,28]) "Piecewise linear signal rising from 20 to 28 within 8 s"
         annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
       Requirements.ChecksInSlidingWindow.MaxIncrease maxIncrease(
-          upperLimit=3, window(displayUnit="s") = 2)
+          upperLimit=3, window(displayUnit="s") = 2) "In every 2 s window, the increase of the signal may be at most 3"
         annotation (Placement(transformation(extent={{-44,60},{-24,80}})));
     equation
       connect(signal.y[1], maxIncrease.u) annotation (Line(points={{-59,70},{-52.5,
@@ -2454,6 +2704,12 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal is a piecewise linear table: 20 at 0 s, 22.5 at 4 s, 27 at 6 s and 28 from 8 s on. <code>maxIncrease</code>
+requires that the increase of the input within every sliding window of <code>window</code> = 2 s is at most
+<code>upperLimit</code> = 3. The slope between 4 s and 6 s (4.5 in 2 s) exceeds the limit, while the slopes before and
+after it stay below it.
+</p>
 </html>"));
     end MaxIncrease;
 
@@ -2463,12 +2719,12 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.CombiTimeTable signal(table=[0,20; 2,20; 4,24; 6,
-            27; 8,28; 12,28])
+            27; 8,28; 12,28]) "Piecewise linear signal rising from 20 to 28 between 2 s and 8 s"
         annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
       Requirements.ChecksInSlidingWindow.MaxPercentageIncrease
                                         maxIncrease1(
                                   window(displayUnit="s") = 2,
-          upperPercentageLimit=10)
+          upperPercentageLimit=10) "In every 2 s window, the increase of the signal may be at most 10 %"
         annotation (Placement(transformation(extent={{-44,60},{-24,80}})));
     equation
       connect(signal.y[1], maxIncrease1.u)
@@ -2497,8 +2753,24 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The signal is a piecewise linear table: 20 until 2 s, 24 at 4 s, 27 at 6 s and 28 from 8 s on.
+<code>maxIncrease1</code> requires that the increase of the input within every sliding window of <code>window</code> =
+2 s is at most <code>upperPercentageLimit</code> = 10 % of the value at the start of the window. The rise from 20 to
+24 between 2 s and 4 s (20 %) exceeds the limit, the rise from 27 to 28 between 6 s and 8 s (about 3.7 %) does not.
+</p>
 </html>"));
     end MaxPercentageIncrease;
+    annotation (Documentation(info="<html>
+<p>
+Examples of the blocks of package <a href=\"modelica://Requirements.ChecksInSlidingWindow\">ChecksInSlidingWindow</a>. In contrast to the
+fixed windows of ChecksInFixedWindow, these blocks evaluate a property in a time window of length <code>window</code>
+that slides along with time: at every time instant, the last <code>window</code> seconds are inspected. The examples
+check the longest and the accumulated duration in which a Boolean signal is true (Min, Max and Band variants), the
+number and the mean frequency of its rising edges, and the increase of a Real signal in absolute and percentage
+terms. Each example plots the input and the property output.
+</p>
+</html>"));
   end ChecksInSlidingWindow;
 
   package SignalAnalysis "Library of examples using SignalAnalysis blocks"
@@ -2508,18 +2780,18 @@ results in
       "Examples for DerXXX (various ways to compute derivatives of signals)"
        extends Modelica.Icons.Example;
 
-      Requirements.SignalAnalysis.ExactDerivative der1
+      Requirements.SignalAnalysis.ExactDerivative der1 "Exact (analytic) derivative of the sine"
         annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
       Requirements.SignalAnalysis.ApproximateDerivativeWithFilter
-        approxDerFilter(f_cut=10)
+        approxDerFilter(f_cut=10) "Filtered derivative of the sine, cut-off frequency 10 Hz"
         annotation (Placement(transformation(extent={{-40,-4},{-20,16}})));
       Modelica.Blocks.Sources.Sine sine(
         amplitude=2,
         f=1,
-        phase=0.78539816339745)
+        phase=0.78539816339745) "Sine of amplitude 2 at 1 Hz, phase 45 deg: the differentiated signal"
         annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
       Requirements.SignalAnalysis.ApproximateDerivativeWithWindow
-        approxDerWindow(dt=0.1)
+        approxDerWindow(dt=0.1) "Finite difference quotient of the sine over 0.1 s"
         annotation (Placement(transformation(extent={{-40,-26},{-20,-6}})));
     equation
       connect(sine.y, der1.u) annotation (Line(
@@ -2577,11 +2849,11 @@ needs some time until the approximation of the derivative is fine.
       "Example for Integrator (output is the integral over the input, as long as input active is true)"
       extends Modelica.Icons.Example;
 
-      Modelica.Blocks.Sources.Sine sine(f=0.3, offset=2)
+      Modelica.Blocks.Sources.Sine sine(f=0.3, offset=2) "Sine at 0.3 Hz with offset 2: the integrated signal"
         annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
-      Modelica.Blocks.Sources.BooleanPulse pulse(period=2, startTime=1)
+      Modelica.Blocks.Sources.BooleanPulse pulse(period=2, startTime=1) "Activation signal: pulse with period 2 s, starting at 1 s"
         annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
-      Requirements.SignalAnalysis.TriggeredIntegrator integrator1
+      Requirements.SignalAnalysis.TriggeredIntegrator integrator1 "Integral of the sine while pulse is true, reset at every rising edge of pulse"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
     equation
       connect(sine.y, integrator1.u)
@@ -2612,6 +2884,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The input <code>u</code> of <a href=\"modelica://Requirements.SignalAnalysis.TriggeredIntegrator\">TriggeredIntegrator</a>
+is a sine of 0.3 Hz around an offset of 2, the Boolean input <code>active</code> is a pulse of period 2 s that starts at
+1 s. The output is the integral of the sine while <code>active</code> is true; at every rising edge of
+<code>active</code> the integrator state is reset to zero, so the output shows the integral over each active phase
+separately.
+</p>
 </html>
 "),     experiment(StopTime=8));
     end Integrator;
@@ -2620,11 +2899,11 @@ results in
       "Example for MovingAverage (output is the continuous moving average of the input, as long as input active is true)"
       extends Modelica.Icons.Example;
 
-      Modelica.Blocks.Sources.Sine sine(f=0.3, offset=2)
+      Modelica.Blocks.Sources.Sine sine(f=0.3, offset=2) "Sine at 0.3 Hz with offset 2: the averaged signal"
         annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
-      Modelica.Blocks.Sources.BooleanPulse pulse(          startTime=1, period=3)
+      Modelica.Blocks.Sources.BooleanPulse pulse(          startTime=1, period=3) "Activation signal: pulse with period 3 s, starting at 1 s"
         annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
-      Requirements.SignalAnalysis.MovingAverage movAv1(T=0.2)
+      Requirements.SignalAnalysis.MovingAverage movAv1(T=0.2) "Moving average of the sine over 0.2 s while pulse is true"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
     equation
       connect(sine.y, movAv1.u)
@@ -2655,6 +2934,12 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The input <code>u</code> of <a href=\"modelica://Requirements.SignalAnalysis.MovingAverage\">MovingAverage</a> is a sine
+of 0.3 Hz around an offset of 2, the Boolean input <code>active</code> is a pulse of period 3 s that starts at 1 s. The
+output is the continuous moving average of the sine over the last <code>T</code> = 0.2 s, computed only while
+<code>active</code> is true. Compare the output with the sine to see the smoothing and delay of the average.
+</p>
 </html>
 "),     experiment(StopTime=8));
     end MovingAverage;
@@ -2664,9 +2949,9 @@ results in
       extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable booleanTable(startValue=false, table={1,2,
-            3.5,5,6,6.5})
+            3.5,5,6,6.5}) "Boolean signal true on [1,2), [3.5,5) and [6,6.5) s"
         annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
-      Requirements.SignalAnalysis.TimeMonitoring timeMon1
+      Requirements.SignalAnalysis.TimeMonitoring timeMon1 "Time for which booleanTable has been true in its current true phase"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
     equation
       connect(booleanTable.y, timeMon1.u)
@@ -2695,6 +2980,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The Boolean input of <a href=\"modelica://Requirements.SignalAnalysis.TimeMonitoring\">TimeMonitoring</a> is true on
+[1, 2), [3.5, 5) and [6, 6.5) s. The output is the time duration for which the input has been true: it rises with
+slope 1 during every true phase, reaching 1 s, 1.5 s and 0.5 s at the ends of the three phases, and is zero while the
+input is false. Such an output can be
+compared with a limit to formulate duration requirements.
+</p>
 </html>
 "),     experiment(StopTime=8));
     end TimeMonitoring;
@@ -2703,10 +2995,10 @@ results in
       "Example for CrossingMonitoring (output is true for a positive threshold crossing of the input and false for a negative threshold crossing)"
       extends Modelica.Icons.Example;
 
-      Modelica.Blocks.Sources.Sine sine(f=2)
+      Modelica.Blocks.Sources.Sine sine(f=2) "Sine of amplitude 1 at 2 Hz"
         annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
       Requirements.SignalAnalysis.CrossingMonitoring crossingMon1(
-          threshold=0.5)
+          threshold=0.5) "True from an upward crossing of 0.5 until the next downward crossing"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
     equation
       connect(sine.y, crossingMon1.u)
@@ -2735,10 +3027,29 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The input of <a href=\"modelica://Requirements.SignalAnalysis.CrossingMonitoring\">CrossingMonitoring</a> is a sine of
+amplitude 1 and frequency 2 Hz, the threshold is 0.5. The Boolean output becomes true when the sine crosses 0.5 in
+positive direction and false when it crosses 0.5 in negative direction, so it is true for a part of every period of
+0.5 s. Counting the rising edges of this output gives the frequency of the signal, as used in the MaxRisingFrequency
+examples.
+</p>
 </html>
 "),     experiment(StopTime=2));
     end CrossingMonitoring;
 
+    annotation (Documentation(info="<html>
+<p>
+Examples of the blocks of package <a href=\"modelica://Requirements.SignalAnalysis\">SignalAnalysis</a>, which compute signals that are
+then checked by the check blocks: exact and approximate derivatives of a sine
+(<a href=\"modelica://Requirements.Examples.Elementary.SignalAnalysis.Derivatives\">Derivatives</a>), a triggered integral and a moving
+average over the phases in which an activation signal is true
+(<a href=\"modelica://Requirements.Examples.Elementary.SignalAnalysis.Integrator\">Integrator</a>,
+<a href=\"modelica://Requirements.Examples.Elementary.SignalAnalysis.MovingAverage\">MovingAverage</a>), the duration for which a Boolean
+signal is true (<a href=\"modelica://Requirements.Examples.Elementary.SignalAnalysis.TimeMonitoring\">TimeMonitoring</a>) and the
+crossings of a threshold (<a href=\"modelica://Requirements.Examples.Elementary.SignalAnalysis.CrossingMonitoring\">CrossingMonitoring</a>).
+</p>
+</html>"));
   end SignalAnalysis;
 
   package LogicalBlocks "Library of examples using LogicalBlocks blocks"
@@ -2748,19 +3059,19 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable booleanTable(startValue=true, table={1.5,
-            3.3,4.2})
+            3.3,4.2}) "Boolean signal true until 1.5 s, toggling at 1.5, 3.3 and 4.2 s"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-      Requirements.LogicalBlocks.BooleanToProperty BtoP1
+      Requirements.LogicalBlocks.BooleanToProperty BtoP1 "Boolean to Property: false is Violated, true is Satisfied"
         annotation (Placement(transformation(extent={{-50,40},{-30,60}})));
       Modelica.Blocks.Sources.IntegerTable integerTable(table=[0,3; 1,2; 2,1; 3,3; 4,
-            2]) annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
-      Requirements.LogicalBlocks.IntegerToProperty ItoP1
+            2]) "Integer signal running through the values 3, 2, 1, 3, 2" annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
+      Requirements.LogicalBlocks.IntegerToProperty ItoP1 "Integer to Property: 1 Violated, 2 Undecided, 3 Satisfied"
         annotation (Placement(transformation(extent={{-52,0},{-32,20}})));
-      Requirements.LogicalBlocks.PropertyToBoolean PtoB1
+      Requirements.LogicalBlocks.PropertyToBoolean PtoB1 "Property to Boolean, Undecided mapped to false"
         annotation (Placement(transformation(extent={{-20,-20},{0,0}})));
-      Requirements.LogicalBlocks.PropertyToBoolean PtoB2(undecided=true)
+      Requirements.LogicalBlocks.PropertyToBoolean PtoB2(undecided=true) "Property to Boolean, Undecided mapped to true"
         annotation (Placement(transformation(extent={{-20,-40},{0,-20}})));
-      Requirements.LogicalBlocks.PropertyToInteger PtoI1
+      Requirements.LogicalBlocks.PropertyToInteger PtoI1 "Property to Integer"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
     equation
 
@@ -2822,6 +3133,13 @@ results in
     <td align=\"center\">simulation results</td>
    </tr>
 </table>
+<p>
+<code>booleanTable</code> (true until 1.5 s, false until 3.3 s, true until 4.2 s, then false) is converted by
+<code>BtoP1</code> into a Property (false gives Violated, true Satisfied). <code>integerTable</code> runs through the
+Integer values 3, 2, 1, 3, 2 and is converted by <code>ItoP1</code> into Satisfied, Undecided, Violated, Satisfied,
+Undecided. This Property is converted back by <code>PtoB1</code> (Undecided mapped to false), <code>PtoB2</code>
+(Undecided mapped to true) and <code>PtoI1</code> (Integer code of the Property).
+</p>
 </html>"),
         Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
                 100}}),            graphics));
@@ -2833,19 +3151,19 @@ results in
        import Requirements.Types.Property;
        extends Modelica.Icons.Example;
 
-      Requirements.LogicalBlocks.GreaterThreshold gt1(threshold=0.5)
+      Requirements.LogicalBlocks.GreaterThreshold gt1(threshold=0.5) "True while the sine is greater than 0.5"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
-      Modelica.Blocks.Sources.Sine sine(amplitude=2, f=1)
+      Modelica.Blocks.Sources.Sine sine(amplitude=2, f=1) "Sine of amplitude 2 at 1 Hz: the compared signal"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.LogicalBlocks.GreaterEqualThreshold ge1(threshold=
-            0.5)
+            0.5) "True while the sine is greater than or equal to 0.5"
         annotation (Placement(transformation(extent={{-40,20},{0,40}})));
-      Requirements.LogicalBlocks.LessThreshold lt1(threshold=0.5)
+      Requirements.LogicalBlocks.LessThreshold lt1(threshold=0.5) "True while the sine is less than 0.5"
         annotation (Placement(transformation(extent={{-40,0},{0,20}})));
-      Requirements.LogicalBlocks.LessEqualThreshold le1(threshold=0.5)
+      Requirements.LogicalBlocks.LessEqualThreshold le1(threshold=0.5) "True while the sine is less than or equal to 0.5"
         annotation (Placement(transformation(extent={{-40,-20},{0,0}})));
       Requirements.LogicalBlocks.WithinBand band1(u_min=-0.5, u_max=
-            0.5)
+            0.5) "True while the sine is within -0.5 and 0.5"
         annotation (Placement(transformation(extent={{-40,-44},{0,-24}})));
     equation
       connect(sine.y, gt1.u) annotation (Line(
@@ -2893,6 +3211,15 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+A sine of amplitude 2 and frequency 1 Hz is compared with the threshold 0.5 by
+<a href=\"modelica://Requirements.LogicalBlocks.GreaterThreshold\">GreaterThreshold</a>,
+<a href=\"modelica://Requirements.LogicalBlocks.GreaterEqualThreshold\">GreaterEqualThreshold</a>,
+<a href=\"modelica://Requirements.LogicalBlocks.LessThreshold\">LessThreshold</a> and
+<a href=\"modelica://Requirements.LogicalBlocks.LessEqualThreshold\">LessEqualThreshold</a>, and with the band
+[-0.5, 0.5] by <a href=\"modelica://Requirements.LogicalBlocks.WithinBand\">WithinBand</a>. The Boolean outputs can be
+used as the <code>check</code> or <code>condition</code> signals of the check blocks.
+</p>
 </html>"));
     end ThresholdComparisons;
 
@@ -2901,10 +3228,10 @@ results in
        extends Modelica.Icons.Example;
 
       Modelica.Blocks.Sources.BooleanTable timeTable(table={1,3,5,5.2,9,9.2,9.5,10.7},
-          startValue=false)
+          startValue=false) "Boolean signal true on [1,3), [5,5.2), [9,9.2) and [9.5,10.7) s"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.LogicalBlocks.DelayedRising delayedRising1(u=
-            timeTable.y, duration=1)
+            timeTable.y, duration=1) "True 1 s after a rising edge of timeTable, false at its falling edge"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (experiment(StopTime=12),Documentation(info="<html>
 <p>
@@ -2928,6 +3255,12 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The input of <code>delayedRising1</code> is true on [1, 3), [5, 5.2), [9, 9.2) and [9.5, 10.7) s. With
+<code>duration</code> = 1 s, the output becomes true 1 s after a rising edge of the input and false at the falling
+edge. It is therefore true on [2, 3) and [10.5, 10.7) s only; the true phases of 0.2 s at 5 s and 9 s are shorter than
+the delay and do not appear in the output.
+</p>
 </html>
 "),     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),
                                    graphics));
@@ -2937,16 +3270,16 @@ results in
       "Example for AnyTrue (output is true if at least one input is true)"
       extends Modelica.Icons.Example;
 
-      Modelica.Blocks.Sources.BooleanStep booleanStep(startTime=2)
+      Modelica.Blocks.Sources.BooleanStep booleanStep(startTime=2) "Boolean step to true at 2 s"
         annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
       Modelica.Blocks.Sources.BooleanPulse booleanPulse(
         width=50,
         period=1.5,
-        startTime=1.5)
+        startTime=1.5) "Boolean pulse with period 1.5 s, starting at 1.5 s"
         annotation (Placement(transformation(extent={{-60,-32},{-40,-12}})));
-      Requirements.Sources.BooleanConstant const1(c=false)
+      Requirements.Sources.BooleanConstant const1(c=false) "Constant false input"
         annotation (Placement(transformation(extent={{-60,24},{-40,44}})));
-      Requirements.LogicalBlocks.AnyTrue anyTrue1(nu=3)
+      Requirements.LogicalBlocks.AnyTrue anyTrue1(nu=3) "True if at least one of the three inputs is true"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
     equation
       connect(const1.y, anyTrue1.u[1]) annotation (Line(points={{-39,34},{-26,
@@ -2979,6 +3312,12 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The three inputs of <code>anyTrue1</code> are a constant false, a Boolean step to true at 2 s and a Boolean pulse of
+period 1.5 s that starts at 1.5 s. The output is the logical or of the inputs: it is true while the pulse is true
+before 2 s and permanently true from 2 s on, because the step input stays true. The number of inputs is set by
+<code>nu</code> = 3.
+</p>
 </html>
 "),     experiment(StopTime=5));
     end AnyTrue;
@@ -2986,16 +3325,16 @@ results in
     model AllTrue "Example for AllTrue (output is true if all inputs are true)"
       extends Modelica.Icons.Example;
 
-      Modelica.Blocks.Sources.BooleanStep booleanStep(startTime=2)
+      Modelica.Blocks.Sources.BooleanStep booleanStep(startTime=2) "Boolean step to true at 2 s"
         annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
       Modelica.Blocks.Sources.BooleanPulse booleanPulse(
         width=50,
         period=1.5,
-        startTime=1.5)
+        startTime=1.5) "Boolean pulse with period 1.5 s, starting at 1.5 s"
         annotation (Placement(transformation(extent={{-60,-32},{-40,-12}})));
-      Requirements.Sources.BooleanConstant const1
+      Requirements.Sources.BooleanConstant const1 "Constant true input"
         annotation (Placement(transformation(extent={{-60,24},{-40,44}})));
-      Requirements.LogicalBlocks.AllTrue allTrue1(nu=3)
+      Requirements.LogicalBlocks.AllTrue allTrue1(nu=3) "True if all three inputs are true"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
     equation
       connect(const1.y, allTrue1.u[1]) annotation (Line(points={{-39,34},{-28,
@@ -3028,19 +3367,24 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The three inputs of <code>allTrue1</code> are a constant true, a Boolean step to true at 2 s and a Boolean pulse of
+period 1.5 s that starts at 1.5 s. The output is the logical and of the inputs: it is false before 2 s, because the
+step input is still false, and follows the pulse from 2 s on. The number of inputs is set by <code>nu</code> = 3.
+</p>
 </html>
 "),     experiment(StopTime=5));
     end AllTrue;
 
     model PropertyNot
-      "Example for AllTrue (output is true if all inputs are true)"
+      "Example for PropertyNot (4-valued logic 'not' of a Property input)"
       import Requirements;
       extends Modelica.Icons.Example;
 
       Requirements.Sources.PropertyTable p(table=[0,1; 3,2; 6,3; 9,2;
-            12,1; 13,3])
+            12,1; 13,3]) "Property signal running through Violated, Undecided and Satisfied"
         annotation (Placement(transformation(extent={{-50,0},{-30,20}})));
-      Requirements.LogicalBlocks.PropertyNot not1
+      Requirements.LogicalBlocks.PropertyNot not1 "Logical not of p"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
     equation
       connect(p.y, not1.u)
@@ -3069,6 +3413,12 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+The <a href=\"modelica://Requirements.Sources.PropertyTable\">PropertyTable</a> <code>p</code> runs through Violated
+(0 s), Undecided (3 s), Satisfied (6 s), Undecided (9 s), Violated (12 s) and Satisfied (13 s).
+<a href=\"modelica://Requirements.LogicalBlocks.PropertyNot\">PropertyNot</a> negates it in the multi-valued logic of
+the library: Violated becomes Satisfied and vice versa, while Undecided stays Undecided.
+</p>
 </html>
 "),     experiment(StopTime=14));
     end PropertyNot;
@@ -3078,13 +3428,13 @@ results in
       import Requirements;
       extends Modelica.Icons.Example;
 
-      Requirements.Sources.PropertyTable p1(table=[0,1; 3,2; 6,3; 9,2; 12,1; 13,3])
+      Requirements.Sources.PropertyTable p1(table=[0,1; 3,2; 6,3; 9,2; 12,1; 13,3]) "First property input"
         annotation (Placement(transformation(extent={{-60,30},{-40,50}})));
-      Requirements.Sources.PropertyTable p2(table=[0,1; 1,2; 4,3; 7,1; 10,2; 12,3])
+      Requirements.Sources.PropertyTable p2(table=[0,1; 1,2; 4,3; 7,1; 10,2; 12,3]) "Second property input"
         annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
-      Requirements.Sources.PropertyTable p3(table=[0,1; 2,3; 5,1; 8,2; 11,3; 13,3])
+      Requirements.Sources.PropertyTable p3(table=[0,1; 2,3; 5,1; 8,2; 11,3; 13,3]) "Third property input"
         annotation (Placement(transformation(extent={{-60,-30},{-40,-10}})));
-      Requirements.LogicalBlocks.PropertyOr or1(nu=3)
+      Requirements.LogicalBlocks.PropertyOr or1(nu=3) "Logical or of p1, p2 and p3"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
     equation
       connect(p1.y, or1.u[1]) annotation (Line(points={{-39,40},{-34,40},{-28,
@@ -3117,6 +3467,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+Three <a href=\"modelica://Requirements.Sources.PropertyTable\">PropertyTable</a> sources <code>p1</code>,
+<code>p2</code> and <code>p3</code> run through the values Violated, Undecided and Satisfied at different times, so
+that many combinations of the three inputs occur within 14 s. <code>or1</code> computes their logical or in the
+multi-valued logic of the library: the result is Satisfied if one input is Satisfied, Violated if all are Violated,
+and Undecided otherwise.
+</p>
 </html>
 "),     experiment(StopTime=14));
     end PropertyOr;
@@ -3126,13 +3483,13 @@ results in
       import Requirements;
       extends Modelica.Icons.Example;
 
-      Requirements.Sources.PropertyTable p1(table=[0,1; 3,2; 6,3; 9,2; 12,1; 13,3])
+      Requirements.Sources.PropertyTable p1(table=[0,1; 3,2; 6,3; 9,2; 12,1; 13,3]) "First property input"
         annotation (Placement(transformation(extent={{-60,30},{-40,50}})));
-      Requirements.Sources.PropertyTable p2(table=[0,1; 1,2; 4,3; 7,1; 10,2; 12,3])
+      Requirements.Sources.PropertyTable p2(table=[0,1; 1,2; 4,3; 7,1; 10,2; 12,3]) "Second property input"
         annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
-      Requirements.Sources.PropertyTable p3(table=[0,1; 2,3; 5,1; 8,2; 11,3; 13,3])
+      Requirements.Sources.PropertyTable p3(table=[0,1; 2,3; 5,1; 8,2; 11,3; 13,3]) "Third property input"
         annotation (Placement(transformation(extent={{-60,-30},{-40,-10}})));
-      Requirements.LogicalBlocks.PropertyAnd and1(nu=3)
+      Requirements.LogicalBlocks.PropertyAnd and1(nu=3) "Logical and of p1, p2 and p3"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
     equation
       connect(p1.y, and1.u[1]) annotation (Line(points={{-39,40},{-34,40},{-28,
@@ -3167,6 +3524,13 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
+<p>
+Three <a href=\"modelica://Requirements.Sources.PropertyTable\">PropertyTable</a> sources <code>p1</code>,
+<code>p2</code> and <code>p3</code> run through the values Violated, Undecided and Satisfied at different times, so
+that many combinations of the three inputs occur within 14 s. <code>and1</code> computes their logical and in the
+multi-valued logic of the library: the result is Violated if one input is Violated, Satisfied if all are Satisfied,
+and Undecided otherwise.
+</p>
 </html>
 "),     experiment(StopTime=14));
     end PropertyAnd;
@@ -3182,29 +3546,29 @@ results in
       import Requirements.LogicalFunctions.or4All;
 
       // The four values in their Integer order (1, 2, 3, 4)
-      constant Property V = Property.Violated;
-      constant Property U = Property.Undecided;
-      constant Property S = Property.Satisfied;
+      constant Property V = Property.Violated "Violated";
+      constant Property U = Property.Undecided "Undecided";
+      constant Property S = Property.Satisfied "Satisfied";
       constant Property N = Property.Undefined "Undefined: not applicable, the neutral element";
-      constant Property values[4] = {V, U, S, N};
+      constant Property values[4] = {V, U, S, N} "The four property values in their Integer order";
       // The tables, transcribed from the CRML specification (rows a, columns b):
       // Undefined is neutral, an Undecided operand decides only against Violated (and)
       // or Satisfied (or), negation fixes Undecided and Undefined
-      constant Property andTable[4, 4] = {{V, V, V, V}, {V, U, U, U}, {V, U, S, S}, {V, U, S, N}};
-      constant Property orTable[4, 4] = {{V, U, S, V}, {U, U, S, U}, {S, S, S, S}, {V, U, S, N}};
-      constant Property notTable[4] = {S, U, V, N};
+      constant Property andTable[4, 4] = {{V, V, V, V}, {V, U, U, U}, {V, U, S, S}, {V, U, S, N}} "Expected and4(a, b), row a, column b";
+      constant Property orTable[4, 4] = {{V, U, S, V}, {U, U, S, U}, {S, S, S, S}, {V, U, S, N}} "Expected or4(a, b), row a, column b";
+      constant Property notTable[4] = {S, U, V, N} "Expected not4(a)";
 
       // The two sources run through all 16 pairs (a changes every 4 s, b every second)
-      Requirements.Sources.PropertyTable a(table=[0,1; 4,2; 8,3; 12,4])
+      Requirements.Sources.PropertyTable a(table=[0,1; 4,2; 8,3; 12,4]) "First operand, changing every 4 s"
         annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
       Requirements.Sources.PropertyTable b(table=[0,1; 1,2; 2,3; 3,4; 4,1; 5,2; 6,3; 7,4;
-            8,1; 9,2; 10,3; 11,4; 12,1; 13,2; 14,3; 15,4])
+            8,1; 9,2; 10,3; 11,4; 12,1; 13,2; 14,3; 15,4]) "Second operand, changing every second"
         annotation (Placement(transformation(extent={{-80,-20},{-60,0}})));
-      Requirements.LogicalBlocks.PropertyAnd and1(nu=2)
+      Requirements.LogicalBlocks.PropertyAnd and1(nu=2) "and of a and b, compared with andTable"
         annotation (Placement(transformation(extent={{-20,30},{0,50}})));
-      Requirements.LogicalBlocks.PropertyOr or1(nu=2)
+      Requirements.LogicalBlocks.PropertyOr or1(nu=2) "or of a and b, compared with orTable"
         annotation (Placement(transformation(extent={{-20,0},{0,20}})));
-      Requirements.LogicalBlocks.PropertyNot not1
+      Requirements.LogicalBlocks.PropertyNot not1 "not of a, compared with notTable"
         annotation (Placement(transformation(extent={{-20,-30},{0,-10}})));
       Requirements.LogicalBlocks.PropertyAnd andEmpty "nu = 0: the neutral element, Undefined"
         annotation (Placement(transformation(extent={{40,30},{60,50}})));
@@ -3217,11 +3581,11 @@ results in
     protected
       function tablesHold
         "true if and4, or4 and not4 reproduce the tables at every entry and are commutative, associative, involutive and De Morgan dual"
-        input Property values[4];
-        input Property andTable[4, 4];
-        input Property orTable[4, 4];
-        input Property notTable[4];
-        output Boolean ok = true;
+        input Property values[4] "The four property values";
+        input Property andTable[4, 4] "Expected and4 table";
+        input Property orTable[4, 4] "Expected or4 table";
+        input Property notTable[4] "Expected not4 table";
+        output Boolean ok = true "True if every entry and law holds";
       algorithm
         for i in 1:4 loop
           ok := ok and not4(values[i]) == notTable[i] and not4(not4(values[i])) == values[i];
@@ -3240,8 +3604,8 @@ results in
       end tablesHold;
 
       function countAbsorptionFailures "Number of triples (a,b,c) at which a and4 (a or4 b) <> a"
-        input Property values[4];
-        output Integer n = 0;
+        input Property values[4] "The four property values";
+        output Integer n = 0 "Number of failing triples";
       algorithm
         for i in 1:4 loop
           for j in 1:4 loop
@@ -3253,8 +3617,8 @@ results in
       end countAbsorptionFailures;
 
       function countDistributivityFailures "Number of triples (a,b,c) at which a and4 (b or4 c) <> (a and4 b) or4 (a and4 c)"
-        input Property values[4];
-        output Integer n = 0;
+        input Property values[4] "The four property values";
+        output Integer n = 0 "Number of failing triples";
       algorithm
         for i in 1:4 loop
           for j in 1:4 loop
@@ -3339,27 +3703,46 @@ expression over Property values</b>: a diagram of Property blocks is evaluated a
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
     end PropertyTable4;
+    annotation (Documentation(info="<html>
+<p>
+Examples of the blocks of package <a href=\"modelica://Requirements.LogicalBlocks\">LogicalBlocks</a>: the conversions between Boolean,
+Integer and Property signals, threshold comparisons of a Real signal, a delayed rising edge, the logical or and and of
+Boolean vectors (AnyTrue, AllTrue), and the not, or and and of Property signals in the multi-valued logic of the
+library. <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.PropertyTable4\">PropertyTable4</a> asserts the complete
+four-valued truth tables of and, or and not, including the value Undefined, together with the algebraic laws that hold
+and those that fail.
+</p>
+</html>"));
   end LogicalBlocks;
 
   package Sources "Library of examples using Sources blocks"
     extends Modelica.Icons.ExamplesPackage;
     model ConstantsAndExpressions "Examples for XXXConstant and XXXExpressions"
        extends Modelica.Icons.Example;
-      Requirements.Sources.RealExpression expr1(y=time/2)
+      Requirements.Sources.RealExpression expr1(y=time/2) "Real expression time/2"
         annotation (Placement(transformation(extent={{-60,-20},{-20,0}})));
-      Requirements.Sources.IntegerExpression expr2(y=integer(time))
+      Requirements.Sources.IntegerExpression expr2(y=integer(time)) "Integer expression integer(time)"
         annotation (Placement(transformation(extent={{-60,-40},{-20,-20}})));
-      Requirements.Sources.BooleanExpression expr3(y=time >= 1 and time < 3)
+      Requirements.Sources.BooleanExpression expr3(y=time >= 1 and time < 3) "Boolean expression, true on [1, 3) s"
         annotation (Placement(transformation(extent={{-60,-60},{-20,-40}})));
-      Requirements.Sources.RealConstant const1(c=1.234)
+      Requirements.Sources.RealConstant const1(c=1.234) "Real constant 1.234"
         annotation (Placement(transformation(extent={{-60,60},{-40,80}})));
-      Requirements.Sources.BooleanConstant const2(c=false)
+      Requirements.Sources.BooleanConstant const2(c=false) "Boolean constant false"
         annotation (Placement(transformation(extent={{-60,40},{-40,60}})));
-      Requirements.Sources.IntegerConstant const3(c=123)
+      Requirements.Sources.IntegerConstant const3(c=123) "Integer constant 123"
         annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
-      Requirements.Sources.PropertyConstant const4(c=Requirements.Types.Property.Undecided)
+      Requirements.Sources.PropertyConstant const4(c=Requirements.Types.Property.Undecided) "Property constant Undecided"
         annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
-       annotation (experiment(StopTime=4));
+       annotation (experiment(StopTime=4), Documentation(info="<html>
+<p>
+Demonstrates the constant and expression sources of package <a href=\"modelica://Requirements.Sources\">Sources</a>. The expression
+blocks output a time-varying value defined by a modifier of their output <code>y</code>: <code>expr1</code> the Real
+expression time/2, <code>expr2</code> the Integer expression integer(time) and <code>expr3</code> the Boolean expression
+that is true on [1, 3) s. The constant blocks output the value of their parameter <code>c</code>: 1.234
+(<code>const1</code>), false (<code>const2</code>), 123 (<code>const3</code>) and Undecided (<code>const4</code>). Plot
+the outputs over the simulation time of 4 s to see the signals.
+</p>
+</html>"));
     end ConstantsAndExpressions;
 
     model PropertyTable "Example for PropertyTable"
@@ -3367,9 +3750,17 @@ expression over Property values</b>: a diagram of Property blocks is evaluated a
        extends Modelica.Icons.Example;
 
       Requirements.Sources.PropertyTable propertyTable(table=[0,2; 1,1; 2,3;
-            3,2; 4,3; 5,1; 6,2])
+            3,2; 4,3; 5,1; 6,2]) "Property signal changing every second (Undecided, Violated, Satisfied, ...)"
         annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
-      annotation (experiment(StopTime=8));
+      annotation (experiment(StopTime=8), Documentation(info="<html>
+<p>
+Demonstrates <a href=\"modelica://Requirements.Sources.PropertyTable\">Sources.PropertyTable</a>. The parameter <code>table</code> is a
+matrix whose first column is time and whose second column is the Integer code of the Property (1 Violated,
+2 Undecided, 3 Satisfied, 4 Undefined). The output is obtained by constant interpolation: here it is Undecided on
+[0, 1) s, Violated on [1, 2), Satisfied on [2, 3), Undecided on [3, 4), Satisfied on [4, 5), Violated on [5, 6) and
+Undecided from 6 s on. Such a table is useful to test blocks that operate on Property signals.
+</p>
+</html>"));
     end PropertyTable;
 
     model SignalsFromFile "Example for PartialSignalsFromFile (a hand-written MA-HS-CSV reader with named outputs)"
@@ -3380,13 +3771,13 @@ expression over Property values</b>: a diagram of Property blocks is evaluated a
           final realNames = {"T_cabin", "p_cabin"},
           final booleanNames = {"packOn"},
           final integerNames = {"flightPhase"});
-        Modelica.Blocks.Interfaces.RealOutput T_cabin = Requirements.Internal.CSV.getReal(file, 1, time, nextTimeEvent, pre(nextTimeEvent))
+        Modelica.Blocks.Interfaces.RealOutput T_cabin = Requirements.Internal.CSV.getReal(file, 1, time, nextTimeEvent, pre(nextTimeEvent)) "Cabin temperature, column T_cabin of the file"
           annotation (Placement(transformation(extent={{100,50},{120,70}})));
-        Modelica.Blocks.Interfaces.RealOutput p_cabin = Requirements.Internal.CSV.getReal(file, 2, time, nextTimeEvent, pre(nextTimeEvent))
+        Modelica.Blocks.Interfaces.RealOutput p_cabin = Requirements.Internal.CSV.getReal(file, 2, time, nextTimeEvent, pre(nextTimeEvent)) "Cabin pressure, column p_cabin of the file"
           annotation (Placement(transformation(extent={{100,10},{120,30}})));
-        Modelica.Blocks.Interfaces.BooleanOutput packOn
+        Modelica.Blocks.Interfaces.BooleanOutput packOn "Pack on/off, column packOn of the file"
           annotation (Placement(transformation(extent={{100,-30},{120,-10}})));
-        Modelica.Blocks.Interfaces.IntegerOutput flightPhase
+        Modelica.Blocks.Interfaces.IntegerOutput flightPhase "Flight phase, column flightPhase of the file"
           annotation (Placement(transformation(extent={{100,-70},{120,-50}})));
       equation
         // Boolean and Integer columns change only at the file's events, so they
@@ -3402,9 +3793,9 @@ expression over Property values</b>: a diagram of Property blocks is evaluated a
 </html>"));
       end CabinReader;
 
-      CabinReader reader(fileName="modelica://Requirements/Resources/Data/SignalsFromFile.csv")
+      CabinReader reader(fileName="modelica://Requirements/Resources/Data/SignalsFromFile.csv") "Reads the cabin signals from the CSV file"
         annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
-      Requirements.LogicalBlocks.WithinBand band1(u_min=18, u_max=27)
+      Requirements.LogicalBlocks.WithinBand band1(u_min=18, u_max=27) "True while the cabin temperature is within 18 and 27"
         annotation (Placement(transformation(extent={{-40,20},{0,40}})));
       Requirements.ChecksInFixedWindow.During during1(check=band1.y)
         "While the pack is on, the cabin temperature shall remain within 18 and 27 degC"
@@ -3415,7 +3806,7 @@ expression over Property values</b>: a diagram of Property blocks is evaluated a
       Requirements.ChecksInFixedWindow.During during2(check=reader.packOn)
         "While in cruise (flight phase 2), the pack shall be on"
         annotation (Placement(transformation(extent={{20,-60},{60,-40}})));
-      Requirements.Sources.BooleanExpression inCruise(y=reader.flightPhase == 2)
+      Requirements.Sources.BooleanExpression inCruise(y=reader.flightPhase == 2) "True while the flight phase is 2 (cruise)"
         annotation (Placement(transformation(extent={{-40,-60},{0,-40}})));
     equation
       connect(reader.T_cabin, band1.u) annotation (Line(points={{-59,16},{-50,16},{-50,30},{-42,30}}, color={0,0,127}));
@@ -3440,10 +3831,16 @@ when the pack is switched off while the flight phase is still 2 (until 250 s).
 
       block VelocityReader "Reads v from a MA-HS-CSV file"
         extends Requirements.Sources.PartialSignalsFromFile(final realNames = {"v"});
-        Modelica.Blocks.Interfaces.RealOutput v = Requirements.Internal.CSV.getReal(file, 1, time, nextTimeEvent, pre(nextTimeEvent))
+        Modelica.Blocks.Interfaces.RealOutput v = Requirements.Internal.CSV.getReal(file, 1, time, nextTimeEvent, pre(nextTimeEvent)) "Velocity, column v of the file"
           annotation (Placement(transformation(extent={{100,-10},{120,10}})));
         annotation(Documentation(info="<html>
 <p>One Real column, <code>v</code>, read as in <a href=\"modelica://Requirements.Examples.Elementary.Sources.SignalsFromFile\">SignalsFromFile</a>.</p>
+<p>
+The block extends <a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">PartialSignalsFromFile</a> with the
+single Real column name <code>v</code> and defines the output <code>v</code> by reading column 1 of the Real columns
+of the file at the current time. The file name and the option <code>rowEvents</code> are set where the reader is
+instantiated, in <a href=\"modelica://Requirements.Examples.Elementary.Sources.ShortExcursionFromFile\">ShortExcursionFromFile</a>.
+</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
       end VelocityReader;
@@ -3451,7 +3848,7 @@ when the pack is switched off while the flight phase is still 2 (until 250 s).
       VelocityReader reader(fileName="modelica://Requirements/Resources/Data/ShortExcursion.csv", rowEvents=true)
         "The solver stops at every row"
         annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
-      Requirements.Sources.BooleanConstant always(c=true)
+      Requirements.Sources.BooleanConstant always(c=true) "Condition, always true"
         annotation (Placement(transformation(extent={{-40,-20},{-20,0}})));
       Requirements.ChecksInFixedWindow.During during1(check=reader.v <= 10)
         "The velocity shall be at most 10 m/s"
@@ -3482,6 +3879,18 @@ is Violated in every tool. The model asserts this at the end of the run.
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
     end ShortExcursionFromFile;
+    annotation (Documentation(info="<html>
+<p>
+Examples of the blocks of package <a href=\"modelica://Requirements.Sources\">Sources</a>: constants and time-varying expressions of type
+Real, Integer, Boolean and Property
+(<a href=\"modelica://Requirements.Examples.Elementary.Sources.ConstantsAndExpressions\">ConstantsAndExpressions</a>), a Property signal
+from a table (<a href=\"modelica://Requirements.Examples.Elementary.Sources.PropertyTable\">PropertyTable</a>), and signals read from a
+CSV file with a reader derived from <a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">PartialSignalsFromFile</a>
+(<a href=\"modelica://Requirements.Examples.Elementary.Sources.SignalsFromFile\">SignalsFromFile</a>,
+<a href=\"modelica://Requirements.Examples.Elementary.Sources.ShortExcursionFromFile\">ShortExcursionFromFile</a>). These sources provide
+the inputs of check blocks when the signals do not come from a physical model.
+</p>
+</html>"));
   end Sources;
 
   package Units "Library of examples using the Units package"
@@ -3587,7 +3996,7 @@ is Violated in every tool. The model asserts this at the end of the run.
       constant Real eps = 1e-12 "Absolute tolerance of the assertions";
       parameter Complex c = Complex(-3, 4) "A phasor in the second quadrant";
       Real r = P.magnitude(c.re, c.im) "Its magnitude, 5";
-      Modelica.Units.SI.Angle phi = P.phaseAngle(c.re, c.im) "Its phase angle";
+      SI.Angle phi =P.phaseAngle(c.re, c.im) "Its phase angle";
     equation
       assert(abs(P.magnitude(3, 4) - 5) < eps, "magnitude");
       assert(abs(P.phaseAngle(0, 1) - pi/2) < eps, "phaseAngle, +j");
@@ -3615,6 +4024,16 @@ a model that translates and runs is the test.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
     end Phasors;
+    annotation (Documentation(info="<html>
+<p>
+Examples of the functions of package <a href=\"modelica://Requirements.Units\">Units</a>.
+<a href=\"modelica://Requirements.Examples.Elementary.Units.Conversions\">Conversions</a> asserts every unit conversion of
+<a href=\"modelica://Requirements.Units.Conversions\">Units.Conversions</a> against its factor together with its round trip, and
+<a href=\"modelica://Requirements.Examples.Elementary.Units.Phasors\">Phasors</a> asserts the phasor transformations of
+<a href=\"modelica://Requirements.Units.Phasors\">Units.Phasors</a> against their closed forms. Both models contain only assertions: a
+model that translates and simulates without an assertion error is the test.
+</p>
+</html>"));
   end Units;
 
   package Margin "Library of examples asserting the margin outputs of the check blocks against closed-form values"
@@ -3625,7 +4044,7 @@ a model that translates and runs is the test.</p>
       import Requirements.Types.Property;
       Modelica.Blocks.Sources.Ramp level(height=10, duration=10) "u = time on [0, 10]"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-      Requirements.Sources.BooleanConstant always
+      Requirements.Sources.BooleanConstant always "Condition, always true"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInFixedWindow.During during1(
         check=level.y < 8,
@@ -3658,7 +4077,7 @@ is asserted continuously.</p>
       import Requirements.Types.Property;
       Modelica.Blocks.Sources.Sine T(amplitude=7, f=0.1, offset=293.15) "a temperature in K"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-      Requirements.Sources.BooleanConstant always
+      Requirements.Sources.BooleanConstant always "Condition, always true"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInFixedWindow.During during1(
         check=T.y >= 285.15 and T.y <= 303.15,
@@ -3666,7 +4085,7 @@ is asserted continuously.</p>
         scale=2) "the temperature shall remain within 12 degC and 30 degC, tolerance 2 K"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     protected
-      Real s = sin(2*Modelica.Constants.pi*0.1*time);
+      Real s = sin(2*Modelica.Constants.pi*0.1*time) "The normalized sine sin(2 pi 0.1 t), for the closed-form margin";
     equation
       connect(always.y, during1.condition) annotation (Line(points={{-59,50},{-42,50}}, color={255,0,255}));
       when time >= 7.5 then
@@ -3694,11 +4113,11 @@ half a tolerance -- what a report shows amber.</p>
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=false, table={1.5,3}) "true on [1.5, 3)"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-      Requirements.ChecksInFixedWindow.MinDuration minDuration(durationMin=1, check=check.y, scale=0.5)
+      Requirements.ChecksInFixedWindow.MinDuration minDuration(durationMin=1, check=check.y, scale=0.5) "check must be true for at least 1 s per condition phase, tolerance 0.5 s"
         annotation (Placement(transformation(extent={{-40,60},{0,80}})));
-      Requirements.ChecksInFixedWindow.MaxDuration maxDuration(durationMax=1, check=check.y, scale=0.5)
+      Requirements.ChecksInFixedWindow.MaxDuration maxDuration(durationMax=1, check=check.y, scale=0.5) "check may be true for at most 1 s per condition phase, tolerance 0.5 s"
         annotation (Placement(transformation(extent={{-40,20},{0,40}})));
-      Requirements.ChecksInFixedWindow.BandDuration bandDuration(durationMin=0.5, durationMax=2, check=check.y, scale=0.5)
+      Requirements.ChecksInFixedWindow.BandDuration bandDuration(durationMin=0.5, durationMax=2, check=check.y, scale=0.5) "check must be true for between 0.5 s and 2 s per condition phase, tolerance 0.5 s"
         annotation (Placement(transformation(extent={{-40,-20},{0,0}})));
     protected
       Real d = if time < 1.5 then 0 elseif time < 3 then time - 1.5 else 1.5 "the accumulated duration in closed form";
@@ -3745,15 +4164,15 @@ points only.</p>
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=false, table={2,2.1,3,3.1,4,4.1}) "rising edges at 2, 3, 4 s"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-      Requirements.ChecksInFixedWindow.FixedRising fixedRising(nRising=3, check=check.y)
+      Requirements.ChecksInFixedWindow.FixedRising fixedRising(nRising=3, check=check.y) "Exactly 3 rising edges in the condition phase"
         annotation (Placement(transformation(extent={{-40,80},{0,100}})));
-      Requirements.ChecksInFixedWindow.MinRising minRising(nRisingMin=2, check=check.y)
+      Requirements.ChecksInFixedWindow.MinRising minRising(nRisingMin=2, check=check.y) "At least 2 rising edges in the condition phase"
         annotation (Placement(transformation(extent={{-40,50},{0,70}})));
-      Requirements.ChecksInFixedWindow.MaxRising maxRising(nRisingMax=2, check=check.y)
+      Requirements.ChecksInFixedWindow.MaxRising maxRising(nRisingMax=2, check=check.y) "At most 2 rising edges in the condition phase"
         annotation (Placement(transformation(extent={{-40,20},{0,40}})));
-      Requirements.ChecksInFixedWindow.BandRising bandRising(nRisingMin=1, nRisingMax=2, check=check.y)
+      Requirements.ChecksInFixedWindow.BandRising bandRising(nRisingMin=1, nRisingMax=2, check=check.y) "Between 1 and 2 rising edges in the condition phase"
         annotation (Placement(transformation(extent={{-40,-10},{0,10}})));
-      Requirements.ChecksInFixedWindow.NoRising noRising(check=check.y)
+      Requirements.ChecksInFixedWindow.NoRising noRising(check=check.y) "No rising edge in the condition phase"
         annotation (Placement(transformation(extent={{-40,-40},{0,-20}})));
     protected
       Integer n = if time < 2 then 0 elseif time < 3 then 1 elseif time < 4 then 2 else 3 "edges so far";
@@ -3805,14 +4224,14 @@ MaxRising is Undefined after the phase and its margin is masked then.</p>
     model RisingFrequency "A 2 Hz edge train against MaxRisingFrequency(3 Hz): the margin is 1 Hz once the frequency is known"
       extends Modelica.Icons.Example;
       import Requirements.Types.Property;
-      constant Real pi = Modelica.Constants.pi;
-      Requirements.Sources.RealExpression expr1(y=sin(2*pi*2*time))
+      constant Real pi = Modelica.Constants.pi "Circle constant";
+      Requirements.Sources.RealExpression expr1(y=sin(2*pi*2*time)) "Sine at 2 Hz"
         annotation (Placement(transformation(extent={{-90,10},{-50,30}})));
-      Requirements.SignalAnalysis.CrossingMonitoring crossing
+      Requirements.SignalAnalysis.CrossingMonitoring crossing "True while expr1 is above zero: rising edges at 2 Hz"
         annotation (Placement(transformation(extent={{-40,10},{-20,30}})));
-      Requirements.Sources.BooleanConstant always
+      Requirements.Sources.BooleanConstant always "Condition, always true"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-      Requirements.ChecksInFixedWindow.MaxRisingFrequency maxFrequency1(freqHzMax=3, check=crossing.y)
+      Requirements.ChecksInFixedWindow.MaxRisingFrequency maxFrequency1(freqHzMax=3, check=crossing.y) "The rising edges of crossing.y may occur with at most 3 Hz"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
     equation
       connect(expr1.y, crossing.u) annotation (Line(points={{-48,20},{-42,20}}, color={0,0,127}));
@@ -3835,13 +4254,13 @@ by the solver). Satisfied throughout with one Hz of headroom.</p>
     model WithinDomain "A point crossing a square: the margin is the signed distance to the nearest edge over scale, in closed form"
       extends Modelica.Icons.Example;
       import Requirements.Types.Property;
-      Requirements.ChecksInFixedWindow.WithinDomain withinDomain(polygon=[0,0; 2,0; 2,2; 0,2], scale=0.25)
+      Requirements.ChecksInFixedWindow.WithinDomain withinDomain(polygon=[0,0; 2,0; 2,2; 0,2], scale=0.25) "The point must stay inside the square [0, 2] x [0, 2], tolerance 0.25"
         annotation (Placement(transformation(extent={{-20,0},{20,40}})));
-      Requirements.Sources.RealExpression px(y=1)
+      Requirements.Sources.RealExpression px(y=1) "x = 1, the middle of the square"
         annotation (Placement(transformation(extent={{-90,0},{-50,20}})));
-      Requirements.Sources.RealExpression py(y=0.5 + 0.1*time)
+      Requirements.Sources.RealExpression py(y=0.5 + 0.1*time) "y = 0.5 + 0.1 t, moving up inside the square"
         annotation (Placement(transformation(extent={{-90,-30},{-50,-10}})));
-      Requirements.Sources.BooleanConstant always
+      Requirements.Sources.BooleanConstant always "Condition, always true"
         annotation (Placement(transformation(extent={{-60,30},{-40,50}})));
     equation
       connect(px.y, withinDomain.point[1]) annotation (Line(points={{-48,10},{-22,10}}, color={0,0,127}));
@@ -3867,7 +4286,7 @@ by the solver). Satisfied throughout with one Hz of headroom.</p>
       extends Modelica.Icons.Example;
       Modelica.Blocks.Sources.Ramp u(height=10, duration=10, offset=20) "u = 20 + t"
         annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
-      Requirements.ChecksInSlidingWindow.MaxIncrease maxIncrease(window=2, upperLimit=3)
+      Requirements.ChecksInSlidingWindow.MaxIncrease maxIncrease(window=2, upperLimit=3) "In every 2 s window, the increase of u may be at most 3"
         annotation (Placement(transformation(extent={{-44,60},{-24,80}})));
     equation
       connect(u.y, maxIncrease.u) annotation (Line(points={{-59,70},{-46,70}}, color={0,0,127}));
@@ -3894,17 +4313,17 @@ the family that has no buffer (which was, until October 2026, the one OpenModeli
         f_max=4,
         f_resolution=0.2,
         maxAmplitude=[0,6; 1,6; 2,4; 3,1.5; 4,1.5],
-        scale=0.5)
+        scale=0.5) "FFT of u up to 4 Hz; the amplitudes must stay below the maxAmplitude curve, tolerance 0.5"
         annotation (Placement(transformation(extent={{8,0},{68,60}})));
-      Modelica.Blocks.Sources.Sine sine2(amplitude=3, f=2)
+      Modelica.Blocks.Sources.Sine sine2(amplitude=3, f=2) "Sine of amplitude 3 at 2 Hz"
         annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
-      Modelica.Blocks.Sources.Sine sine3(amplitude=1.5, f=3)
+      Modelica.Blocks.Sources.Sine sine3(amplitude=1.5, f=3) "Sine of amplitude 1.5 at 3 Hz"
         annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
-      Modelica.Blocks.Sources.Constant const(k=5)
+      Modelica.Blocks.Sources.Constant const(k=5) "Constant offset 5"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
-      Modelica.Blocks.Math.MultiSum multiSum(nu=3)
+      Modelica.Blocks.Math.MultiSum multiSum(nu=3) "Sum of offset and sines: the analysed signal"
         annotation (Placement(transformation(extent={{-36,24},{-24,36}})));
-      Requirements.Sources.BooleanConstant const1
+      Requirements.Sources.BooleanConstant const1 "Condition, always true: one FFT at the start"
         annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
     equation
       connect(const.y, multiSum.u[1]) annotation (Line(points={{-59,50},{-48,50},{-48,32.8},{-36,32.8}}, color={0,0,127}));
@@ -3952,7 +4371,7 @@ The example runs on Dymola, OpenModelica and Modelon Impact.</p>
       Requirements.Verify.ViolationStatistics statistics "Statistics of withinBand1"
         annotation (Placement(transformation(extent={{30,40},{50,60}})));
     protected
-      Real s = sin(2*Modelica.Constants.pi*0.1*time);
+      Real s = sin(2*Modelica.Constants.pi*0.1*time) "The normalized sine sin(2 pi 0.1 t), for the closed-form margin";
       Real tm = mod(time, 10) "Time within the period of the condition";
       constant Real t1 = asin(0.8)/(2*Modelica.Constants.pi*0.1) "u rises above 0.8 at t1 within each period";
     equation
@@ -4015,7 +4434,7 @@ The example runs on Dymola, OpenModelica and Modelon Impact.</p>
       Modelica.Blocks.Sources.RealExpression u(y=if time < 100 then sin(2*Modelica.Constants.pi*0.05*time) else 0)
         "sin(2 pi t / 20 s) until 100 s, 0 after"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-      Requirements.Sources.BooleanConstant always
+      Requirements.Sources.BooleanConstant always "Condition, always true"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInFixedWindow.StableSignal stable1(
         window=40,
@@ -4109,7 +4528,7 @@ example per block family; each is a case in the regression lists beside this lib
       import Requirements.Types.WorstMarginMethod;
       Modelica.Blocks.Sources.Sine u(amplitude=1, f=0.1) "u = sin(2 pi t / 10 s)"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-      Requirements.Sources.BooleanConstant always
+      Requirements.Sources.BooleanConstant always "Condition, always true"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInFixedWindow.During during1(
         check=u.y < 0.5,
@@ -4235,11 +4654,11 @@ without margin. At 9.99 s:</p>
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Modelica.Blocks.Sources.BooleanTable check(startValue=false, table={1.5,3}) "true on [1.5, 3)"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-      Requirements.ChecksInFixedWindow.MinDuration minDuration(durationMin=1, check=check.y, scale=0.5)
+      Requirements.ChecksInFixedWindow.MinDuration minDuration(durationMin=1, check=check.y, scale=0.5) "check must be true for at least 1 s in the condition phase, tolerance 0.5 s"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
-      Requirements.Verify.ViolationStatistics continuous
+      Requirements.Verify.ViolationStatistics continuous "Statistics of minDuration, continuous worst-margin method"
         annotation (Placement(transformation(extent={{30,40},{50,60}})));
-      Requirements.Verify.ViolationStatistics ratchet(method=WorstMarginMethod.Ratchet)
+      Requirements.Verify.ViolationStatistics ratchet(method=WorstMarginMethod.Ratchet) "Statistics of minDuration, ratchet worst-margin method"
         annotation (Placement(transformation(extent={{30,0},{50,20}})));
     equation
       connect(condition.y, minDuration.condition) annotation (Line(points={{-59,50},{-42,50}}, color={255,0,255}));
@@ -4276,7 +4695,7 @@ the same rule.</p>
       extends Modelica.Icons.Example;
       Modelica.Blocks.Sources.Sine u(amplitude=1, f=0.1) "u = sin(2 pi t / 10 s)"
         annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-      Requirements.Sources.BooleanConstant always
+      Requirements.Sources.BooleanConstant always "Condition, always true"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInFixedWindow.During during1(
         check=u.y < 0.5,
@@ -4296,7 +4715,7 @@ the same rule.</p>
       Requirements.Verify.Requirement plain(text="u shall stay above -1.5")
         "Without statistics: logged as before"
         annotation (Placement(transformation(extent={{20,-40},{80,-20}})));
-      inner Requirements.Verify.PrintViolations printViolations(evaluationTime=35)
+      inner Requirements.Verify.PrintViolations printViolations(evaluationTime=35) "Prints the requirement summary at 35 s"
         annotation (Placement(transformation(extent={{-80,-60},{-20,-40}})));
     equation
       connect(always.y, during1.condition) annotation (Line(points={{-59,50},{-42,50}}, color={255,0,255}));
@@ -4333,7 +4752,7 @@ Violation statistics (2 of 3 requirements):
       Modelica.Blocks.Continuous.FirstOrder T(T=60, initType=Modelica.Blocks.Types.Init.SteadyState)
         "Room temperature in degC: the room air follows with a time constant of 60 s"
         annotation (Placement(transformation(extent={{-70,10},{-50,30}})));
-      Requirements.Sources.BooleanConstant always
+      Requirements.Sources.BooleanConstant always "Condition, always true"
         annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
       Requirements.ChecksInFixedWindow.During comfort(
         check=T.y >= 20 and T.y <= 26,
@@ -4361,7 +4780,7 @@ block's own included. ViolationStatistics sees what the solver resolves, no more
       extends PartialYear(ripple=0);
       Requirements.Verify.ViolationStatistics continuous(T=60) "T: a thousandth of a day"
         annotation (Placement(transformation(extent={{30,40},{50,60}})));
-      Requirements.Verify.ViolationStatistics ratchet(method=Requirements.Types.WorstMarginMethod.Ratchet)
+      Requirements.Verify.ViolationStatistics ratchet(method=Requirements.Types.WorstMarginMethod.Ratchet) "Statistics of comfort, ratchet worst-margin method"
         annotation (Placement(transformation(extent={{30,0},{50,20}})));
     equation
       connect(comfort.y, continuous.property) annotation (Line(points={{1,50},{16,50},{16,54},{28,54}}, color={0,0,255}));
@@ -4395,6 +4814,13 @@ duration exactly.</p>
       annotation (experiment(StopTime=31536000, Interval=3600), Documentation(info="<html>
 <p><a href=\"modelica://Requirements.Examples.Elementary.ViolationStatistics.PartialYear\">PartialYear</a> with a 0.1 K ripple
 of 10-minute period and no statistics: the reference that the two models with statistics are timed against.</p>
+<p>
+The model contains only the room temperature, its comfort check <code>comfort</code> and the condition
+<code>always</code> inherited from PartialYear. Comparing its run time with those of
+<a href=\"modelica://Requirements.Examples.Elementary.ViolationStatistics.YearRippleContinuous\">YearRippleContinuous</a> and
+<a href=\"modelica://Requirements.Examples.Elementary.ViolationStatistics.YearRippleRatchet\">YearRippleRatchet</a>
+shows what the two worst-margin methods cost.
+</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
     end YearRippleNoStatistics;
@@ -4429,6 +4855,13 @@ separate violations.</p>
 <p>The same as <a href=\"modelica://Requirements.Examples.Elementary.ViolationStatistics.YearRippleContinuous\">YearRippleContinuous</a>
 with the ratchet method: an event only when the margin falls 0.01 below its least value so far, however often it
 oscillates.</p>
+<p>
+The statistics block <code>statistics</code> receives the property and the margin of the inherited check
+<code>comfort</code>; violations within <code>mergeGap</code> = 30 min of each other are counted as one episode. Its
+run time can be compared with that of
+<a href=\"modelica://Requirements.Examples.Elementary.ViolationStatistics.YearRippleNoStatistics\">YearRippleNoStatistics</a>
+to see the cost of the ratchet method.
+</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
     end YearRippleRatchet;
@@ -4490,15 +4923,24 @@ run a year with hourly output, as an annual building simulation does, and measur
       connect(step.y, sys.u) annotation (Line(points={{-69,20},{-52,20}}, color={0,0,127}));
       connect(sys.y, metrics.u) annotation (Line(points={{-29,20},{-20,20},{-20,72},{-4,72}}, color={0,0,127}));
       connect(step.y, metrics.r) annotation (Line(points={{-69,20},{-60,20},{-60,60},{-4,60}}, color={0,0,127}));
-      connect(sys.y, overshoot20.u); connect(step.y, overshoot20.r);
-      connect(sys.y, overshoot10.u); connect(step.y, overshoot10.r);
-      connect(sys.y, rise.u); connect(step.y, rise.r);
-      connect(sys.y, delay.u); connect(step.y, delay.r);
-      connect(sys.y, settle.u); connect(step.y, settle.r);
-      connect(sys.y, settle1.u); connect(step.y, settle1.r);
-      connect(sys.y, damping.u); connect(step.y, damping.r);
-      connect(sys.y, decay.u); connect(step.y, decay.r);
-      connect(sys.y, error.u); connect(step.y, error.r);
+      connect(sys.y, overshoot20.u) annotation (Line(points={{-29,20},{-20,20},{-20,6},{-2,6}}, color={0,0,127}));
+      connect(step.y, overshoot20.r) annotation (Line(points={{-69,20},{-60,20},{-60,0},{-2,0}}, color={0,0,127}));
+      connect(sys.y, overshoot10.u) annotation (Line(points={{-29,20},{-20,20},{-20,-24},{-2,-24}}, color={0,0,127}));
+      connect(step.y, overshoot10.r) annotation (Line(points={{-69,20},{-60,20},{-60,0},{-6,0},{-6,-30},{-2,-30}}, color={0,0,127}));
+      connect(sys.y, rise.u) annotation (Line(points={{-29,20},{-20,20},{-20,-54},{-2,-54}}, color={0,0,127}));
+      connect(step.y, rise.r) annotation (Line(points={{-69,20},{-60,20},{-60,0},{-6,0},{-6,-60},{-2,-60}}, color={0,0,127}));
+      connect(sys.y, delay.u) annotation (Line(points={{-29,20},{-20,20},{-20,30},{50,30},{50,56},{58,56}}, color={0,0,127}));
+      connect(step.y, delay.r) annotation (Line(points={{-69,20},{-60,20},{-60,-90},{54,-90},{54,50},{58,50}}, color={0,0,127}));
+      connect(sys.y, settle.u) annotation (Line(points={{-29,20},{-20,20},{-20,30},{50,30},{50,26},{58,26}}, color={0,0,127}));
+      connect(step.y, settle.r) annotation (Line(points={{-69,20},{-60,20},{-60,-90},{54,-90},{54,20},{58,20}}, color={0,0,127}));
+      connect(sys.y, settle1.u) annotation (Line(points={{-29,20},{-20,20},{-20,30},{50,30},{50,-4},{58,-4}}, color={0,0,127}));
+      connect(step.y, settle1.r) annotation (Line(points={{-69,20},{-60,20},{-60,-90},{54,-90},{54,-10},{58,-10}}, color={0,0,127}));
+      connect(sys.y, damping.u) annotation (Line(points={{-29,20},{-20,20},{-20,30},{50,30},{50,-34},{58,-34}}, color={0,0,127}));
+      connect(step.y, damping.r) annotation (Line(points={{-69,20},{-60,20},{-60,-90},{54,-90},{54,-40},{58,-40}}, color={0,0,127}));
+      connect(sys.y, decay.u) annotation (Line(points={{-29,20},{-20,20},{-20,30},{50,30},{50,-64},{58,-64}}, color={0,0,127}));
+      connect(step.y, decay.r) annotation (Line(points={{-69,20},{-60,20},{-60,-90},{54,-90},{54,-70},{58,-70}}, color={0,0,127}));
+      connect(sys.y, error.u) annotation (Line(points={{-29,20},{-20,20},{-20,-50},{-56,-50},{-56,-64},{-52,-64}}, color={0,0,127}));
+      connect(step.y, error.r) annotation (Line(points={{-69,20},{-60,20},{-60,-70},{-52,-70}}, color={0,0,127}));
       when time >= 5.5 then
         // the closed forms of the second-order step response at D = 0.5, w = 5
         // The tolerances below are the solver's, not the block's: the 6000 sample events restart the
@@ -4572,10 +5014,18 @@ trajectory after the run.</p>
         "the damping ratio from the dip and its return"
         annotation (Placement(transformation(extent={{0,-80},{40,-60}})));
     equation
-      connect(response.y, dip.u); connect(load.y, dip.r); connect(setpoint.y, dip.yRef);
-      connect(response.y, dipPercent.u); connect(load.y, dipPercent.r); connect(setpoint.y, dipPercent.yRef);
-      connect(response.y, recovery.u); connect(load.y, recovery.r); connect(setpoint.y, recovery.yRef);
-      connect(response.y, damping.u); connect(load.y, damping.r); connect(setpoint.y, damping.yRef);
+      connect(response.y, dip.u) annotation (Line(points={{-69,-20},{-40,-20},{-40,56},{-2,56}}, color={0,0,127}));
+      connect(load.y, dip.r) annotation (Line(points={{-69,20},{-50,20},{-50,50},{-2,50}}, color={0,0,127}));
+      connect(setpoint.y, dip.yRef) annotation (Line(points={{-69,-60},{-30,-60},{-30,44},{-2,44}}, color={0,0,127}));
+      connect(response.y, dipPercent.u) annotation (Line(points={{-69,-20},{-40,-20},{-40,16},{-2,16}}, color={0,0,127}));
+      connect(load.y, dipPercent.r) annotation (Line(points={{-69,20},{-50,20},{-50,10},{-2,10}}, color={0,0,127}));
+      connect(setpoint.y, dipPercent.yRef) annotation (Line(points={{-69,-60},{-30,-60},{-30,4},{-2,4}}, color={0,0,127}));
+      connect(response.y, recovery.u) annotation (Line(points={{-69,-20},{-40,-20},{-40,-24},{-2,-24}}, color={0,0,127}));
+      connect(load.y, recovery.r) annotation (Line(points={{-69,20},{-50,20},{-50,-30},{-2,-30}}, color={0,0,127}));
+      connect(setpoint.y, recovery.yRef) annotation (Line(points={{-69,-60},{-30,-60},{-30,-36},{-2,-36}}, color={0,0,127}));
+      connect(response.y, damping.u) annotation (Line(points={{-69,-20},{-40,-20},{-40,-64},{-2,-64}}, color={0,0,127}));
+      connect(load.y, damping.r) annotation (Line(points={{-69,20},{-50,20},{-50,-70},{-2,-70}}, color={0,0,127}));
+      connect(setpoint.y, damping.yRef) annotation (Line(points={{-69,-60},{-30,-60},{-30,-76},{-2,-76}}, color={0,0,127}));
       when time >= 3.0 then
         assert(noEvent(dip.y == Property.Violated and dip.value > 0.039 and dip.value < 0.041), "dip: the peak deviation of 0.040 must violate the 0.03 bound early");
       end when;
@@ -4599,6 +5049,13 @@ setpoint; the damping ratio comes from the dip and the return overshoot.</p>
 <a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">SignalAnalysis.StepResponse</a> and the
 Property of <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>,
 asserted against the closed forms of a second-order step response and a disturbance.</p>
+<p>
+<a href=\"modelica://Requirements.Examples.Elementary.StepResponse.SecondOrder\">SecondOrder</a> applies a 0.1 m step to a
+second-order system and checks overshoot, rise, delay and settling time, damping and decay ratio and steady-state
+error; <a href=\"modelica://Requirements.Examples.Elementary.StepResponse.Disturbance\">Disturbance</a> measures a
+load disturbance against a setpoint. Both models terminate with an assertion error if a metric or verdict differs from
+its expected value, so they also serve as regression tests.
+</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
   end StepResponse;
@@ -4695,27 +5152,27 @@ Modelica tool, write its A matrix to such a file, and point <code>readStateMatri
         "the half-plane Re < -20 1/s: satisfied, margin -20 - (-zeta w1)"
         annotation (Placement(transformation(extent={{0,0},{40,20}})));
       // the state-matrix route on the same modes
-      Requirements.LinearAnalysis.EigenvalueCheck fMinA(nx=2*n, A=A, metric=EigenMetric.FrequencyMin, bound=200, scale=10)
+      Requirements.LinearAnalysis.EigenvalueCheck fMinA(nx=2*n, A=A, metric=EigenMetric.FrequencyMin, bound=200, scale=10) "As fMin, on the state matrix of the same modes"
         annotation (Placement(transformation(extent={{60,60},{100,80}})));
-      Requirements.LinearAnalysis.EigenvalueCheck dampingA(nx=2*n, A=A, metric=EigenMetric.Damping, bound=0.015, scale=0.001)
+      Requirements.LinearAnalysis.EigenvalueCheck dampingA(nx=2*n, A=A, metric=EigenMetric.Damping, bound=0.015, scale=0.001) "As damping, on the state matrix of the same modes"
         annotation (Placement(transformation(extent={{60,30},{100,50}})));
-      Requirements.LinearAnalysis.EigenvalueCheck dampingHighA(nx=2*n, A=A, metric=EigenMetric.Damping, bound=0.03, scale=0.001)
+      Requirements.LinearAnalysis.EigenvalueCheck dampingHighA(nx=2*n, A=A, metric=EigenMetric.Damping, bound=0.03, scale=0.001) "As dampingHigh, on the state matrix of the same modes"
         annotation (Placement(transformation(extent={{60,0},{100,20}})));
-      Requirements.LinearAnalysis.EigenvalueCheck realPartA(nx=2*n, A=A, metric=EigenMetric.RealPart, bound=-20, fBandHi=1000, scale=1)
+      Requirements.LinearAnalysis.EigenvalueCheck realPartA(nx=2*n, A=A, metric=EigenMetric.RealPart, bound=-20, fBandHi=1000, scale=1) "As realPart, on the state matrix of the same modes"
         annotation (Placement(transformation(extent={{60,-30},{100,-10}})));
-      Requirements.LinearAnalysis.EigenvalueCheck timeConstantA(nx=2*n, A=A, metric=EigenMetric.TimeConstant, bound=0.05, scale=0.01)
+      Requirements.LinearAnalysis.EigenvalueCheck timeConstantA(nx=2*n, A=A, metric=EigenMetric.TimeConstant, bound=0.05, scale=0.01) "As timeConstant, on the state matrix of the same modes"
         annotation (Placement(transformation(extent={{60,-60},{100,-40}})));
-      Requirements.LinearAnalysis.EigenvaluesWithinRegion regionA(nx=2*n, A=A, polygon=[-1e5, -1e5; -20, -1e5; -20, 1e5; -1e5, 1e5], scale=1)
+      Requirements.LinearAnalysis.EigenvaluesWithinRegion regionA(nx=2*n, A=A, polygon=[-1e5, -1e5; -20, -1e5; -20, 1e5; -1e5, 1e5], scale=1) "As region, on the state matrix of the same modes"
         annotation (Placement(transformation(extent={{60,-90},{100,-70}})));
     protected
-      constant Real w1 = 2*Modelica.Constants.pi*209.5581001284966;
-      constant Real z = 0.019988012386828055;
+      constant Real w1 = 2*Modelica.Constants.pi*209.5581001284966 "Angular frequency of the lowest mode (209.558 Hz), for the closed-form margins";
+      constant Real z = 0.019988012386828055 "Damping ratio of every mode of the table, for the closed-form margins";
       function same "The two routes agree: the same property, the same margin (relative 1e-9)"
-        input Property p1;
-        input Property p2;
-        input Real m1;
-        input Real m2;
-        output Boolean ok;
+        input Property p1 "Property of the mode-table route";
+        input Property p2 "Property of the state-matrix route";
+        input Real m1 "Margin of the mode-table route";
+        input Real m2 "Margin of the state-matrix route";
+        output Boolean ok "True if property and margin agree";
       algorithm
         ok := p1 == p2 and abs(m1 - m2) <= 1e-9*max(1, abs(m2));
       end same;
@@ -4764,6 +5221,14 @@ give the same property and margin.</p>
 
     annotation (Documentation(info="<html>
 <p>The eigenvalue blocks asserted on a shipped state matrix and on a shipped mode table.</p>
+<p>
+<a href=\"modelica://Requirements.Examples.Elementary.LinearAnalysis.SecondOrder\">SecondOrder</a> reads the 2x2 state
+matrix of a second-order system from a MATLAB v4 file and checks real part, damping, frequency and time constant of
+its eigenvalues as well as their location in a region of the complex plane.
+<a href=\"modelica://Requirements.Examples.Elementary.LinearAnalysis.ModeTable\">ModeTable</a> reads the six modes of a
+cantilever from a CSV mode table and compares the mode-table checks with the state-matrix route on the same modes.
+Every property and margin is asserted against its closed form.
+</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
   end LinearAnalysis;

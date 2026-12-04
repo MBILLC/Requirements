@@ -66,7 +66,7 @@ literal value defined with IntegerExpression.
     extends Requirements.Interfaces.PartialConstant;
 
     parameter Boolean c=true "Fixed Boolean output value" annotation(choices(checkBox=true));
-    Modelica.Blocks.Interfaces.BooleanOutput y
+    Modelica.Blocks.Interfaces.BooleanOutput y "Value of Boolean output"
       annotation (Placement(transformation(extent={{100,-10},{120,10}})));
   equation
     y = c;
@@ -118,6 +118,17 @@ literal value defined with BooleanExpression.
 Output y is the <a href=\"modelica://Requirements.Types.Property\">Property</a>
 constant <b>c</b> defined in the parameter menu.
 </p>
+<p>
+The parameter menu offers the four literals Violated, Undecided, Satisfied and Undefined as radio
+buttons; the default is Satisfied. The block is used to drive a property input with a fixed value, for
+example a <a href=\"modelica://Requirements.Verify.Requirement\">Verify.Requirement</a> whose property is
+Undecided throughout, so that it is reported as untested
+(<a href=\"modelica://Requirements.Examples.Elementary.Verify.Requirement\">Examples.Elementary.Verify.Requirement</a>),
+or to test a logical block of <a href=\"modelica://Requirements.LogicalBlocks\">LogicalBlocks</a> with a
+constant operand. As with the other constant sources, the value is a parameter that can be changed after
+the model is translated. A time-varying Property signal is generated with
+<a href=\"modelica://Requirements.Sources.PropertyTable\">PropertyTable</a>.
+</p>
 </html>"));
   end PropertyConstant;
 
@@ -140,6 +151,15 @@ constant <b>c</b> defined in the parameter menu.
 Output y is defined as an arbitrary (time-varying) Real expression
 in the parameter menu.
 </p>
+<p>
+The output <code>y</code> is declared with a <code>Dialog</code> annotation and a default binding (0.0), so the
+expression is entered directly as the modifier of <code>y</code> in the parameter menu or in the declaration, for
+example <code>RealExpression expr1(y = sin(2*Modelica.Constants.pi*time))</code>. The expression may refer to <code>time</code> and to any variable visible in the enclosing
+model, which makes the block the simplest way to feed a model variable into a block diagram of checks without
+drawing a connection. The icon (from <a href=\"modelica://Requirements.Interfaces.PartialExpression\">PartialExpression</a>)
+displays the expression. Unlike <a href=\"modelica://Requirements.Sources.RealConstant\">RealConstant</a>, a literal entered here is fixed when the model is translated.
+</p>
+
 </html>"),
       Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{200,
               100}}), graphics));
@@ -163,6 +183,15 @@ in the parameter menu.
 Output y is defined as an arbitrary (time-varying) Integer expression
 in the parameter menu.
 </p>
+<p>
+The output <code>y</code> is declared with a <code>Dialog</code> annotation and a default binding (0), so the
+expression is entered directly as the modifier of <code>y</code> in the parameter menu or in the declaration, for
+example <code>IntegerExpression expr1(y = if time &lt; 1 then 1 else 2)</code>. The expression may refer to <code>time</code> and to any variable visible in the enclosing
+model, which makes the block the simplest way to feed a model variable into a block diagram of checks without
+drawing a connection. The icon (from <a href=\"modelica://Requirements.Interfaces.PartialExpression\">PartialExpression</a>)
+displays the expression. Unlike <a href=\"modelica://Requirements.Sources.IntegerConstant\">IntegerConstant</a>, a literal entered here is fixed when the model is translated.
+</p>
+
 </html>"),
       Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{200,
               100}}), graphics));
@@ -186,6 +215,15 @@ in the parameter menu.
 Output y is defined as an arbitrary (time-varying) Boolean expression
 in the parameter menu.
 </p>
+<p>
+The output <code>y</code> is declared with a <code>Dialog</code> annotation and a default binding (false), so the
+expression is entered directly as the modifier of <code>y</code> in the parameter menu or in the declaration, for
+example <code>BooleanExpression expr1(y = time &gt; 1)</code>. The expression may refer to <code>time</code> and to any variable visible in the enclosing
+model, which makes the block the simplest way to feed a model variable into a block diagram of checks without
+drawing a connection. The icon (from <a href=\"modelica://Requirements.Interfaces.PartialExpression\">PartialExpression</a>)
+displays the expression. Unlike <a href=\"modelica://Requirements.Sources.BooleanConstant\">BooleanConstant</a>, a literal entered here is fixed when the model is translated.
+</p>
+
 </html>"),
       Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{
               200,100}}), graphics));
@@ -203,6 +241,7 @@ in the parameter menu.
       "Constantly interpolated table value"
       annotation (Placement(transformation(extent={{100,-10},{120,10}})));
     Modelica.Blocks.Sources.IntegerTable integerTable(table=table)
+      "Table of Integer property values, held constant between the time points"
       annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
     LogicalBlocks.IntegerToProperty ItoP "Transform Integer to Property"
       annotation (Placement(transformation(extent={{20,-10},{40,10}})));
@@ -246,7 +285,31 @@ in the parameter menu.
             fillPattern=FillPattern.Solid),
           Line(points={{-46,-52},{-46,68},{54,68},{54,-52},{-46,-52},{-46,-22},{54,
                 -22},{54,8},{-46,8},{-46,38},{54,38},{54,68},{4,68},{4,-53}},
-              color={0,0,0})}));
+              color={0,0,0})}),
+    Documentation(info="<html>
+<p>
+Output <code>y</code> is a time-varying <a href=\"modelica://Requirements.Types.Property\">Property</a>
+signal defined by the matrix parameter <b>table</b>: the first column holds the time points (strictly
+increasing), the second column the value of the property from that time point on, as Integer:
+1 = Violated, 2 = Undecided, 3 = Satisfied, 4 = Undefined. For example
+<code>table = [0,1; 3,2; 6,3]</code> gives Violated until 3 s, Undecided until 6 s and Satisfied afterwards.
+</p>
+<p>
+The table is evaluated by <a href=\"modelica://Modelica.Blocks.Sources.IntegerTable\">Modelica.Blocks.Sources.IntegerTable</a>
+(constant between the time points, the first and last value held outside the table range, with its
+default settings), and its Integer output is converted to a Property by
+<a href=\"modelica://Requirements.LogicalBlocks.IntegerToProperty\">LogicalBlocks.IntegerToProperty</a>, which
+asserts that every value is 1, 2, 3 or 4. The default table is empty, so <code>table</code> must be set
+(IntegerTable asserts that table values are provided).
+</p>
+<p>
+The block generates property signals for testing logical blocks and requirements, for example in
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.PropertyNot\">Examples.Elementary.LogicalBlocks.PropertyNot</a>,
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.PropertyAnd\">PropertyAnd</a> and
+<a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.PropertyOr\">PropertyOr</a>. A constant
+property is generated with <a href=\"modelica://Requirements.Sources.PropertyConstant\">PropertyConstant</a>.
+</p>
+</html>"));
   end PropertyTable;
 
   partial block PartialSignalsFromFile
@@ -418,5 +481,32 @@ runs on placeholder data.
           lineColor={135,135,135},
           smooth=Smooth.None,
           fillColor={135,135,135},
-          fillPattern=FillPattern.Solid)}));
+          fillPattern=FillPattern.Solid)}),
+    Documentation(info="<html>
+<p>
+Signal sources for the four signal types of the library: Real, Integer, Boolean and
+<a href=\"modelica://Requirements.Types.Property\">Property</a>.
+</p>
+<ul>
+<li><b>Constants</b>: <a href=\"modelica://Requirements.Sources.RealConstant\">RealConstant</a>,
+    <a href=\"modelica://Requirements.Sources.IntegerConstant\">IntegerConstant</a>,
+    <a href=\"modelica://Requirements.Sources.BooleanConstant\">BooleanConstant</a> and
+    <a href=\"modelica://Requirements.Sources.PropertyConstant\">PropertyConstant</a> output a parameter
+    <code>c</code>, which can be changed after translation; the icon shows its value.</li>
+<li><b>Expressions</b>: <a href=\"modelica://Requirements.Sources.RealExpression\">RealExpression</a>,
+    <a href=\"modelica://Requirements.Sources.IntegerExpression\">IntegerExpression</a> and
+    <a href=\"modelica://Requirements.Sources.BooleanExpression\">BooleanExpression</a> output an expression
+    entered as the modifier of <code>y</code>, typically a variable of the model under test; the icon shows
+    the expression.</li>
+<li><b>Tables</b>: <a href=\"modelica://Requirements.Sources.PropertyTable\">PropertyTable</a> outputs a
+    piecewise constant Property signal from a [time, value] table.</li>
+<li><b>Files</b>: <a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">PartialSignalsFromFile</a>
+    is the base of a reader of a measured or recorded trace in MA-HS-CSV format, whose columns become the
+    outputs of the extending block.</li>
+</ul>
+<p>
+The sources connect a model's signals, or test signals, to the check blocks of the library; see the
+examples in <a href=\"modelica://Requirements.Examples.Elementary\">Examples.Elementary</a>.
+</p>
+</html>"));
 end Sources;

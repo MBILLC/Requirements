@@ -1,8 +1,10 @@
 within Requirements.Examples;
 package SteadyState "Examples solved for a steady state: models whose requirements are checked over a point cloud rather than over time"
+  import SI = Modelica.Units.SI;
   extends Modelica.Icons.ExamplesPackage;
 
   model HeatExchangerSimulation "Modelica.Fluid.Examples.HeatExchanger.HeatExchangerSimulation with both inlet temperatures and both mass flows as parameters, run to its steady state"
+    extends Modelica.Icons.Example;
     extends Modelica.Fluid.Examples.HeatExchanger.HeatExchangerSimulation(
       massFlowRate1(m_flow=m_flow1, T=T_in1),
       massFlowRate2(T=T_in2),
@@ -12,15 +14,15 @@ package SteadyState "Examples solved for a steady state: models whose requiremen
       system(energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial));
     // The HX keeps the example's start values (304 K, 300 K, wall 300 K): its T_start_* carry Evaluate=true, and binding
     // them to the swept parameters would make those compile-time constants (a tool then refuses the runtime override).
-    parameter Modelica.Units.SI.Temperature T_in1(displayUnit="degC", min=273.25, max=373.05) = 363.15 "Inlet temperature of side 1 (massFlowRate1; water: 0.1 to 99.9 degC)";
-    parameter Modelica.Units.SI.Temperature T_in2(displayUnit="degC", min=273.25, max=373.05) = 283.15 "Inlet temperature of side 2 (ambient2, where the fluid enters in counterflow)";
-    parameter Modelica.Units.SI.MassFlowRate m_flow1 = 0.2 "Mass flow of side 1, into port_a1";
-    parameter Modelica.Units.SI.MassFlowRate m_flow2 = -0.2 "Mass flow of massFlowRate2 at port_b2: negative draws the fluid in from ambient2 at port_a2 and out at port_b2 -- the example's counterflow case";
-    output Modelica.Units.SI.Temperature T_out1 = HEX.pipe_1.mediums[HEX.nNodes].T "Outlet temperature of side 1 (the last node, at port_b1)";
-    output Modelica.Units.SI.Temperature T_out2 = HEX.pipe_2.mediums[HEX.nNodes].T "Outlet temperature of side 2 (the last node, at port_b2, where the negative massFlowRate2 draws the fluid out)";
-    output Modelica.Units.SI.HeatFlowRate Q_flow = HEX.Q_flow_1 "Heat flow into side 1 (negative: side 1 is cooled)";
-    output Modelica.Units.SI.HeatFlowRate Q_transferred = -HEX.Q_flow_1 "Heat side 1 gives to side 2 (positive when side 1 is the hotter one)";
-    output Modelica.Units.SI.Temperature T_wall_max = max(HEX.wall.T) "Hottest wall node";
+    parameter SI.Temperature T_in1(displayUnit="degC", min=273.25, max=373.05) = 363.15 "Inlet temperature of side 1 (massFlowRate1; water: 0.1 to 99.9 degC)";
+    parameter SI.Temperature T_in2(displayUnit="degC", min=273.25, max=373.05) = 283.15 "Inlet temperature of side 2 (ambient2, where the fluid enters in counterflow)";
+    parameter SI.MassFlowRate m_flow1 = 0.2 "Mass flow of side 1, into port_a1";
+    parameter SI.MassFlowRate m_flow2 = -0.2 "Mass flow of massFlowRate2 at port_b2: negative draws the fluid in from ambient2 at port_a2 and out at port_b2 -- the example's counterflow case";
+    output SI.Temperature T_out1 = HEX.pipe_1.mediums[HEX.nNodes].T "Outlet temperature of side 1 (the last node, at port_b1)";
+    output SI.Temperature T_out2 = HEX.pipe_2.mediums[HEX.nNodes].T "Outlet temperature of side 2 (the last node, at port_b2, where the negative massFlowRate2 draws the fluid out)";
+    output SI.HeatFlowRate Q_flow = HEX.Q_flow_1 "Heat flow into side 1 (negative: side 1 is cooled)";
+    output SI.HeatFlowRate Q_transferred = -HEX.Q_flow_1 "Heat side 1 gives to side 2 (positive when side 1 is the hotter one)";
+    output SI.Temperature T_wall_max = max(HEX.wall.T) "Hottest wall node";
     annotation(experiment(StopTime=600, Interval=150),
       Documentation(info="<html>
 <p>A steady-state example: the MSL heat exchanger simulation with both inlet
@@ -46,14 +48,16 @@ on every row, and the hottest wall node sits at the hotter inlet, half a toleran
   end HeatExchangerSimulation;
 
   model CheckHeatExchanger "HeatExchangerSimulation with its steady-state requirements, checked at the settled end of the run and printed by PrintViolations"
+    extends Modelica.Icons.Example;
     extends HeatExchangerSimulation;
     import Requirements.LogicalFunctions.during;
-    parameter Modelica.Units.SI.Time tSettled = 450 "Start of the window in which the run counts as settled (the last quarter of StopTime)";
+    parameter SI.Time tSettled = 450 "Start of the window in which the run counts as settled (the last quarter of StopTime)";
     parameter Real dTdtMax(unit="K/s") = 1e-3 "Largest rate of change of an outlet temperature that counts as steady";
-    parameter Modelica.Units.SI.Temperature T_out1_max(displayUnit="degC") = 353.15 "Requirement R1: the steady outlet temperature of side 1 shall be at most this";
-    parameter Modelica.Units.SI.Temperature T_wall_limit(displayUnit="degC") = 369.15 "Requirement R2: the steady hottest wall node shall stay below this";
+    parameter SI.Temperature T_out1_max(displayUnit="degC") = 353.15 "Requirement R1: the steady outlet temperature of side 1 shall be at most this";
+    parameter SI.Temperature T_wall_limit(displayUnit="degC") = 369.15 "Requirement R2: the steady hottest wall node shall stay below this";
 
     inner Verify.PrintViolations printViolations(printSatisfied=true, evaluationTime=600)
+      "Prints the requirement verdicts and writes the log files at the end of the simulation"
       annotation (Placement(transformation(extent={{94.0,84.0},{114.0,104.0}},rotation = 0.0,origin = {0.0,0.0})));
     SignalAnalysis.ApproximateDerivativeWithFilter derT_out1(f_cut=0.1) "Rate of change of T_out1"
       annotation (Placement(transformation(extent={{-100,80},{-80,100}})));
@@ -65,14 +69,17 @@ on every row, and the hottest wall node sits at the hotter inlet, half a toleran
     Verify.Requirement R0_settled(
       text="The run shall have settled over its last quarter: both outlet temperatures change by at most dTdtMax",
       property=during(time >= tSettled, abs(derT_out1.y) <= dTdtMax and abs(derT_out2.y) <= dTdtMax))
+      "Requirement R0: both outlet temperatures have settled in the last quarter of the run"
       annotation (Placement(transformation(extent={{-30,80},{30,100}})));
     Verify.Requirement R1_outletTemperature(
       text="In steady state, the outlet temperature of side 1 shall be at most T_out1_max (80 degC)",
       property=during(steady, T_out1 <= T_out1_max))
+      "Requirement R1: in steady state the outlet temperature of side 1 is at most T_out1_max"
       annotation (Placement(transformation(extent={{-30,-80},{30,-60}})));
     Verify.Requirement R2_wallTemperature(
       text="In steady state, the hottest wall node shall stay below T_wall_limit (96 degC)",
       property=during(steady, T_wall_max < T_wall_limit))
+      "Requirement R2: in steady state the hottest wall node stays below T_wall_limit"
       annotation (Placement(transformation(extent={{-30,-100},{30,-80}})));
   equation
     derT_out1.u = T_out1;

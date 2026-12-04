@@ -84,10 +84,35 @@ the property became applicable, beside it); one that was Violated at any instant
 
 </html>"));
 
-  type Boolean4 = Property "CRML's name for the four-valued logic type (Requirements.Types.Property)";
+  type Boolean4 = Property "CRML's name for the four-valued logic type (Requirements.Types.Property)"
+    annotation (Documentation(info="<html>
+<p>
+An alias of <a href=\"modelica://Requirements.Types.Property\">Property</a> under the name the CRML language
+uses for its four-valued logic type (Bouskela et&nbsp;al., Modelica Conference 2023). It has the same literals
+(<code>Violated</code>, <code>Undecided</code>, <code>Satisfied</code>, <code>Undefined</code>), the same Integer values 1 to 4
+and is interchangeable with Property everywhere, so a requirement translated from CRML can keep its type name.
+In CRML's names, <code>true4</code> is Satisfied, <code>false4</code> is Violated, <code>undecided</code> is
+Undecided and <code>undefined</code> is Undefined. The operators of the four-valued logic are
+<a href=\"modelica://Requirements.LogicalFunctions.and4\">LogicalFunctions.and4</a>,
+<a href=\"modelica://Requirements.LogicalFunctions.or4\">or4</a> and
+<a href=\"modelica://Requirements.LogicalFunctions.not4\">not4</a>. The library's own components declare
+Property; Boolean4 is offered for user models only.
+</p>
+</html>"));
 
    type Event = Boolean
-    "Boolean that is only used as edge-type to emulate event signals";
+    "Boolean that is only used as edge-type to emulate event signals"
+    annotation (Documentation(info="<html>
+<p>
+A Boolean that marks a signal as an <em>event</em>: it is meant to be true only at isolated instants (as
+produced by <code>edge()</code> or <code>change()</code>) and false otherwise, so that a Boolean signal
+emulates the event signals of a requirement specification (\"when the pump is switched on ...\").
+The type adds no attribute or check to Boolean; it only documents the intent of a declaration. The
+connectors <a href=\"modelica://Requirements.Interfaces.EventInput\">Interfaces.EventInput</a> and
+<a href=\"modelica://Requirements.Interfaces.EventOutput\">Interfaces.EventOutput</a> carry such signals
+as plain Booleans in block diagrams.
+</p>
+</html>"));
 
   type StepTarget = enumeration(
       Stepping "The stepping signal after the step (the setpoint of a closed loop)",
@@ -113,6 +138,19 @@ not offer it (evaluate it on the stored trajectory after the run).</p>
 <a href=\"modelica://Requirements.LinearAnalysis.EigenvalueCheck\">LinearAnalysis.EigenvalueCheck</a> evaluates them
 over the modes of a state matrix; the pole region is
 <a href=\"modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion\">EigenvaluesWithinRegion</a>.</p>
+<p>The literals, with the bound of parameter <code>bound</code> of the check:</p>
+<ul>
+<li><b>RealPart</b>: every mode's real part below the bound [1/s] (a stability or decay-rate margin).</li>
+<li><b>Damping</b>: every mode's damping ratio <code>-Re/|lambda|</code> at least the bound [1].</li>
+<li><b>FrequencyMin</b>: every mode's frequency <code>|lambda|/(2 pi)</code> at least the bound [Hz].</li>
+<li><b>FrequencyMax</b>: every mode's frequency at most the bound [Hz].</li>
+<li><b>TimeConstant</b>: every decaying mode's time constant <code>-1/Re</code> at most the bound [s]; a mode that does not decay violates it.</li>
+</ul>
+<p>The metric is selected by parameter <code>metric</code> of
+<a href=\"modelica://Requirements.LinearAnalysis.EigenvalueCheck\">EigenvalueCheck</a> (state matrix) and
+<a href=\"modelica://Requirements.LinearAnalysis.ModeTableCheck\">ModeTableCheck</a> (mode table, where
+FrequencyMin and FrequencyMax are also decided without damping data). Example:
+<a href=\"modelica://Requirements.Examples.Elementary.LinearAnalysis.SecondOrder\">Examples.Elementary.LinearAnalysis.SecondOrder</a>.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
 
@@ -128,7 +166,23 @@ over the modes of a state matrix; the pole region is
     "The classic step-response metrics"
     annotation (Documentation(info="<html>
 <p>The eight classic metrics of a step response, as
-<a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">StepResponseCheck</a> bounds them.</p>
+<a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">StepResponseCheck</a> bounds them
+(parameter <code>metric</code>), measured against the target selected with
+<a href=\"modelica://Requirements.Types.StepTarget\">StepTarget</a>:</p>
+<ul>
+<li><b>Overshoot</b>: the excursion beyond the target, in the direction of the change.</li>
+<li><b>Undershoot</b>: the excursion opposite to the change, beyond the starting value.</li>
+<li><b>RiseTime</b>: the time from the lower to the upper level (<code>level1</code> .. <code>level2</code> of the change).</li>
+<li><b>DelayTime</b>: the time to half of the change.</li>
+<li><b>SettlingTime</b>: the time of the last exit from the band around the target.</li>
+<li><b>SteadyStateError</b>: the deviation from the target at the window's end.</li>
+<li><b>DampingRatio</b>: from the logarithmic decrement of the first two extrema beyond the target.</li>
+<li><b>DecayRatio</b>: the third extremum over the first.</li>
+</ul>
+<p>The bound is an upper bound, except for the damping ratio, where it is a lower bound. The running values
+of the metrics are computed by
+<a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">SignalAnalysis.StepResponse</a>. Example:
+<a href=\"modelica://Requirements.Examples.Elementary.StepResponse.SecondOrder\">Examples.Elementary.StepResponse.SecondOrder</a>.</p>
 </html>"));
 
   type WorstMarginMethod = enumeration(
@@ -151,4 +205,24 @@ time scale); the cost is one state event
 </ul>
 </html>"));
 
+  annotation (Documentation(info="<html>
+<p>
+Type definitions used throughout the library:
+</p>
+<ul>
+<li><a href=\"modelica://Requirements.Types.Property\">Property</a>: the four-valued logic
+    (Violated, Undecided, Satisfied, Undefined) of every check block, property signal and requirement, with
+    its alias <a href=\"modelica://Requirements.Types.Boolean4\">Boolean4</a> (CRML's name).</li>
+<li><a href=\"modelica://Requirements.Types.Event\">Event</a>: a Boolean used as an event signal.</li>
+<li>Enumerations that select a variant of a block: <a href=\"modelica://Requirements.Types.StepTarget\">StepTarget</a>
+    and <a href=\"modelica://Requirements.Types.StepMetric\">StepMetric</a> for the step-response blocks,
+    <a href=\"modelica://Requirements.Types.EigenMetric\">EigenMetric</a> for the eigenvalue checks of
+    <a href=\"modelica://Requirements.LinearAnalysis\">LinearAnalysis</a>, and
+    <a href=\"modelica://Requirements.Types.WorstMarginMethod\">WorstMarginMethod</a> for
+    <a href=\"modelica://Requirements.Verify.ViolationStatistics\">Verify.ViolationStatistics</a>.</li>
+</ul>
+<p>
+Non-SI unit types and their conversions are in <a href=\"modelica://Requirements.Units\">Units</a>.
+</p>
+</html>"));
 end Types;

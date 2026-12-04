@@ -1,6 +1,7 @@
 within Requirements;
 package ChecksInFixedWindow
   "Library of check blocks (if the condition input is true, a property must hold)"
+  import SI = Modelica.Units.SI;
   extends Modelica.Icons.Package;
 
   block During "In every true condition phase, check must be true"
@@ -103,15 +104,15 @@ over a run and the instant it occurs are taken from the stored trajectory.
     extends Requirements.Interfaces.PartialCheck;
     import Requirements.Types.Property;
 
-    parameter Modelica.Units.SI.Time durationMin(start=1, min=0)
+    parameter SI.Time durationMin(start=1, min=0)
       "Minimum duration in true condition phase";
     Modelica.Blocks.Interfaces.RealOutput duration(final unit="s")
       "Accumulated time in the current (or last) true condition phase in which check was true"
       annotation (Placement(transformation(extent={{200,-70},{220,-50}})));
   protected
-    discrete Real actualDuration;
-    discrete Real startTime;
-    discrete Boolean startCheck;
+    discrete Real actualDuration "Accumulated time in the current true condition phase in which check was true, up to the last falling edge of check";
+    discrete Real startTime "Instant at which the current true condition phase or the current true check phase started";
+    discrete Boolean startCheck "= true, while condition and check are both true (duration is accumulating)";
   initial equation
     actualDuration = 0.0;
     startTime = time;
@@ -251,15 +252,15 @@ During a phase in which the property is still Undecided the margin is provisiona
     extends Requirements.Interfaces.PartialCheck;
     import Requirements.Types.Property;
 
-    parameter Modelica.Units.SI.Time durationMax(start=1, min=0)
+    parameter SI.Time durationMax(start=1, min=0)
       "Maximum duration in true condition phase";
     Modelica.Blocks.Interfaces.RealOutput duration(final unit="s")
       "Accumulated time in the current (or last) true condition phase in which check was true"
       annotation (Placement(transformation(extent={{200,-70},{220,-50}})));
   protected
-    discrete Real actualDuration;
-    discrete Real startTime;
-    discrete Boolean startCheck;
+    discrete Real actualDuration "Accumulated time in the current true condition phase in which check was true, up to the last falling edge of check";
+    discrete Real startTime "Instant at which the current true condition phase or the current true check phase started";
+    discrete Boolean startCheck "= true, while condition and check are both true (duration is accumulating)";
   initial equation
     actualDuration = 0.0;
     startTime = time;
@@ -400,15 +401,15 @@ During a phase in which the property is still Undecided the margin is provisiona
     "In every true condition phase, check must be true for at least a minimum duration and at most a maximum duration"
     extends Requirements.Interfaces.PartialCheck;
     import Requirements.Types.Property;
-    parameter Modelica.Units.SI.Time durationMin(start=1) "Minimum duration";
-    parameter Modelica.Units.SI.Time durationMax(start=2) "Maximum duration";
+    parameter SI.Time durationMin(start=1) "Minimum duration";
+    parameter SI.Time durationMax(start=2) "Maximum duration";
     Modelica.Blocks.Interfaces.RealOutput duration(final unit="s")
       "Accumulated time in the current (or last) true condition phase in which check was true"
       annotation (Placement(transformation(extent={{200,-70},{220,-50}})));
   protected
-    discrete Real actualDuration;
-    discrete Real startTime;
-    discrete Boolean startCheck;
+    discrete Real actualDuration "Accumulated time in the current true condition phase in which check was true, up to the last falling edge of check";
+    discrete Real startTime "Instant at which the current true condition phase or the current true check phase started";
+    discrete Boolean startCheck "= true, while condition and check are both true (duration is accumulating)";
   initial equation
     actualDuration = 0.0;
     startTime = time;
@@ -1170,7 +1171,7 @@ over a run and the instant it occurs are taken from the stored trajectory.
     extends Requirements.Interfaces.PartialCheck;
     import Requirements.Types.Property;
 
-    parameter Modelica.Units.SI.Frequency freqHzMax(min=0.0)
+    parameter SI.Frequency freqHzMax(min=0.0)
       "Maximum frequency of rising edges in true condition phase";
     Modelica.Blocks.Interfaces.RealOutput freqHz(final quantity="Frequency",final unit="Hz")
       "Check rising edge frequency in true condition phase, otherwise zero"
@@ -1179,9 +1180,9 @@ over a run and the instant it occurs are taken from the stored trajectory.
   protected
     constant Real eps = 100*Modelica.Constants.eps
       "Small number to guard against division of zero";
-    discrete Modelica.Units.SI.Time timeOfLastRising
+    discrete SI.Time timeOfLastRising
       "Time instance of last rising edge";
-    discrete Modelica.Units.SI.Time T
+    discrete SI.Time T
       "Duration between actual time and last rising";
     Boolean computeFrequency
       "= true, if frequency can be computed at the next rising";
@@ -1753,28 +1754,28 @@ over a run and the instant it occurs are taken from the stored trajectory.
     parameter Real x_max = +icon_max*0.8 "Maximum x-value of scaled polygon";
     parameter Real y_min = -icon_max*0.8 "Minimum y-value of scaled polygon";
     parameter Real y_max = +icon_max*0.8 "Maximum y-value of scaled polygon";
-    parameter Real poly_x_min = min(polygon[:,1]);
-    parameter Real poly_x_max = max(polygon[:,1]);
-    parameter Real poly_y_min = min(polygon[:,2]);
-    parameter Real poly_y_max = max(polygon[:,2]);
-    parameter Real x_scale = (x_max - x_min) / (poly_x_max - poly_x_min);
-    parameter Real y_scale = (y_max - y_min) / (poly_y_max - poly_y_min);
+    parameter Real poly_x_min = min(polygon[:,1]) "Minimum x-value of polygon";
+    parameter Real poly_x_max = max(polygon[:,1]) "Maximum x-value of polygon";
+    parameter Real poly_y_min = min(polygon[:,2]) "Minimum y-value of polygon";
+    parameter Real poly_y_max = max(polygon[:,2]) "Maximum y-value of polygon";
+    parameter Real x_scale = (x_max - x_min) / (poly_x_max - poly_x_min) "Scale factor from polygon to icon coordinates in x-direction";
+    parameter Real y_scale = (y_max - y_min) / (poly_y_max - poly_y_min) "Scale factor from polygon to icon coordinates in y-direction";
     parameter Real scaledPoly[size(polygon,1),2]=
                       [x_min .+ x_scale*(polygon[:, 1].-poly_x_min),
                        y_min .+ y_scale*(polygon[:, 2].-poly_y_min)]
       "Scaled polygon" annotation(HideResult=false);
 
-    Real px_temp = x_min + x_scale*(point[1]-poly_x_min);
-    Real py_temp = y_min + y_scale*(point[2]-poly_y_min);
-    Real px = max(min(px_temp, icon_max), -icon_max);
-    Real py = max(min(py_temp, icon_max), -icon_max);
-    Real poly_px;
-    Real poly_py;
-    Real line1[2,2] annotation(HideResult=false);
-    Real circle1[2,2] annotation(HideResult=false);
-    Real circle2[2,2] annotation(HideResult=false);
-    Color varColor annotation(HideResult=false);
-    Color fillColor annotation(HideResult=false);
+    Real px_temp = x_min + x_scale*(point[1]-poly_x_min) "x-coordinate of point in icon coordinates (unlimited)";
+    Real py_temp = y_min + y_scale*(point[2]-poly_y_min) "y-coordinate of point in icon coordinates (unlimited)";
+    Real px = max(min(px_temp, icon_max), -icon_max) "x-coordinate of point in icon coordinates (limited to the icon)";
+    Real py = max(min(py_temp, icon_max), -icon_max) "y-coordinate of point in icon coordinates (limited to the icon)";
+    Real poly_px "x-coordinate of polygonPoint in icon coordinates";
+    Real poly_py "y-coordinate of polygonPoint in icon coordinates";
+    Real line1[2,2] "Icon line from point to the closest polygon point" annotation(HideResult=false);
+    Real circle1[2,2] "Extent of the icon circle around point" annotation(HideResult=false);
+    Real circle2[2,2] "Extent of the icon circle around the closest polygon point" annotation(HideResult=false);
+    Color varColor "Icon line color (green inside, red outside of polygon)" annotation(HideResult=false);
+    Color fillColor "Icon fill color of the polygon (depends on whether point is inside)" annotation(HideResult=false);
   equation
     (distance, polygonPoint) = Requirements.Utilities.distancePointToPolygon(polygon, point);
     y = if condition then
@@ -1958,24 +1959,46 @@ over a run and the instant it occurs are taken from the stored trajectory.
     Requirements.SignalAnalysis.StepResponse stepResponse(
       target=target, threshold=threshold, samplePeriod=samplePeriod, level1=level1, level2=level2,
       band=band, bandIsFraction=bandIsFraction, T_window=T_window)
+      "Computes the step-response metrics of u after each step of r"
       annotation (Placement(transformation(extent={{-60,-20},{-20,20}})));
   protected
     discrete Real robustness "Signed distance of the metric to its bound, in the metric's unit (>= 0 exactly when the check holds)";
     discrete Boolean decided "The open window's property has been decided (held until the window closes)";
     discrete Boolean pendingStart "A window opened at a sample that also closed the previous one: Undecided from the next sample";
     discrete Boolean closingByStep "The window closed at this sample by the next step (the metrics read with pre())";
-    discrete Real ov, us, dy, tl1, tl2, th, rt, dl, st, er, oa, aa1, aa2, aa3, ts;
-    discrete Integer ne, os, neClosed;
-    discrete Real zetaClosed, decayClosed;
-    discrete Boolean ib, nb;
+    discrete Real ov "Overshoot of the window being judged";
+    discrete Real us "Undershoot of the window being judged";
+    discrete Real dy "Change deltaY of the window being judged";
+    discrete Real tl1 "Instant the lower level is first reached in the window being judged (-1 until then)";
+    discrete Real tl2 "Instant the upper level is first reached in the window being judged (-1 until then)";
+    discrete Real th "Instant half the change is first reached in the window being judged (-1 until then)";
+    discrete Real rt "Rise time of the window being judged";
+    discrete Real dl "Delay time of the window being judged";
+    discrete Real st "Settling time of the window being judged";
+    discrete Real er "Steady-state error |u - yInf| of the window being judged";
+    discrete Real oa "Amplitude of the open extremum segment of the window being judged";
+    discrete Real aa1 "Amplitude of the first extremum (including the open one)";
+    discrete Real aa2 "Amplitude of the second extremum (including the open one)";
+    discrete Real aa3 "Amplitude of the third extremum (including the open one)";
+    discrete Real ts "Instant of the step of the window being judged";
+    discrete Integer ne "Number of extrema of the window being judged (including the open one)";
+    discrete Integer os "Sign of the open extremum segment (0: none)";
+    discrete Integer neClosed "Number of closed extrema of the window being judged";
+    discrete Real zetaClosed "Damping ratio from the closed extrema only (decides early)";
+    discrete Real decayClosed "Decay ratio a3/a1 from the closed extrema only (decides early)";
+    discrete Boolean ib "= true while u is inside the settling band (window being judged)";
+    discrete Boolean nb "= true if the step has no base for a percent metric (a disturbance)";
     discrete Real val "The metric's value now";
     discrete Real rho "The running robustness";
     discrete Boolean early "The bound is provably broken (or met) now";
-    discrete Property yNew;
+    discrete Property yNew "Property computed at the current sample, assigned to y";
   equation
-    connect(u, stepResponse.u);
-    connect(r, stepResponse.r);
-    connect(yRef, stepResponse.yRef);
+    connect(u, stepResponse.u)
+      annotation (Line(points={{-220,60},{-140,60},{-140,12},{-64,12}}, color={0,0,127}));
+    connect(r, stepResponse.r)
+      annotation (Line(points={{-220,0},{-64,0}}, color={0,0,127}));
+    connect(yRef, stepResponse.yRef)
+      annotation (Line(points={{-220,-60},{-140,-60},{-140,-12},{-64,-12}}, color={0,0,127}));
   algorithm
     when sample(samplePeriod/2, samplePeriod) then
       closingByStep := stepResponse.closed and stepResponse.nSteps > pre(stepResponse.nSteps);
@@ -2175,7 +2198,7 @@ Property and the margin of this block agree with that evaluation to one sampling
 
     parameter Real u_max "Upper limit";
     parameter Real u_min "Lower limit";
-    parameter Modelica.Units.SI.Time delayTime(min=0) = 0
+    parameter SI.Time delayTime(min=0) = 0
       "Time after each rising edge of condition before the check applies (to skip a start-up transient)";
     Modelica.Blocks.Interfaces.RealInput u "Monitored quantity"
       annotation (Placement(transformation(extent={{-240,40},{-200,80}})));
@@ -2272,7 +2295,7 @@ see <a href=\"modelica://Requirements.UsersGuide.BuildingsLicense\">UsersGuide.B
     extends Requirements.Interfaces.PartialCheck(final check=u_max >= uMinAct);
     import Requirements.Types.Property;
 
-    parameter Modelica.Units.SI.Time delayTime(min=0) = 0
+    parameter SI.Time delayTime(min=0) = 0
       "Time after each rising edge of condition before the check applies (to skip a start-up transient)";
     Modelica.Blocks.Interfaces.RealInput u_max "Quantity that must be the greater one"
       annotation (Placement(transformation(extent={{-240,40},{-200,80}})));
@@ -2362,15 +2385,15 @@ see <a href=\"modelica://Requirements.UsersGuide.BuildingsLicense\">UsersGuide.B
     extends Requirements.Interfaces.PartialCheck(final check=not unstable);
     import Requirements.Types.Property;
 
-    parameter Modelica.Units.SI.Time window(min=Modelica.Constants.eps) = 360
+    parameter SI.Time window(min=Modelica.Constants.eps) = 360
       "Length of the moving window over which |du/dt| is averaged (a few times the settling time of the loop)";
     parameter Real upperLimit(min=0) = 0.01
       "Largest moving average of |du/dt| (unit of u per second) at which u counts as stable";
     parameter Real h(min=0) = 0
       "Hysteresis: once unstable, u counts as stable again only at or below upperLimit - h (0: none, and the sign of the margin is the verdict)";
-    parameter Modelica.Units.SI.Time delayTime(min=0) = 0
+    parameter SI.Time delayTime(min=0) = 0
       "Time after each rising edge of condition before the averaging starts (to skip a start-up transient)";
-    parameter Modelica.Units.SI.Time Td(min=Modelica.Constants.eps) = 0.1
+    parameter SI.Time Td(min=Modelica.Constants.eps) = 0.1
       "Time constant of the filter that approximates du/dt: at most a tenth of the fastest movement of u to be counted and a hundredth of window (see Choosing Td)"
       annotation(Dialog(tab="Advanced"));
     Modelica.Blocks.Interfaces.RealInput u "Monitored quantity"

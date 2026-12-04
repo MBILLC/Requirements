@@ -1,6 +1,7 @@
 within Requirements;
 package SignalAnalysis
   "Library of signal analysis blocks to compute properties from Real signals"
+  import SI = Modelica.Units.SI;
   extends Modelica.Icons.Package;
 
   block ExactDerivative
@@ -89,16 +90,16 @@ needs some time until the approximation of the derivative is fine.
 
   block ApproximateDerivativeWithFilter
     "Output is the filtered derivative of the input (= approximate derivative)"
-    parameter Modelica.Units.SI.Frequency f_cut "Cut-off frequency of filter";
+    parameter SI.Frequency f_cut "Cut-off frequency of filter";
     parameter Integer order=2 "Order of filter";
 
     Modelica.Blocks.Continuous.Filter filter(
       analogFilter=Modelica.Blocks.Types.AnalogFilter.CriticalDamping,
       order=order,
-      f_cut=f_cut)   annotation (Placement(transformation(extent={{-39,-10},{-19,10}})));
+      f_cut=f_cut) "Critical damping low pass filter of the input"  annotation (Placement(transformation(extent={{-39,-10},{-19,10}})));
     Modelica.Blocks.Interfaces.RealInput u "Real input signal"
       annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
-    ExactDerivative derExact
+    ExactDerivative derExact "Analytic derivative of the filter output"
       annotation (Placement(transformation(extent={{-6,-10},{14,10}})));
     Modelica.Blocks.Interfaces.RealOutput y
       "Real output signal (= approximative derivative of input u)"
@@ -246,7 +247,7 @@ needs some time until the approximation of the derivative is fine.
 
   block ApproximateDerivativeWithWindow
     "Output is the finite difference quotient of the input (= approximate derivative)"
-    parameter Modelica.Units.SI.Time dt(min=10*Modelica.Constants.eps)
+    parameter SI.Time dt(min=10*Modelica.Constants.eps)
       "Time difference used for difference quotient";
     Modelica.Blocks.Interfaces.RealInput u
       "Real input signal (shall be differentiated)"
@@ -474,7 +475,7 @@ results in
   block MovingAverage "Output is the continuous moving average of the input"
    extends Requirements.Interfaces.PartialTriggeredMovingWindow;
   protected
-    Real uFilt;
+    Real uFilt "Moving average of u over the window T";
   initial equation
     uFilt = u;
   equation
@@ -566,7 +567,7 @@ results in
     Modelica.Blocks.Interfaces.RealOutput y(quantity="Time", unit="s")
       "Real output signal = duration of input signal u being true"
       annotation (Placement(transformation(extent={{100,-10},{120,10}})));
-    Modelica.Blocks.Logical.Timer timer annotation (Placement(transformation(extent={{-10,-10},
+    Modelica.Blocks.Logical.Timer timer "Measures the time since u became true" annotation (Placement(transformation(extent={{-10,-10},
               {10,10}})));
   equation
     connect(timer.u, u)
@@ -618,6 +619,18 @@ duration = <b>TimeMonitoring</b>(u=...).y;
 Real output <b>y</b> is the duration in seconds, since the input <b>u</b> was true.
 </p>
 
+<p>
+The block is implemented with
+<a href=\"modelica://Modelica.Blocks.Logical.Timer\">Modelica.Blocks.Logical.Timer</a>:
+when u becomes true, y starts at zero and increases with slope one (the time elapsed since the
+rising edge of u); when u becomes false, y is reset to zero. The output can be compared against a
+duration limit, for example to check that a condition does not hold longer than allowed, or be
+used with the blocks of
+<a href=\"modelica://Requirements.ChecksInFixedWindow\">ChecksInFixedWindow</a>.
+A related block that monitors a Real signal is
+<a href=\"modelica://Requirements.SignalAnalysis.CrossingMonitoring\">CrossingMonitoring</a>.
+</p>
+
 <h4>Example</h4>
 
 <p>
@@ -654,7 +667,7 @@ results in
     Modelica.Blocks.Interfaces.BooleanOutput y
       "Boolean output signal (= monitoring zero crossing of u)"                                           annotation (Placement(transformation(extent={{100,-10},{120,10}})));
   protected
-    Boolean b;
+    Boolean b "= true, if u >= threshold";
   initial equation
     y = u >= threshold and
         u <= threshold + max(10*Modelica.Constants.eps, abs(threshold)*10*Modelica.Constants.eps);
@@ -827,7 +840,8 @@ results in
     Modelica.Blocks.Interfaces.IntegerOutput openSign "Sign of the open segment (0: none)";
     Modelica.Blocks.Interfaces.BooleanOutput noBase "= true when the response's change over the step is below a quarter of its largest deviation (a disturbance): no base for a percent";
   protected
-    Modelica.Blocks.Interfaces.RealInput yRefInternal "yRef, or 0 without a reference input";
+    Modelica.Blocks.Interfaces.RealInput yRefInternal "yRef, or 0 without a reference input"
+      annotation (Placement(transformation(extent={{-80,-70},{-60,-50}})));
     discrete Real rS "r at the last sample";
     discrete Real uS "u at the last sample";
     discrete Real s "Orientation of the excursion: sign(deltaY), or the side of the largest deviation for a disturbance";
@@ -843,7 +857,8 @@ results in
     discrete Real base "The base of the extremum threshold: |deltaY| or the largest deviation";
     discrete Real yInfS "The target at the last sample";
   equation
-    connect(yRef, yRefInternal);
+    connect(yRef, yRefInternal)
+      annotation (Line(points={{-120,-60},{-70,-60}}, color={0,0,127}));
     if target <> StepTarget.Reference then
       yRefInternal = 0;
     end if;
@@ -1091,5 +1106,30 @@ the second-order system's closed forms asserted against the block's outputs.
           points={{-90,-56},{-40,-28},{-32,64},{-6,64},{4,-54},{30,34},{42,-68},
               {62,-30},{86,62}},
           color={135,135,135},
-          smooth=Smooth.Bezier)}));
+          smooth=Smooth.Bezier)}),
+    Documentation(info="<html>
+<p>
+This library provides blocks that compute properties of Real (and Boolean) signals, such as
+derivatives, integrals, averages, durations and step-response metrics. They do not decide a requirement
+themselves; their outputs are inputs to the check blocks of the library (for example of
+<a href=\"modelica://Requirements.ChecksInFixedWindow\">ChecksInFixedWindow</a> or
+<a href=\"modelica://Requirements.ChecksInSlidingWindow\">ChecksInSlidingWindow</a>), or are used
+to formulate the condition of a requirement directly.
+</p>
+<ul>
+<li> Derivatives: <a href=\"modelica://Requirements.SignalAnalysis.ExactDerivative\">ExactDerivative</a> (analytic, with <code>der()</code>),
+     <a href=\"modelica://Requirements.SignalAnalysis.ApproximateDerivativeWithFilter\">ApproximateDerivativeWithFilter</a> (low pass filter, then analytic derivative) and
+     <a href=\"modelica://Requirements.SignalAnalysis.ApproximateDerivativeWithWindow\">ApproximateDerivativeWithWindow</a> (backwards finite difference).</li>
+<li> <a href=\"modelica://Requirements.SignalAnalysis.TriggeredIntegrator\">TriggeredIntegrator</a>: integral of the input while a Boolean input is true, reset at its rising edge.</li>
+<li> <a href=\"modelica://Requirements.SignalAnalysis.MovingAverage\">MovingAverage</a>: continuous moving average over a time window while a Boolean input is true.</li>
+<li> <a href=\"modelica://Requirements.SignalAnalysis.TimeMonitoring\">TimeMonitoring</a>: duration since a Boolean input became true.</li>
+<li> <a href=\"modelica://Requirements.SignalAnalysis.CrossingMonitoring\">CrossingMonitoring</a>: Boolean output that follows the crossings of a threshold.</li>
+<li> <a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">StepResponse</a>: sampled running metrics of a step response (overshoot, rise, delay and
+     settling time, extrema, damping ratio), evaluated by
+     <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>.</li>
+</ul>
+<p>
+Examples are in <a href=\"modelica://Requirements.Examples.Elementary.SignalAnalysis\">Examples.Elementary.SignalAnalysis</a>.
+</p>
+</html>"));
 end SignalAnalysis;

@@ -4,20 +4,24 @@ model MaximumCabinDissipatedPowerIncrease
    extends Modelica.Icons.Example;
    import Requirements.LogicalFunctions.*;
 
-  parameter Real P_RoClim= 2/100;
+  parameter Real P_RoClim= 2/100 "Maximum relative increase of the cabin dissipated power per hour (not used in the equations)";
 
   inner Requirements.Verify.PrintViolations printViolations(evaluationTime=14400)
+    "Prints the requirement verdicts and writes the log files at the end of the simulation"
     annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
   Verify.BooleanRequirement Requirement_CabinDissipatedPower(text="In the cabin area the dissipated
 power should not increase 
 more than 2% per hour
 (to ensure passenger comfort).")
+    "Requirement: the cabin dissipated power increases by at most 2 % per hour"
     annotation (Placement(transformation(extent={{0,20},{60,40}})));
   ChecksInSlidingWindow.MaxPercentageIncrease maxIncrease1(window(displayUnit="h")=
          3600, upperPercentageLimit=2)
+    "Checks that the percentage increase within a 1 h sliding window stays below 2 %"
     annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
   Modelica.Blocks.Sources.CombiTimeTable P_cabin(table=[0,20; 3600,20; 7200,
         20.4; 10000,21.4; 13000,21])
+    "Test trajectory of the dissipated power in the cabin area"
     annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
 equation
   connect(P_cabin.y[1], maxIncrease1.u) annotation (Line(points={{-59,70},{-48,70},
@@ -56,7 +60,7 @@ results in
 
 <table border=0 cellspacing=0 cellpadding=2>
 <tr><td width=\"50\"></td>
-    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/AircraftRequirements/MaximumCabinDissipatedPowerIncrease2\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/AircraftRequirements/MaximumCabinDissipatedPowerIncrease2.png\"></td>
     </tr>
 
 <tr><td></td>
