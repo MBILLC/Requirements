@@ -1,5 +1,5 @@
 within ;
-package Requirements "Requirements (Version 0.22.0) - Defining requirements formally and checking them when simulating"
+package Requirements "Requirements (Version 0.23.0) - Defining requirements formally and checking them when simulating"
   extends Modelica.Icons.Package;
 
 
@@ -14,7 +14,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.22.0</b> (2026-12-04) in twenty-five
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.23.0</b> (2026-12-04) in twenty-six
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -75,6 +75,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Documentation and coding practice: a description string on every class and component, documentation for every class</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_22_0\">0.22.0</a></td><td>2026-12-04</td>
     <td>Bug fixes from the 0.21.1 review (FFT checks, sliding window, polygon boundary, OpenModelica); two examples renamed, unused classes removed</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_23_0\">0.23.0</a></td><td>2026-12-04</td>
+    <td>A fraction of a region: <code>ChecksInFixedWindow.RegionFraction</code></td></tr>
 </table>
 
 <p>
@@ -82,6 +84,7 @@ Up to 0.21.1 no release needs a model conversion: each one declares <code>conver
 for the version before it. One exception: from 0.8.0 on, code that reads a stored <code>Property</code> result
 has to accept the value 4. 0.22.0 renames two examples and removes unused classes: models of every earlier
 release are converted by <code>Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos</code>.
+0.23.0 only adds a block: <code>conversion(noneFromVersion=\"0.22.0\")</code>.
 </p>
 
 <h4>Origin and rename (2026-09-14)</h4>
@@ -388,6 +391,36 @@ This release changes requirement semantics.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_23_0 "Version 0.23.0 (Dec. 4, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>A fraction of a region</b>
+(<a href=\"https://github.com/MBILLC/Requirements/issues/43\">issue #43</a>, a new requirement shape in
+lock-step with Chaperone and ChaperoneRequirements).
+</p>
+<ul>
+<li> <a href=\"modelica://Requirements.ChecksInFixedWindow.RegionFraction\">ChecksInFixedWindow.RegionFraction</a>:
+     the weighted fraction of <code>n</code> places where <code>checks[i]</code> holds, at every instant, held to
+     <code>fractionMin</code> .. <code>fractionMax</code> (0 and 1 by default). The weights are the places'
+     measures, such as a discretized model's cell volumes or a mesh's tributary volumes or face areas; equal by
+     default. Its <code>robustness</code> is the distance of <code>fraction</code> from the limits it is held to.
+     A limit left at 0 below or 1 above is no limit and stays out of the margin. It states requirements such as
+     <i>the wall temperature shall be at most 600 K over at least 95 % of the wall</i>.</li>
+<li> <a href=\"modelica://Requirements.Examples.Elementary.ChecksInFixedWindow.RegionFraction\">Examples.Elementary.ChecksInFixedWindow.RegionFraction</a>:
+     a rod of ten cells under a travelling hot spot, three requirements (satisfied, violated, satisfied). It is a
+     regression case in the three tools' lists, its <code>y</code>, <code>margin</code> and <code>fraction</code>
+     stored: Dymola 2027x's and OpenModelica 1.27.1's references (equal), Dymola's in Impact's composite, 16/16 on
+     Impact.</li>
+</ul>
+<p>
+No existing block changed, and no result of any example. No model conversion is needed:
+<code>conversion(noneFromVersion=\"0.22.0\")</code>.
+</p>
+</html>"));
+  end Version_0_23_0;
 
   class Version_0_22_0 "Version 0.22.0 (Dec. 4, 2026)"
   extends Modelica.Icons.ReleaseNotes;
@@ -1905,10 +1938,10 @@ end UsersGuide;
 
   annotation (preferredView="info",
   uses(Modelica(version="4.1.0")),
-version="0.22.0",
+version="0.23.0",
 versionDate="2026-12-04",
 dateModified = "2026-11-19",
-conversion(from(version={"0.7.1", "0.8.0", "0.9.0", "0.9.1", "0.10.0", "0.11.0", "0.11.1", "0.12.0", "0.12.1", "0.13.0", "0.13.1", "0.13.2", "0.14.0", "0.15.0", "0.16.0", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.20.0", "0.20.1", "0.20.2", "0.21.0", "0.21.1"}, script="modelica://Requirements/Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos")),
+conversion(noneFromVersion="0.22.0", from(version={"0.7.1", "0.8.0", "0.9.0", "0.9.1", "0.10.0", "0.11.0", "0.11.1", "0.12.0", "0.12.1", "0.13.0", "0.13.1", "0.13.2", "0.14.0", "0.15.0", "0.16.0", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.20.0", "0.20.1", "0.20.2", "0.21.0", "0.21.1"}, script="modelica://Requirements/Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos")),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
 Documentation(info="<html>
 <p>

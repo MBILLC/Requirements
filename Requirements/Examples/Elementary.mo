@@ -1451,6 +1451,72 @@ and contributors; see <a href=\"modelica://Requirements.UsersGuide.BuildingsLice
 <p>Copyright &copy; 2026 Model Based Innovation LLC (the port). All rights reserved.</p>
 </html>"));
     end StableSignal;
+    model RegionFraction
+      "Example for RegionFraction (a temperature wave along a rod of 10 cells, held over at most 30 % of the rod)"
+      extends Modelica.Icons.Example;
+      parameter Integer n = 10 "Number of cells of the rod";
+      parameter Real w[n] = {0.5, 1, 1, 1, 1, 1, 1, 1, 1, 0.5}
+        "Weight of each cell (the end cells are half cells)";
+      Real T[n] = {300 + 100*max(0, 1 - abs(time - (i - 0.5)/n)/0.15) for i in 1:n}
+        "Cell temperatures [K]: a 100 K peak of half-width 15 % of the rod travelling along it in 1 s";
+      Requirements.Sources.BooleanConstant on(c=true) "Always active"
+        annotation (Placement(transformation(extent={{-100,40},{-80,60}})));
+      Requirements.ChecksInFixedWindow.RegionFraction hot(
+        n=n, weight=w, fractionMax=0.3, scale=0.05,
+        checks={T[i] > 350 for i in 1:n}) "Above 350 K over at most 30 % of the rod: satisfied"
+        annotation (Placement(transformation(extent={{-40,40},{0,60}})));
+      Requirements.ChecksInFixedWindow.RegionFraction tight(
+        n=n, weight=w, fractionMax=0.15, scale=0.05,
+        checks={T[i] > 350 for i in 1:n}) "Above 350 K over at most 15 % of the rod: violated"
+        annotation (Placement(transformation(extent={{-40,0},{0,20}})));
+      Requirements.ChecksInFixedWindow.RegionFraction cool(
+        n=n, weight=w, fractionMin=0.7, scale=0.05,
+        checks={T[i] <= 350 for i in 1:n}) "At most 350 K over at least 70 % of the rod: satisfied"
+        annotation (Placement(transformation(extent={{-40,-40},{0,-20}})));
+      Requirements.Verify.Requirement reqHot(text="The rod shall be above 350 K over at most 30 % of its length",
+        computeStatistics=true, useMargin=true) "Requirement on hot"
+        annotation (Placement(transformation(extent={{30,40},{90,60}})));
+      Requirements.Verify.Requirement reqTight(text="The rod shall be above 350 K over at most 15 % of its length",
+        computeStatistics=true, useMargin=true) "Requirement on tight"
+        annotation (Placement(transformation(extent={{30,0},{90,20}})));
+      Requirements.Verify.Requirement reqCool(text="The rod shall be at most 350 K over at least 70 % of its length",
+        computeStatistics=true, useMargin=true) "Requirement on cool"
+        annotation (Placement(transformation(extent={{30,-40},{90,-20}})));
+      inner Requirements.Verify.PrintViolations printViolations(useEvaluationTime=true, evaluationTime=1)
+        "Prints the requirement summary at 1 s"
+        annotation (Placement(transformation(extent={{30,-80},{90,-60}})));
+    equation
+      assert(abs(hot.fraction - tight.fraction) < 1e-12, "hot and tight see the same fraction");
+      assert(abs(hot.fraction + cool.fraction - 1) < 1e-12, "the hot and the cool fractions add up to the rod");
+      connect(on.y, hot.condition) annotation (Line(points={{-79,50},{-42,50}}, color={255,0,255}));
+      connect(on.y, tight.condition) annotation (Line(points={{-79,50},{-60,50},{-60,10},{-42,10}}, color={255,0,255}));
+      connect(on.y, cool.condition) annotation (Line(points={{-79,50},{-60,50},{-60,-30},{-42,-30}}, color={255,0,255}));
+      connect(hot.y, reqHot.property) annotation (Line(points={{1,50},{26,50}}, color={0,0,255}));
+      connect(hot.margin, reqHot.margin) annotation (Line(points={{1,41},{26,41},{26,43}}, color={0,127,0}));
+      connect(tight.y, reqTight.property) annotation (Line(points={{1,10},{26,10}}, color={0,0,255}));
+      connect(tight.margin, reqTight.margin) annotation (Line(points={{1,1},{26,1},{26,3}}, color={0,127,0}));
+      connect(cool.y, reqCool.property) annotation (Line(points={{1,-30},{26,-30}}, color={0,0,255}));
+      connect(cool.margin, reqCool.margin) annotation (Line(points={{1,-39},{26,-39},{26,-37}}, color={0,127,0}));
+      annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-120,-100},{120,80}})),
+        experiment(StopTime=1, Tolerance=1e-06),
+        Documentation(info="<html>
+<p>
+Check block <a href=\"modelica://Requirements.ChecksInFixedWindow.RegionFraction\">RegionFraction</a> on a rod
+of 10 cells (weights 0.5, 1, ..., 1, 0.5: the end cells are half cells, the rod is 9 weight units long) whose
+temperature carries a 100 K triangular peak of half-width 0.15 travelling from one end to the other in 1 s. Above
+350 K is the middle half of the peak, 0.15 of the rod long, so it covers at most two cells at a time:
+</p>
+<ul>
+<li> <code>hot</code>: above 350 K over at most 30 % of the rod. The fraction never exceeds 2/9 = 22.2 %:
+     satisfied, worst margin (0.3 - 2/9)/0.05 = 1.56, largest (0.3 - 1/18)/0.05 = 4.89 when only an end cell is hot.</li>
+<li> <code>tight</code>: the same over at most 15 %: violated whenever two full cells are hot
+     (2/9 &gt; 15 %), worst margin (0.15 - 2/9)/0.05 = -1.44.</li>
+<li> <code>cool</code>: at most 350 K over at least 70 % of the rod, the complement of <code>hot</code>:
+     satisfied, the same worst margin 1.56 (the asserts check that the two fractions add up to 1).</li>
+</ul>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+    end RegionFraction;
     annotation (Documentation(info="<html>
 <p>
 Examples of the blocks of package <a href=\"modelica://Requirements.ChecksInFixedWindow\">ChecksInFixedWindow</a>. These blocks check a

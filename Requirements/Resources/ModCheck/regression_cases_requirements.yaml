@@ -1362,3 +1362,16 @@ cases:
     rtol: 1.0e-06
     modifiers: {}
     variables: [time, "*.y", "*.margin"]
+
+  - name: MR_Examples_Elementary_ChecksInFixedWindow_RegionFraction
+    # Added 2026-12-04 (library 0.23.0, issue #43): a rod of ten cells under a travelling hot spot, three
+    # RegionFraction checks (satisfied, violated, satisfied); the example asserts their worst margins against the
+    # closed form (1.556, -1.444, 1.556). The stored `*.y`, `*.margin` and `*.fraction` are the reference.
+    enabled: true
+    model: Requirements.Examples.Elementary.ChecksInFixedWindow.RegionFraction
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 500
+    rtol: 1.0e-06
+    modifiers: {}
+    variables: [time, "*.y", "*.margin", "*.fraction"]

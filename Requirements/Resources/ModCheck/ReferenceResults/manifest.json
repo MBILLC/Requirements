@@ -680,6 +680,83 @@
     "descriptor": "dymola 2026x, 2025-10-10, MSL 4.1.0, Cvode"
   },
   {
+    "name": "MR_Examples_Elementary_ChecksInFixedWindow_RegionFraction",
+    "model": "Requirements.Examples.Elementary.ChecksInFixedWindow.RegionFraction",
+    "variables": [
+      "cool.fraction",
+      "cool.margin",
+      "cool.y",
+      "hot.fraction",
+      "hot.margin",
+      "hot.y",
+      "on.y",
+      "reqCool.margin",
+      "reqCool.statistics.margin",
+      "reqHot.margin",
+      "reqHot.statistics.margin",
+      "reqTight.margin",
+      "reqTight.statistics.margin",
+      "tight.fraction",
+      "tight.margin",
+      "tight.y",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 0.053,
+      "steps": 995,
+      "function_evaluations": 1429,
+      "jacobian_evaluations": 22,
+      "state_events": 18,
+      "time_events": 1,
+      "result_points": 538,
+      "kind": "dynamic",
+      "solver": "Cvode",
+      "rtol": 1e-06,
+      "wall_time": 8.086316100001568,
+      "samples": 538,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.1.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 6467,
+    "record": {
+      "schema": 1,
+      "record_id": "cbab722e38ce1efa0c28663561b3fcf542b76cb21bf7e4a4ff4bc1db3b5da7c7",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "9d002efcafeecdfc98564bbd6114ec0d03beaff8cd5a1bd6b19eaf6d6c76a543",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.1.0, Cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.ChecksInFixedWindow.RegionFraction",
+        "libraries": [
+          {
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 6467,
+        "file": "MR_Examples_Elementary_ChecksInFixedWindow_RegionFraction.npz",
+        "format": "npz",
+        "sha256": "4a9b97bf5cd4d8c35637004c0e312d9d8b7d3a99ef29f141502a712bbe5916e7"
+      },
+      "run": {
+        "utc": "2026-12-04T02:21:35+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
     "name": "MR_Examples_Elementary_ChecksInFixedWindow_StableSignal",
     "model": "Requirements.Examples.Elementary.ChecksInFixedWindow.StableSignal",
     "variables": [
@@ -4301,6 +4378,95 @@
       "rtol": 1e-06
     },
     "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode"
+  },
+  {
+    "name": "MR_OM_Examples_Elementary_ChecksInFixedWindow_RegionFraction",
+    "model": "Requirements.Examples.Elementary.ChecksInFixedWindow.RegionFraction",
+    "variables": [
+      "cool.fraction",
+      "cool.margin",
+      "cool.y",
+      "hot.fraction",
+      "hot.margin",
+      "hot.y",
+      "on.y",
+      "reqCool.margin",
+      "reqCool.statistics.margin",
+      "reqHot.margin",
+      "reqHot.statistics.margin",
+      "reqTight.margin",
+      "reqTight.statistics.margin",
+      "tight.fraction",
+      "tight.margin",
+      "tight.y",
+      "time"
+    ],
+    "metrics": {
+      "state_events": 18,
+      "time_events": 0,
+      "steps": 1738,
+      "function_evaluations": 2201,
+      "jacobian_evaluations": 40,
+      "error_test_failures": 39,
+      "convergence_failures": 0,
+      "cpu_time": 0.0464241,
+      "simulation_time": 0.0388497,
+      "kind": "dynamic",
+      "solver": "cvode",
+      "wall_time": 0.13440470000205096,
+      "samples": 538,
+      "omc_version": "OpenModelica v1.27.1 (64-bit)",
+      "msl_version": "4.1.0",
+      "spread_applied": true,
+      "rtol": 1e-06
+    },
+    "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+    "units": {
+      "cool.margin": "1",
+      "hot.margin": "1",
+      "reqCool.margin": "1",
+      "reqCool.statistics.margin": "1",
+      "reqHot.margin": "1",
+      "reqHot.statistics.margin": "1",
+      "reqTight.margin": "1",
+      "reqTight.statistics.margin": "1",
+      "tight.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 6472,
+    "record": {
+      "schema": 1,
+      "record_id": "d30cf09801569090f8931a5c4a3e486b74bcde457a4cd99acc96d9e0b43c69a1",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "08f6510320d7c2738c10385f0f49931070989b511f9ee58afc140995a3aa8948",
+        "descriptor": "openmodelica v1.27.1 (64-bit), MSL 4.1.0, cvode",
+        "rtol_factor": 1.0
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.ChecksInFixedWindow.RegionFraction",
+        "libraries": [
+          {
+            "name": "Requirements",
+            "uses": {},
+            "version": "4.1.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 6472,
+        "file": "MR_OM_Examples_Elementary_ChecksInFixedWindow_RegionFraction.npz",
+        "format": "npz",
+        "sha256": "ff302f306dbbe260c51e179ca7294830001f0239a5bfc202949c649091c7939e"
+      },
+      "run": {
+        "utc": "2026-12-04T02:21:18+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
   },
   {
     "name": "MR_OM_Examples_Elementary_ChecksInFixedWindow_StableSignal",
