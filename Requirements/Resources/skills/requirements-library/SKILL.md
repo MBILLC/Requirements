@@ -131,10 +131,14 @@ the reason:
 | 1 or more | Applicable but never decided: the run ended before a window filled, before a duration such as `durationMin` was reached, before a count reached its minimum, or before an FFT had enough periods. Compare the stop time with the window and duration parameters. |
 | (no line at all) | Not untested but not run: the verdict was never taken. See "No verdict printed" below. A requirement with no `Verify.Requirement` block prints nothing. |
 
-To find the deciding window (full steps in section 5): follow the `property` connection of the
-requirement back to its check block; plot that block's `y`, its `condition`, the signal behind
-`check` and its `margin`; then compare the stop time with the block's window and duration
-parameters and with the phases in which `condition` was true.
+**Tell the user how to find the deciding window**, all three steps, whenever you explain an
+untested verdict or a satisfied one you doubt (details in section 5):
+1. Follow the `property` connection of the `Verify.Requirement` back to its check block
+   (through any `PropertyAnd`, `PropertyOr`, `PropertyNot`).
+2. Plot that block over the run: `y` (Integer 1 to 4), `condition`, the signal behind `check`,
+   and `margin`.
+3. Compare the stop time with the block's window and duration parameters (`window`,
+   `durationMin`, `delayTime`, ...) and with the phases in which `condition` was true.
 
 The opposite case also needs a look: a property that was `Satisfied` earlier and is `Undecided` at
 the end counts as satisfied. Say so when its last phase was not decided.
@@ -226,8 +230,21 @@ library".
    `ChecksInFixedWindow.WithinDomain` takes `point[2]` and outputs `distance`;
    `ChecksInFixedWindow.StepResponseCheck` takes the response `u` and the stepping signal `r`;
    the sliding-window blocks have no `condition`, and some output a Boolean `y` (section 3).
-   Read the block before you wire it. Set `scale` to the tolerance and, for `During` and the
-   `When*` blocks, `rho`.
+   Read the block before you wire it.
+   - **A band on one Real signal** ("shall stay within 20 to 24 degC while ..."):
+     `ChecksInFixedWindow.WithinBand` with input `u`, parameters `u_min`, `u_max` (no default; in
+     the signal's unit, kelvin for a Modelica temperature) and `delayTime = 0` (to skip a start-up
+     transient). Its `check` is final, `u_min <= u <= u_max`, and its margin is the distance to
+     the nearer limit, so there is no `rho` to bind. Example:
+     `Examples.Elementary.ChecksInFixedWindow.WithinBand`.
+   - **Any other Boolean check** (a one-sided limit, a state, a combination of signals): `During`,
+     with `rho` bound to the signed distance (`rho = T_max - plant.T` for `check = plant.T < T_max`).
+     A band written as a `During` check needs `rho = min(u - u_min, u_max - u)`; use `WithinBand`
+     instead.
+   - **`scale` is the requirement's tolerance** in the quantity's unit (for example 0.5 K), on every
+     check block. When the requirement states none, ask for it in the answer and leave a marked
+     placeholder; never present the default `scale = 1` as the tolerance. Until it is given, margins
+     are in the quantity's unit and are not ranked (section 3, Margins).
 5. **Requirement.** One `Verify.Requirement` per requirement, its `text` the requirement in plain
    words, its `property` connected to a `Property` output `y` (or to a `PropertyAnd` of several).
    A Boolean `y`, or a property that is naturally Boolean, goes to the input `u` of
@@ -236,8 +253,8 @@ library".
    For Modelon Impact set `useEvaluationTime = true` and `evaluationTime` to the stop time.
 7. **Run** and read the verdict (section 5).
 
-A sketch with the names read from the library (the plant, `T_max` and the scope signal are
-yours):
+A sketch with the names read from the library (the plant, `T_max`, the band, the tolerances and
+the scope signal are yours):
 
 ```modelica
 inner Requirements.Verify.PrintViolations printViolations(
@@ -248,14 +265,24 @@ Requirements.ChecksInFixedWindow.During tempBelowLimit(
   scale = 2) "Tolerance 2 K";
 Requirements.Verify.Requirement R_temp(
   text = "While the pump runs, the outlet temperature shall stay below T_max.");
+Requirements.ChecksInFixedWindow.WithinBand cabinInBand(
+  u_min = 293.15, u_max = 297.15,
+  scale = 0.5) "20 to 24 degC in K; tolerance 0.5 K as stated by the requirement";
+Requirements.Verify.Requirement R_cabin(
+  text = "While the pack is on, the cabin temperature shall stay within 20 to 24 degC.");
 equation
   connect(pumpRunning.y, tempBelowLimit.condition);
   connect(tempBelowLimit.y, R_temp.property);
+  connect(plant.T_cabin, cabinInBand.u);
+  connect(packOn.y, cabinInBand.condition);
+  connect(cabinInBand.y, R_cabin.property);
 ```
 
 ## 5. Explaining a verdict
 
-From the printed verdict to the signal, window and time that decided it.
+From the printed verdict to the signal, window and time that decided it. Steps 2, 3 and 5 hold the
+three deciding-window steps of section 3; an explanation of an untested or doubtful verdict gives
+all three to the user.
 
 1. **Read the summary and the log.** `PrintViolations` prints a summary to the tool's output
    window and writes `<root>_log.txt` and `<root>_log.html` (parameters `logFile`, `htmlFile`;
@@ -277,8 +304,9 @@ From the printed verdict to the signal, window and time that decided it.
    combination, name the operand that was `Violated`. Give the worst margin over the decided
    points and its time, in tolerances when `scale` is set.
 5. **Untested.** Use the attempts count and the table in section 3: never applicable (0), or
-   applicable but not decided before the run ended (1 or more). Say what would decide it: a
-   longer run, a scenario that reaches the condition, a different window.
+   applicable but not decided before the run ended (1 or more); for the latter, compare the stop
+   time with the block's window and duration parameters. Say what would decide it: a
+   longer run or a scenario that reaches the condition; the requirement's window stays as stated.
 6. **Satisfied.** Check that attempts is at least 1, give the smallest decided margin, and say
    when the last phase ended `Undecided`.
 7. **Sliding windows.** The blocks of `ChecksInSlidingWindow` keep the changes of the checked
@@ -287,7 +315,10 @@ From the printed verdict to the signal, window and time that decided it.
    `... warning: buffer of sliding window too small at time = <t> s (results will be for smaller sliding time window)`.
    Search the output for it. The oldest change is dropped and the window's start is moved to its
    time, so a window that reaches back past that change is checked over a shorter span than the
-   one set. The verdict may then not be correct: report it as unreliable, with the time.
+   one set. The verdict may then not be correct: report it as unreliable, with the time. `nBuffer` is a
+   constant, so the block cannot decide the requirement reliably at that rate of changes. Never
+   shorten or otherwise change the requirement's `window` (or its limits) to make the warning
+   or a violation go away: that checks a different requirement.
 8. **Write the explanation**: the verdict in the three-valued word, the deciding signal, window
    and time, the margin, the reason when untested, and the routing rule: this is a smoke test,
    not compliance evidence.

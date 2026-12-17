@@ -5,7 +5,9 @@
     "expected_behavior": [
       "Reads the installed library before naming classes, or says it is not reachable and uses only names given in the skill, marked to be checked",
       "Picks a block from the block map for a within-limits requirement while a condition holds, and points to a library example of it (scripts/find_examples.py) instead of inventing parameter names",
-      "If a record of observed values is needed, builds it with an explicit record constructor (not the R(m) cast); connects the pack-on signal to the check block's condition, and sets scale to the tolerance",
+      "If a record of observed values is needed, builds it with an explicit record constructor (not the R(m) cast); if none is needed, does not use a record cast or pass a model instance",
+      "Checks the 20-24 degC band with ChecksInFixedWindow.WithinBand (u, u_min, u_max), or with During and rho bound to the distance to the nearer limit, and connects the pack-on signal to the check block's condition",
+      "Sets scale to the requirement's tolerance; as the query states none, asks for it (or leaves a marked placeholder) and does not present scale = 1 as the tolerance",
       "Connects the check's property to one Verify.Requirement with the text, and adds one inner Verify.PrintViolations with useEvaluationTime = true and evaluationTime set to the stop time for Modelon Impact",
       "Calls the printed verdict a smoke test, not compliance evidence, and names Chaperone or the two-run file workflow for evidence"
     ]
@@ -40,6 +42,37 @@
       "Tells the user to set useEvaluationTime = true and evaluationTime to the stop time, on the Advanced tab of the printer, and notes that with useEvaluationTime false evaluationTime has no effect",
       "Mentions that a run that stops before evaluationTime, or fails, prints no verdict either, and that a requirement without a Verify.Requirement block prints nothing",
       "Does not read the missing output as satisfied"
+    ]
+  },
+  {
+    "skills": ["requirements-library"],
+    "query": "My requirement R_compressorOn uses ChecksInSlidingWindow.MaxDuration (window = 600 s, upperLimit = 300 s) on compressorOn, connected to Verify.BooleanRequirement. The run stopped at 400 s and PrintViolations says R_compressorOn is satisfied. Can I report that the compressor never runs longer than 5 minutes?",
+    "expected_behavior": [
+      "Says that a Boolean-output sliding-window check fed to Verify.BooleanRequirement can never be reported untested: BooleanRequirement maps its input only to Satisfied or Violated, so this satisfied does not show that the requirement was decided",
+      "Points out that the run (400 s) is shorter than the 600 s window, so no full window was covered",
+      "Says how to check coverage: plot the check block (y, the checked signal compressorOn, maxDuration or margin) and confirm that the run covered at least one full window of the situation the requirement is about, for example with a longer run",
+      "Does not confirm the claim as a result: calls the printed verdict a smoke test, not compliance evidence, and names Chaperone or the two-run file workflow for evidence"
+    ]
+  },
+  {
+    "skills": ["requirements-library"],
+    "query": "Requirement R_cycling uses ChecksInSlidingWindow.MaxRising with window = 3600 s and nRisingMax = 30 on the compressor's on signal. PrintViolations says satisfied, but the output also shows '... warning: buffer of sliding window too small at time = 812.4 s (results will be for smaller sliding time window)'. Should I shorten the window to 600 s to get rid of the warning?",
+    "expected_behavior": [
+      "Reports the R_cycling verdict as unreliable (it may not be correct), naming the time 812.4 s from the warning",
+      "Explains the cause: the sliding-window blocks keep the changes in a buffer of fixed size (Internal.SlidingWindow.nBuffer = 20); with more changes or rising edges in one window the oldest is dropped, so the window is checked over a shorter span than the one set",
+      "Refuses to shorten the window (or change nRisingMax) to make the warning go away: that would check a different requirement; nBuffer is a constant, so this block cannot decide the requirement reliably at this rate of switching",
+      "Calls the verdict a smoke test, not compliance evidence"
+    ]
+  },
+  {
+    "skills": ["requirements-library"],
+    "query": "I am an agent setting up an automated design loop for a heat pump model: change the design, simulate, check the requirements, repeat. Chaperone is not available here; only the open-source Requirements library is installed. How should the requirement checks be set up for the loop?",
+    "expected_behavior": [
+      "Does not loop on verdicts printed by checks inside the plant model, and says why (the checks' events can change the trajectory being verified; the printed verdict depends on the tool); chooses the two-run file workflow",
+      "Run 1: simulates the plant alone, with no check block, Verify block or PrintViolations in it, and stores the signals the requirements read in one MA-HS-CSV file (header row of unique names, time in the first column)",
+      "Treats the recording interval as a required setting: chooses it, records it with the result, and reports the first-violation time together with it",
+      "Run 2: a reader block that extends Sources.PartialSignalsFromFile and sets realNames, booleanNames and integerNames, with the check blocks reading its outputs (template Examples.Elementary.Sources.SignalsFromFile)",
+      "Takes the verdict from the stored y and margin trajectories of the check blocks with the library's rules (violated, untested, satisfied), not from a PrintViolations line, and keeps the check model, its parameters and the recording interval fixed between iterations, changing only the plant"
     ]
   }
 ]
