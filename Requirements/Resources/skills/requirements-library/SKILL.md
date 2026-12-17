@@ -127,7 +127,7 @@ the reason:
 
 | Attempts | Reason to look for |
 |---|---|
-| 0 | Never applicable: the condition or time locator was never true in this run. The scenario does not reach the situation the requirement is about, or the condition is wired to the wrong signal. |
+| 0 | Never applicable: the condition or time locator was never true in this run. The scenario does not reach the situation the requirement is about, the condition is wired to the wrong signal, or a `delayTime` is longer than every `condition` phase (the block is `Undefined` during the delay). |
 | 1 or more | Applicable but never decided: the run ended before a window filled, before a duration such as `durationMin` was reached, before a count reached its minimum, or before an FFT had enough periods. Compare the stop time with the window and duration parameters. |
 | (no line at all) | Not untested but not run: the verdict was never taken. See "No verdict printed" below. A requirement with no `Verify.Requirement` block prints nothing. |
 
@@ -135,8 +135,8 @@ the reason:
 untested verdict or a satisfied one you doubt (details in section 5):
 1. Follow the `property` connection of the `Verify.Requirement` back to its check block
    (through any `PropertyAnd`, `PropertyOr`, `PropertyNot`).
-2. Plot that block over the run: `y` (Integer 1 to 4), `condition`, the signal behind `check`,
-   and `margin`.
+2. Plot that block over the run: `y` (Integer 1 to 4; a Boolean for the blocks listed below),
+   `condition`, the signal behind `check`, and `margin`.
 3. Compare the stop time with the block's window and duration parameters (`window`,
    `durationMin`, `delayTime`, ...) and with the phases in which `condition` was true.
 
@@ -237,8 +237,10 @@ library".
      transient). Its `check` is final, `u_min <= u <= u_max`, and its margin is the distance to
      the nearer limit, so there is no `rho` to bind. Example:
      `Examples.Elementary.ChecksInFixedWindow.WithinBand`.
-   - **Any other Boolean check** (a one-sided limit, a state, a combination of signals): `During`,
-     with `rho` bound to the signed distance (`rho = T_max - plant.T` for `check = plant.T < T_max`).
+   - **Any other instantaneous Boolean check for which the block map names no dedicated block**
+     (a one-sided limit, a state, a combination of signals; but `GreaterEqual` for one signal at
+     least another, and durations, counts and edges have their own blocks): `During`, with `rho`
+     bound to the signed distance (`rho = T_max - plant.T` for `check = plant.T < T_max`).
      A band written as a `During` check needs `rho = min(u - u_min, u_max - u)`; use `WithinBand`
      instead.
    - **`scale` is the requirement's tolerance** in the quantity's unit (for example 0.5 K), on every
@@ -267,9 +269,9 @@ Requirements.Verify.Requirement R_temp(
   text = "While the pump runs, the outlet temperature shall stay below T_max.");
 Requirements.ChecksInFixedWindow.WithinBand cabinInBand(
   u_min = 293.15, u_max = 297.15,
-  scale = 0.5) "20 to 24 degC in K; tolerance 0.5 K as stated by the requirement";
+  scale = 0.5) "20 to 24 degC in K; tolerance 0.5 K, from the requirement text";
 Requirements.Verify.Requirement R_cabin(
-  text = "While the pack is on, the cabin temperature shall stay within 20 to 24 degC.");
+  text = "While the pack is on, the cabin temperature shall stay within 20 to 24 degC (tolerance 0.5 K).");
 equation
   connect(pumpRunning.y, tempBelowLimit.condition);
   connect(tempBelowLimit.y, R_temp.property);
