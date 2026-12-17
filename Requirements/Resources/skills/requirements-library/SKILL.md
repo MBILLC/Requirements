@@ -75,16 +75,19 @@ Not covered here:
 3. **Copy a library example.** The examples build and simulate in Dymola, OpenModelica and
    Modelon Impact. List the ones that use a class:
    ```bash
-   # skill installed inside the library (Requirements/Resources/skills/requirements-library/)
-   python3 scripts/find_examples.py ChecksInSlidingWindow.MaxDuration --mods
-   # skill installed anywhere else: give the library root (the folder with package.mo)
-   python3 scripts/find_examples.py <checkout>/Requirements MaxDuration --mods
+   # skill folder copied with cp -r, or the collection copy: give the library root,
+   # the folder holding package.mo of package Requirements
+   python3 <skill-folder>/scripts/find_examples.py <checkout>/Requirements MaxDuration --mods
+   # only when the skill folder is linked from the library with ln -s, or run from inside
+   # the library checkout: the class alone
+   python3 <skill-folder>/scripts/find_examples.py ChecksInSlidingWindow.MaxDuration --mods
    ```
+   `<skill-folder>` is the folder of this skill, for example `~/.claude/skills/requirements-library`.
    A short name that several classes share (`MaxDuration` is in both `ChecksInFixedWindow` and
    `ChecksInSlidingWindow`) lists the hits of every class with its full path: pick by the full
    path. `--all` also searches non-example models; `--max N` limits the hits (default 40).
    Exit code 0: hits; 1: no hit (a text search, so not proof that no example exists); 2: usage
-   error, for example no library root given outside the library. Each hit names the innermost
+   error, for example no library root given to a copied skill folder. Each hit names the innermost
    model that holds the instance, also when it is nested in a file with many models (for example
    `Requirements.Examples.Elementary.ChecksInSlidingWindow.MaxDuration`), the class matched, and
    that model's own experiment annotation (none for a component model such as
@@ -108,7 +111,8 @@ Inside the library a property has four values, `Requirements.Types.Property`:
 
 Where a person reads a verdict there are three values. `Verify.Requirement` collapses them at the
 end of the run:
-- **violated** if its `property` was `Violated` at any instant (the first-failure time is logged);
+- **violated** if its `property` was `Violated` at any instant (before `evaluationTime` when
+  `useEvaluationTime` is set; the first-failure time is logged);
 - **untested** if it was `Undecided` or `Undefined` all the time;
 - **satisfied** otherwise, that is: decided at least once, never `Violated`.
 
@@ -147,9 +151,10 @@ at least one full window of the situation the requirement is about.
 
 **No verdict printed.** `Verify.PrintViolations` takes the verdict when `terminal()` becomes true.
 Modelon Impact evaluates `terminal()` to false, so it never prints. Set `useEvaluationTime = true`
-and `evaluationTime` to the stop time (both on the Advanced tab). The library's examples already
-set `evaluationTime` to their StopTime; with the default `useEvaluationTime = false` it has no
-effect. A run that stops before `evaluationTime`, or fails, prints no verdict either. More tool
+and `evaluationTime` to the stop time (both on the Advanced tab). Most of the library's
+examples set `evaluationTime` to their StopTime and leave the default `useEvaluationTime = false`,
+so it has no effect until you switch it on; four examples in `Examples.Elementary` set
+`useEvaluationTime = true` themselves. A run that stops before `evaluationTime`, or fails, prints no verdict either. More tool
 differences: [references/tools-and-failures.md](references/tools-and-failures.md).
 
 ### Combining properties: Undefined is neutral, never simplify

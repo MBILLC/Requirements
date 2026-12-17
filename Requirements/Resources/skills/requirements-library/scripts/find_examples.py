@@ -9,9 +9,11 @@ Usage:
   find_examples.py [<library-root>...] <class> [--all] [--max N] [--mods]
 
   <library-root>  zero or more directories that each hold a top-level package, e.g.
-                  .../Requirements/Requirements. Left out, the root is the library
-                  that contains this script (when it is installed under
-                  Requirements/Resources/skills/requirements-library/scripts).
+                  .../Requirements/Requirements. Give it for a skill folder copied
+                  with cp -r (and for the collection copy). Left out, the root is the
+                  library that contains this script; that works only when the skill
+                  folder is linked from the library with ln -s, or the script is run
+                  from inside the library checkout.
   <class>         full path (Requirements.ChecksInFixedWindow.MaxDuration) or a
                   trailing part (ChecksInFixedWindow.MaxDuration, MaxDuration)
   --all           also search non-example models (default: only files under a
@@ -194,7 +196,8 @@ def main() -> int:
         found_root = default_root()
         if found_root is None:
             print(
-                "library root not given and the script is not inside the Requirements library",
+                "library root not given and the script is not inside the Requirements library; "
+                "a copied skill folder needs it: find_examples.py <checkout>/Requirements <class>",
                 file=sys.stderr,
             )
             return 2

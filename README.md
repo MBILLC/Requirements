@@ -77,6 +77,8 @@ cp -r Requirements/Resources/skills/requirements-library ~/.claude/skills/
 
 or, to follow updates of your checkout, `ln -s "$PWD/Requirements/Resources/skills/requirements-library" ~/.claude/skills/requirements-library`.
 
+A copied folder does not know where the library is: give `scripts/find_examples.py` the library root, the folder holding `package.mo` of package `Requirements` (`python3 ~/.claude/skills/requirements-library/scripts/find_examples.py <checkout>/Requirements MaxDuration`). Only a linked folder, or a run from inside the checkout, finds the library by itself.
+
 ## Changes in version 0.19.0 (November 2026): The uncertainty band
 
 A checked value often carries a known uncertainty: the discretisation error of a field solver's KPI, or the interval of an uncertainty-quantification study. The check blocks that compare with fixed limits (`ChecksInFixedWindow.During`, `WhenRising`, `WhenFalling`, `WhenChanging`) now report whether the verdict could flip inside that interval. They extend the new `Interfaces.PartialUncertaintyBand`:

@@ -37,7 +37,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.21.1 | 2026-12-03 | Documentation and coding practice: a description string on every class and component, documentation for every class |
 | 0.22.0 | 2026-12-04 | Bug fixes from the 0.21.1 review (FFT checks, sliding window, polygon boundary, OpenModelica); two examples renamed, unused classes removed |
 | 0.23.0 | 2026-12-04 | A fraction of a region: `ChecksInFixedWindow.RegionFraction` |
-| 0.23.1 | 2026-12-17 | A Claude skill for the library: Resources/skills/requirements-library |
+| 0.23.1 | 2026-12-17 | A Claude skill for the library: `Resources/skills/requirements-library` |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,

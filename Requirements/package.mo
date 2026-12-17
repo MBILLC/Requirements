@@ -78,7 +78,7 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_23_0\">0.23.0</a></td><td>2026-12-04</td>
     <td>A fraction of a region: <code>ChecksInFixedWindow.RegionFraction</code></td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_23_1\">0.23.1</a></td><td>2026-12-17</td>
-    <td>A Claude skill for the library: Resources/skills/requirements-library</td></tr>
+    <td>A Claude skill for the library: <code>Resources/skills/requirements-library</code></td></tr>
 </table>
 
 <p>

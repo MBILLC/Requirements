@@ -18,7 +18,7 @@ fails in your tool, check the library version first.
 
 | Difference | Effect | What to do | Source |
 |---|---|---|---|
-| `terminal()` evaluates to false | `PrintViolations` never takes or prints the verdict | `useEvaluationTime = true`, `evaluationTime` = the stop time (Advanced tab). The examples set `evaluationTime` already | RN 0.7.1 |
+| `terminal()` evaluates to false | `PrintViolations` never takes or prints the verdict | `useEvaluationTime = true`, `evaluationTime` = the stop time (Advanced tab). Most examples set `evaluationTime` already; four in `Examples.Elementary` also set `useEvaluationTime = true` | RN 0.7.1 |
 | The when-equations that take the verdict are evaluated twice at that instant | Before 0.11.1: every log line written twice, the summary printed twice and counted double ("2 of 6" for three requirements); the satisfaction percentage was right | Library 0.11.1 or later | RN 0.11.1 |
 | At a `terminate()` instant only the pre-event state is stored | A verdict taken at the terminating edge is missing from the result | `LogicalBlocks.FallingEdgeTerminate.delay > 0` (Advanced tab); Dymola and OpenModelica need no delay | RN 0.7.1 |
 | No access to a model instance in an expression | A model instance passed to a function, or the record cast `R(m)`, does not translate | Build observation records with explicit record constructors (SKILL.md section 4) | RN 0.7.1 |
