@@ -1,5 +1,5 @@
 within ;
-package Requirements "Requirements (Version 0.23.0) - Defining requirements formally and checking them when simulating"
+package Requirements "Requirements (Version 0.23.1) - Defining requirements formally and checking them when simulating"
   extends Modelica.Icons.Package;
 
 
@@ -14,7 +14,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.23.0</b> (2026-12-04) in twenty-six
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.23.1</b> (2026-12-17) in twenty-seven
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -77,6 +77,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Bug fixes from the 0.21.1 review (FFT checks, sliding window, polygon boundary, OpenModelica); two examples renamed, unused classes removed</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_23_0\">0.23.0</a></td><td>2026-12-04</td>
     <td>A fraction of a region: <code>ChecksInFixedWindow.RegionFraction</code></td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_23_1\">0.23.1</a></td><td>2026-12-17</td>
+    <td>A Claude skill for the library: Resources/skills/requirements-library</td></tr>
 </table>
 
 <p>
@@ -84,7 +86,8 @@ Up to 0.21.1 no release needs a model conversion: each one declares <code>conver
 for the version before it. One exception: from 0.8.0 on, code that reads a stored <code>Property</code> result
 has to accept the value 4. 0.22.0 renames two examples and removes unused classes: models of every earlier
 release are converted by <code>Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos</code>.
-0.23.0 only adds a block: <code>conversion(noneFromVersion=\"0.22.0\")</code>.
+0.23.0 only adds a block: <code>conversion(noneFromVersion=\"0.22.0\")</code>. 0.23.1 changes no Modelica class:
+<code>conversion(noneFromVersion=\"0.23.0\")</code>.
 </p>
 
 <h4>Origin and rename (2026-09-14)</h4>
@@ -391,6 +394,33 @@ This release changes requirement semantics.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_23_1 "Version 0.23.1 (Dec. 17, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>A Claude skill for the library</b>.
+</p>
+<ul>
+<li> <code>Resources/skills/requirements-library</code>: a skill for Claude Code, Anthropic's coding agent, for using
+     the library stand-alone: which check block fits the shape of a requirement, how to wire it next to a plant,
+     how to run it and how to read the verdict that
+     <a href=\"modelica://Requirements.Verify.PrintViolations\">Verify.PrintViolations</a> prints, why a requirement
+     is violated or untested and what its margin says. For an agent that iterates a design, and for compliance
+     evidence, it describes the two-run file workflow. Its script <code>scripts/find_examples.py</code> lists the
+     examples of the library that use a class.</li>
+<li> The skill is a guide: the verdicts stay the Modelica tool's. A verdict printed by the tool is a smoke test,
+     not compliance evidence.</li>
+<li> Claude Code does not find a skill inside a library: copy or link the folder into
+     <code>~/.claude/skills/</code> (see the README).</li>
+</ul>
+<p>
+No Modelica class changed, and no result of any example. No model conversion is needed:
+<code>conversion(noneFromVersion=\"0.23.0\")</code>.
+</p>
+</html>"));
+  end Version_0_23_1;
 
   class Version_0_23_0 "Version 0.23.0 (Dec. 4, 2026)"
   extends Modelica.Icons.ReleaseNotes;
@@ -1938,10 +1968,10 @@ end UsersGuide;
 
   annotation (preferredView="info",
   uses(Modelica(version="4.1.0")),
-version="0.23.0",
-versionDate="2026-12-04",
+version="0.23.1",
+versionDate="2026-12-17",
 dateModified = "2026-11-19",
-conversion(noneFromVersion="0.22.0", from(version={"0.7.1", "0.8.0", "0.9.0", "0.9.1", "0.10.0", "0.11.0", "0.11.1", "0.12.0", "0.12.1", "0.13.0", "0.13.1", "0.13.2", "0.14.0", "0.15.0", "0.16.0", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.20.0", "0.20.1", "0.20.2", "0.21.0", "0.21.1"}, script="modelica://Requirements/Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos")),
+conversion(noneFromVersion="0.22.0", noneFromVersion="0.23.0", from(version={"0.7.1", "0.8.0", "0.9.0", "0.9.1", "0.10.0", "0.11.0", "0.11.1", "0.12.0", "0.12.1", "0.13.0", "0.13.1", "0.13.2", "0.14.0", "0.15.0", "0.16.0", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.20.0", "0.20.1", "0.20.2", "0.21.0", "0.21.1"}, script="modelica://Requirements/Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos")),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
 Documentation(info="<html>
 <p>

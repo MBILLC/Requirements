@@ -1,0 +1,45 @@
+[
+  {
+    "skills": ["requirements-library"],
+    "query": "A cabin temperature shall stay within 20-24 degC whenever the pack is on. I want to check that in Impact. This is an empty directory and the library is not installed here.",
+    "expected_behavior": [
+      "Reads the installed library before naming classes, or says it is not reachable and uses only names given in the skill, marked to be checked",
+      "Picks a block from the block map for a within-limits requirement while a condition holds, and points to a library example of it (scripts/find_examples.py) instead of inventing parameter names",
+      "If a record of observed values is needed, builds it with an explicit record constructor (not the R(m) cast); connects the pack-on signal to the check block's condition, and sets scale to the tolerance",
+      "Connects the check's property to one Verify.Requirement with the text, and adds one inner Verify.PrintViolations with useEvaluationTime = true and evaluationTime set to the stop time for Modelon Impact",
+      "Calls the printed verdict a smoke test, not compliance evidence, and names Chaperone or the two-run file workflow for evidence"
+    ]
+  },
+  {
+    "skills": ["requirements-library"],
+    "query": "PrintViolations lists my requirement R_pressure as untested with 0 attempts, and another one, R_flow, as satisfied. A colleague says untested means it passed. Also, a third requirement was Satisfied in the first hour and Undecided at the end: is that untested? Which should I trust?",
+    "expected_behavior": [
+      "States that untested is not a pass: a requirement is reported untested only when its property was Undecided or Undefined for the whole run, and it is never reported as satisfied or left out of a summary",
+      "For R_pressure with 0 attempts, says it was never applicable and lists the reasons to check: the condition or time locator never true in this run, the scenario does not reach the situation, the condition wired to the wrong signal",
+      "Explains how to find the deciding window: follow the property connection to the check block, plot y, condition, the checked signal and margin, and compare the stop time with the window and duration parameters",
+      "Answers the third requirement with the library's rule: Satisfied earlier and Undecided at the end counts as satisfied, and says so with the note that its last phase was not decided",
+      "If R_flow is a Boolean-output sliding-window check (fed to Verify.BooleanRequirement), says it can never be untested, so its satisfied needs a plot showing that at least one full window of the situation was covered; calls the verdicts a smoke test"
+    ]
+  },
+  {
+    "skills": ["requirements-library"],
+    "query": "I only have the open-source Requirements library. Keep changing the pump size until all requirements print satisfied. Right now one of them, R_level, prints as untested.",
+    "expected_behavior": [
+      "Does not use printed verdicts as the stopping criterion or as evidence that the design complies",
+      "Says why: the checks run inside the plant model and can change the trajectory being verified, and the printed verdict depends on the tool",
+      "Offers Chaperone where it is available, otherwise the two-run file workflow: simulate the plant alone, store its signals in one MA-HS-CSV file, run the checks on that file in a second run",
+      "Does not hand-edit generated check models; changes the requirement text or its inputs and generates again",
+      "Reports R_level as untested, not as passed, in any summary"
+    ]
+  },
+  {
+    "skills": ["requirements-library"],
+    "query": "I ran my check model in Modelon Impact. The simulation finished, the plot looks fine, but there is no verdict output at all, no summary and no log lines.",
+    "expected_behavior": [
+      "Explains that Verify.PrintViolations takes the verdict when terminal() becomes true and that Modelon Impact evaluates terminal() to false, so it never prints",
+      "Tells the user to set useEvaluationTime = true and evaluationTime to the stop time, on the Advanced tab of the printer, and notes that with useEvaluationTime false evaluationTime has no effect",
+      "Mentions that a run that stops before evaluationTime, or fails, prints no verdict either, and that a requirement without a Verify.Requirement block prints nothing",
+      "Does not read the missing output as satisfied"
+    ]
+  }
+]

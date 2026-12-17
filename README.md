@@ -63,6 +63,20 @@ Every example builds and simulates in **Dymola**, **OpenModelica** and **Modelon
 
 The regression baselines of all three tools are kept beside the library, in `Requirements/Resources/ModCheck/`, and run with ModCheck, my own, currently private regression testing tool; the library does not depend on it. Every example has a reference in each tool's list: the tool's own result where it was stored, Modelon Impact's otherwise (`reference_from: impact`). Since 0.18.1 every case of the Dymola list has a Dymola reference.
 
+## Using the Claude skill
+
+Since version 0.23.1 the library ships a skill for Claude Code, Anthropic's coding agent, in `Requirements/Resources/skills/requirements-library`. It helps a person, or an agent, use the library stand-alone: which check block fits the shape of a requirement, how to wire it next to a plant, how to run it, and how to read the verdict that `Verify.PrintViolations` prints, including why a requirement is violated or untested and what its margin says. For an agent that iterates a design, and for compliance evidence, it describes the two-run file workflow. Its script `scripts/find_examples.py` lists the examples of the library that use a class.
+
+The skill is a guide: the verdicts stay the Modelica tool's. A verdict printed at the end of a run is a smoke test of one or a few requirements, not compliance evidence.
+
+Claude Code does not find a skill inside a library. Install it by copying or linking the folder into your skills folder, from the root of this repository:
+
+```
+cp -r Requirements/Resources/skills/requirements-library ~/.claude/skills/
+```
+
+or, to follow updates of your checkout, `ln -s "$PWD/Requirements/Resources/skills/requirements-library" ~/.claude/skills/requirements-library`.
+
 ## Changes in version 0.19.0 (November 2026): The uncertainty band
 
 A checked value often carries a known uncertainty: the discretisation error of a field solver's KPI, or the interval of an uncertainty-quantification study. The check blocks that compare with fixed limits (`ChecksInFixedWindow.During`, `WhenRising`, `WhenFalling`, `WhenChanging`) now report whether the verdict could flip inside that interval. They extend the new `Interfaces.PartialUncertaintyBand`:
