@@ -127,6 +127,11 @@ the reason:
 | 1 or more | Applicable but never decided: the run ended before a window filled, before a duration such as `durationMin` was reached, before a count reached its minimum, or before an FFT had enough periods. Compare the stop time with the window and duration parameters. |
 | (no line at all) | Not untested but not run: the verdict was never taken. See "No verdict printed" below. A requirement with no `Verify.Requirement` block prints nothing. |
 
+To find the deciding window (full steps in section 5): follow the `property` connection of the
+requirement back to its check block; plot that block's `y`, its `condition`, the signal behind
+`check` and its `margin`; then compare the stop time with the block's window and duration
+parameters and with the phases in which `condition` was true.
+
 The opposite case also needs a look: a property that was `Satisfied` earlier and is `Undecided` at
 the end counts as satisfied. Say so when its last phase was not decided.
 
@@ -191,6 +196,12 @@ differences: [references/tools-and-failures.md](references/tools-and-failures.md
 
 The pattern of every library example. Template: `Examples.Elementary.Verify.Requirement`
 (one violated, one satisfied, one untested requirement in one model).
+
+When you choose a block, name its library example from the Example column of
+`references/block-map.md` (and, where Bash and the library are available, confirm it with
+`scripts/find_examples.py`, section 2), so the user can open a model that already wires it. Without
+the library, give the example name from the block map marked "not checked against the installed
+library".
 
 1. **Plant.** Instantiate the plant model in a new check model, or extend it.
 2. **Observations.** Bring plant signals to the checks as expressions (bindings such as
