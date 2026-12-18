@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.23.0** (2026-12-04) in twenty-six releases.
+**0.7.0** (Feb. 2025) to **0.23.1** (2026-12-17) in twenty-seven releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -37,13 +37,15 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.21.1 | 2026-12-03 | Documentation and coding practice: a description string on every class and component, documentation for every class |
 | 0.22.0 | 2026-12-04 | Bug fixes from the 0.21.1 review (FFT checks, sliding window, polygon boundary, OpenModelica); two examples renamed, unused classes removed |
 | 0.23.0 | 2026-12-04 | A fraction of a region: `ChecksInFixedWindow.RegionFraction` |
+| 0.23.1 | 2026-12-17 | A Claude skill for the library: `Resources/skills/requirements-library` |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
 code that reads a stored `Property` result has to accept the value 4. 0.22.0 renames two
 examples and removes unused classes: models of every earlier release are converted by
 `Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos`. 0.23.0 only adds a block:
-`conversion(noneFromVersion="0.22.0")`.
+`conversion(noneFromVersion="0.22.0")`. 0.23.1 changes no Modelica class:
+`conversion(noneFromVersion="0.23.0")`.
 
 ---
 
@@ -221,6 +223,20 @@ This release changes requirement semantics.
     tools.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
+
+## 0.23.1 — A Claude skill for the library
+
+- `Resources/skills/requirements-library`: a skill for Claude Code, Anthropic's coding agent, for using the library
+  stand-alone: which check block fits the shape of a requirement, how to wire it next to a plant, how to run it and
+  how to read the verdict that `Verify.PrintViolations` prints, why a requirement is violated or untested and what its
+  margin says. For an agent that iterates a design, and for compliance evidence, it describes the two-run file
+  workflow. Its script `scripts/find_examples.py` lists the examples of the library that use a class.
+- The skill is a guide: the verdicts stay the Modelica tool's. A verdict printed by the tool is a smoke test, not
+  compliance evidence.
+- Claude Code does not find a skill inside a library: copy or link the folder into `~/.claude/skills/` (see the
+  README).
+
+No Modelica class changed, and no result of any example. No model conversion is needed.
 
 ## 0.23.0 — A fraction of a region
 
