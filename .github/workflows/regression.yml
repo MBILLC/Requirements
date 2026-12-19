@@ -1,32 +1,51 @@
 # Copyright © 2026 Model Based Innovation LLC. All rights reserved.
 #
 # The library's ModCheck regression suite (Requirements/Resources/ModCheck/) against a real
-# Modelon Impact server -- run BY HAND only. It lived in MBILLC/ModCheck
-# (.github/workflows/requirements-library.yml) from 2026-10-22 to 2026-11-18, and is back here
-# so that ModCheck depends on no other project.
+# Modelon Impact server: on every push to main that touches the library, its case lists or
+# references, and by hand. It lived in MBILLC/ModCheck (.github/workflows/requirements-library.yml)
+# from 2026-10-22 to 2026-11-18, and is back here so that ModCheck depends on no other project.
 #
-# Start it from the Actions tab (regression -> Run workflow) or from a shell:
+# Start it by hand from the Actions tab (regression -> Run workflow) or from a shell:
 #   gh workflow run regression.yml --repo MBILLC/Requirements
 #   gh workflow run regression.yml --repo MBILLC/Requirements --ref <branch> -f modcheck_ref=<branch> \
 #       -f case=MR_Examples_AircraftRequirements_LimitedControlFrequency
 #
-# The library at the commit the run was started on is imported into a throwaway Impact
+# What it does: the library at the triggering commit is imported into a throwaway Impact
 # workspace (ci-requirements-<run>-<attempt>) and its examples are checked against the
 # library's one reference set, Requirements/Resources/ModCheck/ReferenceResults/ (stored by
-# Impact; the case list's `reference_dir:` points at it, which needs ModCheck with that key,
-# MBILLC/ModCheck#53), by ModCheck (MBILLC/ModCheck, private,
-# read with the MODCHECK_READ_TOKEN secret) at `modcheck_ref`. The workspace and its projects
-# are deleted again, also when the run failed or was cancelled.
+# Impact; the case list's `reference_dir:` points at it), by ModCheck (MBILLC/ModCheck,
+# private, read with the MODCHECK_READ_TOKEN secret) at `modcheck_ref`. The report is
+# uploaded; the workspace and its projects are deleted again, also when the run failed or
+# was cancelled.
 #
-# Secrets: IMPACT_API_KEY (the owner's ~/.impact/api.key) and MODCHECK_READ_TOKEN (a
-# fine-grained token with read-only Contents access to MBILLC/ModCheck). This repository is
-# public, but a workflow_dispatch run can only be started by someone with write access, and
-# GitHub never hands secrets to workflows run from forks. The simulations run on the owner's
-# Impact server, which has one compiler worker: do not start this while another regression
-# (this repository's, ModCheck's or RotorDynamics') is running.
+# A STOPPED Impact server is started first by modelon-auto (github.com/MBILLC/modelon-auto,
+# private) through the JupyterHub API with the same key, and stopped again at the end -- only
+# when this run started it AND no other CI run (a workspace named ci-*) is still using it.
+#
+# Secrets (repository secrets):
+#   IMPACT_API_KEY       the owner's ~/.impact/api.key.
+#   MODCHECK_READ_TOKEN  a fine-grained token with read-only Contents access to MBILLC/ModCheck.
+#   MODELON_AUTO_TOKEN   a fine-grained token with read-only Contents access to
+#                        MBILLC/modelon-auto. Without it the run warns and needs the server
+#                        to be running already.
+# This repository is public, but a workflow_dispatch run can only be started by someone with
+# write access, and GitHub never hands secrets to workflows run from forks.
+#
+# The simulations run on the owner's Impact server, which has one compiler worker: runs of
+# this repository are serialized (concurrency below), but do not start this while another
+# repository's regression (ModCheck, RotorDynamics, ...) is running, nor do interactive work.
+# Runtime about 20 minutes for the whole list (109 cases).
 name: regression
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "Requirements/**/*.mo"
+      - "Requirements/Resources/ModCheck/**"
+      - "!Requirements/Resources/ModCheck/**/Results/**"
+      - ".impact/**"
+      - ".github/workflows/regression.yml"
   workflow_dispatch:
     inputs:
       config:
@@ -47,7 +66,13 @@ on:
         description: ModCheck branch, tag or commit
         type: string
         default: main
+      report_format:
+        description: Report format
+        type: choice
+        options: [html, html-interactive]
+        default: html
 
+# Only one regression at a time: the Impact server has one compiler worker.
 concurrency:
   group: impact-regression
   cancel-in-progress: false
@@ -87,6 +112,32 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r ModCheck/requirements.txt
 
+      - name: Install modelon-auto (starts a stopped Impact server)
+        env:
+          TOKEN: ${{ secrets.MODELON_AUTO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::No MODELON_AUTO_TOKEN secret: the Impact server must already be running."
+            exit 0
+          fi
+          pip install "modelon-auto @ git+https://x-access-token:${TOKEN}@github.com/MBILLC/modelon-auto@v0.1.0"
+
+      - name: Start the Impact server if it is stopped
+        id: server
+        shell: python
+        run: |
+          import os
+          try:
+              import impact_session
+          except ImportError:
+              state = "modelon-auto not installed: not checked"
+          else:
+              state = impact_session.ensure_server(os.environ["MODELON_IMPACT_CLIENT_API_KEY"],
+                                                   os.environ["MODELON_IMPACT_CLIENT_URL"])
+          print(f"Impact server: {state}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"started={'true' if state == 'started' else 'false'}\n")
+
       # The repository holds a bare library (Requirements/package.mo, no .impact/project.json);
       # the helper wraps it as a one-library project.
       - name: Create the workspace and import the library
@@ -99,26 +150,31 @@ jobs:
           CONFIG: ${{ inputs.config }}
           CASES: ${{ inputs.case }}
           RTOL_FACTOR: ${{ inputs.rtol_factor }}
+          REPORT_FORMAT: ${{ inputs.report_format }}
         run: |
-          # The inputs are empty when the run was not started from the form.
+          # The inputs are empty when the run was not started from the form (a push).
           CONFIG=${CONFIG:-regression_cases_requirements_impact.yaml}
           RTOL_FACTOR=${RTOL_FACTOR:-100}
+          REPORT_FORMAT=${REPORT_FORMAT:-html}
           src="$GITHUB_WORKSPACE/Requirements/Requirements/Resources/ModCheck/Impact/$CONFIG"
           # A copy beside the original, so its `reference_dir: ../ReferenceResults` still resolves.
           ci="$(dirname "$src")/ci_$(basename "$src")"
           python ModCheck/impact_ci_workspace.py point "$WORKSPACE" "$src" "$ci"
-          args=(--config "$ci" --rtol-factor "$RTOL_FACTOR"
-                --html-report-dir "$GITHUB_WORKSPACE/reports"
+          # One report folder per case list.
+          args=(--config "$ci" --rtol-factor "$RTOL_FACTOR" --report-format "$REPORT_FORMAT"
+                --html-report-dir "$GITHUB_WORKSPACE/reports/${CONFIG%.yaml}"
                 --error-log "$GITHUB_WORKSPACE/errors.log")
           for c in $CASES; do args+=(--case "$c"); done
-          python ModCheck/regression_testing.py "${args[@]}" 2>&1 | tee "$GITHUB_WORKSPACE/regression.log"
+          status=0
+          python ModCheck/regression_testing.py "${args[@]}" 2>&1 | tee -a "$GITHUB_WORKSPACE/regression.log" || status=1
+          exit $status
 
       - name: Summary
         if: always()
         run: |
           [ -f regression.log ] || exit 0
           { echo '### Regression'; echo '```'; grep -E "checks passed|FAIL|MISSING" regression.log | tail -20
-            echo; tail -5 regression.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            echo; tail -25 regression.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the report and the log
         if: always()
@@ -139,3 +195,25 @@ jobs:
           h=ModCheck/ModCheck/Resources/ModCheck/impact_ci_workspace.py
           [ -f "$h" ] || { echo "no ModCheck checkout, no workspace was created"; exit 0; }
           python "$h" delete "$WORKSPACE"
+
+      # Another repository's CI run may be using the server (its workspace is named ci-...):
+      # then it stays up. Any error in the check keeps it up as well.
+      - name: Stop the Impact server again (only if this run started it and no other CI run uses it)
+        if: always() && steps.server.outputs.started == 'true'
+        shell: python
+        run: |
+          import os
+          import impact_session
+          url = os.environ["MODELON_IMPACT_CLIENT_URL"]
+          key = os.environ["MODELON_IMPACT_CLIENT_API_KEY"]
+          try:
+              from modelon.impact.client import Client
+              others = [w.id for w in Client(url=url, interactive=False).get_workspaces()
+                        if w.id.startswith("ci-")]
+          except Exception as e:
+              print(f"::notice::Could not list the workspaces ({e}); the Impact server stays up.")
+          else:
+              if others:
+                  print(f"::notice::Other CI runs are using the Impact server ({', '.join(others)}); it stays up.")
+              else:
+                  impact_session.stop_server(key, url)
