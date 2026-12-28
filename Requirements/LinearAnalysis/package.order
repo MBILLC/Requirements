@@ -1,0 +1,15 @@
+readStateMatrix
+modes
+EigenvalueCheck
+EigenvaluesWithinRegion
+readModeColumn
+hasModeColumn
+columnIndex
+eigenvaluesOfModes
+stateMatrixOfModes
+ModeTableCheck
+ModesWithinRegion
+propertyPerMode
+marginPerMode
+regionMargins
+worstMargin

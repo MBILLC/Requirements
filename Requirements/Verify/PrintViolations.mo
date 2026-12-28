@@ -1,0 +1,114 @@
+within Requirements.Verify;
+model PrintViolations
+  "Print violated, untested and satisfied requirements at end of simulation (drag in top level of your model)"
+   import Modelica.Utilities.Streams.print;
+   import Requirements.Internal;
+   parameter String logFile = Internal.getFirstName(getInstanceName()) + "_log.txt"
+    "Name of log file (default = <root name>_log.txt)";
+   parameter String htmlFile = Internal.getFirstName(getInstanceName()) + "_log.html"
+    "Name of html log file (default = <root name>_log.html)";
+    parameter Boolean useEvaluationTime = false
+      "= true: take the verdict at evaluationTime instead of at terminal() (tools without terminal())"
+      annotation(Dialog(tab="Advanced"));
+    parameter SI.Time evaluationTime = 1
+      "Instant the verdict is taken at when useEvaluationTime = true"
+      annotation(Dialog(tab="Advanced", enable=useEvaluationTime));
+    parameter Boolean printViolated = true
+    "= true, if violated requirements shall be printed"
+     annotation(choices(checkBox=true));
+    parameter Boolean printUntested = true
+    "= true, if untested requirements shall be printed"
+     annotation(choices(checkBox=true));
+    parameter Boolean printSatisfied = true
+    "= true, if satisfied requirements shall be printed"
+     annotation(choices(checkBox=true));
+   Requirements.Internal.SortingPort sortingPort(final dummy1=ok, final dummy2=0.0)
+    "Dummy connector to enforce that printing to and reading from log file is performed in the correct order; do not connect to it)";
+   final output Real satisfaction = noEvent(if abs(sortingPort.one) < 0.5 then 100.0 else 100*abs(sortingPort.status/(2*sortingPort.one)))
+    "Satisfaction of all requirements in % (0% ... 100%)";
+protected
+  constant String rootName = Internal.getFirstName( getInstanceName())
+    "Name of the root model (first name of the instance path), printed in the heading of the summary";
+  Real ok "Dummy value of the log-file initialization; orders the requirements' writes after it"
+    annotation(HideResult=true);
+equation
+  when initial() then
+     ok = Internal.initializeLogFile(logFile, time, htmlFile);
+  end when;
+
+  // Opt-in for tools without terminal(): evaluate at a fixed instant instead.
+  when (if useEvaluationTime then time >= evaluationTime else terminal()) then
+     Internal.printViolationsToOutput(logFile, htmlFile, rootName, sortingPort.one,
+               satisfaction, time, printViolated, printUntested, printSatisfied);
+  end when;
+
+  annotation (
+    defaultComponentName="printViolations",
+    defaultComponentPrefixes="inner",
+    missingInnerMessage="
+Your model is using an outer \"printViolations\" component but
+an inner \"printViolations\" component is not defined and therefore
+a default inner \"printViolations\" component is introduced by the tool.
+To change the default setting, drag Requirements.Verify.PrintViolations
+into your model.
+",Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),
+                         graphics={Ellipse(
+          extent={{-100,100},{100,-100}},
+          lineColor={0,0,127},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+          Text(
+          extent={{-150,140},{150,100}},
+          textString="%name",
+          lineColor={175,175,175}),
+          Line(
+            points={{-48,-10},{-8,-68},{54,58}},
+            color={0,127,0},
+            smooth=Smooth.None,
+            thickness=1),
+        Text(
+          extent={{-120,-105},{120,-135}},
+          lineColor={0,0,0},
+          textString="satisfaction:"),
+        Text(
+          extent={{-150,-140},{150,-175}},
+          lineColor={0,0,0},
+          textStyle={TextStyle.Bold},
+          textString=DynamicSelect("???", String(satisfaction,format="3.1f")) + " %% at " +
+                     DynamicSelect("???", String(time)) + " s")}),
+    Documentation(info="<html>
+<p>
+Block PrintViolations has to be dragged in the top-level of the model, where components of
+library Requirements are used. This block provides the file name, to which the Requirement
+blocks write their status at the end of the simulation (whether a Requirement is Violated,
+Untested or Satisfied, and in how many attempts, i.e. phases in which its property was applicable). Furthermore, the PrintViolations block reads this log-file at the end of
+the simulation and prints a summary to the output window.
+</p>
+
+<p>
+The verdict is taken and printed when <code>terminal()</code> becomes true. A tool that does not
+support <code>terminal()</code> (Modelon Impact evaluates it to <code>false</code>) never prints it.
+For such a tool, set <code>useEvaluationTime = true</code> and <code>evaluationTime</code> to the instant
+the verdict shall be taken at, normally the simulation stop time (both on the Advanced tab). Every
+example of this library sets <code>evaluationTime</code> to its StopTime, so that it prints in either
+kind of tool once <code>useEvaluationTime</code> is switched on; with the default
+<code>useEvaluationTime = false</code> the parameter has no effect.
+</p>
+
+<p>
+A tool may evaluate the when-equations that take the verdict more than once at the same event instant
+(Modelon Impact does). Each requirement writes its line to the log file only once, and the summary is
+printed only once per run: the HTML report is removed at initialization, and printing stops as soon as
+the report of this run exists.
+</p>
+</html>", revisions="<html>
+<table border=1 cellspacing=0 cellpadding=2>
+<tr><th>Date</th> <th align=\"left\">Description</th></tr>
+
+<tr><td valign=\"top\"> Sept. 14, 2026 </td>
+    <td valign=\"top\"> Parameters <code>useEvaluationTime</code> and <code>evaluationTime</code> added: opt-in verdict at a fixed instant for tools without <code>terminal()</code> (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+<tr><td valign=\"top\"> Oct. 16, 2026 </td>
+    <td valign=\"top\"> The verdict is printed once in a tool that evaluates its when-equations twice at the event (Modelon Impact printed every requirement twice): the HTML report of an earlier run is removed at initialization and the summary is not printed again once the report exists; the log file holds one line per requirement (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+</table>
+</html>"));
+end PrintViolations;
