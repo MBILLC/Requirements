@@ -79,5 +79,17 @@ The block generates property signals for testing logical blocks and requirements
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.PropertyOr\">PropertyOr</a>. A constant
 property is generated with <a href=\"modelica://Requirements.Sources.PropertyConstant\">PropertyConstant</a>.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "609e241276ceb28521f835ee7ddd4f4626d7580ea1250dc4db2b1cf86d704d26",
+      effects = {
+        __CMP_Effect(id = "source-property-table.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "source-property-table.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the given constant, expression or table at every check instant",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: y = one value or expression of time",
+            evidence = "report sec 3.7; Testing.Sources.ConstantsAndTables.Constants")})}));
 end PropertyTable;

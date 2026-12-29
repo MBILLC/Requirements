@@ -118,5 +118,27 @@ Requirement R_Undecided(property = Property.Undecided);
 Requirement R_Satisfied(property = during(check, check));
 </pre>
 </blockquote>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "b6dcdf0592cdbc1fcd2ad2feaa8f7d06bc8483ed09e94fec889e9f60b2a28b6e",
+      effects = {
+        __CMP_Effect(id = "verify-requirement.verdict", provides = {"property"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-requirement.verdict/log-line",
+            referent = "closed-form",
+            statement = "The verdict of the run and its log line are as documented. Violated when the property was Violated at any instant up to the evaluation, Satisfied when it was Satisfied and never Violated, else Untested; each requirement writes one line with verdict, instance, model, instants and text to the log file",
+            tolerance = "exact text, checked in every establishing test",
+            domain = "as run: evaluation = at a fixed instant (useEvaluationTime = true)",
+            evidence = "report sec 3.8; 3 tests in Testing.Verify.Requirement")}),
+        __CMP_Effect(id = "verify-requirement.statistics", provides = {"property"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-requirement.statistics/log-line",
+            referent = "closed-form",
+            statement = "With computeStatistics = true a second log line gives number, total and longest duration, fraction, worst margin and their instants as documented",
+            tolerance = "exact text, checked in every establishing test",
+            domain = "as run: evaluation = at a fixed instant (useEvaluationTime = true)",
+            evidence = "report sec 3.8; Testing.Verify.Requirement.Statistics")})},
+      limitations = {"the verdict at the end of the simulation (useEvaluationTime = false) is not tested here, only used in the examples"}));
 end Requirement;

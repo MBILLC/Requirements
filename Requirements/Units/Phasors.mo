@@ -93,5 +93,24 @@ phasors are RMS phasors, so their magnitude is an RMS value. A check model, hand
 <code>magnitude(v.re, v.im)</code>, not the formula. <a href=\"modelica://Requirements.Examples.Elementary.Units.Phasors\">Examples.Elementary.Units.Phasors</a>
 asserts every function.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.3", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "6983fbf1d395ae85ab43c99f548123d75e52bee0e66686464f61585986529a56",
+      effects = {
+        __CMP_Effect(id = "phasors.polar-form", provides = {"magnitude",
+          "phaseAngle"},
+          covers = {"magnitude",
+            "phaseAngle",
+            "realPart",
+            "imaginaryPart",
+            "wrapAngle",
+            "phaseDifference"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "phasors.polar-form/definition",
+            referent = "closed-form",
+            statement = "Magnitude, phase angle, parts, wrapped angle and phase difference equal their closed forms in every quadrant",
+            tolerance = "1e-6 absolute, logic exact, checked in every establishing test",
+            domain = "as run: arguments = 12 arguments, all four quadrants",
+            evidence = "report sec 3.7; Testing.Functions.Units.Phasors")})}));
 end Phasors;

@@ -38,5 +38,17 @@ constant operand. As with the other constant sources, the value is a parameter t
 the model is translated. A time-varying Property signal is generated with
 <a href=\"modelica://Requirements.Sources.PropertyTable\">PropertyTable</a>.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "ab02639a8bbaf2f3193aab279d2a8353dd90b57d7e8155df5200950e572de81a",
+      effects = {
+        __CMP_Effect(id = "source-property-constant.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "source-property-constant.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the given constant, expression or table at every check instant",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: c = P.Undecided",
+            evidence = "report sec 3.7; Testing.Sources.ConstantsAndTables.Constants")})}));
 end PropertyConstant;

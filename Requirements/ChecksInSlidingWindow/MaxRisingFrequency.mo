@@ -158,5 +158,43 @@ Before the end of the first window the margin is provisional; a consumer takes t
         Line(
           points={{-150,96},{-150,72}},
           color={255,0,0},
-          smooth=Smooth.None)}));
+          smooth=Smooth.None)}),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "cc48496190bf51705a0022c2655bb5d2dd4ccfe9344a2eb76bd44184f12cccad",
+      effects = {
+        __CMP_Effect(id = "sliding-max-rising-frequency.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "sliding-max-rising-frequency.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: (n - 1)/window with n the number of rising edges in (t - window, t], 0 for n < 2",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: window = 4; freqHzMeanMax = 0.4, 0.5; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.3; 6 tests in Testing.ChecksInSlidingWindow.MaxRisingFrequency")}),
+        __CMP_Effect(id = "sliding-max-rising-frequency.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "sliding-max-rising-frequency.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: (n - 1)/window with n the number of rising edges in (t - window, t], 0 for n < 2",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: window = 4; freqHzMeanMax = 0.4, 0.5; scale = 1, 0.5; computeMargin = true",
+            evidence = "report sec 3.3; 5 tests in Testing.ChecksInSlidingWindow.MaxRisingFrequency"),
+          __CMP_Claim(id = "sliding-max-rising-frequency.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.3; Testing.ChecksInSlidingWindow.MaxRisingFrequency.NoMargin")}),
+        __CMP_Effect(id = "sliding-max-rising-frequency.freq-hz-mean", provides = {"freqHzMean"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "sliding-max-rising-frequency.freq-hz-mean/definition",
+            referent = "closed-form",
+            statement = "The output freqHzMean equals the value computed outside the library from the definition, at every check instant. Definition: (n - 1)/window with n the number of rising edges in (t - window, t], 0 for n < 2",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: window = 4; freqHzMeanMax = 0.4, 0.5; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.3; 6 tests in Testing.ChecksInSlidingWindow.MaxRisingFrequency")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid",
+        "the ring buffer holds 20 changes: with more changes in one window the result covers only the newest ones"}));
 end MaxRisingFrequency;

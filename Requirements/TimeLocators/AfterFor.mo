@@ -120,5 +120,17 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "936757c646d4c513c9473fb2207095f91e920391ce6268db878221dcd87e2e0b",
+      effects = {
+        __CMP_Effect(id = "locator-after-for.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "locator-after-for.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the union of [r, r + duration) over the rising edges r of u",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: duration = 3, 4, 1.5",
+            evidence = "report sec 3.7; 4 tests in Testing.TimeLocators.AfterFor")})}));
 end AfterFor;

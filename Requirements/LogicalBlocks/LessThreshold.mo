@@ -27,5 +27,17 @@ See also <a href=\"modelica://Requirements.LogicalBlocks.GreaterThreshold\">Grea
 This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.ThresholdComparisons\">ThresholdComparisons</a>.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "3bf552fb8ddbd0f5bcc19f5d838c9f38fa7cbe24f3727674e44755ff627f96d8",
+      effects = {
+        __CMP_Effect(id = "logical-less-threshold.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-less-threshold.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: u < threshold on steps below, at and above the threshold",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: threshold = 2, -2",
+            evidence = "report sec 3.7; 2 tests in Testing.LogicalBlocks.LessThreshold")})}));
 end LessThreshold;

@@ -28,5 +28,17 @@ displays the expression. Unlike <a href=\"modelica://Requirements.Sources.Intege
 
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{200,
-            100}}), graphics));
+            100}}), graphics),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "953b8e76e327e6503616d82e1e39ba8724b17fa4b3378dcf2bdf2e1e1578f64f",
+      effects = {
+        __CMP_Effect(id = "source-integer-expression.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "source-integer-expression.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the given constant, expression or table at every check instant",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: y = if time < 2 then 4 else 5",
+            evidence = "report sec 3.7; Testing.Sources.ConstantsAndTables.Constants")})}));
 end IntegerExpression;

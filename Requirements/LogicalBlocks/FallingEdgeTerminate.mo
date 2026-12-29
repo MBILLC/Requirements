@@ -70,5 +70,17 @@ Dymola and OpenModelica record the values at the edge and need no delay.
 <tr><td valign=\"top\"> Sept. 14, 2026 </td>
     <td valign=\"top\"> Parameter <code>delay</code> added: terminate a fixed time after the edge, for tools that do not record the edge's own values at termination (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "49dbba9e7a138efd473503351b89d6a69e5e2d736405a0c7e7c6a9291a68eae4",
+      effects = {
+        __CMP_Effect(id = "logical-falling-edge-terminate.behaviour", provides = {"u"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-falling-edge-terminate.behaviour/definition",
+            referent = "closed-form",
+            statement = "The class behaves as documented: the run ends at the falling edge, or the stated delay after it. The verdict is false again from 0.3 s after the instant at which the run must end, so it is only true at the end of a run that was terminated in time",
+            tolerance = "exact (Boolean passed of the test), checked in every establishing test",
+            domain = "as run: delay = 0, 1",
+            evidence = "report sec 3.7; 2 tests in Testing.LogicalBlocks.FallingEdgeTerminate")})}));
 end FallingEdgeTerminate;

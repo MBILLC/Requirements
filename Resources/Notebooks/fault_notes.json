@@ -1,0 +1,62 @@
+{
+ "ChecksInFixedWindow.WithinDomain#1": {
+  "equivalent": true,
+  "why": "draws a point of the icon; no output uses it"
+ },
+ "ChecksInFixedWindow.WithinDomain#2": {
+  "equivalent": true,
+  "why": "colours the icon; no output uses it"
+ },
+ "ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion#2": {
+  "equivalent": true,
+  "why": "at every event nextTime is either later than time or time - 1, never equal to it"
+ },
+ "ChecksInFixedWindow_withFFT.WithinAbsoluteDomain#1": {
+  "equivalent": true,
+  "why": "at every event nextTime is either later than time or time - 1, never equal to it"
+ },
+ "SignalAnalysis.CrossingMonitoring#1": {
+  "equivalent": true,
+  "why": "the changed limit is a rounding allowance of 10 eps above the threshold; it differs only for an input of exactly that value at the start"
+ },
+ "SignalAnalysis.StepResponse#2": {
+  "equivalent": true,
+  "why": "differs only while the response has not left the target: every metric is then 0 with either sign, and the first deviation sets the sign again"
+ },
+ "TimeLocators.Every#2": {
+  "equivalent": true,
+  "why": "differs at one single instant, the end of the interval; before and after it the output is the same"
+ },
+ "ChecksInFixedWindow.StepResponseCheck#2.1": {
+  "equivalent": true,
+  "why": "the changed value is read only for an early decision; with fewer than three closed extrema it is 0 either way, and with more the decision has already fallen at the third"
+ },
+ "ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion#2.1": {
+  "equivalent": true,
+  "why": "at every event nextTime is either later than time or time - 1, never equal to it"
+ },
+ "ChecksInSlidingWindow.BandRising#2.1": {
+  "equivalent": true,
+  "why": "the event comes one rounding step later; the output differs at one single instant"
+ },
+ "ChecksInSlidingWindow.MaxRisingFrequency#2.1": {
+  "equivalent": true,
+  "why": "the event comes one rounding step later; the output differs at one single instant"
+ },
+ "Internal.SlidingWindow#2.3": {
+  "equivalent": true,
+  "why": "where the two instants are equal, both branches compute the same duration, and every older phase lies outside of the window"
+ },
+ "LogicalBlocks.DelayedRising#2.1": {
+  "equivalent": true,
+  "why": "differs at one single instant, the end of the delay"
+ },
+ "SignalAnalysis.StepResponse#2.2": {
+  "equivalent": true,
+  "why": "the line is reached only when deltaY is not 0"
+ },
+ "SignalAnalysis.StepResponse#2.4": {
+  "equivalent": true,
+  "why": "tLevel2 is -1 or an instant after the first sample, never 0"
+ }
+}

@@ -65,5 +65,17 @@ the function version is <a href=\"modelica://Requirements.LogicalFunctions.Integ
 This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.Conversions\">Conversions</a>.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "7c0e619faf8d0d4140285af2ac83e714e4d2acecd1774ee45b2be1dc238fdce0",
+      effects = {
+        __CMP_Effect(id = "logical-integer-to-property.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-integer-to-property.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the code 1 (Violated), 2 (Undecided), 3 (Satisfied), 4 (Undefined)",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: the stimuli of the establishing tests",
+            evidence = "report sec 3.1; Testing.LogicalBlocks.IntegerToProperty.Base")})}));
 end IntegerToProperty;

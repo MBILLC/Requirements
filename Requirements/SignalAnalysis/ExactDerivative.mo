@@ -80,5 +80,17 @@ no information about the derivative of the signal is known. For this reason, the
 ApproximateDerivativeWithFilter block starts, for example, with steady-state (so zero derivative), and then
 needs some time until the approximation of the derivative is fine.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "66dc6165845df146cb17f2348a465ebd308e97f21170daa961e198c3117638ee",
+      effects = {
+        __CMP_Effect(id = "signal-exact-derivative.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "signal-exact-derivative.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the derivative of sin(2 t) is 2 cos(2 t)",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: u = sin(2*time)",
+            evidence = "report sec 3.7; Testing.SignalAnalysis.ExactDerivative.Base")})}));
 end ExactDerivative;

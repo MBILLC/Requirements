@@ -105,5 +105,18 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "a048da7e250425a300e55faa59fccf9c663f9a02c111d55c65ee0ca558ee2636",
+      effects = {
+        __CMP_Effect(id = "locator-after-until.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "locator-after-until.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: true when the last rising edge of u1 is later than the last one of u2",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: the stimuli of the establishing tests",
+            evidence = "report sec 3.7; 3 tests in Testing.TimeLocators.AfterUntil")})},
+      limitations = {"the case that both inputs rise at the same instant is not documented and not tested"}));
 end AfterUntil;

@@ -86,5 +86,33 @@ The Regents of the University of California, through Lawrence Berkeley National 
 see <a href=\"modelica://Requirements.UsersGuide.BuildingsLicense\">UsersGuide.BuildingsLicense</a>.
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC (the port). All rights reserved.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "f921d44c056b976b29666ce1060190ccb4a95f9cb7f1ef8e39aae8b831b053b9",
+      effects = {
+        __CMP_Effect(id = "fixed-greater-equal.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-greater-equal.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: u_max - u_min >= 0, evaluated by hand on steps of both inputs",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: delayTime = 0, 1.5; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.GreaterEqual")}),
+        __CMP_Effect(id = "fixed-greater-equal.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-greater-equal.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: u_max - u_min >= 0, evaluated by hand on steps of both inputs",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: delayTime = 0, 1.5; scale = 1, 0.5; computeMargin = true",
+            evidence = "report sec 3.2; 5 tests in Testing.ChecksInFixedWindow.GreaterEqual"),
+          __CMP_Claim(id = "fixed-greater-equal.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.2; Testing.ChecksInFixedWindow.GreaterEqual.NoMargin")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end GreaterEqual;

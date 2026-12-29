@@ -85,5 +85,17 @@ and less or equal u_max. Otherwise the output is <b>false</b>:
 This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.ThresholdComparisons\">ThresholdComparisons</a>.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "cdefd4f203af8ac52f34d1f29fa1eb04762e05dafd3a80737308db0aa6706dab",
+      effects = {
+        __CMP_Effect(id = "logical-within-band.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-within-band.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: u_min <= u <= u_max on steps inside, at and outside the limits",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: u_min = -2, -1.5; u_max = 1, 2",
+            evidence = "report sec 3.7; 2 tests in Testing.LogicalBlocks.WithinBand")})}));
 end WithinBand;

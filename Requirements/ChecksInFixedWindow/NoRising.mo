@@ -99,5 +99,42 @@ requirement's tolerance so that margins of different requirements compare; with 
 is the raw robustness in the quantity's unit. The block computes the instantaneous value only; the worst value
 over a run and the instant it occurs are taken from the stored trajectory.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "5b22fc3b1a11f42ad6f3c30ae22544b4db9fdda2f96d0c0f746c9c811044d13d",
+      effects = {
+        __CMP_Effect(id = "fixed-no-rising.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-no-rising.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.NoRising")}),
+        __CMP_Effect(id = "fixed-no-rising.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-no-rising.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: scale = 1, 0.5; computeMargin = true",
+            evidence = "report sec 3.2; 5 tests in Testing.ChecksInFixedWindow.NoRising"),
+          __CMP_Claim(id = "fixed-no-rising.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.2; Testing.ChecksInFixedWindow.NoRising.NoMargin")}),
+        __CMP_Effect(id = "fixed-no-rising.count-rising", provides = {"countRising"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-no-rising.count-rising/definition",
+            referent = "closed-form",
+            statement = "The output countRising equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.NoRising")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end NoRising;

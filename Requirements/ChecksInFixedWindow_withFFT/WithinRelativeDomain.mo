@@ -273,5 +273,35 @@ As can be seen, the first FFT fulfills the check (scaledDistance = 0), whereas t
 <tr><td valign=\"top\"> Sept. 14, 2026 </td>
     <td valign=\"top\"> The whole evaluation at an FFT instant is one function call (<code>Internal.checkRelativeDomain</code>) instead of eight equations in a when-clause: a tool that evaluates a when-body with the pre-event values of the variables assigned in that same when-clause (Modelon Impact) checked the FFT against a limit curve scaled by the previous base amplitude. Results in Dymola and OpenModelica are unchanged (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "24ff1f4be44056a655df433db7bca0a66c469c7ffc0cc35ea06b884aaf58b056",
+      effects = {
+        __CMP_Effect(id = "spectrum-within-relative-domain.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "spectrum-within-relative-domain.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and 0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, hence the stated tolerance of 0.002 on the margin. The limit is in percent of the line at the base frequency",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10; f_base = 2",
+            evidence = "report sec 3.4; 3 tests in Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain"),
+          __CMP_Claim(id = "spectrum-within-relative-domain.verdict/end-of-run",
+            referent = "closed-form",
+            statement = "In the last event of a run that ends while a buffer is being filled, the verdict is Undecided unless the partly filled buffer violates the limit. Shown for the first case",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10; f_base = 2",
+            evidence = "report sec 3.4; Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling")}),
+        __CMP_Effect(id = "spectrum-within-relative-domain.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "spectrum-within-relative-domain.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and 0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, hence the stated tolerance of 0.002 on the margin. The limit is in percent of the line at the base frequency",
+            tolerance = "2e-3 absolute, checked in every establishing test",
+            domain = "as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10; f_base = 2",
+            evidence = "report sec 3.4; 3 tests in Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid",
+        "a line between two multiples of f_resolution leaks into its neighbours: exact amplitudes only for multiples of the resolution",
+        "the limit curve is raised by 0.1 percent before it is compared"}));
 end WithinRelativeDomain;

@@ -36,5 +36,17 @@ This block is demonstrated with example
     Diagram(coordinateSystem(
         preserveAspectRatio=false,
         extent={{-100,-100},{100,100}},
-        grid={1,1})));
+        grid={1,1})),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "6a38a9aec8009aeb83e57980be635e79f3d2f7040cb5655ada111dd5ca0f1aff",
+      effects = {
+        __CMP_Effect(id = "logical-greater-equal-threshold.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-greater-equal-threshold.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: u >= threshold on steps below, at and above the threshold",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: threshold = 2, -2",
+            evidence = "report sec 3.7; 2 tests in Testing.LogicalBlocks.GreaterEqualThreshold")})}));
 end GreaterEqualThreshold;

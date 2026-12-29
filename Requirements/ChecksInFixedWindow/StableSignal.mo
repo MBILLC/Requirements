@@ -183,5 +183,37 @@ The Regents of the University of California, through Lawrence Berkeley National 
 see <a href=\"modelica://Requirements.UsersGuide.BuildingsLicense\">UsersGuide.BuildingsLicense</a>.
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC (the port). All rights reserved.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "00a075e59ea2d27c8962b815e6b8140777066fb504cb37342f37b4f54dfd6c45",
+      effects = {
+        __CMP_Effect(id = "fixed-stable-signal.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-stable-signal.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the total variation of a piecewise linear u over the last window, divided by the window. The block approximates du/dt with a filter of time constant Td = 1 ms; its error is at most 2*Td/window = 0.001 for slopes up to 1, the stated tolerance is 0.002",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: window = 2; upperLimit = 0, 0.4, 0.7; h = 0, 0.4; delayTime = 0, 2; Td = 1e-3",
+            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.StableSignal")}),
+        __CMP_Effect(id = "fixed-stable-signal.rate-average", provides = {"rateAverage"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-stable-signal.rate-average/definition",
+            referent = "closed-form",
+            statement = "The output rateAverage equals the value computed outside the library from the definition, at every check instant. Definition: the total variation of a piecewise linear u over the last window, divided by the window. The block approximates du/dt with a filter of time constant Td = 1 ms; its error is at most 2*Td/window = 0.001 for slopes up to 1, the stated tolerance is 0.002",
+            tolerance = "2e-3 absolute, checked in every establishing test",
+            domain = "as run: window = 2; upperLimit = 0, 0.4, 0.7; h = 0, 0.4; delayTime = 0, 2; Td = 1e-3",
+            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.StableSignal")}),
+        __CMP_Effect(id = "fixed-stable-signal.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-stable-signal.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the total variation of a piecewise linear u over the last window, divided by the window. The block approximates du/dt with a filter of time constant Td = 1 ms; its error is at most 2*Td/window = 0.001 for slopes up to 1, the stated tolerance is 0.002",
+            tolerance = "2e-3 absolute, checked in every establishing test",
+            domain = "as run: window = 2; upperLimit = 0, 0.4, 0.7; h = 0, 0.4; delayTime = 0, 2; Td = 1e-3",
+            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.StableSignal")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid",
+        "the derivative is filtered with the time constant Td: the rate is approximate, with an error of about 2*Td/window for slopes up to 1"}));
 end StableSignal;

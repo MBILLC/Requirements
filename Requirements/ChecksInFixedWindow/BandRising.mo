@@ -131,5 +131,42 @@ over a run and the instant it occurs are taken from the stored trajectory.
 </p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{
-            200,100}}), graphics));
+            200,100}}), graphics),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "45ad03b9ab856b668261cb0e6be60bcca3e54512f9adf6ee7929d93910560c8d",
+      effects = {
+        __CMP_Effect(id = "fixed-band-rising.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-band-rising.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: nRisingMin = 0, 1, 2; nRisingMax = 2, 3; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 9 tests in Testing.ChecksInFixedWindow.BandRising")}),
+        __CMP_Effect(id = "fixed-band-rising.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-band-rising.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: nRisingMin = 0, 1, 2; nRisingMax = 2, 3; scale = 1, 0.5; computeMargin = true",
+            evidence = "report sec 3.2; 8 tests in Testing.ChecksInFixedWindow.BandRising"),
+          __CMP_Claim(id = "fixed-band-rising.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.2; Testing.ChecksInFixedWindow.BandRising.NoMargin")}),
+        __CMP_Effect(id = "fixed-band-rising.count-rising", provides = {"countRising"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-band-rising.count-rising/definition",
+            referent = "closed-form",
+            statement = "The output countRising equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: nRisingMin = 0, 1, 2; nRisingMax = 2, 3; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 9 tests in Testing.ChecksInFixedWindow.BandRising")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end BandRising;

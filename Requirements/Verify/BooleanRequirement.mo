@@ -80,5 +80,17 @@ For an example to use the Requirement block in textual form, see
 <a href=\"modelica://Requirements.Examples.Elementary.Verify.Requirement\">Examples.Textual.Elementary.Verify.Requirement</a>.<br>
 
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "886d4715ccec832dc2360719e64b8af69968700bbe797be2b1d9526fafcbd733",
+      effects = {
+        __CMP_Effect(id = "verify-boolean-requirement.verdict", provides = {"u"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-boolean-requirement.verdict/log-line",
+            referent = "closed-form",
+            statement = "The verdict of the run is Satisfied when u was true throughout and Violated when it was false at any instant, and the log line says so",
+            tolerance = "exact text, checked in every establishing test",
+            domain = "as run: u = always true; false for 1 s",
+            evidence = "report sec 3.8; Testing.Verify.Requirement.BooleanRequirements")})}));
 end BooleanRequirement;

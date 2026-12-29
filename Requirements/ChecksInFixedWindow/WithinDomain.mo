@@ -206,5 +206,42 @@ requirement's tolerance so that margins of different requirements compare; with 
 is the raw robustness in the quantity's unit. The block computes the instantaneous value only; the worst value
 over a run and the instant it occurs are taken from the stored trajectory.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "71e04962f8cbc5542da3b6dfc0e9059baa061c9aa60b65b150f8e0fbfa8606d5",
+      effects = {
+        __CMP_Effect(id = "fixed-within-domain.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-within-domain.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the distance of a point to a rectangle, worked out by hand; the sign by the side",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 3 tests in Testing.ChecksInFixedWindow.WithinDomain")}),
+        __CMP_Effect(id = "fixed-within-domain.distance", provides = {"distance"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-within-domain.distance/definition",
+            referent = "closed-form",
+            statement = "The output distance equals the value computed outside the library from the definition, at every check instant. Definition: the distance of a point to a rectangle, worked out by hand; the sign by the side",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 3 tests in Testing.ChecksInFixedWindow.WithinDomain")}),
+        __CMP_Effect(id = "fixed-within-domain.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-within-domain.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the distance of a point to a rectangle, worked out by hand; the sign by the side",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: scale = 1, 0.5; computeMargin = true",
+            evidence = "report sec 3.2; 2 tests in Testing.ChecksInFixedWindow.WithinDomain"),
+          __CMP_Claim(id = "fixed-within-domain.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.2; Testing.ChecksInFixedWindow.WithinDomain.NoMargin")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end WithinDomain;

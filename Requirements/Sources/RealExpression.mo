@@ -29,5 +29,17 @@ displays the expression. Unlike <a href=\"modelica://Requirements.Sources.RealCo
 
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{200,
-            100}}), graphics));
+            100}}), graphics),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "56a9c639520a4b5a7c067829a882a0de70a193a68f287d5c06b7b4d7f9eab17b",
+      effects = {
+        __CMP_Effect(id = "source-real-expression.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "source-real-expression.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the given constant, expression or table at every check instant",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: y = 3*time",
+            evidence = "report sec 3.7; Testing.Sources.ConstantsAndTables.Constants")})}));
 end RealExpression;

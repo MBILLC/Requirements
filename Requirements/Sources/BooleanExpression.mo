@@ -28,5 +28,17 @@ displays the expression. Unlike <a href=\"modelica://Requirements.Sources.Boolea
 
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{
-            200,100}}), graphics));
+            200,100}}), graphics),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "92d09ca6fd820cb0b81a14da6462dcd520ab7a0a6cc34feb503d8db18ca8d5c9",
+      effects = {
+        __CMP_Effect(id = "source-boolean-expression.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "source-boolean-expression.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the given constant, expression or table at every check instant",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: y = time >= 2",
+            evidence = "report sec 3.7; Testing.Sources.ConstantsAndTables.Constants")})}));
 end BooleanExpression;

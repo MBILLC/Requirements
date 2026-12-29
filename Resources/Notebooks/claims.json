@@ -1,0 +1,5876 @@
+{
+ "fixed-min-duration.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MinDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MinDuration.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.InitialCheckOnly": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.CheckOverlapsEnd": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.NeverTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimum": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimumInitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.FallsAtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-min-duration.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MinDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MinDuration.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.InitialCheckOnly": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.CheckOverlapsEnd": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.NeverTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimum": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimumInitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.FallsAtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-min-duration.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MinDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MinDuration.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-min-duration.duration/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MinDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MinDuration.Base": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.InitialPhase": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.InitialCheckOnly": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.CheckOverlapsEnd": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.NeverTrue": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimum": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimumInitialPhase": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.FallsAtLimit": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.Scale": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinDuration.NoMargin": [
+    "durationCheck"
+   ]
+  }
+ },
+ "fixed-max-duration.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxDuration.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.InitialCheckOnly": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.CheckOverlapsEnd": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.NeverTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.ExceededThenAgain": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.FallsAtMaximum": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.ZeroMaximum": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-max-duration.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxDuration.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.InitialCheckOnly": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.CheckOverlapsEnd": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.NeverTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.ExceededThenAgain": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.FallsAtMaximum": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.ZeroMaximum": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-max-duration.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxDuration.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-max-duration.duration/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxDuration.Base": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.InitialPhase": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.InitialCheckOnly": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.CheckOverlapsEnd": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.NeverTrue": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.ExceededThenAgain": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.FallsAtMaximum": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.ZeroMaximum": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.Scale": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxDuration.NoMargin": [
+    "durationCheck"
+   ]
+  }
+ },
+ "fixed-band-duration.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.BandDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.BandDuration.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.InitialCheckOnly": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.CheckOverlapsEnd": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.NeverTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.Exceeded": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.ExceededThenAgain": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimum": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimumInitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.FallsAtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.FallsAtMaximum": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-band-duration.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.BandDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.BandDuration.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.InitialCheckOnly": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.CheckOverlapsEnd": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.NeverTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.Exceeded": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.ExceededThenAgain": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimum": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimumInitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.FallsAtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.FallsAtMaximum": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-band-duration.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.BandDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.BandDuration.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-band-duration.duration/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.BandDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.BandDuration.Base": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.InitialPhase": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.InitialCheckOnly": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.CheckOverlapsEnd": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.NeverTrue": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.Exceeded": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.ExceededThenAgain": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimum": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimumInitialPhase": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.FallsAtLimit": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.FallsAtMaximum": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.Scale": [
+    "durationCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandDuration.NoMargin": [
+    "durationCheck"
+   ]
+  }
+ },
+ "fixed-no-rising.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.NoRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.NoRising.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.CheckTrueAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.NoEdge": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-no-rising.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.NoRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.NoRising.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.CheckTrueAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.NoEdge": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-no-rising.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.NoRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.NoRising.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-no-rising.count-rising/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.NoRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.NoRising.Base": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.InitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.CheckTrueAtStart": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.NoEdge": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.Scale": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.NoMargin": [
+    "countRisingCheck"
+   ]
+  }
+ },
+ "fixed-fixed-rising.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.FixedRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.FixedRising.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.CheckTrueAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.NoEdge": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.Met": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.Zero": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.ZeroInitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-fixed-rising.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.FixedRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.FixedRising.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.CheckTrueAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.NoEdge": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.Met": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.Zero": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.ZeroInitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-fixed-rising.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.FixedRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.FixedRising.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-fixed-rising.count-rising/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.FixedRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.FixedRising.Base": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.InitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.CheckTrueAtStart": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.NoEdge": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.Met": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.Zero": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.ZeroInitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.Scale": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.NoMargin": [
+    "countRisingCheck"
+   ]
+  }
+ },
+ "fixed-min-rising.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MinRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MinRising.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.CheckTrueAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.NoEdge": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.Zero": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.ZeroInitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-min-rising.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MinRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MinRising.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.CheckTrueAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.NoEdge": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.Zero": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.ZeroInitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-min-rising.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MinRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MinRising.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-min-rising.count-rising/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MinRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MinRising.Base": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.InitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.CheckTrueAtStart": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.NoEdge": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.Zero": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.ZeroInitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.Scale": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.NoMargin": [
+    "countRisingCheck"
+   ]
+  }
+ },
+ "fixed-max-rising.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxRising.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.CheckTrueAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.NoEdge": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.Zero": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-max-rising.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxRising.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.CheckTrueAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.NoEdge": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.Zero": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-max-rising.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxRising.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-max-rising.count-rising/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxRising.Base": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.InitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.CheckTrueAtStart": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.NoEdge": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.Zero": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.Scale": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.NoMargin": [
+    "countRisingCheck"
+   ]
+  }
+ },
+ "fixed-band-rising.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.BandRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.BandRising.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.CheckTrueAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.NoEdge": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.Exceeded": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.Zero": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.ZeroInitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-band-rising.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.BandRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.BandRising.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.CheckTrueAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.NoEdge": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.Exceeded": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.Zero": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.ZeroInitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-band-rising.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.BandRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.BandRising.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-band-rising.count-rising/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.BandRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.BandRising.Base": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.InitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.CheckTrueAtStart": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.NoEdge": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.Exceeded": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.Zero": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.ZeroInitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.Scale": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.NoMargin": [
+    "countRisingCheck"
+   ]
+  }
+ },
+ "fixed-max-rising-frequency.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxRisingFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.CheckTrueAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.AtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-max-rising-frequency.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxRisingFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.CheckTrueAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.AtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-max-rising-frequency.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxRisingFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-max-rising-frequency.freq-hz/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.MaxRisingFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.Base": [
+    "freqHzCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.InitialPhase": [
+    "freqHzCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.CheckTrueAtStart": [
+    "freqHzCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.AtLimit": [
+    "freqHzCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.Scale": [
+    "freqHzCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.NoMargin": [
+    "freqHzCheck"
+   ]
+  }
+ },
+ "fixed-during.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.During",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.During.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.Uncertainty": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.LowAtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.BandAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.NoMargin": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.DefaultRho": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-during.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.During",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.During.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.Uncertainty": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.LowAtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.BandAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.Scale": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.DefaultRho": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-during.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.During",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.During.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-during.in-band/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.During",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.During.Uncertainty": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.InitialPhase": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.LowAtLimit": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.During.BandAtStart": [
+    "inBandCheck"
+   ]
+  }
+ },
+ "fixed-when-rising.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenRising.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.Uncertainty": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.LowAtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.BandAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.NoMargin": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.DefaultRho": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-when-rising.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenRising.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.Uncertainty": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.LowAtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.BandAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.Scale": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.DefaultRho": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-when-rising.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenRising.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-when-rising.in-band/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenRising.Uncertainty": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.InitialPhase": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.LowAtLimit": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenRising.BandAtStart": [
+    "inBandCheck"
+   ]
+  }
+ },
+ "fixed-when-falling.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenFalling",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenFalling.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.Uncertainty": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.InitiallyFalse": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.LowAtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.BandAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.NoMargin": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.DefaultRho": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-when-falling.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenFalling",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenFalling.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.Uncertainty": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.InitiallyFalse": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.LowAtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.BandAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.Scale": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.DefaultRho": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-when-falling.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenFalling",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenFalling.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-when-falling.in-band/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenFalling",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenFalling.Uncertainty": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.InitiallyFalse": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.LowAtLimit": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenFalling.BandAtStart": [
+    "inBandCheck"
+   ]
+  }
+ },
+ "fixed-when-changing.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenChanging",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenChanging.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.Uncertainty": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.LowAtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.BandAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.NoMargin": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.DefaultRho": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-when-changing.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenChanging",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenChanging.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.Uncertainty": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.LowAtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.BandAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.Scale": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.DefaultRho": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-when-changing.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenChanging",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenChanging.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-when-changing.in-band/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WhenChanging",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WhenChanging.Uncertainty": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.InitialPhase": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.LowAtLimit": [
+    "inBandCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WhenChanging.BandAtStart": [
+    "inBandCheck"
+   ]
+  }
+ },
+ "fixed-within-band.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WithinBand",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WithinBand.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinBand.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinBand.Delay": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinBand.DelayInitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinBand.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinBand.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-within-band.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WithinBand",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WithinBand.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinBand.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinBand.Delay": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinBand.DelayInitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinBand.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-within-band.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WithinBand",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WithinBand.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-greater-equal.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.GreaterEqual",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.GreaterEqual.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.GreaterEqual.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.GreaterEqual.Delay": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.GreaterEqual.DelayInitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.GreaterEqual.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.GreaterEqual.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-greater-equal.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.GreaterEqual",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.GreaterEqual.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.GreaterEqual.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.GreaterEqual.Delay": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.GreaterEqual.DelayInitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.GreaterEqual.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-greater-equal.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.GreaterEqual",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.GreaterEqual.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-region-fraction.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.RegionFraction",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.RegionFraction.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.LowerLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.UpperLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.BothLimits": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.Weighted": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.InitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-region-fraction.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.RegionFraction",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.RegionFraction.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.LowerLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.UpperLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.BothLimits": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.Weighted": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.InitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-region-fraction.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.RegionFraction",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.RegionFraction.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-region-fraction.fraction/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.RegionFraction",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.RegionFraction.Base": [
+    "fractionCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.LowerLimit": [
+    "fractionCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.UpperLimit": [
+    "fractionCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.BothLimits": [
+    "fractionCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.Weighted": [
+    "fractionCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.InitialPhase": [
+    "fractionCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.Scale": [
+    "fractionCheck"
+   ],
+   "Testing.ChecksInFixedWindow.RegionFraction.NoMargin": [
+    "fractionCheck"
+   ]
+  }
+ },
+ "sliding-max-duration.output/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxDuration.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.AlwaysTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.NeverTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.AtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-max-duration.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxDuration.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.AlwaysTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.NeverTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.AtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-max-duration.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxDuration.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-max-duration.max-duration/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxDuration.Base": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.InitiallyTrue": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.AlwaysTrue": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.NeverTrue": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.AtLimit": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.Scale": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxDuration.NoMargin": [
+    "maxDurationCheck"
+   ]
+  }
+ },
+ "sliding-min-duration.verdict/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinDuration.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.AlwaysTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.NeverTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.AtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-min-duration.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinDuration.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.AlwaysTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.NeverTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.AtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-min-duration.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinDuration.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-min-duration.max-duration/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinDuration.Base": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.InitiallyTrue": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.AlwaysTrue": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.NeverTrue": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.AtLimit": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.Scale": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinDuration.NoMargin": [
+    "maxDurationCheck"
+   ]
+  }
+ },
+ "sliding-band-duration.verdict/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandDuration.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.AlwaysTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.NeverTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.AtLowerLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.AtUpperLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.ExceededInFirstWindow": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-band-duration.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandDuration.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.AlwaysTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.NeverTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.AtLowerLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.AtUpperLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.ExceededInFirstWindow": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-band-duration.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandDuration.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-band-duration.max-duration/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandDuration.Base": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.InitiallyTrue": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.AlwaysTrue": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.NeverTrue": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.AtLowerLimit": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.AtUpperLimit": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.ExceededInFirstWindow": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.Scale": [
+    "maxDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandDuration.NoMargin": [
+    "maxDurationCheck"
+   ]
+  }
+ },
+ "sliding-max-accumulated-duration.output/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AlwaysTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NeverTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-max-accumulated-duration.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AlwaysTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NeverTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-max-accumulated-duration.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-max-accumulated-duration.accumulated-duration/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Base": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.InitiallyTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AlwaysTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NeverTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AtLimit": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Scale": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NoMargin": [
+    "accumulatedDurationCheck"
+   ]
+  }
+ },
+ "sliding-min-accumulated-duration.verdict/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.AlwaysTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.NeverTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.AtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-min-accumulated-duration.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.AlwaysTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.NeverTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.AtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-min-accumulated-duration.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-min-accumulated-duration.accumulated-duration/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.Base": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.InitiallyTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.AlwaysTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.NeverTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.AtLimit": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.Scale": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.NoMargin": [
+    "accumulatedDurationCheck"
+   ]
+  }
+ },
+ "sliding-min-accumulated-duration2.output/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinAccumulatedDuration2",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.AlwaysTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.NeverTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.AtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-min-accumulated-duration2.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinAccumulatedDuration2",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.AlwaysTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.NeverTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.AtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-min-accumulated-duration2.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinAccumulatedDuration2",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-min-accumulated-duration2.accumulated-duration/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinAccumulatedDuration2",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.Base": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.InitiallyTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.AlwaysTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.NeverTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.AtLimit": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.Scale": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.NoMargin": [
+    "accumulatedDurationCheck"
+   ]
+  }
+ },
+ "sliding-band-accumulated-duration.verdict/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AlwaysTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NeverTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AtLowerLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AtUpperLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.ExceededInFirstWindow": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-band-accumulated-duration.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AlwaysTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NeverTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AtLowerLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AtUpperLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.ExceededInFirstWindow": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-band-accumulated-duration.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-band-accumulated-duration.accumulated-duration/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandAccumulatedDuration",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Base": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.InitiallyTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AlwaysTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NeverTrue": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AtLowerLimit": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AtUpperLimit": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.ExceededInFirstWindow": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Scale": [
+    "accumulatedDurationCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NoMargin": [
+    "accumulatedDurationCheck"
+   ]
+  }
+ },
+ "sliding-max-rising.output/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxRising.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.NeverRising": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-max-rising.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxRising.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.NeverRising": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-max-rising.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxRising.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-max-rising.n-rising/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxRising.Base": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.NeverRising": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.InitiallyTrue": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.Scale": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRising.NoMargin": [
+    "nRisingCheck"
+   ]
+  }
+ },
+ "sliding-min-rising.verdict/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinRising.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.NeverRising": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.FirstWindowMissed": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-min-rising.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinRising.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.NeverRising": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.FirstWindowMissed": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-min-rising.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinRising.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-min-rising.n-rising/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MinRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MinRising.Base": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.NeverRising": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.InitiallyTrue": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.FirstWindowMissed": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.Scale": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MinRising.NoMargin": [
+    "nRisingCheck"
+   ]
+  }
+ },
+ "sliding-band-rising.verdict/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandRising.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.NeverRising": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.FirstWindowMissed": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-band-rising.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandRising.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.NeverRising": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.FirstWindowMissed": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-band-rising.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandRising.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-band-rising.n-rising/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.BandRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.BandRising.Base": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.NeverRising": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.InitiallyTrue": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.FirstWindowMissed": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.Scale": [
+    "nRisingCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.BandRising.NoMargin": [
+    "nRisingCheck"
+   ]
+  }
+ },
+ "sliding-max-rising-frequency.output/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxRisingFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.NeverRising": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.AtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-max-rising-frequency.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxRisingFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.NeverRising": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.AtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-max-rising-frequency.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxRisingFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-max-rising-frequency.freq-hz-mean/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxRisingFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.Base": [
+    "freqHzMeanCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.NeverRising": [
+    "freqHzMeanCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.InitiallyTrue": [
+    "freqHzMeanCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.AtLimit": [
+    "freqHzMeanCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.Scale": [
+    "freqHzMeanCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxRisingFrequency.NoMargin": [
+    "freqHzMeanCheck"
+   ]
+  }
+ },
+ "sliding-max-frequency.output/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxFrequency.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.NeverRising": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.AtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-max-frequency.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxFrequency.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.NeverRising": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.AtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-max-frequency.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxFrequency.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-max-frequency.freq-hz-mean/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxFrequency",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxFrequency.Base": [
+    "freqHzMeanCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.NeverRising": [
+    "freqHzMeanCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.InitiallyTrue": [
+    "freqHzMeanCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.AtLimit": [
+    "freqHzMeanCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.Scale": [
+    "freqHzMeanCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxFrequency.NoMargin": [
+    "freqHzMeanCheck"
+   ]
+  }
+ },
+ "sliding-max-increase.output/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxIncrease",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxIncrease.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.FirstWindow": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.AtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-max-increase.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxIncrease",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxIncrease.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.FirstWindow": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.AtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-max-increase.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxIncrease",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxIncrease.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-max-increase.increase/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxIncrease",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxIncrease.Base": [
+    "increaseCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.FirstWindow": [
+    "increaseCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.AtLimit": [
+    "increaseCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.Scale": [
+    "increaseCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxIncrease.NoMargin": [
+    "increaseCheck"
+   ]
+  }
+ },
+ "sliding-max-percentage-increase.output/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxPercentageIncrease",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NegativeValue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.ZeroReference": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.AtLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "sliding-max-percentage-increase.margin/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxPercentageIncrease",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NegativeValue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.ZeroReference": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.AtLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "sliding-max-percentage-increase.margin/absent-without-option": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxPercentageIncrease",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "sliding-max-percentage-increase.percentage-increase/definition": {
+  "section": "3.3",
+  "cls": "Requirements.ChecksInSlidingWindow.MaxPercentageIncrease",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.Base": [
+    "percentageIncreaseCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NegativeValue": [
+    "percentageIncreaseCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.ZeroReference": [
+    "percentageIncreaseCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.AtLimit": [
+    "percentageIncreaseCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.Scale": [
+    "percentageIncreaseCheck"
+   ],
+   "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NoMargin": [
+    "percentageIncreaseCheck"
+   ]
+  }
+ },
+ "locator-after.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.TimeLocators.After",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.TimeLocators.After.Base": [
+    "yCheck"
+   ],
+   "Testing.TimeLocators.After.InitiallyTrue": [
+    "yCheck"
+   ]
+  }
+ },
+ "locator-until.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.TimeLocators.Until",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.TimeLocators.Until.Base": [
+    "yCheck"
+   ],
+   "Testing.TimeLocators.Until.InitiallyTrue": [
+    "yCheck"
+   ]
+  }
+ },
+ "locator-after-for.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.TimeLocators.AfterFor",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.TimeLocators.AfterFor.Base": [
+    "yCheck"
+   ],
+   "Testing.TimeLocators.AfterFor.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.TimeLocators.AfterFor.Retriggered": [
+    "yCheck"
+   ],
+   "Testing.TimeLocators.AfterFor.RetriggeredInitially": [
+    "yCheck"
+   ]
+  }
+ },
+ "locator-after-until.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.TimeLocators.AfterUntil",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.TimeLocators.AfterUntil.Base": [
+    "yCheck"
+   ],
+   "Testing.TimeLocators.AfterUntil.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.TimeLocators.AfterUntil.BothInitiallyTrue": [
+    "yCheck"
+   ]
+  }
+ },
+ "locator-every.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.TimeLocators.Every",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.TimeLocators.Every.Base": [
+    "yCheck"
+   ],
+   "Testing.TimeLocators.Every.StartsInsideDuration": [
+    "yCheck"
+   ],
+   "Testing.TimeLocators.Every.StartsAfterDuration": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-delayed-rising.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.LogicalBlocks.DelayedRising",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.DelayedRising.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.DelayedRising.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.DelayedRising.ZeroDuration": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-greater-threshold.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.LogicalBlocks.GreaterThreshold",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.GreaterThreshold.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.GreaterThreshold.Negative": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-greater-equal-threshold.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.LogicalBlocks.GreaterEqualThreshold",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.GreaterEqualThreshold.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.GreaterEqualThreshold.Negative": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-less-threshold.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.LogicalBlocks.LessThreshold",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.LessThreshold.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.LessThreshold.Negative": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-less-equal-threshold.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.LogicalBlocks.LessEqualThreshold",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.LessEqualThreshold.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.LessEqualThreshold.Negative": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-within-band.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.LogicalBlocks.WithinBand",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.WithinBand.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.WithinBand.Asymmetric": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-boolean-to-property.verdict/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalBlocks.BooleanToProperty",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.BooleanToProperty.Base": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-property-to-integer.output/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalBlocks.PropertyToInteger",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.PropertyToInteger.Base": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-property-to-boolean.output/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalBlocks.PropertyToBoolean",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.PropertyToBoolean.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.PropertyToBoolean.Undecided": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.PropertyToBoolean.Undefined": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-property-not.verdict/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalBlocks.PropertyNot",
+  "referent": "published-analytical",
+  "tests": {
+   "Testing.LogicalBlocks.PropertyNot.Base": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-all-true.output/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalBlocks.AllTrue",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.AllTrue.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.AllTrue.OneInput": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.AllTrue.NoInput": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-any-true.output/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalBlocks.AnyTrue",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.AnyTrue.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.AnyTrue.OneInput": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.AnyTrue.NoInput": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-property-and.verdict/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalBlocks.PropertyAnd",
+  "referent": "published-analytical",
+  "tests": {
+   "Testing.LogicalBlocks.PropertyAnd.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.PropertyAnd.ThreeInputs": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.PropertyAnd.OneInput": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.PropertyAnd.NoInput": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-property-or.verdict/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalBlocks.PropertyOr",
+  "referent": "published-analytical",
+  "tests": {
+   "Testing.LogicalBlocks.PropertyOr.Base": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.PropertyOr.ThreeInputs": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.PropertyOr.OneInput": [
+    "yCheck"
+   ],
+   "Testing.LogicalBlocks.PropertyOr.NoInput": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-integer-to-property.verdict/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalBlocks.IntegerToProperty",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.IntegerToProperty.Base": [
+    "yCheck"
+   ]
+  }
+ },
+ "logical-falling-edge-terminate.behaviour/definition": {
+  "section": "3.7",
+  "cls": "Requirements.LogicalBlocks.FallingEdgeTerminate",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalBlocks.FallingEdgeTerminate.Base": [
+    "passed"
+   ],
+   "Testing.LogicalBlocks.FallingEdgeTerminate.Delayed": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-within-domain.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WithinDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WithinDomain.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinDomain.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinDomain.NoMargin": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-within-domain.distance/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WithinDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WithinDomain.Base": [
+    "distanceCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinDomain.Scale": [
+    "distanceCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinDomain.NoMargin": [
+    "distanceCheck"
+   ]
+  }
+ },
+ "fixed-within-domain.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WithinDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WithinDomain.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.WithinDomain.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-within-domain.margin/absent-without-option": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.WithinDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.WithinDomain.NoMargin": [
+    "passed"
+   ]
+  }
+ },
+ "fixed-stable-signal.verdict/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.StableSignal",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StableSignal.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.Hysteresis": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.Delay": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.UnstableAtOnce": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.ShortPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.AtLimit": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-stable-signal.rate-average/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.StableSignal",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StableSignal.Base": [
+    "rateCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.Hysteresis": [
+    "rateCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.Delay": [
+    "rateCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.UnstableAtOnce": [
+    "rateCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.ShortPhase": [
+    "rateCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.AtLimit": [
+    "rateCheck"
+   ]
+  }
+ },
+ "fixed-stable-signal.margin/definition": {
+  "section": "3.2",
+  "cls": "Requirements.ChecksInFixedWindow.StableSignal",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StableSignal.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.Hysteresis": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.Delay": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.UnstableAtOnce": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.ShortPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StableSignal.AtLimit": [
+    "marginCheck"
+   ]
+  }
+ },
+ "fixed-step-response-check.overshoot/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootExceeded": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootAbsolute": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.Disturbance": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DisturbanceAbsolute": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.ClosedByNextStep": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.BelowThreshold": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.NoMargin": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootAtBound": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootEqualsBound": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DecidedAfterNextStep": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-step-response-check.overshoot/value": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.Base": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootAbsolute": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.Scale": [
+    "value1",
+    "value2"
+   ]
+  }
+ },
+ "fixed-step-response-check.overshoot/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.Base": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootAbsolute": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.Scale": [
+    "margin1",
+    "margin2"
+   ]
+  }
+ },
+ "fixed-step-response-check.undershoot/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.Undershoot": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.UndershootExceeded": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-step-response-check.undershoot/value": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.Undershoot": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.UndershootExceeded": [
+    "value1",
+    "value2"
+   ]
+  }
+ },
+ "fixed-step-response-check.undershoot/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.Undershoot": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.UndershootExceeded": [
+    "margin1",
+    "margin2"
+   ]
+  }
+ },
+ "fixed-step-response-check.rise-time/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTime": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeExceeded": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAfterDeadTime": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeNeverRises": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeUpperLevelMissed": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAtBound": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-step-response-check.rise-time/value": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTime": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAfterDeadTime": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeNeverRises": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeUpperLevelMissed": [
+    "value1",
+    "value2"
+   ]
+  }
+ },
+ "fixed-step-response-check.rise-time/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTime": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAfterDeadTime": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeNeverRises": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeUpperLevelMissed": [
+    "margin1",
+    "margin2"
+   ]
+  }
+ },
+ "fixed-step-response-check.delay-time/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTime": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeExceeded": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeNeverReached": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeAtBound": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-step-response-check.delay-time/value": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTime": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeNeverReached": [
+    "value1",
+    "value2"
+   ]
+  }
+ },
+ "fixed-step-response-check.delay-time/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTime": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeNeverReached": [
+    "margin1",
+    "margin2"
+   ]
+  }
+ },
+ "fixed-step-response-check.settling-time/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTime": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeExceeded": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeNeverSettled": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingBandAbsolute": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-step-response-check.settling-time/value": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTime": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeNeverSettled": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingBandAbsolute": [
+    "value1",
+    "value2"
+   ]
+  }
+ },
+ "fixed-step-response-check.settling-time/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTime": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeNeverSettled": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingBandAbsolute": [
+    "margin1",
+    "margin2"
+   ]
+  }
+ },
+ "fixed-step-response-check.steady-state-error/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateError": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateErrorAbsolute": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.NextStepBeforeWindowEnds": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-step-response-check.steady-state-error/value": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateError": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateErrorAbsolute": [
+    "value1",
+    "value2"
+   ]
+  }
+ },
+ "fixed-step-response-check.steady-state-error/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateError": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateErrorAbsolute": [
+    "margin1",
+    "margin2"
+   ]
+  }
+ },
+ "fixed-step-response-check.damping-ratio/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatio": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatioMissed": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-step-response-check.damping-ratio/value": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatio": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatioMissed": [
+    "value1",
+    "value2"
+   ]
+  }
+ },
+ "fixed-step-response-check.damping-ratio/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatio": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatioMissed": [
+    "margin1",
+    "margin2"
+   ]
+  }
+ },
+ "fixed-step-response-check.decay-ratio/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatio": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioExceeded": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioEarly": [
+    "yCheck"
+   ]
+  }
+ },
+ "fixed-step-response-check.decay-ratio/value": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatio": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioEarly": [
+    "value1",
+    "value2"
+   ]
+  }
+ },
+ "fixed-step-response-check.decay-ratio/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ChecksInFixedWindow.StepResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatio": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioEarly": [
+    "margin1",
+    "margin2"
+   ]
+  }
+ },
+ "signal-step-response.y0/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "y0Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "y0Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "y0Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "y0Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "y0Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "y0Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "y0Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "y0Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "y0Check"
+   ]
+  }
+ },
+ "signal-step-response.y-inf/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "yInfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "yInfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "yInfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "yInfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "yInfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "yInfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "yInfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "yInfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "yInfCheck"
+   ]
+  }
+ },
+ "signal-step-response.delta-y/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "deltaYCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "deltaYCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "deltaYCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "deltaYCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "deltaYCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "deltaYCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "deltaYCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "deltaYCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "deltaYCheck"
+   ]
+  }
+ },
+ "signal-step-response.overshoot/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "overshootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "overshootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "overshootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "overshootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "overshootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "overshootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "overshootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "overshootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "overshootCheck"
+   ]
+  }
+ },
+ "signal-step-response.undershoot/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "undershootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "undershootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "undershootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "undershootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "undershootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "undershootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "undershootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "undershootCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "undershootCheck"
+   ]
+  }
+ },
+ "signal-step-response.t-peak/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "tPeakCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "tPeakCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "tPeakCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "tPeakCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "tPeakCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "tPeakCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "tPeakCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "tPeakCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "tPeakCheck"
+   ]
+  }
+ },
+ "signal-step-response.t-level1/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "tLevel1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "tLevel1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "tLevel1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "tLevel1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "tLevel1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "tLevel1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "tLevel1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "tLevel1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "tLevel1Check"
+   ]
+  }
+ },
+ "signal-step-response.t-half/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "tHalfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "tHalfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "tHalfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "tHalfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "tHalfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "tHalfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "tHalfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "tHalfCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "tHalfCheck"
+   ]
+  }
+ },
+ "signal-step-response.t-level2/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "tLevel2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "tLevel2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "tLevel2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "tLevel2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "tLevel2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "tLevel2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "tLevel2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "tLevel2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "tLevel2Check"
+   ]
+  }
+ },
+ "signal-step-response.rise-time/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "riseTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "riseTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "riseTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "riseTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "riseTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "riseTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "riseTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "riseTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "riseTimeCheck"
+   ]
+  }
+ },
+ "signal-step-response.delay-time/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "delayTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "delayTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "delayTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "delayTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "delayTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "delayTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "delayTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "delayTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "delayTimeCheck"
+   ]
+  }
+ },
+ "signal-step-response.settling-time/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "settlingTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "settlingTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "settlingTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "settlingTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "settlingTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "settlingTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "settlingTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "settlingTimeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "settlingTimeCheck"
+   ]
+  }
+ },
+ "signal-step-response.error/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "errorCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "errorCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "errorCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "errorCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "errorCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "errorCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "errorCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "errorCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "errorCheck"
+   ]
+  }
+ },
+ "signal-step-response.a1/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "a1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "a1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "a1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "a1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "a1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "a1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "a1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "a1Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "a1Check"
+   ]
+  }
+ },
+ "signal-step-response.a2/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "a2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "a2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "a2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "a2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "a2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "a2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "a2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "a2Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "a2Check"
+   ]
+  }
+ },
+ "signal-step-response.a3/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "a3Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "a3Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "a3Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "a3Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "a3Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "a3Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "a3Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "a3Check"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "a3Check"
+   ]
+  }
+ },
+ "signal-step-response.zeta/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "zetaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "zetaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "zetaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "zetaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "zetaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "zetaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "zetaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "zetaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "zetaCheck"
+   ]
+  }
+ },
+ "signal-step-response.decay-ratio/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "decayRatioCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "decayRatioCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "decayRatioCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "decayRatioCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "decayRatioCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "decayRatioCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "decayRatioCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "decayRatioCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "decayRatioCheck"
+   ]
+  }
+ },
+ "signal-step-response.n-steps/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "nStepsCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "nStepsCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "nStepsCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "nStepsCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "nStepsCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "nStepsCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "nStepsCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "nStepsCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "nStepsCheck"
+   ]
+  }
+ },
+ "signal-step-response.n-extrema/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "nExtremaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "nExtremaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "nExtremaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "nExtremaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "nExtremaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "nExtremaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "nExtremaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "nExtremaCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "nExtremaCheck"
+   ]
+  }
+ },
+ "signal-step-response.active/definition": {
+  "section": "3.5",
+  "cls": "Requirements.SignalAnalysis.StepResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.StepResponse.Base": [
+    "activeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Negative": [
+    "activeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.OneExtremum": [
+    "activeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Monotone": [
+    "activeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.Levels": [
+    "activeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.RestsOnLevel": [
+    "activeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.CoarseSamples": [
+    "activeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.StronglyDamped": [
+    "activeCheck"
+   ],
+   "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple": [
+    "activeCheck"
+   ]
+  }
+ },
+ "signal-time-monitoring.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.SignalAnalysis.TimeMonitoring",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.TimeMonitoring.Base": [
+    "yCheck"
+   ],
+   "Testing.SignalAnalysis.TimeMonitoring.InitiallyTrue": [
+    "yCheck"
+   ]
+  }
+ },
+ "signal-triggered-integrator.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.SignalAnalysis.TriggeredIntegrator",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.TriggeredIntegrator.Base": [
+    "yCheck"
+   ],
+   "Testing.SignalAnalysis.TriggeredIntegrator.InitiallyActive": [
+    "yCheck"
+   ]
+  }
+ },
+ "signal-moving-average.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.SignalAnalysis.MovingAverage",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.MovingAverage.Base": [
+    "yCheck"
+   ],
+   "Testing.SignalAnalysis.MovingAverage.AlwaysActive": [
+    "yCheck"
+   ]
+  }
+ },
+ "signal-crossing-monitoring.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.SignalAnalysis.CrossingMonitoring",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.CrossingMonitoring.Base": [
+    "yCheck"
+   ],
+   "Testing.SignalAnalysis.CrossingMonitoring.Threshold": [
+    "yCheck"
+   ]
+  }
+ },
+ "signal-approximate-derivative-with-window.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.SignalAnalysis.ApproximateDerivativeWithWindow",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.ApproximateDerivativeWithWindow.Base": [
+    "yCheck"
+   ],
+   "Testing.SignalAnalysis.ApproximateDerivativeWithWindow.LongWindow": [
+    "yCheck"
+   ]
+  }
+ },
+ "signal-approximate-derivative-with-filter.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.SignalAnalysis.ApproximateDerivativeWithFilter",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.ApproximateDerivativeWithFilter.Base": [
+    "yCheck"
+   ],
+   "Testing.SignalAnalysis.ApproximateDerivativeWithFilter.FirstOrder": [
+    "yCheck"
+   ]
+  }
+ },
+ "signal-exact-derivative.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.SignalAnalysis.ExactDerivative",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.SignalAnalysis.ExactDerivative.Base": [
+    "yCheck"
+   ]
+  }
+ },
+ "spectrum-within-absolute-domain.verdict/definition": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.InitiallyTrue": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.SlopedLimit": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.LimitEndsBelow": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.LimitStartsAbove": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.Scale": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling": [
+    "yCheck"
+   ]
+  }
+ },
+ "spectrum-within-absolute-domain.verdict/end-of-run": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling": [
+    "passed"
+   ]
+  }
+ },
+ "spectrum-within-absolute-domain.margin/definition": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.InitiallyTrue": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.SlopedLimit": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.LimitEndsBelow": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.LimitStartsAbove": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.Scale": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling": [
+    "marginCheck"
+   ]
+  }
+ },
+ "spectrum-within-relative-domain.verdict/definition": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Exceeded": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling": [
+    "yCheck"
+   ]
+  }
+ },
+ "spectrum-within-relative-domain.verdict/end-of-run": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling": [
+    "passed"
+   ]
+  }
+ },
+ "spectrum-within-relative-domain.margin/definition": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Exceeded": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling": [
+    "marginCheck"
+   ]
+  }
+ },
+ "spectrum-max-total-harmonic-distortion.verdict/definition": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Base": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Exceeded": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.FewHarmonics": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EndsWhileFilling": [
+    "yCheck"
+   ]
+  }
+ },
+ "spectrum-max-total-harmonic-distortion.verdict/end-of-run": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EndsWhileFilling": [
+    "passed"
+   ]
+  }
+ },
+ "spectrum-max-total-harmonic-distortion.margin/definition": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Base": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Exceeded": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.FewHarmonics": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EndsWhileFilling": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-eigenvalue-check.real-part/verdict": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvalueCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.Base": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.RealPartMissed": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.Scale": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-eigenvalue-check.real-part/margin": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvalueCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.Base": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.RealPartMissed": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-eigenvalue-check.damping/verdict": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvalueCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.Damping": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.DampingMissed": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.Integrator": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.Parasitic": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-eigenvalue-check.damping/margin": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvalueCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.Damping": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.DampingMissed": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.Integrator": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.Parasitic": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-eigenvalue-check.frequency-min/verdict": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvalueCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMin": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMinMissed": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.BandLow": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.EmptyBand": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-eigenvalue-check.frequency-min/margin": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvalueCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMin": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMinMissed": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.BandLow": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.EmptyBand": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-eigenvalue-check.frequency-max/verdict": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvalueCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMax": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMaxExceeded": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.BandHigh": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-eigenvalue-check.frequency-max/margin": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvalueCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMax": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMaxExceeded": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.BandHigh": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-eigenvalue-check.time-constant/verdict": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvalueCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.TimeConstant": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.TimeConstantExceeded": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.NonDecaying": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-eigenvalue-check.time-constant/margin": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvalueCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.TimeConstant": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.TimeConstantExceeded": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-eigenvalues-within-region.verdict/definition": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvaluesWithinRegion",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Base": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Outside": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.ConjugateOutside": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Parasitic": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Scale": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.OnBoundary": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-eigenvalues-within-region.margin/definition": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.EigenvaluesWithinRegion",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Base": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Outside": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.ConjugateOutside": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Parasitic": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Scale": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.OnBoundary": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-mode-table-check.damping/verdict": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModeTableCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModeTableCheck.Base": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.DampingMissed": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.Band": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.Undamped": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.AtBound": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.Scale": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-mode-table-check.damping/margin": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModeTableCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModeTableCheck.Base": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.DampingMissed": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.Band": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.Undamped": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.AtBound": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.Scale": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-mode-table-check.real-part/verdict": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModeTableCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModeTableCheck.RealPart": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-mode-table-check.real-part/margin": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModeTableCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModeTableCheck.RealPart": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-mode-table-check.time-constant/verdict": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModeTableCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModeTableCheck.TimeConstant": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-mode-table-check.time-constant/margin": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModeTableCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModeTableCheck.TimeConstant": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-mode-table-check.frequency-min/verdict": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModeTableCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModeTableCheck.FrequencyMin": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.UndampedFrequency": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-mode-table-check.frequency-min/margin": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModeTableCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModeTableCheck.FrequencyMin": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.UndampedFrequency": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-mode-table-check.frequency-max/verdict": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModeTableCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModeTableCheck.FrequencyMax": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.MassFilter": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.UndampedFrequencyMax": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-mode-table-check.frequency-max/margin": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModeTableCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModeTableCheck.FrequencyMax": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.MassFilter": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.UndampedFrequencyMax": [
+    "marginCheck"
+   ]
+  }
+ },
+ "linear-modes-within-region.verdict/definition": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModesWithinRegion",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModesWithinRegion.Base": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.Outside": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.Undamped": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.Scale": [
+    "yCheck"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.OnBoundary": [
+    "yCheck"
+   ]
+  }
+ },
+ "linear-modes-within-region.margin/definition": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis.ModesWithinRegion",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.ModesWithinRegion.Base": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.Outside": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.Undamped": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.Scale": [
+    "marginCheck"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.OnBoundary": [
+    "marginCheck"
+   ]
+  }
+ },
+ "verify-violation-statistics.n-violations/definition": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.ViolationStatistics",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.ViolationStatistics.Base": [
+    "nCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergeGap": [
+    "nCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MinDuration": [
+    "nCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergedAndLong": [
+    "nCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.Ratchet": [
+    "nCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.RunningViolation": [
+    "nCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NeverViolated": [
+    "nCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.ViolatedAtStart": [
+    "nCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NoMargin": [
+    "nCheck"
+   ]
+  }
+ },
+ "verify-violation-statistics.total-duration/definition": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.ViolationStatistics",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.ViolationStatistics.Base": [
+    "totalCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergeGap": [
+    "totalCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MinDuration": [
+    "totalCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergedAndLong": [
+    "totalCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.Ratchet": [
+    "totalCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.RunningViolation": [
+    "totalCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NeverViolated": [
+    "totalCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.ViolatedAtStart": [
+    "totalCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NoMargin": [
+    "totalCheck"
+   ]
+  }
+ },
+ "verify-violation-statistics.current-duration/definition": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.ViolationStatistics",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.ViolationStatistics.Base": [
+    "currentCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergeGap": [
+    "currentCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MinDuration": [
+    "currentCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergedAndLong": [
+    "currentCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.Ratchet": [
+    "currentCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.RunningViolation": [
+    "currentCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NeverViolated": [
+    "currentCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.ViolatedAtStart": [
+    "currentCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NoMargin": [
+    "currentCheck"
+   ]
+  }
+ },
+ "verify-violation-statistics.longest-duration/definition": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.ViolationStatistics",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.ViolationStatistics.Base": [
+    "longestCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergeGap": [
+    "longestCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MinDuration": [
+    "longestCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergedAndLong": [
+    "longestCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.Ratchet": [
+    "longestCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.RunningViolation": [
+    "longestCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NeverViolated": [
+    "longestCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.ViolatedAtStart": [
+    "longestCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NoMargin": [
+    "longestCheck"
+   ]
+  }
+ },
+ "verify-violation-statistics.violated-fraction/definition": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.ViolationStatistics",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.ViolationStatistics.Base": [
+    "fractionCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergeGap": [
+    "fractionCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MinDuration": [
+    "fractionCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergedAndLong": [
+    "fractionCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.Ratchet": [
+    "fractionCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.RunningViolation": [
+    "fractionCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NeverViolated": [
+    "fractionCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.ViolatedAtStart": [
+    "fractionCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NoMargin": [
+    "fractionCheck"
+   ]
+  }
+ },
+ "verify-violation-statistics.t-longest-start/definition": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.ViolationStatistics",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.ViolationStatistics.Base": [
+    "startCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergeGap": [
+    "startCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MinDuration": [
+    "startCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergedAndLong": [
+    "startCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.Ratchet": [
+    "startCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.RunningViolation": [
+    "startCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NeverViolated": [
+    "startCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.ViolatedAtStart": [
+    "startCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NoMargin": [
+    "startCheck"
+   ]
+  }
+ },
+ "verify-violation-statistics.worst-margin/definition": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.ViolationStatistics",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.ViolationStatistics.Base": [
+    "worstCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergeGap": [
+    "worstCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MinDuration": [
+    "worstCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergedAndLong": [
+    "worstCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.Ratchet": [
+    "worstCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.RunningViolation": [
+    "worstCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NeverViolated": [
+    "worstCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.ViolatedAtStart": [
+    "worstCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NoMargin": [
+    "worstCheck"
+   ]
+  }
+ },
+ "verify-violation-statistics.episode-worst-margin/definition": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.ViolationStatistics",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.ViolationStatistics.Base": [
+    "episodeCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergeGap": [
+    "episodeCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MinDuration": [
+    "episodeCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.MergedAndLong": [
+    "episodeCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.Ratchet": [
+    "episodeCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.RunningViolation": [
+    "episodeCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NeverViolated": [
+    "episodeCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.ViolatedAtStart": [
+    "episodeCheck"
+   ],
+   "Testing.Verify.ViolationStatistics.NoMargin": [
+    "episodeCheck"
+   ]
+  }
+ },
+ "source-real-constant.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Sources.RealConstant",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Sources.ConstantsAndTables.Constants": [
+    "rcCheck"
+   ]
+  }
+ },
+ "source-integer-constant.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Sources.IntegerConstant",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Sources.ConstantsAndTables.Constants": [
+    "icCheck"
+   ]
+  }
+ },
+ "source-boolean-constant.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Sources.BooleanConstant",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Sources.ConstantsAndTables.Constants": [
+    "bcCheck"
+   ]
+  }
+ },
+ "source-property-constant.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Sources.PropertyConstant",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Sources.ConstantsAndTables.Constants": [
+    "pcCheck"
+   ]
+  }
+ },
+ "source-real-expression.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Sources.RealExpression",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Sources.ConstantsAndTables.Constants": [
+    "reCheck"
+   ]
+  }
+ },
+ "source-integer-expression.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Sources.IntegerExpression",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Sources.ConstantsAndTables.Constants": [
+    "ieCheck"
+   ]
+  }
+ },
+ "source-boolean-expression.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Sources.BooleanExpression",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Sources.ConstantsAndTables.Constants": [
+    "beCheck"
+   ]
+  }
+ },
+ "source-property-table.output/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Sources.PropertyTable",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Sources.ConstantsAndTables.Constants": [
+    "ptCheck"
+   ]
+  }
+ },
+ "verify-requirement.verdict/log-line": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.Requirement",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.Requirement.Base": [
+    "passed"
+   ],
+   "Testing.Verify.Requirement.ViolatedLater": [
+    "passed"
+   ],
+   "Testing.Verify.Requirement.InitiallyViolated": [
+    "passed"
+   ]
+  }
+ },
+ "verify-requirement.statistics/log-line": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.Requirement",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.Requirement.Statistics": [
+    "passed"
+   ]
+  }
+ },
+ "verify-print-violations.satisfaction/share-satisfied": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.PrintViolations",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.Requirement.Base": [
+    "passed"
+   ],
+   "Testing.Verify.Requirement.ViolatedLater": [
+    "passed"
+   ],
+   "Testing.Verify.Requirement.InitiallyViolated": [
+    "passed"
+   ]
+  }
+ },
+ "verify-boolean-requirement.verdict/log-line": {
+  "section": "3.8",
+  "cls": "Requirements.Verify.BooleanRequirement",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.Requirement.BooleanRequirements": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.and4/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "published-analytical",
+  "tests": {
+   "Testing.LogicalFunctions.And4.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.and4-all/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "published-analytical",
+  "tests": {
+   "Testing.LogicalFunctions.And4All.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.or4/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "published-analytical",
+  "tests": {
+   "Testing.LogicalFunctions.Or4.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.or4-all/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "published-analytical",
+  "tests": {
+   "Testing.LogicalFunctions.Or4All.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.not4/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "published-analytical",
+  "tests": {
+   "Testing.LogicalFunctions.Not4.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.forall3/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "published-analytical",
+  "tests": {
+   "Testing.LogicalFunctions.Forall3.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.conversions/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalFunctions.Conversions.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.during/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalFunctions.During.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.boolean-vectors/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalFunctions.BooleanVectors.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.property-counts/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalFunctions.PropertyCounts.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.margins/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalFunctions.Margins.Table": [
+    "passed"
+   ]
+  }
+ },
+ "logic-functions.bands/definition": {
+  "section": "3.1",
+  "cls": "Requirements.LogicalFunctions",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LogicalFunctions.Bands.Table": [
+    "passed"
+   ]
+  }
+ },
+ "polygon.distance/definition": {
+  "section": "3.2",
+  "cls": "Requirements.Utilities",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Functions.Polygon.Distance": [
+    "passed"
+   ]
+  }
+ },
+ "polygon.inside/definition": {
+  "section": "3.2",
+  "cls": "Requirements.Utilities",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Functions.Polygon.Inside": [
+    "passed"
+   ]
+  }
+ },
+ "unit-conversions.factors/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Units.Conversions",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Functions.Units.Conversions": [
+    "passed"
+   ]
+  }
+ },
+ "phasors.polar-form/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Units.Phasors",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Functions.Units.Phasors": [
+    "passed"
+   ]
+  }
+ },
+ "ring-buffer.durations/definition": {
+  "section": "3.3",
+  "cls": "Requirements.Internal.SlidingWindow",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Functions.SlidingWindow.OwnTests": [
+    "passed"
+   ]
+  }
+ },
+ "ring-buffer.contents/definition": {
+  "section": "3.3",
+  "cls": "Requirements.Internal.SlidingWindow",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Functions.SlidingWindow.Contents": [
+    "passed"
+   ]
+  }
+ },
+ "mode-functions.tables/definition": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.Functions.ModeTable": [
+    "passed"
+   ]
+  }
+ },
+ "mode-functions.eigenvalues/definition": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.Functions.Modes": [
+    "passed"
+   ]
+  }
+ },
+ "mode-functions.state-matrix/definition": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.Functions.StateMatrix": [
+    "passed"
+   ]
+  }
+ },
+ "mode-functions.predicates/definition": {
+  "section": "3.6",
+  "cls": "Requirements.LinearAnalysis",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.LinearAnalysis.EigenvalueCheck.Base": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.RealPartMissed": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.Damping": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.DampingMissed": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMin": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMinMissed": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMax": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.FrequencyMaxExceeded": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.TimeConstant": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.TimeConstantExceeded": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.BandLow": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.BandHigh": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.EmptyBand": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.NonDecaying": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.Integrator": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.Parasitic": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvalueCheck.Scale": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Base": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Outside": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.ConjugateOutside": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Parasitic": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.Scale": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.EigenvaluesWithinRegion.OnBoundary": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.Base": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.DampingMissed": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.RealPart": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.TimeConstant": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.FrequencyMin": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.FrequencyMax": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.MassFilter": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.Band": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.Undamped": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.UndampedFrequency": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.UndampedFrequencyMax": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.AtBound": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModeTableCheck.Scale": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.Base": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.Outside": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.Undamped": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.Scale": [
+    "passed"
+   ],
+   "Testing.LinearAnalysis.ModesWithinRegion.OnBoundary": [
+    "passed"
+   ]
+  }
+ },
+ "spectrum-functions.through-the-blocks/definition": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.Internal",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.Base": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.InitiallyTrue": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.SlopedLimit": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.LimitEndsBelow": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.LimitStartsAbove": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.Scale": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Base": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Exceeded": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Base": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Exceeded": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.FewHarmonics": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EndsWhileFilling": [
+    "passed"
+   ]
+  }
+ },
+ "csv-reader.values/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Internal.CSV",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Sources.SignalsFromFile.Base": [
+    "passed"
+   ],
+   "Testing.Sources.SignalsFromFile.RowEvents": [
+    "passed"
+   ],
+   "Testing.Sources.SignalsFromFile.WithinRange": [
+    "passed"
+   ],
+   "Testing.Sources.SignalsFromFile.RunTimeFile": [
+    "passed"
+   ]
+  }
+ },
+ "csv-reader.derivative/definition": {
+  "section": "3.7",
+  "cls": "Requirements.Internal.CSV",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Sources.SignalsFromFile.Base": [
+    "passed"
+   ],
+   "Testing.Sources.SignalsFromFile.RowEvents": [
+    "passed"
+   ],
+   "Testing.Sources.SignalsFromFile.WithinRange": [
+    "passed"
+   ],
+   "Testing.Sources.SignalsFromFile.RunTimeFile": [
+    "passed"
+   ]
+  }
+ },
+ "log-functions.lines/definition": {
+  "section": "3.8",
+  "cls": "Requirements.Internal",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.Verify.Requirement.Base": [
+    "passed"
+   ],
+   "Testing.Verify.Requirement.ViolatedLater": [
+    "passed"
+   ],
+   "Testing.Verify.Requirement.InitiallyViolated": [
+    "passed"
+   ],
+   "Testing.Verify.Requirement.BooleanRequirements": [
+    "passed"
+   ],
+   "Testing.Verify.Requirement.Statistics": [
+    "passed"
+   ]
+  }
+ }
+}

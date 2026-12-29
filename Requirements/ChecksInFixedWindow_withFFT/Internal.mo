@@ -1081,5 +1081,33 @@ used directly. The package contains:
 <tr><td valign=\"top\"> Sept. 14, 2026 </td>
     <td valign=\"top\"> Runs in Modelon Impact; see the <a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_7_1\">release notes of version 0.7.1</a> for the four changes and the comparison with Dymola and OpenModelica (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.3", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "bbc1907e7a6ad81721b6012bcabfa71b3b52f90b9ea7303a2d7df41f0ee716a6",
+      effects = {
+        __CMP_Effect(id = "spectrum-functions.through-the-blocks", provides = {"fftScaled",
+          "checkDomain",
+          "calculateTHD"},
+          covers = {"get_ns",
+            "fftScaled",
+            "interpolate",
+            "checkDomain",
+            "checkRelativeDomain",
+            "checkTHD",
+            "findBaseFrequency",
+            "calculateTHD"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "spectrum-functions.through-the-blocks/definition",
+            referent = "closed-form",
+            statement = "Seen through the three check blocks that call them: the scaled amplitudes, the limit curve and the distortion give the verdict and the margin of the exact line spectrum",
+            tolerance = "2e-3 absolute on the margin, checked in every establishing test",
+            domain = "as run: arguments = lines at 0, 2 and 6 Hz, resolution 1 Hz, 100 samples",
+            evidence = "report sec 3.4; 14 tests in Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion, Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain, Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain")})},
+      limitations = {"a direct call of fftScaled returns twice the amplitude of a line at half the sampling frequency"},
+      explained = {__CMP_Explained(name = "amplitudeFrequencyCurveForIcon", reason = "draws the icon; no result uses it"),
+        __CMP_Explained(name = "maxAmplitudeCurveForIcon", reason = "draws the icon; no result uses it"),
+        __CMP_Explained(name = "baseAmplitudeForIcon", reason = "draws the icon; no result uses it"),
+        __CMP_Explained(name = "saveFFTonFile", reason = "writes the spectrum to a file for plotting; no verdict uses it"),
+        __CMP_Explained(name = "removeFFTresultFiles", reason = "removes the files of an earlier run; no verdict uses it")}));
 end Internal;

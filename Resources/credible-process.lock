@@ -1,0 +1,8 @@
+# Copyright © 2026 Model Based Innovation LLC. All rights reserved.
+# Pinned checkouts of the credible-process toolchain this repository's gate runs against.
+# Columns: name  git-url  commit. Resources/Traceability/setup-tooling.sh clones/fetches and checks
+# these out; csp modelica gate refuses to run if a clone's HEAD differs. Move a pin in the same
+# commit that first needs the newer toolchain, with a dated line here saying why.
+# 2026-12-28: pinned by csp modelica init to the toolchain it ran from.
+credible-process-tools    https://github.com/MBILLC/credible-process-tools.git  deee95aecfa29630fe84bd1d835c8ef8560d31f3
+credible-process-schemas  https://github.com/MBILLC/credible-process-schemas.git  98d212227b75fe089ba4ce54a77709b5547d2dfa

@@ -82,5 +82,17 @@ and a Property.Undefined value shall be mapped to a Boolean; both default to fal
 This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.Conversions\">Conversions</a>.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "29f03fec97cf144ce48a8983e78fabe1c718c77ecbd77055a8e2620d798d3066",
+      effects = {
+        __CMP_Effect(id = "logical-property-to-boolean.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-property-to-boolean.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: Satisfied is true, Violated is false, the other two are what the parameters say",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: undecided = true, false; undefined = true, false",
+            evidence = "report sec 3.1; 3 tests in Testing.LogicalBlocks.PropertyToBoolean")})}));
 end PropertyToBoolean;
