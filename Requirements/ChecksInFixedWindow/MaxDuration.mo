@@ -108,7 +108,8 @@ the Boolean input <b>check</b> must be true for at most the time span
 defined by parameter <b>durationMax</b>.
 Whenever this property is fulfilled, property output y = Satisfied.
 If this property is not fulfilled during a true condition phase,
-property output y = Violated. 
+property output y = Violated. This is also the case as soon as check is true while durationMax is already used up;
+with durationMax = 0, check must never be true.
 If condition=false during initialization, property output y = Undefined (not applicable).
 Output y keeps its value, until one of the above conditions occur.
 </p>

@@ -1,6 +1,6 @@
 # Tool differences and failure signatures
 
-Read from library release 0.23.1 (Modelica sources of 0.23.0, commit `4fb666b`): the README ("Tool support" and the change
+Read from library release 0.24.0: the README ("Tool support" and the change
 sections) and the release notes, `Requirements.UsersGuide.ReleaseNotes.Version_x_y_z` (cited
 below as "RN x.y.z"). Several entries are bugs fixed in a release: on an older library, the fix
 is to update.
@@ -10,8 +10,8 @@ Contents: 1. Tool support · 2. Modelon Impact · 3. Dymola · 4. OpenModelica �
 
 ## 1. Tool support
 
-Every library example builds and simulates in Dymola 2027x, OpenModelica 1.27.1 (new and old
-frontend, since 0.13.2) and Modelon Impact (README, "Tool support"). When a library example
+Every library example builds and simulates in Dymola 2027x, OpenModelica 1.28.0 (and
+1.27.1, new and old frontend, since 0.13.2) and Modelon Impact (README, "Tool support"). When a library example
 fails in your tool, check the library version first.
 
 ## 2. Modelon Impact
@@ -50,7 +50,7 @@ fails in your tool, check the library version first.
 | `Interfaces.PartialRequirement`'s initial equations | Before 0.22.0: internal errors in translation | Library 0.22.0 or later | RN 0.22.0 |
 | CVODE with a sampled block whose period equals the result grid | Stalls on an event and an output point 1e-14 s apart; peak 0.2 % low under cvode | The library's blocks sample at the half-periods; dassl when the peak matters | RN 0.10.0 |
 | Solver steps across a short excursion of a file column | `Examples.Elementary.Sources.ShortExcursionFromFile` fails its assertion with `rowEvents = false` | `rowEvents = true` | RN 0.20.1 |
-| Regression comparison | In the 0.19.0 measurement 11 of 705 checks failed against their references, in 5 examples (`ChecksInSlidingWindow.MaxDuration`, `SteadyState.CheckHeatExchanger`, `ViolationStatistics.Episodes` and `Gating`, `ChecksInFixedWindow.GreaterEqual`), identically on 0.18.1 | Compare a deviating OpenModelica result of these examples with another tool before you read it as a defect of your model | RN 0.19.0 |
+| Regression comparison | In the 0.19.0 measurement 11 of 705 checks failed against their references, in 5 examples (`ChecksInSlidingWindow.MaxDuration`, `SteadyState.CheckHeatExchanger`, `ViolationStatistics.Episodes` and `Gating`, `ChecksInFixedWindow.GreaterEqual`), identically on 0.18.1. OpenModelica 1.28.0 with 0.24.0: 2 of 809, in `GreaterEqual` and `CheckHeatExchanger` | Compare a deviating OpenModelica result of these examples with another tool before you read it as a defect of your model | RN 0.19.0, 0.24.0 |
 
 ## 5. Failure signatures
 
@@ -81,3 +81,9 @@ Symptom, cause, fix. Upgrade rows name the first release with the fix.
 | A step-response peak a few tenths of a percent low | Many sample events degrade CVode | dassl, ida or Radau5ODE | RN 0.10.0 |
 | A mode-table check `Undefined` (reported untested) for real part, damping or time constant | `damped = false`: the damping is unknown, never taken as zero | Supply the damping column | RN 0.20.0 |
 | A model refers to `MaxTotalHamonicDistortion1`, `Types.Event`, `Internal.CSV.getRows` or `getTimeRange` | Renamed or removed in 0.22.0 | The conversion script `Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos` | RN 0.22.0 |
+| A sliding-window `MinRising` or `BandRising` stays `Undecided` after its first window, or a check already true at the start counts as a rising edge | Library before 0.24.0 | 0.24.0 | RN 0.24.0 |
+| `BandDuration` returns from `Violated` to another verdict within one `condition` phase; `MaxDuration` or `BandDuration` stays `Satisfied` while `check` is true and the maximum is used up (also with `durationMax = 0`) | Library before 0.24.0 | 0.24.0 | RN 0.24.0 |
+| `TimeLocators.Every` wrong in its first interval when the run does not start at 0 | Library before 0.24.0 | 0.24.0 | RN 0.24.0 |
+| Step-response metrics of a second step still show the first step's peak; or a rise, delay or settling time that is never completed is not `Violated` when the window closes | Library before 0.24.0 | 0.24.0 | RN 0.24.0 |
+| An FFT check stops with "u out of range" for a limit curve that starts above 0 Hz | Library before 0.24.0 | 0.24.0; nothing is checked below the curve's first frequency | RN 0.24.0 |
+| FFT amplitudes and margins differ slightly after an update to 0.24.0 | Before, the amplitudes were too low (2 % at 100 samples), an error of the MSL 4.1.0 that the library now corrects | Expected; a signal just below its limit can now be `Violated` | RN 0.24.0 |

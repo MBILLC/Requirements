@@ -7,7 +7,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.23.1</b> (2026-12-17) in twenty-seven
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.24.0</b> (2026-12-29) in twenty-eight
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -72,6 +72,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>A fraction of a region: <code>ChecksInFixedWindow.RegionFraction</code></td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_23_1\">0.23.1</a></td><td>2026-12-17</td>
     <td>A Claude skill for the library: <code>Resources/skills/requirements-library</code></td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_24_0\">0.24.0</a></td><td>2026-12-29</td>
+    <td>Tests that check the library against its definitions (package <code>Testing</code>), a credibility report, and the fixes of what the tests found</td></tr>
 </table>
 
 <p>
@@ -80,7 +82,8 @@ for the version before it. One exception: from 0.8.0 on, code that reads a store
 has to accept the value 4. 0.22.0 renames two examples and removes unused classes: models of every earlier
 release are converted by <code>Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos</code>.
 0.23.0 only adds a block: <code>conversion(noneFromVersion=\"0.22.0\")</code>. 0.23.1 changes no Modelica class:
-<code>conversion(noneFromVersion=\"0.23.0\")</code>.
+<code>conversion(noneFromVersion=\"0.23.0\")</code>. 0.24.0 changes no interface, but its bug fixes can change verdicts,
+margins and counts: <code>conversion(noneFromVersion=\"0.23.1\")</code>.
 </p>
 
 <h4>Origin and rename (2026-09-14)</h4>
@@ -306,6 +309,23 @@ This release changes requirement semantics.
      </ul></li>
 </ul>
 
+<h4>0.24.0 &mdash; Tests against the definitions, credibility report, bug fixes</h4>
+<ul>
+<li> New package <code>Testing</code> beside the library: 435 tests and 42 refusal cases, with expected values worked out from the
+     documented definitions instead of stored results. All tests pass in Dymola 2027x and OpenModelica 1.28.0; they have not
+     run on Modelon Impact.</li>
+<li> New credibility report in <code>Resources/Notebooks</code> of the repository: what was compared for each claim, and what
+     is not covered.</li>
+<li> Bug fixes of what the tests found, in the duration, rising-edge, step-response and FFT checks and in
+     <code>TimeLocators.Every</code>. Verdicts, margins and counts can change in the cases that the
+     <a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_24_0\">release note</a> lists.</li>
+</ul>
+
+<h4>0.15.0 to 0.23.1</h4>
+<p>
+See the release note of each version, linked in the table above.
+</p>
+
 <h4>0.14.0 &mdash; A file chosen at run time: the CSV reader in an exported FMU</h4>
 <ul>
 <li> <a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">Sources.PartialSignalsFromFile</a> has a new
@@ -384,18 +404,54 @@ This release changes requirement semantics.
      reference. The full Impact suite then passed <b>434/434</b> with nothing skipped.</li>
 <li> Every new example from 0.8.0&ndash;0.11.1 was added as a case. The margin and step-metric outputs are
      stored as references.</li>
+<li> Since 2026-12-04 all three tools are compared with one reference set, stored by Modelon Impact. The current case
+     lists (109 cases) and measurements are described in <code>Resources/ModCheck/README.md</code>.</li>
 </ul>
 </html>"));
   end Summary2026;
 
-  class Version_0_24_0 "Version 0.24.0 (not released yet)"
+  class Version_0_24_0 "Version 0.24.0 (Dec. 29, 2026)"
   extends Modelica.Icons.ReleaseNotes;
 
     annotation (Documentation(info="<html>
 <p>
-<b>Bug fixes found by the new test package Testing</b> (435 tests, at the top level of the library's repository).
-Interfaces and parameters are unchanged, but verdicts, margins and counts can change in the cases below.
+<b>Tests that check the library against its definitions, a credibility report, and the fixes of what the tests found</b>.
+Interfaces and parameters are unchanged, but verdicts, margins and counts can change in the cases listed under <em>Bug fixes</em>.
 </p>
+
+<h4>New: the package Testing</h4>
+<p>
+The Modelica package <code>Testing</code>, at the top level of the library's repository beside <code>Requirements</code>, tests
+the library. The regression suite compares the examples with stored results, so it shows that something changed; these tests
+show whether a result is right.
+</p>
+<ul>
+<li> 435 tests in 89 suites, one suite per block or function. Each drives one class with known stimuli and compares its outputs
+     with values worked out from the documented definition, outside of the library: truth tables, counts, lengths of
+     intervals, closed forms. Every test ends with <code>passed</code> = true or false; no stored result is needed.</li>
+<li> A suite has a variant for each option and for each condition of the block's decisions (MC/DC, modified
+     condition/decision coverage). The coverage is argued from the decision table in the suite's documentation; it was not
+     measured on instrumented code.</li>
+<li> 42 refusal cases: an invalid model must stop with the message of the assert that guards against it.</li>
+<li> The suite is tested too: it was run on copies of the library without asserts, and with one fault put in at a time. Tests were
+     added for the gaps this showed.</li>
+<li> <b>Results.</b> OpenModelica 1.28.0: 435 of 435 tests and 42 of 42 refusal cases pass. Dymola 2027x: 435 of 435 and
+     40 of 42; it stops the other two, <code>FFT_MaximumFrequency</code> and <code>FFT_Resolution</code>, with an error of its own
+     before the assert can give its message. The tests have not run on Modelon Impact.</li>
+</ul>
+<p>
+The models are generated from a specification; <code>Testing/README.md</code> tells how to run them and how to add a test.
+</p>
+
+<h4>New: credibility report</h4>
+<ul>
+<li> Three notebooks in <code>Resources/Notebooks</code> of the repository show, for each of 277 claims about 90 classes, what was
+     compared, with what tolerance, and what is not covered. They read the stored results of a test run.</li>
+<li> The claims are stored in the classes as vendor annotations (<code>__CMP_Evidence</code>), which Modelica tools ignore. The
+     library's owner has not signed the evidence: its families are marked as not evidenced yet.</li>
+</ul>
+
+<h4>Bug fixes</h4>
 <ul>
 <li> <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinRising\">ChecksInSlidingWindow.MinRising</a> and
      <a href=\"modelica://Requirements.ChecksInSlidingWindow.BandRising\">BandRising</a> give their verdict at the instant
@@ -427,6 +483,27 @@ Interfaces and parameters are unchanged, but verdicts, margins and counts can ch
 <li> <a href=\"modelica://Requirements.ChecksInFixedWindow.RegionFraction\">RegionFraction</a> with all weights zero stops
      with its own message in OpenModelica too, where a division by zero came first. No result changes.</li>
 </ul>
+
+<h4>Regression suite</h4>
+<ul>
+<li> The Modelon Impact references of <code>Margin.FFT</code> (<code>fft.margin</code>) and <code>Margin.Rising</code>
+     (<code>maxRising.margin</code>) are stored again: the fixes changed these two margins, and no other signal of the examples
+     that the suite compares.</li>
+<li> OpenModelica 1.28.0 passes 807 of 809 checks (1.27.1: 798). The two left, in <code>GreaterEqual</code> and
+     <code>CheckHeatExchanger</code>, are described in <code>Resources/ModCheck/README.md</code>.</li>
+<li> The suite runs on Modelon Impact at every change of the library on the main branch and at every release.</li>
+</ul>
+
+<h4>Library structure and documentation</h4>
+<ul>
+<li> The packages of blocks are stored with one class per file. No class path changed.</li>
+<li> The documentation of the fixed classes describes the behaviour above. That of WithinAbsoluteDomain and WithinRelativeDomain
+     now states that the check starts at the first frequency point of the limit curve, and gives the right scaledDistance of
+     the second examples.</li>
+</ul>
+<p>
+No model conversion is needed: <code>conversion(noneFromVersion=\"0.23.1\")</code>.
+</p>
 </html>"));
   end Version_0_24_0;
 

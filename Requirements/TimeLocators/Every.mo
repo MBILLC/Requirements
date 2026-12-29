@@ -92,7 +92,8 @@ condition = <b>Every</b>(interval=..., duration=...).y;
 
 <p>
 Output <b>y</b> = true, after every <b>interval</b> seconds for <b>duration</b> seconds.
-Otherwise y = false. The periodic interval starts at time = 0s.
+Otherwise y = false. The periodic interval starts at time = 0s,
+also when the simulation starts at another time: a run that starts within an interval gets the output of that instant.
 </p>
 
 <h4>Example</h4>

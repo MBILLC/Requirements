@@ -79,6 +79,10 @@ otherwise y = false.
 y = nRising &le; nRisingMax;
 </pre></blockquote>
 
+<p>
+A check that is already true at the start of the simulation is not a rising edge.
+</p>
+
 
 <h4>Example</h4>
 

@@ -35,7 +35,7 @@ Requirement families that a single transient run cannot decide are evaluated in 
 
 A related decision concerned CRML, the language of EDF that carries the extended temporal logic. Five options were weighed, from full adoption of its toolchain to declining it. The semantics, that is the four-valued tables and the decision events, were adopted and implemented in the library's own Modelica, with matching names so that later convergence stays cheap; export to and import from CRML are held open. The toolchain was not adopted because, at the time of the decision, its runtime had no published license, the language was not governed by a standards body, and the semantics are available in open literature and can be implemented independently.
 
-For users of the library the redesign is evolutionary. Requirements is a derivative of Modelica_Requirements 0.7.1 under the original BSD 3-Clause license, renamed on 2026-09-14, and the changes meant for upstream are kept on a separate branch. From 0.7.1 to the current version no release requires a model conversion, with one exception: code that reads a stored `Property` result must accept the value 4 (Undefined) from version 0.8.0 on. The release notes and the summary of 2026 in the User's Guide give the details of each step.
+For users of the library the redesign is evolutionary. Requirements is a derivative of Modelica_Requirements 0.7.1 under the original BSD 3-Clause license, renamed on 2026-09-14, and the changes meant for upstream are kept on a separate branch. One release needs a model conversion: 0.22.0 renames two examples and removes unused classes, and the library converts models of earlier versions with a script. Apart from that, code that reads a stored `Property` result must accept the value 4 (Undefined) from version 0.8.0 on. The release notes and the summary of 2026 in the User's Guide give the details of each step.
 
 ## Library description
 
@@ -58,14 +58,14 @@ Every example builds and simulates in **Dymola**, **OpenModelica** and **Modelon
 | Tool | Examples |
 |---|---|
 | Dymola 2027x | all |
-| OpenModelica 1.27.1 | all, new and old frontend (since version 0.13.2, see below) |
+| OpenModelica 1.28.0 | all (1.27.1 too, with the new and the old frontend, since version 0.13.2, see below) |
 | Modelon Impact | all |
 
-The regression baselines of all three tools are kept beside the library, in `Requirements/Resources/ModCheck/`, and run with ModCheck, my own, currently private regression testing tool; the library does not depend on it. Every example has a reference in each tool's list: the tool's own result where it was stored, Modelon Impact's otherwise (`reference_from: impact`). Since 0.18.1 every case of the Dymola list has a Dymola reference.
+The regression baselines of all three tools are kept beside the library, in `Requirements/Resources/ModCheck/`, and run with ModCheck, my own, currently private regression testing tool; the library does not depend on it. All three tools are compared with one reference set, stored by Modelon Impact; `Requirements/Resources/ModCheck/README.md` gives the latest results and explains the open differences.
 
 ## Tests and credibility report
 
-The top-level package `Testing` checks the library against its definitions: every test has its own expected value, worked out without the library, so no stored result is needed. `Testing/README.md` tells how to run it and how to add a test.
+The top-level package `Testing` checks the library against its definitions: every test has its own expected value, worked out without the library, so no stored result is needed. `Testing/README.md` tells how to run it and how to add a test. For version 0.24.0 all 435 tests pass in Dymola 2027x and OpenModelica 1.28.0; they have not run on Modelon Impact.
 
 The credibility report in `Resources/Notebooks` (three notebooks) shows for each claim about a block what was compared, with what tolerance, and what is not covered. The library is mathematics, not physics, so it is verified against definitions; there is no measured data to validate it with. It reads the stored results of a test run; nothing is simulated when the notebooks run.
 
@@ -84,6 +84,28 @@ cp -r Requirements/Resources/skills/requirements-library ~/.claude/skills/
 or, to follow updates of your checkout, `ln -s "$PWD/Requirements/Resources/skills/requirements-library" ~/.claude/skills/requirements-library`.
 
 A copied folder does not know where the library is: give `scripts/find_examples.py` the library root, the folder holding `package.mo` of package `Requirements` (`python3 ~/.claude/skills/requirements-library/scripts/find_examples.py <checkout>/Requirements MaxDuration`). Only a linked folder, or a run from inside the checkout, finds the library by itself.
+
+## Changes in version 0.24.0 (December 2026): Tests against the definitions, and the bugs they found
+
+- **New package `Testing`**: 435 tests and 42 refusal cases, see [Tests and credibility report](#tests-and-credibility-report).
+- **New credibility report** in `Resources/Notebooks`.
+- **Bug fixes** in the duration, rising-edge, step-response and FFT checks and in `TimeLocators.Every`. Interfaces are unchanged, but verdicts, margins and counts can change, mostly at the start of a run, exactly at a limit, or when a window closes.
+
+No model conversion is needed. Before you compare results with an earlier version, read the list of cases in [CHANGES_2026.md](CHANGES_2026.md) or in `UsersGuide.ReleaseNotes.Version_0_24_0`.
+
+## Changes in versions 0.20.0 to 0.23.1 (November and December 2026)
+
+| Version | Change |
+|---|---|
+| 0.23.1 | A Claude skill for the library |
+| 0.23.0 | A fraction of a region: `ChecksInFixedWindow.RegionFraction` |
+| 0.22.0 | Bug fixes; two examples renamed and unused classes removed, with a conversion script |
+| 0.21.1 | A description of every class and component |
+| 0.21.0 | Ratios in percent |
+| 0.20.2, 0.20.1 | The mode-table example in Modelon Impact; `rowEvents` of the CSV reader |
+| 0.20.0 | Eigenvalue checks over a mode table |
+
+Full account: [CHANGES_2026.md](CHANGES_2026.md).
 
 ## Changes in version 0.19.0 (November 2026): The uncertainty band
 

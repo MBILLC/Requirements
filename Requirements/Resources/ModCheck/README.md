@@ -1,7 +1,7 @@
 # ModCheck regression suites for Requirements
 
 > The library's regression suites live with the library, in this folder: case lists, the stored
-> reference set and results, and the manual Impact workflow (`.github/workflows/regression.yml` of
+> reference set and results, and the Impact workflow (`.github/workflows/regression.yml` of
 > [MBILLC/Requirements](https://github.com/MBILLC/Requirements)). The library itself does not depend
 > on ModCheck: only this folder uses it, as the test harness. The case names carry the prefix `MR_`.
 
@@ -15,7 +15,7 @@ Documentation.md §2f). `ReferenceResults/` holds it; every tool's case list poi
 |---|---|---|---|
 | `Impact/` | `regression_cases_requirements_impact.yaml` | Modelon Impact, CVode (Radau5ODE for the two `StepResponse` cases) | stores the reference set (`--store`); its report is the published test report of a release |
 | `Dymola/` | `regression_cases_requirements_dymola.yaml` | Dymola 2027x, Cvode (Dassl for `StepResponse_SecondOrder` and `Margin_StableSignal`) | cross-check against the Impact set |
-| `OpenModelica/` | `regression_cases_requirements_openmodelica.yaml` | OpenModelica 1.27.1, cvode (dassl where noted) | cross-check against the Impact set |
+| `OpenModelica/` | `regression_cases_requirements_openmodelica.yaml` | OpenModelica 1.28.0, cvode (dassl where noted) | cross-check against the Impact set |
 
 The three lists have the same 109 cases, generated from the examples' own `experiment()`
 annotations (`generate_cases_from_experiment.py`, `--variables '*.y'`: every block output, which for
@@ -29,8 +29,8 @@ Until 2026-12-04 the folder kept three sets instead: a Dymola baseline, an OpenM
 had one. They are in the repository's history (before PR #50).
 
 **Release report.** The published test report of a release, on the library website, is the report
-of the Impact list run with ModCheck on the release's tag. It is made by hand on a logged-in machine
-(ModCheck's HOWTO §1a), or from this repository's Actions tab, and its report folder
+of the Impact list run with ModCheck on the release's tag. Publishing the release starts that run. The report can also be
+made by hand on a logged-in machine (ModCheck's HOWTO §1a) or from this repository's Actions tab; its report folder
 (`Requirements/Resources/HtmlReports/Impact/` by default) is
 attached to the release as `modcheck-report.zip` with `tools/attach_report.py` of
 [MBILLC/Requirements-site](https://github.com/MBILLC/Requirements-site), which removes the local paths
@@ -46,7 +46,7 @@ rtol spread against that one set):
 | Dymola 2027x | **808/809** | `ChecksInFixedWindow.GreaterEqual`, `greAct2.y` at the last output point only |
 | OpenModelica 1.27.1 | **798/809** | 11 checks in 5 cases, below |
 
-**Update 2026-12-29** (unreleased 0.24.0, OpenModelica 1.28.0): OpenModelica passes **807/809**. Left are `GreaterEqual` and
+**Update 2026-12-29** (library 0.24.0, OpenModelica 1.28.0): OpenModelica passes **807/809**. Left are `GreaterEqual` and
 `CheckHeatExchanger` (`printViolations.satisfaction`), both below; `MaxDuration`, `Episodes` and `Gating` pass now. The
 Impact references of `Margin.FFT` (`fft.margin`) and `Margin.Rising` (`maxRising.margin`) were stored again after the
 library fixes of 0.24.0 changed these two margins; no other signal of the two cases changed. `CheckHeatExchanger` and
@@ -199,5 +199,5 @@ To store the reference set again after a verified change (Impact only; `--case` 
 
 The library's `upstream-pr` branch is the library on top of `upstream/master`, for a pull request
 upstream; every branch of MBILLC/Requirements is Modelica code, documentation
-and this folder. The Impact suite runs by hand from this repository's Actions tab
+and this folder. The Impact suite runs at every push to `main` that changes the library, at every release, and by hand from this repository's Actions tab
 (`regression` -> Run workflow), on the commit it is started on, with ModCheck at the ref it is given.

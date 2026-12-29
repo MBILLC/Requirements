@@ -14,7 +14,7 @@ description: >
   stand-alone vs Chaperone.
 license: BSD-3-Clause
 compatibility: >
-  Requirements library 0.23.x (needs the Modelica Standard Library 4.1.0); Modelon Impact, Dymola
+  Requirements library 0.23.x and 0.24.x (needs the Modelica Standard Library 4.1.0); Modelon Impact, Dymola
   or OpenModelica; Python 3 for scripts/find_examples.py.
 metadata:
   layer: "3"
@@ -27,9 +27,10 @@ wire them next to a plant, run them in a Modelica tool and explain the verdict t
 The library is Model Based Innovation LLC's BSD-3-Clause derivative of Modelica_Requirements
 0.7.1, renamed `Requirements`.
 
-Shipped with library release **0.23.1**, grounded on its sources: those of 0.23.0, read at commit
-`4fb666b` of the library repository (17 December 2026); 0.23.1 adds this skill and no Modelica change.
-Every class, parameter and default below was read from that source. Where
+Shipped with library release **0.24.0**. Every class, parameter and default below was read from the
+sources of 0.23.0 (commit `4fb666b` of the library repository, 17 December 2026). 0.24.0 changes no
+interface, parameter or default, but fixes bugs that change some verdicts, margins and counts: see
+[references/tools-and-failures.md](references/tools-and-failures.md), section 5. Where
 the installed library differs from this text, the installed library is right.
 
 ## 1. Which use you are in
