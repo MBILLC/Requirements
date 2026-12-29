@@ -22,5 +22,6 @@ model Base "All four values, both options false"
 <p>All four values, both options false.</p>
 <p>MC/DC role: all four values</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-property-to-boolean.output/definition"}));
 end Base;

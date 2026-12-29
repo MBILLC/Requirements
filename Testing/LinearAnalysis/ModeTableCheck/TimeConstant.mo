@@ -25,5 +25,8 @@ model TimeConstant "Every time constant is at most 1 s"
 <p>Every time constant is at most 1 s.</p>
 <p>MC/DC role: the predicate of the time constant on a table</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-mode-table-check.time-constant/margin",
+      "linear-mode-table-check.time-constant/verdict",
+      "mode-functions.predicates/definition"}));
 end TimeConstant;

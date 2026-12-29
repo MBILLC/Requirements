@@ -49,5 +49,8 @@ equation
 <p>At least 2 rising edges required; three rising edges in the first phase, one in the second.</p>
 <p>MC/DC role: reached (first phase), not reached (second phase)</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-min-rising.count-rising/definition",
+      "fixed-min-rising.margin/definition",
+      "fixed-min-rising.verdict/definition"}));
 end Base;

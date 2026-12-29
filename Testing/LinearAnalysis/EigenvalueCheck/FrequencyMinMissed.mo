@@ -24,5 +24,8 @@ model FrequencyMinMissed "Not every frequency reaches 0.2 Hz"
 <p>Not every frequency reaches 0.2 Hz.</p>
 <p>MC/DC role: pairs with <code>FrequencyMin</code> for the bound</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.frequency-min/margin",
+      "linear-eigenvalue-check.frequency-min/verdict",
+      "mode-functions.predicates/definition"}));
 end FrequencyMinMissed;

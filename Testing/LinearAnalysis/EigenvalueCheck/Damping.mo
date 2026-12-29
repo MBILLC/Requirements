@@ -24,5 +24,8 @@ model Damping "Every damping ratio reaches 0.2"
 <p>Every damping ratio reaches 0.2.</p>
 <p>MC/DC role: pairs with <code>DampingMissed</code> for the bound</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.damping/margin",
+      "linear-eigenvalue-check.damping/verdict",
+      "mode-functions.predicates/definition"}));
 end Damping;

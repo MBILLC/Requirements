@@ -7,5 +7,8 @@ model NoMargin "No margin output"
 <p>No margin output.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>computeMargin</code>: the model has an equation too many if the output is still there</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-no-rising.count-rising/definition",
+      "fixed-no-rising.margin/absent-without-option",
+      "fixed-no-rising.verdict/definition"}));
 end NoMargin;

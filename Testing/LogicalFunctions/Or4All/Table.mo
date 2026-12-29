@@ -12,5 +12,6 @@ model Table "or4All for all 64 triples and the empty vector"
 <p>or4All for all 64 triples and the empty vector.</p>
 <p>MC/DC role: every combination of the inputs</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logic-functions.or4-all/definition"}));
 end Table;

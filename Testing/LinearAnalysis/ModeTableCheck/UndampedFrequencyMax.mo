@@ -26,5 +26,8 @@ model UndampedFrequencyMax "Without a damping column an upper frequency limit is
 <p>Without a damping column an upper frequency limit is still decided.</p>
 <p>MC/DC role: pairs with <code>Undamped</code> for the metric</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-mode-table-check.frequency-max/margin",
+      "linear-mode-table-check.frequency-max/verdict",
+      "mode-functions.predicates/definition"}));
 end UndampedFrequencyMax;

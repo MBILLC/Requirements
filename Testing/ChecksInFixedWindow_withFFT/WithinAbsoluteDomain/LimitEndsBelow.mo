@@ -11,5 +11,8 @@ model LimitEndsBelow "The limit ends at 5 Hz: the line at 6 Hz is not checked"
 <p>The limit ends at 5 Hz: the line at 6 Hz is not checked.</p>
 <p>MC/DC role: pairs with <code>SlopedLimit</code> for <code>min(f_max, maxAmplitude[end, 1])</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"spectrum-functions.through-the-blocks/definition",
+      "spectrum-within-absolute-domain.margin/definition",
+      "spectrum-within-absolute-domain.verdict/definition"}));
 end LimitEndsBelow;

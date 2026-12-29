@@ -17,5 +17,8 @@ model InitiallyTrue "Check is true from the start"
 <p>Check is true from the start.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>check</code> at initialization: the true phase starts with the run</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-band-duration.margin/definition",
+      "sliding-band-duration.max-duration/definition",
+      "sliding-band-duration.verdict/definition"}));
 end InitiallyTrue;

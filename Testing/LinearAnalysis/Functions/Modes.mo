@@ -21,5 +21,6 @@ equation
 <p>Modes of a matrix and matrix of modes.</p>
 <p>MC/DC role: round trip: the matrix built from a mode table has the table's eigenvalues</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"mode-functions.eigenvalues/definition"}));
 end Modes;

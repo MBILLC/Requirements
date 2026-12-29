@@ -11,5 +11,8 @@ model InitiallyTrue "The condition is true from the start"
 <p>The condition is true from the start.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the first edge</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"spectrum-functions.through-the-blocks/definition",
+      "spectrum-within-absolute-domain.margin/definition",
+      "spectrum-within-absolute-domain.verdict/definition"}));
 end InitiallyTrue;

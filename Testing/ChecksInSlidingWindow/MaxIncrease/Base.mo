@@ -48,5 +48,8 @@ equation
 <p>A ramp of 1 for 3 s, a rest, a fall.</p>
 <p>MC/DC role: the increase passes the limit upwards and downwards; a decrease never violates</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-increase.increase/definition",
+      "sliding-max-increase.margin/definition",
+      "sliding-max-increase.output/definition"}));
 end Base;

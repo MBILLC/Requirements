@@ -247,11 +247,11 @@ for fn, op in (("and4", O.and4), ("or4", O.or4)):
           f"  constant Integer e[4, 4, 4] = {lit([[[op(op(a, b), c) for c in V] for b in V] for a in V])} \"Expected result, as Integer code\";\n"
           f"  P none = {FN}{fn}All(fill(P.Satisfied, 0)) \"Result for the empty vector\";\n",
           cnt(f"Integer({FN}{fn}All({{v[i], v[j], v[k]}})) == e[i, j, k]", "for i in 1:4, j in 1:4, k in 1:4") + " + (if none == P.Undefined then 0 else 1)")
-ftest("Forall3", "forall3", "forall3 for all 16 pairs and the empty vector",
+ftest("Forall3", "forall3", "forall3 for all 16 pairs, one element and the empty vector",
       "<code>forall3</code>. Referent: the published conjunction; Undecided for the empty vector, as documented.",
       f"  constant Integer e[4, 4] = {lit([[O.and4(a, b) for b in V] for a in V])} \"Expected result, as Integer code\";\n"
       f"  P none = {FN}forall3(fill(P.Satisfied, 0)) \"Result for the empty vector\";\n",
-      cnt(f"Integer({FN}forall3({{v[i], v[j]}})) == e[i, j]", ALLP2) + " + (if none == P.Undecided then 0 else 1)",
+      cnt(f"Integer({FN}forall3({{v[i], v[j]}})) == e[i, j]", ALLP2) + " + (if none == P.Undecided then 0 else 1)\n    + " + cnt(f"{FN}forall3({{v[i]}}) == v[i]", "for i in 1:4"),
       [("empty vector", "size(p, 1) < 1", C("Table"), C("Table"))])
 ftest("Not4", "not4", "not4 for all four values", "<code>not4</code>. Referent: the published table.",
       f"  constant Integer e[4] = {lit([O.not4(a) for a in V])} \"Expected result, as Integer code\";\n", cnt(f"Integer({FN}not4(v[i])) == e[i]", "for i in 1:4"))

@@ -65,5 +65,8 @@ equation
 <p>No limit set: always satisfied, margin 1.</p>
 <p>MC/DC role: both limits at their default: neither enters the margin</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-region-fraction.fraction/definition",
+      "fixed-region-fraction.margin/definition",
+      "fixed-region-fraction.verdict/definition"}));
 end Base;

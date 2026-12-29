@@ -46,5 +46,8 @@ equation
 <p>1 to 2 rising edges in 4 s; three come, then one.</p>
 <p>MC/DC role: inside the band, above it, inside it again, below it</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-band-rising.margin/definition",
+      "sliding-band-rising.n-rising/definition",
+      "sliding-band-rising.verdict/definition"}));
 end Base;

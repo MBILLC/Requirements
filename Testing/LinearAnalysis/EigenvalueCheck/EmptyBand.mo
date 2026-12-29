@@ -25,5 +25,8 @@ model EmptyBand "No mode lies in the band"
 <p>No mode lies in the band.</p>
 <p>MC/DC role: pairs with <code>BandLow</code>: Undefined, margin 0</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.frequency-min/margin",
+      "linear-eigenvalue-check.frequency-min/verdict",
+      "mode-functions.predicates/definition"}));
 end EmptyBand;

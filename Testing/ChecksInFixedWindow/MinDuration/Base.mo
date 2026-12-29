@@ -50,5 +50,8 @@ equation
 <p>Two phases: the minimum is reached over two true phases of check, then missed.</p>
 <p>MC/DC role: both outcomes of every run-time condition: reached (first phase), not reached at the end (second phase)</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-min-duration.duration/definition",
+      "fixed-min-duration.margin/definition",
+      "fixed-min-duration.verdict/definition"}));
 end Base;

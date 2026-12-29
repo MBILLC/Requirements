@@ -9,5 +9,8 @@ model FallsAtLimit "The instant at which check falls is the instant at which the
 <p>The instant at which check falls is the instant at which the duration reaches the limit.</p>
 <p>MC/DC role: coincidence of <code>duration &gt;= durationMin</code> with the falling edge of check: the duration must stop growing</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-min-duration.duration/definition",
+      "fixed-min-duration.margin/definition",
+      "fixed-min-duration.verdict/definition"}));
 end FallsAtLimit;

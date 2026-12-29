@@ -21,5 +21,6 @@ model Base "The input crosses 0 upwards and downwards"
 <p>The input crosses 0 upwards and downwards.</p>
 <p>MC/DC role: both crossings</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"signal-crossing-monitoring.output/definition"}));
 end Base;

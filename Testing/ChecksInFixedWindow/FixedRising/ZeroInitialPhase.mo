@@ -18,5 +18,8 @@ model ZeroInitialPhase "A limit of 0 in a phase that runs from the start"
 <p>A limit of 0 in a phase that runs from the start.</p>
 <p>MC/DC role: pairs with <code>InitialPhase</code> for <code>nRising == 0</code> at initialization</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-fixed-rising.count-rising/definition",
+      "fixed-fixed-rising.margin/definition",
+      "fixed-fixed-rising.verdict/definition"}));
 end ZeroInitialPhase;

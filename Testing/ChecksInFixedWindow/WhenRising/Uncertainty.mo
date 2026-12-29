@@ -7,5 +7,8 @@ model Uncertainty "With the uncertainty band"
 <p>With the uncertainty band.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>useUncertainty</code>; within the run each of <code>rhoLow &lt; 0</code> and <code>rhoHigh &gt;= 0</code> takes both values while the other holds</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-when-rising.in-band/definition",
+      "fixed-when-rising.margin/definition",
+      "fixed-when-rising.verdict/definition"}));
 end Uncertainty;

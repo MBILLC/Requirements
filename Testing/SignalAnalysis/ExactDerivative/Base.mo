@@ -14,5 +14,6 @@ model Base "The derivative of a sine"
 <p>The derivative of a sine.</p>
 <p>MC/DC role: the only equation</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"signal-exact-derivative.output/definition"}));
 end Base;

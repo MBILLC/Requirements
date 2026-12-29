@@ -21,5 +21,6 @@ model Base "Steps below, at and above a threshold of 2"
 <p>Steps below, at and above a threshold of 2.</p>
 <p>MC/DC role: both outcomes and the equality</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-greater-threshold.output/definition"}));
 end Base;

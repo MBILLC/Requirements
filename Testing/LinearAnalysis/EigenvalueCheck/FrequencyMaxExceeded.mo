@@ -24,5 +24,8 @@ model FrequencyMaxExceeded "Not every frequency is at most 0.3 Hz"
 <p>Not every frequency is at most 0.3 Hz.</p>
 <p>MC/DC role: pairs with <code>FrequencyMax</code> for the bound</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.frequency-max/margin",
+      "linear-eigenvalue-check.frequency-max/verdict",
+      "mode-functions.predicates/definition"}));
 end FrequencyMaxExceeded;

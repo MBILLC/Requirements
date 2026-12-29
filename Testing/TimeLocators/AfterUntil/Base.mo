@@ -24,5 +24,6 @@ model Base "Both inputs rise in turn"
 <p>Both inputs rise in turn.</p>
 <p>MC/DC role: an edge of u2 before the first one of u1, and two phases</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"locator-after-until.output/definition"}));
 end Base;

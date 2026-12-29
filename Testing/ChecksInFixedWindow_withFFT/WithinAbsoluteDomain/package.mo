@@ -6,6 +6,7 @@ package WithinAbsoluteDomain "Tests of Requirements.ChecksInFixedWindow_withFFT.
 <table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
 <tr><th>Decision</th><th>Condition</th><th>shown true by</th><th>shown false by</th></tr>
 <tr><td>property</td><td>scaledDistance &gt;= 0</td><td><code>Base</code>, t = 2.5</td><td><code>Base</code>, t = 4.5</td></tr>
+<tr><td>computation of the FFT</td><td>terminal() and time &lt; nextTime</td><td><code>EndsWhileFilling</code></td><td><code>Base</code>: the run ends with no buffer open</td></tr>
 <tr><td>y</td><td>condition has risen</td><td><code>InitiallyTrue</code>, t = 0.5</td><td><code>Base</code>, t = 0.5</td></tr>
 </table>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>

@@ -111,8 +111,11 @@ s.variant("UnstableAtOnce", "Above the limit as soon as the window is full", "pa
           stable(cs, fr("0.4"), 0, 0), 16)
 s.variant("ShortPhase", "The second phase ends before the window is full", "pairs with <code>Base</code> for <code>windowFilled</code>: Undecided to the end of the phase",
           stable(Bool(0, 1, 11, 12, "13.5"), fr("0.7"), 0, 0), 16)
+s.variant("AtLimit", "A constant signal under a limit of zero: the average rate is exactly the limit", "pairs with <code>UnstableAtOnce</code> for <code>rateAverage &gt; upperLimit</code>: the limit itself is allowed; "
+          "the hysteresis would keep a wrong verdict",
+          stable(cs, 0, fr("0.4"), 0, PWL((0, 1))), 16)
 s.decide("unstable", "pre(unstable)", C("Hysteresis") + ", t = 5", C("Base") + ", t = 3.2")
-s.decide("unstable", "rateAverage > upperLimit", C("Base") + ", t = 4", C("Base") + ", t = 3.2")
+s.decide("unstable", "rateAverage > upperLimit", C("Base") + ", t = 4", C("Base") + ", t = 3.2; at the limit itself: " + C("AtLimit"))
 s.decide("unstable", "rateAverage > upperLimit - h", C("Hysteresis") + ", t = 5", C("Hysteresis") + ", t = 5.5")
 s.decide("y", "active", C("Base") + ", t = 2", C("Delay") + ", t = 2")
 s.decide("y", "windowFilled", C("Base") + ", t = 14.5", C("ShortPhase") + ", t = 13.4")
@@ -266,6 +269,22 @@ extra("BelowThreshold", "Steps of 1 are ignored with a threshold of 1.5", P1 + "
       dict(metric=R(SM + "Overshoot"), bound=50, threshold=fr("1.5")), two, [(0, 4)])
 extra("NoMargin", "No margin output", P1 + "<code>Base</code> for <code>computeMargin</code>", dict(metric=R(SM + "Overshoot"), bound=50, T_window=4, computeMargin=False),
       two, [(0, 4), (1, 2), (5, 3), (6, 2), (10, 3)], decl="  Requirements.Interfaces.MarginOutput margin \"Must have no other equation\";", eq="  connect(dut.margin, margin);\n  margin = 0;\n")
+# one sample per second, so that a value lies exactly on its bound at one sample; the first step is seen at 1.5 s
+SLOW = dict(samplePeriod=1, T_window=8)
+S1 = stim("r_", PWL((0, 0), (1, 1)), "The stepping signal")
+AT = P1 + "<code>%s</code> for <code>rho &lt; 0</code>: a value exactly on the bound decides nothing yet, the next sample exceeds it"
+extra("RiseTimeAtBound", "The response rests on the lower level: its rise time is exactly the bound at 4.5 s and beyond it at 5.5 s", AT % "RiseTimeExceeded",
+      dict(SLOW, metric=R(SM + "RiseTime"), bound=2, level1=fr("0.25")), [stim("u_", PWL((0, 0), ("1.5", 0, "0.25"), ("2.5", "0.25")), "The response"), S1], [(0, 4), ("1.5", 2), ("5.5", 1)])
+extra("DelayTimeAtBound", "No response: the delay time is exactly the bound at 3.5 s and beyond it at 4.5 s", AT % "DelayTimeExceeded",
+      dict(SLOW, metric=R(SM + "DelayTime"), bound=2), [stim("u_", PWL((0, 0)), "The response"), S1], [(0, 4), ("1.5", 2), ("4.5", 1)])
+extra("OvershootAtBound", "The overshoot is exactly the bound at 2.5 s and beyond it at 3.5 s", AT % "OvershootAbsolute",
+      dict(SLOW, metric=R(SM + "Overshoot"), bound=fr("0.5"), boundIsPercent=False), [stim("u_", PWL((0, 0), (2, "1.5"), (3, 2)), "The response"), S1], [(0, 4), ("1.5", 2), ("3.5", 1)])
+extra("OvershootEqualsBound", "The overshoot is exactly the bound to the end of the window", P1 + "<code>OvershootAtBound</code> for <code>rho &gt;= 0</code> at the close: the bound itself is allowed",
+      dict(SLOW, metric=R(SM + "Overshoot"), bound=fr("0.5"), boundIsPercent=False), [stim("u_", PWL((0, 0), (2, "1.5")), "The response"), S1], [(0, 4), ("1.5", 2), ("9.5", 3)])
+extra("DecidedAfterNextStep", "The second step closes the first window; the overshoot is exceeded at the first sample of the new one",
+      P1 + "<code>ClosedByNextStep</code> for <code>decided</code>: the decision of the old window must not delay the one of the new window",
+      dict(samplePeriod=1, metric=R(SM + "Overshoot"), bound=fr("0.5"), boundIsPercent=False),
+      [stim("u_", PWL((0, 0), (2, 1), (5, 3)), "The response"), stim("r_", PWL((0, 0), (1, 1), (4, 2)), "The stepping signal")], [(0, 4), ("1.5", 2), ("4.5", 3), ("5.5", 1)])
 for d, a, b in (("metric Overshoot: rho < 0", "OvershootExceeded", "Base"), ("metric Undershoot: rho < 0", "UndershootExceeded", "Undershoot"),
                 ("metric RiseTime: tl2 >= 0", "RiseTime", "RiseTimeExceeded"), ("metric RiseTime: rho < 0", "RiseTimeExceeded", "RiseTime"),
                 ("rise time: tLevel1 >= 0", "RiseTime", "RiseTimeAfterDeadTime"),
@@ -283,15 +302,15 @@ SA = "SignalAnalysis"
 s = Suite(SA, "StepResponse", "Requirements.SignalAnalysis.StepResponse", GEO)
 
 
-def resp(u, r, vals, ints, d=None, ref=False):
-    A = "time > 5.02"
+def resp(u, r, vals, ints, d=None, on=(1, 5)):
+    A = "time > 5.02" if on[1] == 5 else f"time > {on[1]} + 0.02"
     m = dict(u=R("u_.y"), r=R("r_.y"), samplePeriod=R("0.01"), T_window=4, band=fr("0.05"))
     m.update(d or {})
     return [stim("u_", u, "The response"), stim("r_", r, "The stepping signal"),
             Comp("Requirements.SignalAnalysis.StepResponse", "dut", m, "Block under test", 1),
             *[const(k + "Check", "dut." + k, v, "0.02", A) for k, v in vals.items()],
             *[Comp(CI, k + "Check", {"actual": R("dut." + k), **tl("I", *v)}, f"Output {k}", 2) for k, v in ints.items()],
-            Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (1, True), (5, False))}, "The window", 2)]
+            Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (on[0], True), (on[1], False))}, "The window", 2)]
 
 
 ONE = PWL((0, 0), (1, 1))
@@ -312,6 +331,20 @@ s.variant("Monotone", "No extremum: the damping ratio is 1", P1 + "<code>OneExtr
 s.variant("Levels", "Levels of 25 % and 75 %, absolute band of 0.15", P1 + "<code>Base</code> for the levels and <code>bandIsFraction</code>",
           resp(RESP, ONE, {**V, "tLevel1": "1.5", "tLevel2": "1.833333", "riseTime": "0.333333", "settlingTime": "2.266667"}, N,
                dict(level1=fr("0.25"), level2=fr("0.75"), band=fr("0.15"), bandIsFraction=False)), 6)
+FLAT = {**V, "overshoot": 0, "undershoot": 0, "a1": 0, "a2": 0, "a3": 0, "zeta": 1, "decayRatio": 0}
+s.variant("RestsOnLevel", "The response rests exactly on the lower level, 25 %, before it goes on", P1 + "<code>Levels</code> for <code>u &gt;= level1</code>: the level counts as reached at the start of the rest",
+          resp(PWL((0, 0), ("1.5", "0.25"), (2, "0.25", "0.75"), (3, 1)), ONE, {**FLAT, "tPeak": 1, "tLevel1": "1.5", "tHalf": "2.333333", "tLevel2": "2.666667", "riseTime": "1.166667",
+               "delayTime": "1.333333", "settlingTime": "1.933333"}, dict(N, nExtrema=[(0, 0)]), dict(level1=fr("0.25"), level2=fr("0.75"))), 6)
+s.variant("CoarseSamples", "A ramp sampled every 0.4 s: every instant lies between two samples and is interpolated", P1 + "<code>Monotone</code>: without the interpolation an instant would be 0.1 s to 0.3 s late",
+          resp(PWL((0, 0), ("1.4", 0, "0.2"), ("6.4", 1)), PWL((0, 0), ("1.3", 1)), {**FLAT, "tPeak": "1.4", "tLevel1": "1.9", "tHalf": "3.9", "tLevel2": "5.9", "riseTime": "4",
+               "delayTime": "2.5", "settlingTime": "4.75"}, dict(nSteps=[(0, 0), ("1.4", 1)], nExtrema=[(0, 0)]), dict(samplePeriod=fr("0.4"), T_window=fr("5.5")), on=("1.4", "7")), 8)
+s.variant("StronglyDamped", "The second extremum is a quarter of the first: damping ratio 0.40", P1 + "<code>Base</code>: at 0.22 a wrong term in the formula stays within the tolerance",
+          resp(poly((1, 0), ("1.2", "-0.2"), (2, 1), ("2.4", "1.4"), ("3.2", "0.9"), ("3.6", "1.1"), (4, 1)), ONE, {**V, "a2": "0.1", "zeta": repr(z(4.0))},
+               dict(N, nExtrema=[(0, 0), (3, 1), ("3.4", 2), (5, 3)])), 6)
+s.variant("DisturbanceWithRipple", "A disturbance of 1 against a constant reference, then a ripple of half the smallest peak that counts", P1 + "<code>OneExtremum</code> for <code>e &lt; -peakFraction*base</code>: "
+          "the peak stays the only extremum, counted when the window closes; the base is the largest deviation, because the target does not change",
+          resp(poly((1, 1), (2, 2), (3, 1), ("3.1", "0.9995"), ("3.2", "1.0005"), ("3.3", 1)), ONE, {**FLAT, "y0": 1, "deltaY": 0, "overshoot": 1, "tPeak": 2, "tLevel1": 1, "tHalf": 1, "tLevel2": 1,
+               "riseTime": 0, "delayTime": 0, "settlingTime": "1.85", "a1": 1}, dict(N, nExtrema=[(0, 0), (5, 1)]), dict(target=R(ST + "Reference"), yRef=1, band=fr("0.15"), bandIsFraction=False)), 6)
 s.decide("damping ratio", "nExtrema >= 2", C("Base"), C("OneExtremum"))
 s.decide("damping ratio", "nExtrema == 1", C("OneExtremum"), C("Monotone"))
 s.decide("orientation", "deltaY > 0", C("Base"), C("Negative"))
@@ -435,6 +468,13 @@ def fft(cls, par, yexp, marg, cond, tol="2e-3", scale=1, extra=()):
 
 
 CC = Bool(0, 1, "1.5", 3, "3.5")
+PARTIAL = ("The run ends while the second buffer is being filled", "the last event: a limit that no spectrum can reach, but the last buffer is not full, so the verdict falls from Satisfied to Undecided")
+
+
+def partial(cls, par, marg):
+    return fft(cls, par, [(0, 4), (1, 2), (2, 3)], marg, CC, extra=(Comp(U + "CheckPropertyAtEnd", "endCheck", {"actual": R("dut.y"), "expected": R("P.Undecided")}, "The verdict in the last event", 2),))
+
+
 s = Suite(FT, "WithinAbsoluteDomain", "Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain", FDOC)
 AB = "WithinAbsoluteDomain"
 s.model("Base", "The lines stay below 1.5 in the first phase and exceed it in the second", "both outcomes of the check",
@@ -449,7 +489,9 @@ s.variant("LimitStartsAbove", "The limit starts at 1 Hz: the mean value at 0 Hz 
           fft(AB, dict(f_max=10, maxAmplitude=R("[1, 1.5; 10, 1.5]")), [(0, 4), (1, 2), (2, 3), (4, 1)], "1/3", CC), 5)
 s.variant("Scale", "Margin in units of a scale of 0.5", P1 + "<code>Base</code>: the margin doubles",
           fft(AB, dict(f_max=10, maxAmplitude=R("[0, 1.5; 10, 1.5]")), [(0, 4), (1, 2), (2, 3), (4, 1)], "2/3", CC, "4e-3", fr("0.5")), 5)
+s.model("EndsWhileFilling", *PARTIAL, partial(AB, dict(f_max=10, maxAmplitude=R("[0, 100; 10, 100]")), "0.99"), fr("3.53"))
 s.decide("property", "scaledDistance >= 0", C("Base") + ", t = 2.5", C("Base") + ", t = 4.5")
+s.decide("computation of the FFT", "terminal() and time < nextTime", C("EndsWhileFilling"), C("Base") + ": the run ends with no buffer open")
 s.decide("y", "condition has risen", C("InitiallyTrue") + ", t = 0.5", C("Base") + ", t = 0.5")
 s = Suite(FT, "WithinRelativeDomain", "Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain", FDOC + " The limit is in percent of the line at the base frequency.")
 RL = "WithinRelativeDomain"
@@ -457,7 +499,9 @@ s.model("Base", "The other lines stay below 40 %: 30 % at 0 Hz, 20 % at 6 Hz", "
         fft(RL, dict(f_max=10, f_base=2, maxAmplitude=R("[0, 40; 1, 40; 2, 110; 3, 40; 10, 40]")), [(0, 4), (1, 2), (2, 3)], "0.1/1.1", CC), 5)
 s.variant("Exceeded", "The lines may have 25 %: exceeded at 0 Hz, kept after the base amplitude has doubled", P1 + "<code>Base</code> for the limit",
           fft(RL, dict(f_max=10, f_base=2, maxAmplitude=R("[0, 25; 1, 25; 2, 110; 3, 25; 10, 25]")), [(0, 4), (1, 2), (2, 1), (4, 3)], "-0.05/1.1", CC), 5)
+s.model("EndsWhileFilling", *PARTIAL, partial(RL, dict(f_max=10, f_base=2, maxAmplitude=R("[0, 1000; 10, 1000]")), "0.9"), fr("3.53"))
 s.decide("property", "scaledDistance >= 0", C("Base"), C("Exceeded"))
+s.decide("computation of the FFT", "terminal() and time < nextTime", C("EndsWhileFilling"), C("Base") + ": the run ends with no buffer open")
 s = Suite(FT, "MaxTotalHarmonicDistortion", "Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion",
           FDOC + " With the base frequency 2 Hz the only harmonic is the third: THD = 0.2/1 = 20 %, 10 % after t = 2.5 s.")
 s.model("Base", "A distortion of 20 % against a limit of 30 %", "Satisfied",
@@ -466,7 +510,9 @@ s.variant("Exceeded", "A distortion of 20 %, then 10 %, against a limit of 15 %"
           fft("MaxTotalHarmonicDistortion", dict(f_base=2, n_harmonics=4, THDmax=fr("0.15")), [(0, 4), (1, 2), (2, 1), (4, 3)], "-0.05", CC, "1e-6"), 5)
 s.variant("FewHarmonics", "Only the second harmonic is taken into account: no distortion", P1 + "<code>Base</code> for <code>n_harmonics</code>",
           fft("MaxTotalHarmonicDistortion", dict(f_base=2, n_harmonics=2, THDmax=fr("0.3")), [(0, 4), (1, 2), (2, 3)], "0.3", CC, "1e-6"), 5)
+s.model("EndsWhileFilling", *PARTIAL, partial("MaxTotalHarmonicDistortion", dict(f_base=2, n_harmonics=4, THDmax=100), "99.8"), fr("3.53"))
 s.decide("property", "THD <= THDmax", C("Base"), C("Exceeded"))
+s.decide("computation of the FFT", "terminal() and time < nextTime", C("EndsWhileFilling"), C("Base") + ": the run ends with no buffer open")
 
 
 # ---- tests of functions and constants ------------------------------------------------------------------------------------
@@ -545,7 +591,9 @@ eig(s, "EigenvaluesWithinRegion", [
      dict(polygon=R("[-2, 0; 0, 0; 0, 3; -2, 3]")), 1, "-2"),
     ("Parasitic", "The pair is outside but faster than tauFast = 0.8 s", "pairs with <code>Outside</code> for the modes kept", dict(polygon=R("[-2, -3; -0.7, -3; -0.7, 3; -2, 3]"), tauFast=R("0.8")), 3, "0.3"),
     ("Scale", "Margin in units of a scale of 0.5", "pairs with <code>Base</code>: the margin doubles", dict(polygon=R(BOX), scale=R("0.5")), 3, "1")], dict(nx=3, A=R(A3)))
-s.decide("property of a mode", "m >= 0", C("Base"), C("Outside"))
+eig(s, "EigenvaluesWithinRegion", [("OnBoundary", "The only eigenvalue, -1, lies on the boundary of the region", "pairs with <code>Outside</code> for <code>m &gt;= 0</code>: the boundary belongs to the region",
+                                   dict(nx=1, A=R("[-1]"), polygon=R("[-2, -2; -1, -2; -1, 2; -2, 2]")), 3, "0")], {})
+s.decide("property of a mode", "m >= 0", C("Base") + "; at 0: " + C("OnBoundary"), C("Outside"))
 s.decide("property of a mode", "k <= n", C("Outside"), C("Parasitic"))
 
 TDOC = "Referent: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w &plusmn; i w sqrt(1 - zeta^2), w = 2 pi f."
@@ -566,6 +614,7 @@ eig(s, "ModeTableCheck", [
     ("Undamped", "Without a damping column the damping is unknown", "pairs with <code>Base</code> for <code>damped</code>: Undefined", mt("Damping", "0.05", damped=False), 4, "0"),
     ("UndampedFrequency", "Without a damping column a frequency is still decided", "pairs with <code>Undamped</code> for the metric", mt("FrequencyMin", "0.5", damped=False), 3, "0.5"),
     ("UndampedFrequencyMax", "Without a damping column an upper frequency limit is still decided", "pairs with <code>Undamped</code> for the metric", mt("FrequencyMax", "2", damped=False), 1, "-1"),
+    ("AtBound", "The least damping ratio is exactly the bound", "pairs with <code>DampingMissed</code>: the bound itself is allowed", mt("Damping", "0.1"), 3, "0"),
     ("Scale", "Margin in units of a scale of 0.5", "pairs with <code>Base</code>: the margin doubles", mt("Damping", "0.05", scale="0.5"), 3, "0.1")], T2)
 s.decide("known", "damped", C("Base"), C("Undamped"))
 s.decide("known", "metric == FrequencyMin", C("UndampedFrequency"), C("Undamped"))
@@ -577,8 +626,10 @@ eig(s, "ModesWithinRegion", [
     ("Outside", "The region ends at a real part of -1: the slow mode is outside", "pairs with <code>Base</code> for <code>m &gt;= 0</code>", dict(polygon=R("[-20, -30; -1, -30; -1, 30; -20, 30]")), 1, f"0.1*{W1} - 1"),
     ("Undamped", "Without a damping column the real parts are unknown", "pairs with <code>Base</code> for <code>damped</code>: Undefined", dict(polygon=R("[-20, -30; 0, -30; 0, 30; -20, 30]"), damped=False), 4, "0"),
     ("Scale", "Margin in units of a scale of 0.5", "pairs with <code>Base</code>: the margin doubles", dict(polygon=R("[-20, -30; 0, -30; 0, 30; -20, 30]"), scale=R("0.5")), 3, f"0.2*{W1}")], T2)
+eig(s, "ModesWithinRegion", [("OnBoundary", "An undamped mode of 1 rad/s lies on the boundary of the region, its conjugate on a corner", "pairs with <code>Outside</code> for <code>m &gt;= 0</code>: the boundary belongs to the region",
+                             dict(nModes=1, f=R("{1/(2*Modelica.Constants.pi)}"), zeta=R("{0}"), polygon=R("[-20, -1; 0, -1; 0, 3; -20, 3]")), 3, "0")], {})
 s.decide("property of a mode", "damped", C("Base"), C("Undamped"))
-s.decide("property of a mode", "m >= 0", C("Base"), C("Outside"))
+s.decide("property of a mode", "m >= 0", C("Base") + "; at 0: " + C("OnBoundary"), C("Outside"))
 
 s = Suite(LA, "Functions", "Requirements.LinearAnalysis", "The functions that read tables and matrices and convert modes. Referent: a small file with known contents, and the closed forms of the eigenvalues.")
 FILE = ("  parameter String file = Modelica.Utilities.Files.loadResource(\"modelica://Testing/Resources/Data/Modes.csv\") \"Table with the columns mode, f, zeta, meff_x\";\n")
@@ -610,8 +661,9 @@ values(s, "Distance", "Signed distance of points to a concave polygon", "inside,
     f"  constant Real L[6, 2] = {Lp} \"An L-shaped polygon\";\n")
 values(s, "Inside", "Points inside, on and outside a triangle", "each condition of the crossing rule and of the edge rule", [
     f"{UT}isInsidePolygon(T, {{1, 1}})", f"not {UT}isInsidePolygon(T, {{3, 3}})", f"{UT}isInsidePolygon(T, {{2, 2}})", f"{UT}isInsidePolygon(T, {{0, 2}})", f"{UT}isInsidePolygon(T, {{0, 0}})",
-    f"not {UT}isInsidePolygon(T, {{-1, 0}})", f"not {UT}isInsidePolygon(T, {{5, 0}})", f"not {UT}isInsidePolygon(T, {{0, 5}})", f"not {UT}isInsidePolygon(T, {{1, -1}})"],
-    "  constant Real T[3, 2] = [0, 0; 4, 0; 0, 4] \"A triangle\";\n")
+    f"not {UT}isInsidePolygon(T, {{-1, 0}})", f"not {UT}isInsidePolygon(T, {{5, 0}})", f"not {UT}isInsidePolygon(T, {{0, 5}})", f"not {UT}isInsidePolygon(T, {{1, -1}})",
+    f"{UT}isInsidePolygon(S, {{3, 3}})", f"{UT}isInsidePolygon(S, {{5, 1}})", f"{UT}isInsidePolygon(S, {{1, 5}})", f"{UT}isInsidePolygon(S, {{2, 1}})", f"not {UT}isInsidePolygon(S, {{3.5, 3}})", f"not {UT}isInsidePolygon(S, {{0.5, 3}})"],
+    "  constant Real T[3, 2] = [0, 0; 4, 0; 0, 4] \"A triangle\";\n  constant Real S[3, 2] = [1, 1; 5, 1; 1, 5] \"The triangle away from the origin\";\n")
 s = Suite("Functions", "Units", "Requirements.Units", "Referent: the definitions of the units (the foot is 0.3048 m exactly).")
 UN = {"ms": "1000", "mm": "1000", "cm": "100", "km": "1e-3", "ft": "1/0.3048", "kft": "1/304.8", "g": "1000", "kgpmin": "60", "ftps": "1/0.3048", "ftpmin": "60/0.3048",
       "kPa": "1e-3", "MPa": "1e-6", "mbar": "1e-2", "kW": "1e-3", "percent": "100", "kJ": "1e-3", "degps": "180/Modelica.Constants.pi", "degps2": "180/Modelica.Constants.pi",
@@ -632,6 +684,11 @@ s.model("OwnTests", "Calls the three test functions of the library", "maximum an
         eq="  when sample(0.5, 10) then\n    passed = Testing.Utilities.runSlidingWindowTests(time);\n  end when;\n", passed=None)
 s.models[-1]["passed"] = None
 
+s.model("Contents", "The contents of the buffer in a sequence worked out by hand", "values that stay, values that leave, one exactly one window old, the empty buffer, and once around the ring", [], 1,
+        decl="  Integer nFail(start=-1, fixed=true) \"Number of deviations; -1 before the call\";\n  Boolean passed = nFail == 0 \"= true, if every value agreed\";",
+        eq="  when sample(0.5, 10) then\n    nFail = Testing.Utilities.ringBufferDeviations(time);\n  end when;\n", passed=None)
+s.models[-1]["passed"] = None
+
 # ---- Sources -----------------------------------------------------------------------------------------------------------------
 SR = "Requirements.Sources."
 s = Suite("Sources", "ConstantsAndTables", "Requirements.Sources", "Referent: the values given.")
@@ -647,7 +704,7 @@ s.model("Constants", "Constants, expressions and a property table", "each block 
     Comp(CB, "beCheck", {"actual": R("be.y"), **tl("B", (0, False), (2, True))}, "Boolean expression", 3),
     Comp(CP, "ptCheck", {"actual": R("pt.y"), **tl("P", (0, 4), (1, 2), (2, 3), (3, 1))}, "Property table", 3)], 4)
 s = Suite("Sources", "SignalsFromFile", "Requirements.Sources.PartialSignalsFromFile",
-          "Referent: the numbers in <code>Resources/Data/Signals.csv</code>: x rises from 1 to 5 in 2 s, jumps to 3 and falls to 2 at 5 s; b and n change at 2 s and 4 s.")
+          "Referent: the numbers in <code>Resources/Data/Signals.csv</code>: x rises from 1 to 5 in 2 s, jumps to 3 and falls to 2 at 5 s, so its derivative is 2, 0, -0.5 and 0; b and n change at 2 s and 4 s.")
 
 
 def reader(stop, **par):
@@ -655,6 +712,7 @@ def reader(stop, **par):
     d.update(par)
     return [Comp(U + "SignalReader", "dut", d, "Reader of the columns x, b and n", 1),
             Comp(CR, "xCheck", {"actual": R("dut.x"), "t": R("{0, 2, 3, 5}"), "y0": R("{1, 3, 3, 2}"), "slope": R("{2, 0, -0.5, 0}"), "tol": R("1e-6")}, "Column x", 2),
+            Comp(CR, "dxCheck", {"actual": R("der(dut.x)"), "t": R("{0, 2, 3, 5}"), "y0": R("{2, 0, -0.5, 0}"), "tol": R("1e-6")}, "Time derivative of column x", 3),
             Comp(CB, "bCheck", {"actual": R("dut.b"), **tl("B", (0, False), (2, True), (4, False))}, "Column b", 2),
             Comp(CI, "nCheck", {"actual": R("dut.n"), **tl("I", (0, 0), (2, -3), (4, 12))}, "Column n", 2)]
 

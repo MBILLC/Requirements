@@ -16,5 +16,8 @@ model Delay "The averaging starts 2 s after the condition"
 <p>The averaging starts 2 s after the condition.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the delayed condition: Undefined during the delay</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-stable-signal.margin/definition",
+      "fixed-stable-signal.rate-average/definition",
+      "fixed-stable-signal.verdict/definition"}));
 end Delay;

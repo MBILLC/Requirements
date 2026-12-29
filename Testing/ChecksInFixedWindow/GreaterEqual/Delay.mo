@@ -13,5 +13,7 @@ model Delay "The check applies 1.5 s after each rising edge of the condition"
 <p>The check applies 1.5 s after each rising edge of the condition.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>time &gt;= startTime + delayTime</code>; the second phase is shorter than the delay</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-greater-equal.margin/definition",
+      "fixed-greater-equal.verdict/definition"}));
 end Delay;

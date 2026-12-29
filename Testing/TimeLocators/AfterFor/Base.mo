@@ -20,5 +20,6 @@ model Base "Two separate pulses"
 <p>Two separate pulses.</p>
 <p>MC/DC role: the duration runs out before the next rising edge</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"locator-after-for.output/definition"}));
 end Base;

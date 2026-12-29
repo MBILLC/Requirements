@@ -71,5 +71,13 @@ model NoMargin "Without the margin input the margins are 0"
 <p>Without the margin input the margins are 0.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>useMargin</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"verify-violation-statistics.current-duration/definition",
+      "verify-violation-statistics.episode-worst-margin/definition",
+      "verify-violation-statistics.longest-duration/definition",
+      "verify-violation-statistics.n-violations/definition",
+      "verify-violation-statistics.t-longest-start/definition",
+      "verify-violation-statistics.total-duration/definition",
+      "verify-violation-statistics.violated-fraction/definition",
+      "verify-violation-statistics.worst-margin/definition"}));
 end NoMargin;

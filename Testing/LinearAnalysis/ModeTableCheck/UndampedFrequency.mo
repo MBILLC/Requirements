@@ -26,5 +26,8 @@ model UndampedFrequency "Without a damping column a frequency is still decided"
 <p>Without a damping column a frequency is still decided.</p>
 <p>MC/DC role: pairs with <code>Undamped</code> for the metric</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-mode-table-check.frequency-min/margin",
+      "linear-mode-table-check.frequency-min/verdict",
+      "mode-functions.predicates/definition"}));
 end UndampedFrequency;

@@ -16,5 +16,8 @@ model ExceededInFirstWindow "The upper limit is exceeded before the first window
 <p>The upper limit is exceeded before the first window is complete.</p>
 <p>MC/DC role: pairs with <code>NeverTrue</code> for <code>duration &lt;= upperLimit</code> while the first window is incomplete: Violated at once, not Undecided</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-band-accumulated-duration.accumulated-duration/definition",
+      "sliding-band-accumulated-duration.margin/definition",
+      "sliding-band-accumulated-duration.verdict/definition"}));
 end ExceededInFirstWindow;

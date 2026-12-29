@@ -17,5 +17,6 @@ model Table "card, exists, forall, oneTrue, first and last for all vectors of th
 <p>card, exists, forall, oneTrue, first and last for all vectors of three elements.</p>
 <p>MC/DC role: every combination of the inputs</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logic-functions.boolean-vectors/definition"}));
 end Table;

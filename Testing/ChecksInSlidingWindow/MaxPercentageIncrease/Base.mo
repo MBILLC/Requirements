@@ -48,5 +48,8 @@ equation
 <p>Steps of +25 %, +60 % and down again.</p>
 <p>MC/DC role: the limit is kept by the first step and exceeded by the second</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-percentage-increase.margin/definition",
+      "sliding-max-percentage-increase.output/definition",
+      "sliding-max-percentage-increase.percentage-increase/definition"}));
 end Base;

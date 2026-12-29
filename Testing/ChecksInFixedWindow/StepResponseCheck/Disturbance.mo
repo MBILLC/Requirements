@@ -33,5 +33,6 @@ model Disturbance "A disturbance step against a constant reference has no base f
 <p>A disturbance step against a constant reference has no base for a percent.</p>
 <p>MC/DC role: pairs with <code>DisturbanceAbsolute</code>: Undefined</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-step-response-check.overshoot/verdict"}));
 end Disturbance;

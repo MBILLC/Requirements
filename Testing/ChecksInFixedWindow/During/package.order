@@ -1,6 +1,8 @@
 Base
 Uncertainty
 InitialPhase
+LowAtLimit
+BandAtStart
 Scale
 NoMargin
 DefaultRho

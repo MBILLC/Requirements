@@ -25,5 +25,8 @@ model RealPart "Every real part is below -0.5"
 <p>Every real part is below -0.5.</p>
 <p>MC/DC role: the predicate of the real part on a table</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-mode-table-check.real-part/margin",
+      "linear-mode-table-check.real-part/verdict",
+      "mode-functions.predicates/definition"}));
 end RealPart;

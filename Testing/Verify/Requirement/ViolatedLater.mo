@@ -29,5 +29,8 @@ equation
 <p>A violation after the evaluation instant does not count.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>time &lt; evaluationTime</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"log-functions.lines/definition",
+      "verify-print-violations.satisfaction/share-satisfied",
+      "verify-requirement.verdict/log-line"}));
 end ViolatedLater;

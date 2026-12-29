@@ -11,5 +11,8 @@ model Exceeded "A distortion of 20 %, then 10 %, against a limit of 15 %"
 <p>A distortion of 20 %, then 10 %, against a limit of 15 %.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the limit</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"spectrum-functions.through-the-blocks/definition",
+      "spectrum-max-total-harmonic-distortion.margin/definition",
+      "spectrum-max-total-harmonic-distortion.verdict/definition"}));
 end Exceeded;

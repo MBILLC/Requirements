@@ -16,5 +16,8 @@ model InitialPhase "The condition is true from the start"
 <p>The condition is true from the start.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>condition</code> at initialization</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-max-rising-frequency.freq-hz/definition",
+      "fixed-max-rising-frequency.margin/definition",
+      "fixed-max-rising-frequency.verdict/definition"}));
 end InitialPhase;

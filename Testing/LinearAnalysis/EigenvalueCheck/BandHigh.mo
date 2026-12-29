@@ -25,5 +25,8 @@ model BandHigh "Only the mode below 0.2 Hz is checked"
 <p>Only the mode below 0.2 Hz is checked.</p>
 <p>MC/DC role: pairs with <code>FrequencyMaxExceeded</code> for <code>f &lt; fBandHi</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.frequency-max/margin",
+      "linear-eigenvalue-check.frequency-max/verdict",
+      "mode-functions.predicates/definition"}));
 end BandHigh;

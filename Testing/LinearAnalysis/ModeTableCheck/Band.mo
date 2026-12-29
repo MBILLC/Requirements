@@ -26,5 +26,8 @@ model Band "Only the mode above 2 Hz is checked"
 <p>Only the mode above 2 Hz is checked.</p>
 <p>MC/DC role: pairs with <code>DampingMissed</code> for the band</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-mode-table-check.damping/margin",
+      "linear-mode-table-check.damping/verdict",
+      "mode-functions.predicates/definition"}));
 end Band;

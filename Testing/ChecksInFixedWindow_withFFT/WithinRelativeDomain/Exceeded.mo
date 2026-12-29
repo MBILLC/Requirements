@@ -11,5 +11,8 @@ model Exceeded "The lines may have 25 %: exceeded at 0 Hz, kept after the base a
 <p>The lines may have 25 %: exceeded at 0 Hz, kept after the base amplitude has doubled.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the limit</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"spectrum-functions.through-the-blocks/definition",
+      "spectrum-within-relative-domain.margin/definition",
+      "spectrum-within-relative-domain.verdict/definition"}));
 end Exceeded;

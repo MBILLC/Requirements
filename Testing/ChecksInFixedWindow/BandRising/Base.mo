@@ -50,5 +50,8 @@ equation
 <p>2 to 3 rising edges required; three rising edges in the first phase, one in the second.</p>
 <p>MC/DC role: inside the band (first phase), below it (second phase)</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-band-rising.count-rising/definition",
+      "fixed-band-rising.margin/definition",
+      "fixed-band-rising.verdict/definition"}));
 end Base;

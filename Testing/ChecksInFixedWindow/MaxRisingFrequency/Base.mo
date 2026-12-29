@@ -50,5 +50,8 @@ equation
 <p>Rising edges 2 s, then 0.5 s, then 1.6 s apart, at most 1 Hz.</p>
 <p>MC/DC role: kept, exceeded and kept again inside one phase; the edges outside the phases must not count</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-max-rising-frequency.freq-hz/definition",
+      "fixed-max-rising-frequency.margin/definition",
+      "fixed-max-rising-frequency.verdict/definition"}));
 end Base;

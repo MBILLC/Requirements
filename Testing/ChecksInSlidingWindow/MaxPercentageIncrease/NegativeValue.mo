@@ -15,5 +15,8 @@ model NegativeValue "A negative u rises towards 0"
 <p>A negative u rises towards 0.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the sign of the reference value: its magnitude is the base</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-percentage-increase.margin/definition",
+      "sliding-max-percentage-increase.output/definition",
+      "sliding-max-percentage-increase.percentage-increase/definition"}));
 end NegativeValue;

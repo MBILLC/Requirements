@@ -51,5 +51,8 @@ equation
 <p>The point moves through a rectangle of 4 by 2 along its axis.</p>
 <p>MC/DC role: inside and outside, with the condition true and false</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-within-domain.distance/definition",
+      "fixed-within-domain.margin/definition",
+      "fixed-within-domain.verdict/definition"}));
 end Base;

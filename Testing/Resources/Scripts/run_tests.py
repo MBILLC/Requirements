@@ -35,6 +35,8 @@ def tool_path(p):
     return p[5].upper() + ":" + p[6:] if re.match(r"/mnt/[a-z]/", p) else p
 
 
+DETAILS = {}        # case -> the final value of every counter of its checks
+TOOL = {}           # tool -> its version
 LIMIT = None        # seconds for one tool process; None = no limit
 
 
@@ -60,7 +62,7 @@ def tests(pattern):
         if m and "experiment(" in t and re.search(pattern, m[1] + "." + m[2]):
             def num(k, d):
                 return float((re.search(k + r"=([\d.eE+-]+)", t) or [0, d])[1])
-            out.append(dict(name=m[1] + "." + m[2], cls=m[1] + "." + m[2], start=num("StartTime", 0), stop=num("StopTime", 1), tol=num("Tolerance", 1e-6), pattern=None))
+            out.append(dict(name=m[1] + "." + m[2], cls=m[1] + "." + m[2], start=num("StartTime", 0), stop=num("StopTime", 1), tol=num("Tolerance", 1e-6), pattern=None, end="CheckPropertyAtEnd" in t))
     return out
 
 
@@ -75,6 +77,7 @@ def refusals(pattern):
 
 
 def verdict(case, last, log):
+    DETAILS[case["name"]] = {k: v for k, v in (last or {}).items() if k.split(".")[-1] in ("passed", "nChecked", "nFail", "maxErr")}
     if case["pattern"]:
         ended = last is not None and last["time"] >= case["stop"] - 1e-6
         if ended:
@@ -92,20 +95,24 @@ def verdict(case, last, log):
                        + (f", at most {last[p + 'maxErr']:.3g}" if p + "maxErr" in last else ""))
     ended = last["time"] >= case["stop"] - 1e-6
     ok = last["passed"] == 1 and (ended or "FallingEdgeTerminate" in case["name"])
+    if case.get("end") and "CheckPropertyAtEnd: as expected" not in log:
+        ok = False
+        bad.append("the check in the last event of the run failed or was never evaluated")
     return case["name"], "PASS" if ok else "FAIL", "; ".join(bad) or ("" if ok else ("" if ended else f"stopped at t = {last['time']:.3g}: ") + log[-300:])
 
 
 def openmodelica(cases, d, libs):
-    s = 'loadModel(Modelica, {"4.1.0"});\n' + "".join(f'loadFile("{tool_path(p)}");\n' for p in libs) + "getErrorString();\n"
+    s = 'loadModel(Modelica, {"4.1.0"});\n' + "".join(f'loadFile("{tool_path(p)}");\n' for p in libs) + "getErrorString();\nprint(\"@@@version@@\" + getVersion());\n"
     for c in cases:
         n = c["name"]
         s += (f'print("@@{n}@@");\nsimulate({c["cls"]}, startTime={c["start"]}, stopTime={c["stop"]}, numberOfIntervals=200, tolerance={c["tol"]}, outputFormat="csv", fileNamePrefix="{n}", '
-              f'variableFilter="passed|nFail|.*[.]nFail|.*[.]tFirst|.*[.]maxErr");\ngetErrorString();\n')
+              f'variableFilter="passed|nFail|.*[.]nChecked|.*[.]nFail|.*[.]tFirst|.*[.]maxErr");\ngetErrorString();\n')
     (d / "run.mos").write_text(s)
     omc = os.environ.get("OMC", "/mnt/c/Program Files/OpenModelica1.28.0-64bit/bin/omc.exe")
     printed, late = start([omc, tool_path(d / "run.mos")], d)
     said = printed.split("@@")
     said = dict(zip(said[1::2], said[2::2]))
+    TOOL["om"] = said.pop("@version", "").strip()
     out = []
     for c in cases:
         r, log, last = d / f"{c['name']}_res.csv", d / f"{c['name']}.log", None
@@ -120,7 +127,7 @@ def openmodelica(cases, d, libs):
 
 def dymola(cases, d, libs):
     from scipy.io import loadmat
-    s = f'cd("{tool_path(d)}");\n' + "".join(f'openModel("{tool_path(p)}", changeDirectory=false);\n' for p in libs)
+    s = f'cd("{tool_path(d)}");\n' + "".join(f'openModel("{tool_path(p)}", changeDirectory=false);\n' for p in libs) + 'Modelica.Utilities.Streams.print(DymolaVersion(), "version.txt");\n'
     for c in cases:
         n = c["name"]
         s += (f'Modelica.Utilities.Files.removeFile("dslog.txt");\nclearlog();\nok = simulateModel("{c["cls"]}", startTime={c["start"]}, stopTime={c["stop"]}, numberOfIntervals=200, '
@@ -129,6 +136,8 @@ def dymola(cases, d, libs):
     (d / "run.mos").write_text(s + "exit();\n")
     dym = os.environ.get("DYMOLA", "/mnt/c/Program Files/Dymola 2027x/bin64/Dymola.exe")
     late = start([dym, "/nowindow", tool_path(d / "run.mos")], d)[1]
+    if (d / "version.txt").exists():
+        TOOL["dymola"] = (d / "version.txt").read_text(errors="replace").strip()
     out = []
     for c in cases:
         log = "".join(f.read_text(errors="replace") for f in (d / f"{c['name']}.txt", d / f"{c['name']}.err", d / f"{c['name']}.dslog") if f.exists()) or ("stopped at the time limit" if late else "no log")
@@ -138,7 +147,7 @@ def dymola(cases, d, libs):
                 m = loadmat(r, chars_as_strings=False)
                 last = {}
                 for j, x in enumerate("".join(y).strip().rstrip("\0") for y in m["name"].T):
-                    if x in ("Time", "time", "passed") or x.split(".")[-1] in ("nFail", "tFirst", "maxErr"):
+                    if x in ("Time", "time", "passed") or x.split(".")[-1] in ("nChecked", "nFail", "tFirst", "maxErr"):
                         block, i = m["dataInfo"][0, j], m["dataInfo"][1, j]
                         v = m["data_2" if x.lower() == "time" else f"data_{block}"][abs(i) - 1, -1]
                         last[x.lower() if x == "Time" else x] = float(v) if i > 0 else -float(v)

@@ -24,5 +24,8 @@ model TimeConstantExceeded "Not every time constant is at most 1.5 s"
 <p>Not every time constant is at most 1.5 s.</p>
 <p>MC/DC role: pairs with <code>TimeConstant</code> for the bound</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.time-constant/margin",
+      "linear-eigenvalue-check.time-constant/verdict",
+      "mode-functions.predicates/definition"}));
 end TimeConstantExceeded;

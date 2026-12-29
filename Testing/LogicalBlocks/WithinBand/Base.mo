@@ -22,5 +22,6 @@ model Base "A band of -2 to 2"
 <p>A band of -2 to 2.</p>
 <p>MC/DC role: each limit crossed while the other holds</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-within-band.output/definition"}));
 end Base;

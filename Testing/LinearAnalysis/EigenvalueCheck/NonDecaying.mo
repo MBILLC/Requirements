@@ -20,5 +20,7 @@ model NonDecaying "An eigenvalue of +0.3 has no time constant"
 <p>An eigenvalue of +0.3 has no time constant.</p>
 <p>MC/DC role: pairs with <code>TimeConstant</code> for <code>re &lt; 0</code>: Violated without a finite margin</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.time-constant/verdict",
+      "mode-functions.predicates/definition"}));
 end NonDecaying;

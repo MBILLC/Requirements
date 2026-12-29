@@ -15,5 +15,6 @@ model StateMatrix "A state matrix read from a MATLAB v4 file"
 <p>A state matrix read from a MATLAB v4 file.</p>
 <p>MC/DC role: the reader against the same matrix built from its data</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"mode-functions.state-matrix/definition"}));
 end StateMatrix;

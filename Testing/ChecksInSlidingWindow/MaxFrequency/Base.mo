@@ -45,5 +45,8 @@ equation
 <p>Six changes in 4 s, at most 0.4 Hz.</p>
 <p>MC/DC role: 0 to 6 changes in the window</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-frequency.freq-hz-mean/definition",
+      "sliding-max-frequency.margin/definition",
+      "sliding-max-frequency.output/definition"}));
 end Base;

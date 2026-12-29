@@ -16,5 +16,8 @@ model AlwaysTrue "Check is always true"
 <p>Check is always true.</p>
 <p>MC/DC role: pairs with <code>NeverTrue</code>: the duration is limited by the window</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-accumulated-duration.accumulated-duration/definition",
+      "sliding-max-accumulated-duration.margin/definition",
+      "sliding-max-accumulated-duration.output/definition"}));
 end AlwaysTrue;

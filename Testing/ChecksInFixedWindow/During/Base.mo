@@ -75,5 +75,7 @@ equation
 <p>The robustness rho is given; no uncertainty band.</p>
 <p>MC/DC role: all four combinations of <code>condition</code> and <code>check</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-during.margin/definition",
+      "fixed-during.verdict/definition"}));
 end Base;

@@ -10,5 +10,6 @@ model LongWindow "The same with a window of 2 s"
 <p>The same with a window of 2 s.</p>
 <p>MC/DC role: pairs with <code>Base</code> for dt</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"signal-approximate-derivative-with-window.output/definition"}));
 end LongWindow;

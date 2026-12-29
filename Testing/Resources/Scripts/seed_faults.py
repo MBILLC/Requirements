@@ -99,7 +99,10 @@ def sample(t, n, seed):
     return sorted(out, key=lambda x: x[1])
 
 
-def faults(pattern, per):
+STOPPED = re.compile(r"error was detected at time|Integrator failed|restart conditions failed|[Aa]ssertion", re.S)     # a test that ran on the library stops with an error
+
+
+def faults(pattern, per, seed=0, ids=()):
     names = [c["name"] for c in rt.tests(".")]
     out = []
     for f in sorted(LIB.rglob("*.mo")):
@@ -110,12 +113,12 @@ def faults(pattern, per):
             continue
         t = f.read_text()
         n = 4*per if rel in SHARED else per + len(sites(t))//25
-        for i, (kind, a, b, new) in enumerate(sample(t, n, rel)):
+        for i, (kind, a, b, new) in enumerate(sample(t, n, rel + (f" {seed}" if seed else ""))):
             line = t.count("\n", 0, a) + 1
             ls, le = t.rfind("\n", 0, a) + 1, (t.find("\n", b) + 1 or len(t)) - 1
-            out.append(dict(id=f"{rel[:-3].replace('/', '.')}#{i + 1}", file=rel, line=line, kind=kind, was=t[ls:le].strip(), now=(t[ls:a] + new + t[b:le]).strip(),
+            out.append(dict(id=f"{rel[:-3].replace('/', '.')}#{f'{seed}.' if seed else ''}{i + 1}", file=rel, line=line, kind=kind, was=t[ls:le].strip(), now=(t[ls:a] + new + t[b:le]).strip(),
                             text=t[:a] + new + t[b:], suite=suite))
-    return out
+    return [x for x in out if not ids or x["id"] in ids]
 
 
 def copy(work):
@@ -154,11 +157,13 @@ def main():
     ap.add_argument("pattern", nargs="?", default=".")
     ap.add_argument("--jobs", type=int, default=4, help="tool processes at the same time")
     ap.add_argument("--per-class", type=int, default=2, help="faults per class; more in long classes")
+    ap.add_argument("--seed", type=int, default=0, help="another number draws another sample")
+    ap.add_argument("--ids", nargs="+", default=(), help="only these faults of the sample")
     ap.add_argument("--json", help="write the results to this file, during the run")
     ap.add_argument("--list", action="store_true", help="only list the faults")
     a = ap.parse_args()
     run, t0 = rt.openmodelica if a.tool == "om" else rt.dymola, time.time()
-    fs = faults(a.pattern, a.per_class) if a.what == "faults" else []
+    fs = faults(a.pattern, a.per_class, a.seed, a.ids) if a.what == "faults" else []
     if a.list:
         for f in fs:
             print(f"{f['id']} [{f['kind']}] {f['file']}:{f['line']}\n    {f['was']}\n    {f['now']}")
@@ -201,7 +206,7 @@ def main():
             hit = [n for n, v, _ in res if v == "FAIL"]
             r = {k: v for k, v in f.items() if k not in ("text", "suite")}
             r.update(tests=len(res), caught_by=hit, not_run=[n for n, v, _ in res if v == "ERROR"])
-            r["result"] = "caught" if hit else "never ends" if any("stopped at the time limit" in w for _, _, w in res) else "SURVIVED" if len(r["not_run"]) < len(res) else "not translated"
+            r["result"] = "caught" if hit else "never ends" if any("stopped at the time limit" in w for _, _, w in res) else "stops the run" if any(v == "ERROR" and STOPPED.search(w) for _, v, w in res) else "SURVIVED" if len(r["not_run"]) < len(res) else "not translated"
             r["detail"] = "" if hit else "; ".join(w for _, v, w in res if v == "ERROR")[:600]
             shutil.rmtree(d, ignore_errors=True)
             return r

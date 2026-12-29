@@ -14,5 +14,8 @@ model Exceeded "1 to 2 rising edges required"
 <p>1 to 2 rising edges required.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>countRising &lt;= nRisingMax</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-band-rising.count-rising/definition",
+      "fixed-band-rising.margin/definition",
+      "fixed-band-rising.verdict/definition"}));
 end Exceeded;

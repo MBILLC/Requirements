@@ -15,5 +15,8 @@ model NeverRising "No rising edge at all"
 <p>No rising edge at all.</p>
 <p>MC/DC role: pairs with <code>Base</code>: the count is 0 throughout, and only the end of the first window can change the verdict</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-frequency.freq-hz-mean/definition",
+      "sliding-max-frequency.margin/definition",
+      "sliding-max-frequency.output/definition"}));
 end NeverRising;

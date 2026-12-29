@@ -9,5 +9,6 @@ model Retriggered "A second rising edge comes before the duration has run out"
 <p>A second rising edge comes before the duration has run out.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>time &gt;= startTime + duration</code> at the second edge: the phase gets longer</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"locator-after-for.output/definition"}));
 end Retriggered;

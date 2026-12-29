@@ -15,5 +15,8 @@ model InitiallyTrue "Check is true from the start: that is not a rising edge"
 <p>Check is true from the start: that is not a rising edge.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>check</code> at initialization</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-rising.margin/definition",
+      "sliding-max-rising.n-rising/definition",
+      "sliding-max-rising.output/definition"}));
 end InitiallyTrue;

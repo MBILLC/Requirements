@@ -129,7 +129,7 @@ class Suite:
         """A complete model (Base, or a test that shares nothing)."""
         checks = [c.name for c in comps if c.cls.startswith(U + "Check")]
         m = dict(name=name, desc=desc, role=role, comps=comps, stop=stop, flags=list(flags), decl=decl, eq=eq,
-                 passed=passed or " and ".join(c + ".passed" for c in checks), start=start, tolerance=tolerance)
+                 passed=passed or " and ".join(c.name + ".passed" for c in comps if c.name in checks and not c.cls.endswith("AtEnd")), start=start, tolerance=tolerance)
         self.models.append(m)
         if name == "Base":
             self.base = m
@@ -165,10 +165,17 @@ def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def annotation(desc, role, m):
+def establishes(test):
+    """The record of the claims this test establishes (evidence.py), or nothing."""
+    import evidence
+    ids = evidence.establishes(test)
+    return ',\n    __CMP_Establishes(schema="0.1", claims={' + ",\n      ".join(f'"{x}"' for x in ids) + "})" if ids else ""
+
+
+def annotation(desc, role, m, test):
     start = f"StartTime={lit(O.fr(m['start']))}, " if m["start"] else ""
     return (f"  annotation (experiment({start}StopTime={lit(O.fr(m['stop']))}, Tolerance={m['tolerance']}),\n"
-            f"    Documentation(info=\"<html>\n<p>{esc(desc)}.</p>\n<p>MC/DC role: {esc(role)}</p>\n{NOTICE}\n</html>\"));\n")
+            f"    Documentation(info=\"<html>\n<p>{esc(desc)}.</p>\n<p>MC/DC role: {esc(role)}</p>\n{NOTICE}\n</html>\"){establishes(test)});\n")
 
 
 def plain(s):
@@ -208,7 +215,7 @@ def write_model(suite, m):
         if "P." in text:
             out.append("  import P = Requirements.Types.Property;")
         out.append(text)
-    out.append(annotation(m["desc"], m["role"], m) + f"end {m['name']};\n")
+    out.append(annotation(m["desc"], m["role"], m, f"{suite.path}.{m['name']}") + f"end {m['name']};\n")
     return "\n".join(out)
 
 

@@ -20,5 +20,6 @@ model Base "All four values"
 <p>All four values.</p>
 <p>MC/DC role: all four values</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-property-not.verdict/definition"}));
 end Base;

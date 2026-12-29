@@ -2,9 +2,11 @@ BooleanSignal
 RealSignal
 PropertySignal
 CheckProperty
+CheckPropertyAtEnd
 CheckBoolean
 CheckInteger
 CheckReal
 SignalReader
 countLinesWith
 runSlidingWindowTests
+ringBufferDeviations

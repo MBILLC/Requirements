@@ -25,5 +25,8 @@ model BandLow "Only the mode above 0.2 Hz is checked: its time constant is 2 s"
 <p>Only the mode above 0.2 Hz is checked: its time constant is 2 s.</p>
 <p>MC/DC role: pairs with <code>FrequencyMin</code> for <code>f &gt; fBandLo</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.frequency-min/margin",
+      "linear-eigenvalue-check.frequency-min/verdict",
+      "mode-functions.predicates/definition"}));
 end BandLow;

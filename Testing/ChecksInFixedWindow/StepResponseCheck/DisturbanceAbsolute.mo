@@ -34,5 +34,6 @@ model DisturbanceAbsolute "The peak deviation of 1 against an absolute bound of 
 <p>The peak deviation of 1 against an absolute bound of 0.5.</p>
 <p>MC/DC role: pairs with <code>Disturbance</code> for <code>boundIsPercent</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-step-response-check.overshoot/verdict"}));
 end DisturbanceAbsolute;

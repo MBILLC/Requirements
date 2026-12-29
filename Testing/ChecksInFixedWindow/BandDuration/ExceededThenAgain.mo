@@ -17,5 +17,8 @@ model ExceededThenAgain "Check falls and rises again after the maximum was excee
 <p>Check falls and rises again after the maximum was exceeded.</p>
 <p>MC/DC role: pairs with <code>Exceeded</code> for the rising edge of check after the violation: the duration stays above the maximum, so the verdict must stay Violated</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-band-duration.duration/definition",
+      "fixed-band-duration.margin/definition",
+      "fixed-band-duration.verdict/definition"}));
 end ExceededThenAgain;

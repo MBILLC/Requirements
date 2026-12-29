@@ -23,5 +23,8 @@ model ConjugateOutside "The region has no part below the real axis: the conjugat
 <p>The region has no part below the real axis: the conjugate is 2 outside.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the least of the mode and its conjugate</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalues-within-region.margin/definition",
+      "linear-eigenvalues-within-region.verdict/definition",
+      "mode-functions.predicates/definition"}));
 end ConjugateOutside;

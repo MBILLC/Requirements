@@ -45,5 +45,8 @@ equation
 <p>At least 1 rising edge in 4 s; three come, then one.</p>
 <p>MC/DC role: reached, then missed when the last edge leaves the window</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-min-rising.margin/definition",
+      "sliding-min-rising.n-rising/definition",
+      "sliding-min-rising.verdict/definition"}));
 end Base;

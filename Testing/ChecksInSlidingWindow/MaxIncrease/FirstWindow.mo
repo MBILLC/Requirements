@@ -16,5 +16,8 @@ model FirstWindow "The increase comes in the first window"
 <p>The increase comes in the first window.</p>
 <p>MC/DC role: pairs with <code>Base</code>: before t = window the increase counts from the initial value</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-increase.increase/definition",
+      "sliding-max-increase.margin/definition",
+      "sliding-max-increase.output/definition"}));
 end FirstWindow;

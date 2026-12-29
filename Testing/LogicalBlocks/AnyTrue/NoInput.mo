@@ -15,5 +15,6 @@ model NoInput "No input: the neutral element"
 <p>No input: the neutral element.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the number of inputs</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-any-true.output/definition"}));
 end NoInput;

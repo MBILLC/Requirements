@@ -18,5 +18,8 @@ model InitialCheckOnly "Check is true from the start, the condition only later"
 <p>Check is true from the start, the condition only later.</p>
 <p>MC/DC role: pairs with <code>InitialPhase</code> for <code>condition</code> at initialization; check is already true when the phase begins, so there is no rising edge and the duration must count from the start of the phase</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-max-duration.duration/definition",
+      "fixed-max-duration.margin/definition",
+      "fixed-max-duration.verdict/definition"}));
 end InitialCheckOnly;

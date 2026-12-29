@@ -39,5 +39,6 @@ equation
 <p>Without a window length the next step closes the window: the verdict lasts one sample, then the new window is Undecided.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the end of the window; the decision is counted, because it lasts one sample only</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-step-response-check.overshoot/verdict"}));
 end ClosedByNextStep;

@@ -25,5 +25,8 @@ model Undamped "Without a damping column the real parts are unknown"
 <p>Without a damping column the real parts are unknown.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>damped</code>: Undefined</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-modes-within-region.margin/definition",
+      "linear-modes-within-region.verdict/definition",
+      "mode-functions.predicates/definition"}));
 end Undamped;

@@ -20,5 +20,8 @@ model ZeroMinimumInitialPhase "A minimum of 0 in a phase that runs from the star
 <p>A minimum of 0 in a phase that runs from the start.</p>
 <p>MC/DC role: pairs with <code>InitialPhase</code> for <code>actualDuration &gt;= durationMin</code> at initialization</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-min-duration.duration/definition",
+      "fixed-min-duration.margin/definition",
+      "fixed-min-duration.verdict/definition"}));
 end ZeroMinimumInitialPhase;

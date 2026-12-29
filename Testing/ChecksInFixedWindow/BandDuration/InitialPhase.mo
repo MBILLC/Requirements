@@ -19,5 +19,8 @@ model InitialPhase "The condition and check are true from the start"
 <p>The condition and check are true from the start.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>condition</code> and <code>check</code> at initialization: the phase counts from t = 0</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-band-duration.duration/definition",
+      "fixed-band-duration.margin/definition",
+      "fixed-band-duration.verdict/definition"}));
 end InitialPhase;

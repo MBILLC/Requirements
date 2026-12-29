@@ -41,8 +41,8 @@ instant and the run reached the last expected value.</p>
 for spec in SPECS:
     importlib.import_module(spec)
 gen.write_all(GROUPS)
-utilities = ["BooleanSignal", "RealSignal", "PropertySignal", "CheckProperty", "CheckBoolean", "CheckInteger", "CheckReal",
-             "SignalReader", "countLinesWith", "runSlidingWindowTests"]
+utilities = ["BooleanSignal", "RealSignal", "PropertySignal", "CheckProperty", "CheckPropertyAtEnd", "CheckBoolean", "CheckInteger", "CheckReal",
+             "SignalReader", "countLinesWith", "runSlidingWindowTests", "ringBufferDeviations"]
 gen.write_package(gen.ROOT / "Utilities", "Testing", "Utilities", "Stimuli and check blocks of the tests",
                   "<p>Stimuli with exact switching instants, and blocks that compare an output with the expected time line.</p>",
                   utilities, "UtilitiesPackage")

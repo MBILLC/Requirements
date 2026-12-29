@@ -43,5 +43,7 @@ equation
 <p>Without rho the margin is +1 or -1.</p>
 <p>MC/DC role: default of <code>rho</code>: <code>if check then 1 else -1</code>, both branches</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-when-falling.margin/definition",
+      "fixed-when-falling.verdict/definition"}));
 end DefaultRho;

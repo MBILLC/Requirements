@@ -31,5 +31,6 @@ model BelowThreshold "Steps of 1 are ignored with a threshold of 1.5"
 <p>Steps of 1 are ignored with a threshold of 1.5.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>threshold</code>: no step, so Undefined</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-step-response-check.overshoot/verdict"}));
 end BelowThreshold;

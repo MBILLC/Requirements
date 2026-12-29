@@ -11,5 +11,8 @@ model SlopedLimit "A limit that falls from 2 at 2 Hz to 0.1 at 6 Hz is exceeded 
 <p>A limit that falls from 2 at 2 Hz to 0.1 at 6 Hz is exceeded there.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the interpolation between the points</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"spectrum-functions.through-the-blocks/definition",
+      "spectrum-within-absolute-domain.margin/definition",
+      "spectrum-within-absolute-domain.verdict/definition"}));
 end SlopedLimit;

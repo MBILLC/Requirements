@@ -15,5 +15,7 @@ model DelayInitialPhase "The delay counts from the start of the run"
 <p>The delay counts from the start of the run.</p>
 <p>MC/DC role: pairs with <code>InitialPhase</code> for the delay at initialization</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-within-band.margin/definition",
+      "fixed-within-band.verdict/definition"}));
 end DelayInitialPhase;
