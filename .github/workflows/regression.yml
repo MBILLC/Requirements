@@ -5,6 +5,12 @@
 # references, and by hand. It lived in MBILLC/ModCheck (.github/workflows/requirements-library.yml)
 # from 2026-10-22 to 2026-11-18, and is back here so that ModCheck depends on no other project.
 #
+# Publishing a release runs the whole case list on the release's tag. When that run has passed, the
+# last job (tell-the-site) sends a repository_dispatch of type library-release, client_payload.ref =
+# the tag, to MBILLC/Requirements-site, which reads the report of this run and updates the website.
+# Without the secret SITE_DISPATCH_TOKEN nothing is sent; the site then finds the release by its
+# own hourly check.
+#
 # Start it by hand from the Actions tab (regression -> Run workflow) or from a shell:
 #   gh workflow run regression.yml --repo MBILLC/Requirements
 #   gh workflow run regression.yml --repo MBILLC/Requirements --ref <branch> -f modcheck_ref=<branch> \
@@ -28,6 +34,9 @@
 #   MODELON_AUTO_TOKEN   a fine-grained token with read-only Contents access to
 #                        MBILLC/modelon-auto. Without it the run warns and needs the server
 #                        to be running already.
+#   SITE_DISPATCH_TOKEN  optional: a fine-grained token with Contents: read and write on
+#                        MBILLC/Requirements-site (GitHub asks for this to send a
+#                        repository_dispatch). Used only after a release run that passed.
 # This repository is public, but a workflow_dispatch run can only be started by someone with
 # write access, and GitHub never hands secrets to workflows run from forks.
 #
@@ -46,6 +55,8 @@ on:
       - "!Requirements/Resources/ModCheck/**/Results/**"
       - ".impact/**"
       - ".github/workflows/regression.yml"
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       config:
@@ -152,7 +163,7 @@ jobs:
           RTOL_FACTOR: ${{ inputs.rtol_factor }}
           REPORT_FORMAT: ${{ inputs.report_format }}
         run: |
-          # The inputs are empty when the run was not started from the form (a push).
+          # The inputs are empty when the run was not started from the form (a push or a release).
           CONFIG=${CONFIG:-regression_cases_requirements_impact.yaml}
           RTOL_FACTOR=${RTOL_FACTOR:-100}
           REPORT_FORMAT=${REPORT_FORMAT:-html}
@@ -217,3 +228,23 @@ jobs:
                   print(f"::notice::Other CI runs are using the Impact server ({', '.join(others)}); it stays up.")
               else:
                   impact_session.stop_server(key, url)
+
+  # Only after a complete release run: every case of the list ran and passed.
+  tell-the-site:
+    needs: regression
+    if: github.event_name == 'release' && needs.regression.result == 'success'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Tell the website that the report of this release is ready
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::No SITE_DISPATCH_TOKEN secret: nothing sent. The site finds the release by its own hourly check."
+            exit 0
+          fi
+          gh api --method POST repos/MBILLC/Requirements-site/dispatches \
+            -f event_type=library-release -f "client_payload[ref]=$TAG"
+          echo "Sent library-release to MBILLC/Requirements-site."
