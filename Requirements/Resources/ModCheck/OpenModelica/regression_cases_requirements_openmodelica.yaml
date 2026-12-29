@@ -1,4 +1,4 @@
-# OpenModelica 1.27.1 list of Requirements: a cross-check against the library's one reference
+# OpenModelica list of Requirements (last run with 1.28.0, 2026-12-29): a cross-check against the library's one reference
 # set, ../ReferenceResults/, stored by Modelon Impact (ModCheck's rule: one set per library, from
 # Impact). Same case names as the Impact list (MR_; MR_OM_ until 2026-12-04, when this list still
 # kept its own baseline, now in the repository's history); OpenModelica-specific settings only.
@@ -1153,7 +1153,9 @@ cases:
     start_time: 0.0
     final_time: 600.0
     ncp: 600
-    rtol: 1.0e-06
+    # 1e-8, not the Impact list's 1e-6: at the check run's 100x (1e-4) omc 1.28.0 ends the two filtered rates 1.4e-5
+    # off the reference; at 1e-6 they pass (2026-12-29). printViolations.satisfaction still differs from Impact.
+    rtol: 1.0e-08
     modifiers: {}
     variables: [time, "R*_*.property", T_out1, T_out2, T_wall_max, Q_transferred, derT_out1.y, derT_out2.y, printViolations.satisfaction]
 
@@ -1247,7 +1249,9 @@ cases:
     start_time: 0.0
     final_time: 3600.0
     ncp: 720
-    rtol: 1.0e-06
+    # 1e-8, not the Impact list's 1e-6: at the check run's 100x (1e-4) omc 1.28.0 ends staSigOn1's average rate 4.2e-4
+    # off the reference; at 1e-6 it passes (2026-12-29).
+    rtol: 1.0e-08
     modifiers: {}
     variables: [time, "staSig*.y", "staSig*.margin", "staSig*.rateAverage"]
     # staSigOn1.margin = 0.01 - rateAverage ends at -0.00665, 2.5x smaller than rateAverage (0.01665), so the

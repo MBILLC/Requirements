@@ -424,6 +424,8 @@ Interfaces and parameters are unchanged, but verdicts, margins and counts can ch
      limit curves that start above 0 Hz, and the 0.1 % tolerance applies to the amplitudes only.</li>
 <li> FFT amplitudes are corrected for a scaling error in the Modelica Standard Library 4.1.0 (2 % too low at 100 samples),
      so margins close to a limit can change. The total harmonic distortion is not affected.</li>
+<li> <a href=\"modelica://Requirements.ChecksInFixedWindow.RegionFraction\">RegionFraction</a> with all weights zero stops
+     with its own message in OpenModelica too, where a division by zero came first. No result changes.</li>
 </ul>
 </html>"));
   end Version_0_24_0;

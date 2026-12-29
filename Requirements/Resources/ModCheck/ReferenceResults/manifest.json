@@ -6253,7 +6253,7 @@
       "linear_solver_type": "DENSE",
       "atol": 1e-06,
       "rtol": 1e-06,
-      "cpu_time": 0.20910342101706192,
+      "cpu_time": 0.19266346795484424,
       "steps": 1472,
       "rhs_evaluations": 4272,
       "jacobian_evaluations": 700,
@@ -6262,58 +6262,61 @@
       "convergence_failures": 0,
       "kind": "dynamic"
     },
-    "descriptor": "impact workspace 'req-pr50'",
+    "descriptor": "impact workspace 'req-ref-fft-1229'",
+    "tool": "impact",
     "units": {
       "fft.margin": "1"
     },
     "display_units": {},
     "format": "npz",
-    "bytes": 11494,
+    "bytes": 11498,
     "record": {
       "schema": 1,
-      "record_id": "24d754314e5b0ded2262fcd884076ac0faa19ad2fd175ee2c4cb8d2de68a8c5e",
+      "record_id": "35cdcb756fd91a3cc6f14ef0b67eb93827e45a71c48b5936d0dbd47c5a1a148e",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-12-04T20:26:32",
+        "generation_date": "2026-12-29T16:39:28",
         "generation_tool": "Optimica Compiler Toolkit",
-        "guid": "d71ddae770d93b46943d6266ee6980bb",
-        "impact_fmu_id": "requirements_examples_elementary_margin_fft_20261204_202629_bb96933",
-        "model_description_sha256": "75fec01111a8fd280d96a45265e9efd3153dee4494460c51b14f2fc1410dda0a"
+        "guid": "b154ef267c966d45cbd1b80e4b294dd9",
+        "impact_fmu_id": "requirements_examples_elementary_margin_fft_20261229_163924_2a0768f",
+        "model_description_sha256": "869b4320e2d49b39de5264b1e6cc9edce2bdf0384cf8b476da140969ae7b6b9b"
       },
       "experiment": {
         "case_entry_sha256": "b923dbbb7da244f93754942cba3bfd4ae112f338ea2cb2787892b422ed8ead83",
-        "descriptor": "impact workspace 'req-pr50'",
+        "descriptor": "impact workspace 'req-ref-fft-1229'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "requirements_examples_elementary_margin_fft_20261204_202629_9e78195",
+        "impact_experiment_id": "requirements_examples_elementary_margin_fft_20261229_163924_d43ab2e",
         "released": true,
         "rtol_factor": 1.0,
-        "workspace": "req-pr50",
+        "workspace": "req-ref-fft-1229",
         "definition_sha256": "cbd4e44350c9156d90850826e5109736031134348ec20ba1ecf532c1a9b71d91"
       },
       "model": {
         "class": "Requirements.Examples.Elementary.Margin.FFT",
         "libraries": [
           {
-            "git_commit": "77dcb559b5f96129a131a96fd0e2687a1c8ecffe",
+            "git_commit": "f770be2275d29f54c93e2ccd6e19fb455e45674b",
             "git_dirty": true,
             "name": "Requirements",
-            "uses": {},
-            "version": "4.1.0"
+            "uses": {
+              "Modelica": "4.1.0"
+            },
+            "version": "0.23.1"
           }
         ]
       },
       "result": {
-        "bytes": 11494,
+        "bytes": 11498,
         "file": "MR_Examples_Elementary_Margin_FFT.npz",
         "format": "npz",
-        "sha256": "714a8207e5ee3dc790ba1dace4c44e1170ef6c4d4d7651058c3ba7b481009c1a"
+        "sha256": "7ef3024111ddbe6b4638201416ec9ac470442b34c9ce2fc1664fbf03645740ae"
       },
       "run": {
-        "utc": "2026-12-04T20:26:37+00:00",
+        "utc": "2026-12-29T16:39:33+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "b27e7e699c4dfd4521a4076a98eb9edddf08c57b",
+          "commit": "e1c5d2a3359bcf2b9e6ba3c0c73945bd4c0de48c",
           "dirty": false
         }
       }
@@ -6441,7 +6444,7 @@
       "linear_solver_type": "DENSE",
       "atol": 1e-06,
       "rtol": 1e-06,
-      "cpu_time": 0.16511569498106837,
+      "cpu_time": 0.14355335605796427,
       "steps": 1275,
       "rhs_evaluations": 3687,
       "jacobian_evaluations": 603,
@@ -6451,7 +6454,8 @@
       "state_events": 6,
       "kind": "dynamic"
     },
-    "descriptor": "impact workspace 'req-pr50'",
+    "descriptor": "impact workspace 'req-ref-fft-1229'",
+    "tool": "impact",
     "units": {
       "fixedRising.margin": "1",
       "minRising.margin": "1",
@@ -6461,52 +6465,54 @@
     },
     "display_units": {},
     "format": "npz",
-    "bytes": 5368,
+    "bytes": 5361,
     "record": {
       "schema": 1,
-      "record_id": "74724f4fc6e17472f56cc66bcc6da696868844c0a0018dae529490a61b63040b",
+      "record_id": "64b77eba24e6e02db29ca7b65f47706c23fb69a3ccfa0eae094f8fd1f10c8c7f",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-12-04T20:26:06",
+        "generation_date": "2026-12-29T16:39:18",
         "generation_tool": "Optimica Compiler Toolkit",
-        "guid": "b362ad0b087a3bd4107431101369542c",
-        "impact_fmu_id": "requirements_examples_elementary_margin_rising_20261204_202604_b68bd98",
-        "model_description_sha256": "d398cab8f05dd516a03e7013cb9dfdcbea0575840231a01321253b05a70cc136"
+        "guid": "bdb4247ee9f9cc3e4d5fd16201bd5883",
+        "impact_fmu_id": "requirements_examples_elementary_margin_rising_20261229_163915_c6a8f4d",
+        "model_description_sha256": "c11f21db81e5138458d0a7b0ec3beb5ebc3d08326e30749d117ba6e4d1f8df82"
       },
       "experiment": {
         "case_entry_sha256": "0c74eae8bf4cb2eb1a8692819a48180fbb24e6ff5c0ca01ca572d1a745b2f6e5",
-        "descriptor": "impact workspace 'req-pr50'",
+        "descriptor": "impact workspace 'req-ref-fft-1229'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "requirements_examples_elementary_margin_rising_20261204_202604_68ad8fe",
+        "impact_experiment_id": "requirements_examples_elementary_margin_rising_20261229_163915_6c9eb88",
         "released": true,
         "rtol_factor": 1.0,
-        "workspace": "req-pr50",
+        "workspace": "req-ref-fft-1229",
         "definition_sha256": "93ac40682d3f5d6af95d640e5d829b9d52d191c320068bea65742e080f040b30"
       },
       "model": {
         "class": "Requirements.Examples.Elementary.Margin.Rising",
         "libraries": [
           {
-            "git_commit": "77dcb559b5f96129a131a96fd0e2687a1c8ecffe",
+            "git_commit": "f770be2275d29f54c93e2ccd6e19fb455e45674b",
             "git_dirty": true,
             "name": "Requirements",
-            "uses": {},
-            "version": "4.1.0"
+            "uses": {
+              "Modelica": "4.1.0"
+            },
+            "version": "0.23.1"
           }
         ]
       },
       "result": {
-        "bytes": 5368,
+        "bytes": 5361,
         "file": "MR_Examples_Elementary_Margin_Rising.npz",
         "format": "npz",
-        "sha256": "ff932f00d888f57eae12ee19d11693e82a2d076cac386067f245aa0e9b64a978"
+        "sha256": "0cf157d50c04a630d1fbd2ee4fd25cc8c93d6633c24c0e5752daab0cd96d3776"
       },
       "run": {
-        "utc": "2026-12-04T20:26:11+00:00",
+        "utc": "2026-12-29T16:39:23+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "b27e7e699c4dfd4521a4076a98eb9edddf08c57b",
+          "commit": "e1c5d2a3359bcf2b9e6ba3c0c73945bd4c0de48c",
           "dirty": false
         }
       }

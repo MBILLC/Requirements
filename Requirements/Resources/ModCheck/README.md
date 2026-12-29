@@ -46,12 +46,18 @@ rtol spread against that one set):
 | Dymola 2027x | **808/809** | `ChecksInFixedWindow.GreaterEqual`, `greAct2.y` at the last output point only |
 | OpenModelica 1.27.1 | **798/809** | 11 checks in 5 cases, below |
 
+**Update 2026-12-29** (unreleased 0.24.0, OpenModelica 1.28.0): OpenModelica passes **807/809**. Left are `GreaterEqual` and
+`CheckHeatExchanger` (`printViolations.satisfaction`), both below; `MaxDuration`, `Episodes` and `Gating` pass now. The
+Impact references of `Margin.FFT` (`fft.margin`) and `Margin.Rising` (`maxRising.margin`) were stored again after the
+library fixes of 0.24.0 changed these two margins; no other signal of the two cases changed. `CheckHeatExchanger` and
+`ChecksInFixedWindow.StableSignal` run at rtol 1e-8 in the OpenModelica list, so that the check run solves at 1e-6.
+
 `GreaterEqual`: at t = 1 s, the stop time, the sine crosses zero and the condition pulse switches
 in the same instant. Impact records the property Satisfied there, Dymola Violated, OpenModelica
 both values at that instant. The trajectories agree everywhere else; it is an event on the stop
 time, not a disagreement about the model.
 
-OpenModelica's 11 are the open differences known since 2026-11-20 (they were failures against
+The 11 of OpenModelica 1.27.1 are the open differences known since 2026-11-20 (they were failures against
 the earlier Impact references too): `ChecksInSlidingWindow.MaxDuration`, `CheckHeatExchanger`
 (`printViolations.satisfaction`), `ViolationStatistics.Episodes` and `Gating`, and
 `ChecksInFixedWindow.GreaterEqual` as above -- discrete instants and statistics where omc and
