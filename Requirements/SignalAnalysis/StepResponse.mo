@@ -133,11 +133,13 @@ algorithm
     elseif pre(active) and closed then
       active := false;
     end if;
-    // -- the target and the orientation
+    // -- the target and the orientation (a metric that a step resets is read without pre() from
+    //    here on: its reset value at the sample of a step, the previous sample's value otherwise; where
+    //    pre() of such a metric is left, it is not reached at the sample of a step)
     if active then
       yInf := if target == StepTarget.Reference then yRefInternal else rAfter;
       deltaY := yInf - y0;
-      maxDev := max(pre(maxDev), abs(u - yInf));
+      maxDev := max(maxDev, abs(u - yInf));
       if abs(deltaY) > max(1e-12, 0.25*maxDev) then
         s := if deltaY > 0 then 1 else -1;
       elseif not stepNow and pre(active) then
@@ -151,11 +153,11 @@ algorithm
       e := s*(u - yInf);
       eS := if stepNow then s*(pre(uS) - yInf) else pre(e);
       // -- the peaks
-      if e > pre(overshoot) then
+      if e > overshoot then
         overshoot := e;
         tPeak := time;
       end if;
-      undershoot := max(pre(undershoot), -s*(u - y0));
+      undershoot := max(undershoot, -s*(u - y0));
       // -- the level crossings, interpolated between the two samples
       if tLevel1 < 0 and s*(u - (y0 + level1*deltaY)) >= 0 then
         tLevel1 := if stepNow or s*(pre(uS) - (y0 + level1*deltaY)) >= 0 then time else
@@ -184,11 +186,11 @@ algorithm
       wasOutside := not inBand;
       error := abs(u - yInf);
       // -- the extrema beyond the target, counted from the first reach
-      reached := pre(reached) or e >= 0;
+      reached := reached or e >= 0;
       if reached then
-        if e > peakFraction*base and pre(segSign) <> 1 or e < -peakFraction*base and pre(segSign) <> -1 then
+        if e > peakFraction*base and segSign <> 1 or e < -peakFraction*base and segSign <> -1 then
           // a new segment on the other side: the previous one closes
-          if pre(segSign) <> 0 then
+          if segSign <> 0 then
             nExtrema := pre(nExtrema) + 1;
             if nExtrema == 1 then
               a1 := pre(segMax);
