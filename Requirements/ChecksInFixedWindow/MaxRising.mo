@@ -1,0 +1,119 @@
+within Requirements.ChecksInFixedWindow;
+block MaxRising
+  "In every true condition phase, the number of check rising edges must be bounded"
+  extends Requirements.Interfaces.PartialCheck;
+  import Requirements.Types.Property;
+
+  parameter Integer nRisingMax(min=0)=1
+    "Maximum number of check rising edges";
+  Modelica.Blocks.Interfaces.IntegerOutput countRising
+    "Number of check rising edges in the current (or last) true condition phase"
+    annotation (Placement(transformation(extent={{200,-70},{220,-50}})));
+initial equation
+  countRising = 0;
+  y = if condition then Property.Satisfied else Property.Undefined;
+equation
+  when condition then
+     countRising = 0;
+     y = Property.Satisfied;
+  elsewhen condition and check then
+     countRising = pre(countRising) + 1;
+     y = if countRising <= nRisingMax then Property.Satisfied else Property.Violated;
+  elsewhen not condition then
+     countRising = 0;
+     y = Property.Undefined;
+  end when;
+  robustness = nRisingMax - countRising;
+
+  annotation (defaultComponentName="maxRising1",
+       Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},
+            {200,100}}), graphics={
+        Rectangle(
+          extent={{-160,60},{20,10}},
+          lineColor={0,0,0},
+          lineThickness=5.0,
+          fillColor={245,245,245},
+          fillPattern=FillPattern.Solid,
+          borderPattern=BorderPattern.Sunken),
+        Text(
+          extent={{-160,45},{20,15}},
+          lineColor={0,0,0},
+          fillColor={255,0,0},
+          fillPattern=FillPattern.Solid,
+          textString="%nRisingMax"),
+        Line(
+          points={{-168,18},{-168,18},{-168,64},{26,64},{26,22},{26,22}},
+          color={255,0,0},
+          smooth=Smooth.None),
+        Line(
+          points={{-192,18},{-168,18}},
+          color={0,0,0},
+          smooth=Smooth.None),
+        Line(
+          points={{26,22},{50,22}},
+          color={0,0,0},
+          smooth=Smooth.None),
+        Text(
+          extent={{-160,90},{20,65}},
+          lineColor={95,95,95},
+          textString="#edges <=")}), Documentation(info="<html>
+<h4>Syntax</h4>
+
+<blockquote><p>
+property = <b>MaxRising</b>(condition=..., check=..., nRisingMax=1).y;
+</p></blockquote>
+
+<h4>Description</h4>
+
+<p>
+In every duration where the Boolean input <b>condition</b> is true,
+the number of rising edges of the Boolean input <b>check</b> is not allowed to exceed
+parameter <b>nRisingMax</b>. The default for nRisingMax=1 (so at most one rising edge).
+Property output <b>y</b> is initialized to Undefined (not applicable) if condition=false,
+and is initialized to Satisfied if condition=true.
+When condition becomes true (so entering a duration), property output y = Satisfied,
+as long as the number of rising edges &le; nRisingMax. If condition is true and
+the number of rising edges &gt; nRisingMax, output y = Violated.
+If condition is false, output y = Undefined.
+</p>
+
+<p>
+Violated, Undecided, and Satisfied are elements of enumeration
+<a href=\"modelica://Requirements.Types.Property\">Property</a>.
+</p>
+
+<h4>Example</h4>
+
+<p>
+This block is demonstrated with the following
+<a href=\"modelica://Requirements.Examples.Elementary.ChecksInFixedWindow.MaxRising\">example</a>: 
+</p>
+
+<p><blockquote>
+<img src=\"modelica://Requirements/Resources/Images/Examples/Elementary/ChecksInFixedWindow/MaxRising1.png\">
+</blockquote></p>
+
+<p>
+results in
+</p>
+
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Elementary/ChecksInFixedWindow/MaxRising2.png\"></td>
+    </tr>
+
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+<h4>Margin</h4>
+<p>
+Output <b>margin</b> (present if <b>computeMargin</b> = true, the default) is the signed distance of the check
+to its limit, <em><code>nRisingMax - countRising</code> with output <b>countRising</b> the number of rising edges of the phase so far</em>, divided by parameter <b>scale</b>: margin &ge; 0 exactly when the check holds,
+margin = 1 is one <b>scale</b> of headroom, margin &lt; 0 a violation by that many. Set <b>scale</b> to the
+requirement's tolerance so that margins of different requirements compare; with the default scale = 1 the margin
+is the raw robustness in the quantity's unit. The block computes the instantaneous value only; the worst value
+over a run and the instant it occurs are taken from the stored trajectory.
+</p>
+</html>"));
+end MaxRising;

@@ -1,0 +1,128 @@
+within Requirements.ChecksInSlidingWindow;
+block MaxRising
+  "In every sliding time window, the number of check rising edges is bounded"
+
+  import Requirements.Internal.SlidingWindow;
+  extends Interfaces.PartialCheckInSlidingWindowWithBooleanOutput;
+
+   parameter Integer nRisingMax(min=0)=1
+    "Maximum number of check rising edges in a sliding time window";
+
+  Modelica.Blocks.Interfaces.IntegerOutput nRising
+    "Number of check rising edges in the sliding time window"
+   annotation (Placement(transformation(extent={{200,-70},{220,-50}})));
+
+protected
+  SlidingWindow.Buffer buffer "Buffer for sliding window";
+  discrete SI.Time t_next
+    "Next time instant where a rising edge of check is leaving the sliding time window";
+  Boolean checkRising "= true at a rising edge of check";
+
+initial equation
+  buffer = if check then SlidingWindow.push(SlidingWindow.init(window,time), time) else
+              SlidingWindow.init(window,time);
+  t_next = if check then time + window else time - 1.0;
+  nRising = if check then 1 else 0;
+  y = nRising <= nRisingMax;
+  pre(check) = check;
+
+equation
+  checkRising = edge(check);
+algorithm
+  when {checkRising, time >= pre(t_next)} then
+     buffer := if checkRising then
+      SlidingWindow.push(
+        Requirements.Internal.SlidingWindow.Buffer(
+          T=pre(buffer.T),
+          t0=pre(buffer.t0),
+          t=pre(buffer.t),
+          b=pre(buffer.b),
+          first=pre(buffer.first),
+          last=pre(buffer.last),
+          nElem=pre(buffer.nElem)),
+        time)
+      else
+      SlidingWindow.removeOldest(
+        Requirements.Internal.SlidingWindow.Buffer(
+          T=pre(buffer.T),
+          t0=pre(buffer.t0),
+          t=pre(buffer.t),
+          b=pre(buffer.b),
+          first=pre(buffer.first),
+          last=pre(buffer.last),
+          nElem=pre(buffer.nElem)),
+        time);
+     nRising := SlidingWindow.numberOfValues(buffer);
+     t_next := SlidingWindow.nextLeaving(buffer, time);
+     y := nRising <= nRisingMax;
+  end when;
+equation
+  robustness = nRisingMax - nRising;
+
+annotation (defaultComponentName="maxRising1", Documentation(info="<html>
+<h4>Syntax</h4>
+
+<blockquote><p>
+nRisingLimited = <b>MaxRising</b>(check=..., window=..., nRisingMax=1).y;
+</p></blockquote>
+
+<h4>Description</h4>
+
+<p>
+In any (sliding) time window of length <b>window</b>, the number
+or rising edges of the Boolean input <b>check</b> (= nRising)
+must be &le; parameter <b>nRisingMax</b>.
+Whenever this property is fulfilled, Boolean output y = true,
+otherwise y = false.
+</p>
+
+<blockquote><pre>
+y = nRising &le; nRisingMax;
+</pre></blockquote>
+
+
+<h4>Example</h4>
+
+<p>
+The property is demonstrated with the following
+<a href=\"modelica://Requirements.Examples.Elementary.ChecksInSlidingWindow.MaxRising\">example</a> calling the block as:
+</p>
+
+<p><blockquote>
+<img src=\"modelica://Requirements/Resources/Images/Examples/Elementary/ChecksInSlidingWindow/MaxRising1.png\">
+</blockquote></p>
+
+<p>
+results in
+</p>
+
+<table border=0 cellspacing=0 cellpadding=2>
+<tr><td width=\"50\"></td>
+    <td valign=\"bottom\"><img src=\"modelica://Requirements/Resources/Images/Examples/Elementary/ChecksInSlidingWindow/MaxRising2.png\"></td>
+    </tr>
+
+<tr><td></td>
+    <td align=\"center\">simulation result</td>
+   </tr>
+</table>
+<h4>Margin</h4>
+<p>
+Output <b>margin</b> (present if <b>computeMargin</b> = true, the default) is the signed distance of the check
+to its limit, <em><code>nRisingMax - nRising</code></em>, divided by parameter <b>scale</b>: margin &ge; 0 exactly when the check holds,
+margin = 1 is one <b>scale</b> of headroom, margin &lt; 0 a violation by that many. Set <b>scale</b> to the
+requirement's tolerance so that margins of different requirements compare; with the default scale = 1 the margin
+is the raw robustness in the quantity's unit. The block computes the instantaneous value only; the worst value
+over a run and the instant it occurs are taken from the stored trajectory.
+Before the end of the first window the margin is provisional; a consumer takes the worst value over the decided points only. The sliding buffer holds 20 elements, so a margin over a busier window is approximate, as the property is.</p>
+</html>"),   Icon(graphics={
+        Text(
+          extent={{-180,45},{0,15}},
+          lineColor={0,0,0},
+          fillColor={255,0,0},
+          fillPattern=FillPattern.Solid,
+          textString="%nRisingMax"),
+        Text(
+          extent={{-180,90},{0,65}},
+          lineColor={95,95,95},
+          textString="#edges <=")}));
+end MaxRising;

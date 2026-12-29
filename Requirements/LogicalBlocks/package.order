@@ -1,0 +1,16 @@
+BooleanToProperty
+IntegerToProperty
+PropertyToBoolean
+PropertyToInteger
+GreaterThreshold
+GreaterEqualThreshold
+LessThreshold
+LessEqualThreshold
+WithinBand
+DelayedRising
+AnyTrue
+AllTrue
+PropertyNot
+PropertyOr
+PropertyAnd
+FallingEdgeTerminate
