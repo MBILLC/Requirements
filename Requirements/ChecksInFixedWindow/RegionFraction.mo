@@ -20,7 +20,8 @@ protected
 equation
   assert(weightSum > 0, "RegionFraction: the weights must not all be zero");
   assert(fractionMin <= fractionMax, "RegionFraction: fractionMin <= fractionMax required");
-  fraction = sum(if checks[i] then weight[i] else 0 for i in 1:n)/weightSum;
+  // max(): with all weights zero a tool may divide before it evaluates the assert; the assert's message shall come first
+  fraction = sum(if checks[i] then weight[i] else 0 for i in 1:n)/max(weightSum, Modelica.Constants.small);
   y = if condition then (if check then Property.Satisfied else Property.Violated) else Property.Undefined;
   // a limit left at its default (0 below, 1 above) bounds nothing, so it does not enter the margin; 1 is the
   // largest distance a fraction can have
@@ -95,8 +96,8 @@ solver's places and this block decides over the places of a Modelica model.
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
-      semanticHash = "cb636fdb97f28f1f8e174e6c87a2e9375734477f4096c70ebf98e7618802254d",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T17:33:32Z",
+      semanticHash = "6869c72a557c54c7df0d0c67054772c44393a37fefb3947d63940c6c25493e8b",
       effects = {
         __CMP_Effect(id = "fixed-region-fraction.verdict", provides = {"y"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
