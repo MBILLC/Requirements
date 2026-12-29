@@ -1,0 +1,36 @@
+within Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain;
+model Base "The lines stay below 1.5 in the first phase and exceed it in the second"
+  extends Modelica.Icons.Example;
+  import P = Requirements.Types.Property;
+  Testing.Utilities.BooleanSignal condition_(
+    y0=false,
+    t={1, 1.5, 3, 3.5}) "Stimulus of condition"
+    annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
+  Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain dut(
+    condition=condition_.y,
+    u=0.3 + (if time < 2.5 then 1 else 2)*sin(4*Modelica.Constants.pi*time) + 0.2*sin(12*Modelica.Constants.pi*time),
+    f_resolution=1,
+    storeFFTonFile=false,
+    scale=1,
+    f_max=10,
+    maxAmplitude=[0, 1.5; 10, 1.5]) "Block under test"
+    annotation (Placement(transformation(extent={{-20,60},{0,80}})));
+  Testing.Utilities.CheckProperty yCheck(
+    actual=dut.y,
+    t={0, 1, 2, 4},
+    expected={P.Undefined, P.Undecided, P.Satisfied, P.Violated}) "The verdict against its definition"
+    annotation (Placement(transformation(extent={{40,60},{60,80}})));
+  Testing.Utilities.CheckReal marginCheck(
+    actual=dut.margin,
+    y0={1/3},
+    tol=2e-3,
+    active=time > 2 and time < 3) "Closed form of margin"
+    annotation (Placement(transformation(extent={{40,30},{60,50}})));
+  Boolean passed = yCheck.passed and marginCheck.passed "= true, if every check of this test passed";
+  annotation (experiment(StopTime=5, Tolerance=1e-8),
+    Documentation(info="<html>
+<p>The lines stay below 1.5 in the first phase and exceed it in the second.</p>
+<p>MC/DC role: both outcomes of the check</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+end Base;

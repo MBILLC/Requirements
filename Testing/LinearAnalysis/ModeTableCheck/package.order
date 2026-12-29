@@ -1,0 +1,12 @@
+Base
+DampingMissed
+RealPart
+TimeConstant
+FrequencyMin
+FrequencyMax
+MassFilter
+Band
+Undamped
+UndampedFrequency
+UndampedFrequencyMax
+Scale

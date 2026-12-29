@@ -1,0 +1,66 @@
+within Testing.ChecksInFixedWindow.StepResponseCheck;
+model Base "The overshoot of 40 % keeps its bound of 50 %"
+  extends Modelica.Icons.Example;
+  import P = Requirements.Types.Property;
+  Testing.Utilities.RealSignal u_(
+    t={0, 1, 1.2, 2, 2.4, 3.2, 3.6, 4},
+    y0={0, 0, -0.2, 1, 1.4, 0.8, 1.1, 1},
+    slope={0, -1, 1.5, 1, -0.75, 0.75, -0.25, 0}) "The response"
+    annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
+  Testing.Utilities.RealSignal r_(
+    t={0, 1, 6},
+    y0={0, 1, 2},
+    slope={0, 0, 0}) "The stepping signal"
+    annotation (Placement(transformation(extent={{-80,30},{-60,50}})));
+  Requirements.ChecksInFixedWindow.StepResponseCheck dut(
+    u=u_.y,
+    r=r_.y,
+    metric=Requirements.Types.StepMetric.Overshoot,
+    bound=50,
+    boundIsPercent=true,
+    samplePeriod=0.01,
+    T_window=4,
+    band=0.05,
+    threshold=0,
+    scale=1,
+    level1=0.1,
+    level2=0.9,
+    bandIsFraction=true) "Block under test"
+    annotation (Placement(transformation(extent={{-20,60},{0,80}})));
+  Testing.Utilities.CheckProperty yCheck(
+    actual=dut.y,
+    t={0, 1, 5, 6, 10},
+    expected={P.Undefined, P.Undecided, P.Satisfied, P.Undecided, P.Satisfied}) "The verdict against its definition"
+    annotation (Placement(transformation(extent={{40,60},{60,80}})));
+  Testing.Utilities.CheckReal value1(
+    actual=dut.value,
+    y0={40.0},
+    tol=2.1,
+    active=time > 5.02 and time < 6) "Closed form of value"
+    annotation (Placement(transformation(extent={{40,30},{60,50}})));
+  Testing.Utilities.CheckReal value2(
+    actual=dut.value,
+    y0={0.0},
+    tol=2.1,
+    active=time > 10.02) "Closed form of value"
+    annotation (Placement(transformation(extent={{40,0},{60,20}})));
+  Testing.Utilities.CheckReal margin1(
+    actual=dut.margin,
+    y0={10.0},
+    tol=2.1,
+    active=time > 5.02 and time < 6) "Closed form of margin"
+    annotation (Placement(transformation(extent={{40,-30},{60,-10}})));
+  Testing.Utilities.CheckReal margin2(
+    actual=dut.margin,
+    y0={50.0},
+    tol=2.1,
+    active=time > 10.02) "Closed form of margin"
+    annotation (Placement(transformation(extent={{40,-60},{60,-40}})));
+  Boolean passed = yCheck.passed and value1.passed and value2.passed and margin1.passed and margin2.passed "= true, if every check of this test passed";
+  annotation (experiment(StopTime=11, Tolerance=1e-8),
+    Documentation(info="<html>
+<p>The overshoot of 40 % keeps its bound of 50 %.</p>
+<p>MC/DC role: decided when the window closes</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+end Base;

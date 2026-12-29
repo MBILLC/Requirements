@@ -1,0 +1,16 @@
+within Testing.ChecksInSlidingWindow;
+package MaxFrequency "Tests of Requirements.ChecksInSlidingWindow.MaxFrequency"
+  extends Modelica.Icons.ExamplesPackage;
+  annotation (Documentation(info="<html>
+<p>Tests of <a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxFrequency\">Requirements.ChecksInSlidingWindow.MaxFrequency</a>. Referent: (n - 1)/(2*window) with n the number of changes of check in (t - window, t], 0 for n &lt; 2.</p>
+<table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
+<tr><th>Decision</th><th>Condition</th><th>shown true by</th><th>shown false by</th></tr>
+<tr><td>Conditional output margin</td><td>computeMargin</td><td><code>Base</code></td><td><code>NoMargin</code></td></tr>
+<tr><td>buffer updated</td><td>check changes</td><td><code>Base</code>, t = 1</td><td><code>NeverRising</code></td></tr>
+<tr><td>buffer updated</td><td>oldest change leaves</td><td><code>Base</code>, t = 5</td><td><code>NeverRising</code></td></tr>
+<tr><td>mean frequency</td><td>nCrossing &gt; 1</td><td><code>Base</code>, t = 1.5</td><td><code>Base</code>, t = 1</td></tr>
+<tr><td>y</td><td>freqHzMean &lt;= freqHzMeanMax</td><td><code>Base</code>, t = 2</td><td><code>Base</code>, t = 3</td></tr>
+</table>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+end MaxFrequency;

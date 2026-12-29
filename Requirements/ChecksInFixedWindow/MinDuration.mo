@@ -37,15 +37,16 @@ algorithm
      startTime :=time;
      startCheck :=true;
 
+  elsewhen condition and not check then
+     // true condition phase and falling edge of check (before the next branch: the minimum may be reached at the same instant)
+     startCheck := false;
+     actualDuration := pre(actualDuration) + time - pre(startTime);
+     y :=if actualDuration >= durationMin then Property.Satisfied else Property.Undecided;
+
   elsewhen condition and startCheck and
            pre(actualDuration) + time - pre(startTime) >= durationMin then
      // Minimum duration reached
      y :=Property.Satisfied;
-
-  elsewhen condition and not check then
-     // true condition phase and falling edge of check
-     startCheck := false;
-     actualDuration := pre(actualDuration) + time - pre(startTime);
 
   elsewhen not condition then
      // condition has a falling edge (true condition phase terminated)

@@ -1,0 +1,12 @@
+Base
+InitialPhase
+InitialCheckOnly
+CheckOverlapsEnd
+NeverTrue
+Exceeded
+ExceededThenAgain
+ZeroMinimum
+ZeroMinimumInitialPhase
+FallsAtLimit
+Scale
+NoMargin

@@ -1,0 +1,17 @@
+Base
+RealPartMissed
+Damping
+DampingMissed
+FrequencyMin
+FrequencyMinMissed
+FrequencyMax
+FrequencyMaxExceeded
+TimeConstant
+TimeConstantExceeded
+BandLow
+BandHigh
+EmptyBand
+NonDecaying
+Integrator
+Parasitic
+Scale
