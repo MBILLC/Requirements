@@ -393,7 +393,7 @@ This release changes requirement semantics.
 
     annotation (Documentation(info="<html>
 <p>
-<b>Bug fixes found by the new test package Testing</b> (392 tests, at the top level of the library's repository).
+<b>Bug fixes found by the new test package Testing</b> (393 tests, at the top level of the library's repository).
 Interfaces and parameters are unchanged, but verdicts, margins and counts can change in the cases below.
 </p>
 <ul>
@@ -417,7 +417,8 @@ Interfaces and parameters are unchanged, but verdicts, margins and counts can ch
      <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">StepResponseCheck</a>: from the second step
      on, the peak, undershoot, largest deviation and extrema no longer carry over from the previous step's window.</li>
 <li> StepResponse and StepResponseCheck: the rise time is 0 until the lower level is reached, so dead time no longer counts
-     as rise time. A rise time whose upper level is not reached when the window closes is Violated.</li>
+     as rise time. A rise time whose upper level, or a delay time whose half change, is not reached when
+     the window closes is Violated.</li>
 <li> <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain\">WithinAbsoluteDomain</a> and
      <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain\">WithinRelativeDomain</a> accept
      limit curves that start above 0 Hz, and the 0.1 % tolerance applies to the amplitudes only.</li>

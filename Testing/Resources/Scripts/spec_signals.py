@@ -206,6 +206,9 @@ sv("DelayTime", "The delay time of 0.667 s keeps its bound of 1 s", P1 + "<code>
    step("DelayTime", 1, Y("1.7", 3, second=(7, 1)), "0.666667", 4))
 sv("DelayTimeExceeded", "The delay time of 0.667 s exceeds its bound of 0.5 s", P1 + "<code>DelayTime</code>",
    step("DelayTime", fr("0.5"), Y("1.5", 1, second=("6.5", 1)), "0.666667", 4))
+sv("DelayTimeNeverReached", "The second step gets no response, and the window closes before the bound of 5 s has passed",
+   P1 + "<code>DelayTime</code> for <code>th &lt; 0</code> when the window closes: Violated with margin -bound, although the running value is below the bound",
+   step("DelayTime", 5, Y("1.7", 3, second=(10, 1)), "0.666667", 4, m2="-5.0"))
 sv("SettlingTime", "Settled within 5 % after 2.8 s, bound 3 s", P1 + "<code>SettlingTimeExceeded</code>",
    step("SettlingTime", 3, Y(5, 3, second=(9, 1)), "2.8", 4))
 sv("SettlingTimeExceeded", "Settled within 5 % after 2.8 s, bound 2.5 s", P1 + "<code>SettlingTime</code>: Violated when the band is left after the bound",

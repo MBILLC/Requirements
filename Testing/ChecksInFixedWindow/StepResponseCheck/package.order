@@ -10,6 +10,7 @@ RiseTimeNeverRises
 RiseTimeUpperLevelMissed
 DelayTime
 DelayTimeExceeded
+DelayTimeNeverReached
 SettlingTime
 SettlingTimeExceeded
 SettlingBandAbsolute
