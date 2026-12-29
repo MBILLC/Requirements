@@ -13,6 +13,7 @@ DelayTimeExceeded
 DelayTimeNeverReached
 SettlingTime
 SettlingTimeExceeded
+SettlingTimeNeverSettled
 SettlingBandAbsolute
 SteadyStateError
 SteadyStateErrorAbsolute

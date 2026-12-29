@@ -213,6 +213,9 @@ sv("SettlingTime", "Settled within 5 % after 2.8 s, bound 3 s", P1 + "<code>Sett
    step("SettlingTime", 3, Y(5, 3, second=(9, 1)), "2.8", 4))
 sv("SettlingTimeExceeded", "Settled within 5 % after 2.8 s, bound 2.5 s", P1 + "<code>SettlingTime</code>: Violated when the band is left after the bound",
    step("SettlingTime", fr("2.5"), Y("3.5", 1, second=("8.5", 1)), "2.8", 4))
+sv("SettlingTimeNeverSettled", "The second response stays outside of the band, and the window closes before the bound of 5 s has passed",
+   P1 + "<code>SettlingTime</code> for <code>not ib</code> when the window closes: Violated with margin -bound, although the running value is below the bound",
+   step("SettlingTime", 5, Y(5, 3, second=(10, 1)), "2.8", 4, m2="-5.0"))
 sv("SettlingBandAbsolute", "An absolute band of 0.15 is left for the last time before 3.4 s", P1 + "<code>SettlingTime</code> for <code>bandIsFraction</code>",
    step("SettlingTime", fr("2.5"), Y(5, 3, second=("8.5", 1)), "2.266667", 4, band=fr("0.15"), bandIsFraction=False))
 sv("SteadyStateError", "No error at the end of the first window, 100 % at the end of the second", "both outcomes of the bound at the close",
