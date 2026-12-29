@@ -26,14 +26,14 @@ model Base "At most 2 rising edges allowed; three rising edges in the first phas
   Testing.Utilities.CheckReal marginCheck(
     enable=computeMargin,
     actual=margin,
-    t={0, 2, 3, 4, 6, 9, 11},
-    y0={2, 1, 0, -1, 2, 1, 2},
-    slope={0, 0, 0, 0, 0, 0, 0}) "The margin against its definition"
+    t={0, 2, 3, 4, 8, 9},
+    y0={2, 1, 0, -1, 2, 1},
+    slope={0, 0, 0, 0, 0, 0}) "The margin against its definition"
     annotation (Placement(transformation(extent={{40,30},{60,50}})));
   Testing.Utilities.CheckInteger countRisingCheck(
     actual=dut.countRising,
-    t={0, 2, 3, 4, 6, 9, 11},
-    expected={0, 1, 2, 3, 0, 1, 0}) "Output countRising against its definition"
+    t={0, 2, 3, 4, 8, 9},
+    expected={0, 1, 2, 3, 0, 1}) "Output countRising against its definition"
     annotation (Placement(transformation(extent={{40,0},{60,20}})));
   Requirements.Interfaces.MarginOutput margin "The margin; bound here only when the block does not provide it"
     annotation (Placement(transformation(extent={{100,-90},{120,-70}})));

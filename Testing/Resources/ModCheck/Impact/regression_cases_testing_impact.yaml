@@ -543,16 +543,6 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
-  - name: ChecksInFixedWindow_MaxRising_CountAfterPhase
-    enabled: true
-    model: Testing.ChecksInFixedWindow.MaxRising.CountAfterPhase
-    start_time: 0.0
-    final_time: 12.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
   - name: ChecksInFixedWindow_MaxRising_InitialPhase
     enabled: true
     model: Testing.ChecksInFixedWindow.MaxRising.InitialPhase

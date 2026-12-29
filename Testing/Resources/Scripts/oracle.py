@@ -152,15 +152,12 @@ def min_rising(condition, check, nRisingMin=1):
                 countRising=lambda t: _count(condition, check, t))
 
 
-def max_rising(condition, check, nRisingMax=1, held=False):
-    # "If condition is false, output y = Undefined". held: the count of the last phase stays on countRising
-    # after it, as that output's description says; otherwise 0, as for the frequency of MaxRisingFrequency.
-    def count(t):
-        return _count(condition, check, t) if held or condition.at(t) else 0
-
+def max_rising(condition, check, nRisingMax=1):
+    # "If condition is false, output y = Undefined"; countRising keeps the count of the last phase after it.
     def y(t):
         return sv(_count(condition, check, t) <= nRisingMax) if condition.at(t) else UNDEFINED
-    return dict(y=y, margin=lambda t: F(nRisingMax - count(t)), countRising=count)
+    return dict(y=y, margin=lambda t: F(nRisingMax - _count(condition, check, t)),
+                countRising=lambda t: _count(condition, check, t))
 
 
 def band_rising(condition, check, nRisingMin=1, nRisingMax=2):

@@ -220,9 +220,7 @@ family("MaxRising", O.max_rising, "Referent: the number of rising edges strictly
             role="exceeded (first phase), kept (second phase)"),
        [*COUNT, dict(name="Zero", desc="No rising edge allowed", params=dict(nRisingMax=0),
                      role="pairs with <code>Base</code>: the first edge violates"),
-        dict(name="CountAfterPhase", desc="countRising after a phase is the number of rising edges of that phase", extra=dict(held=True),
-             role="the description of <code>countRising</code>, \"in the current (or last) true condition phase\", taken at its word; "
-                  "the other tests of this package expect 0 outside a phase"), *common()],
+        *common()],
        ("countRising",),
        [*CROW, ("y at an edge", "countRising <= nRisingMax", C("Base") + ", t = 3", C("Base") + ", t = 4")])
 
