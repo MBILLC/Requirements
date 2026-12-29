@@ -22,10 +22,9 @@ protected
   Boolean checkRising "= true at a rising edge of check";
 
 initial equation
-  buffer = if check then SlidingWindow.push(SlidingWindow.init(window,time), time) else
-              SlidingWindow.init(window,time);
-  t_next = if check then time + window else time - 1.0;
-  nRising = if check then 1 else 0;
+  buffer = SlidingWindow.init(window,time);
+  t_next = time - window;
+  nRising = 0;
   first = true;
   pre(check) = check;
 
