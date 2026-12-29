@@ -45,5 +45,8 @@ model Base "A ramp makes the signal unstable for a while; a second phase stays q
 <p>A ramp makes the signal unstable for a while; a second phase stays quiet.</p>
 <p>MC/DC role: not active, window not filled, stable, unstable, stable again</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-stable-signal.margin/definition",
+      "fixed-stable-signal.rate-average/definition",
+      "fixed-stable-signal.verdict/definition"}));
 end Base;

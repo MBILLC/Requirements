@@ -4,6 +4,7 @@ InitialCheckOnly
 CheckOverlapsEnd
 NeverTrue
 ExceededThenAgain
+FallsAtMaximum
 ZeroMaximum
 Scale
 NoMargin

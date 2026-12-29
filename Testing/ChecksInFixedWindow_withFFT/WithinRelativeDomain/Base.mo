@@ -33,5 +33,8 @@ model Base "The other lines stay below 40 %: 30 % at 0 Hz, 20 % at 6 Hz"
 <p>The other lines stay below 40 %: 30 % at 0 Hz, 20 % at 6 Hz.</p>
 <p>MC/DC role: Satisfied in both phases: the limit follows the base amplitude</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"spectrum-functions.through-the-blocks/definition",
+      "spectrum-within-relative-domain.margin/definition",
+      "spectrum-within-relative-domain.verdict/definition"}));
 end Base;

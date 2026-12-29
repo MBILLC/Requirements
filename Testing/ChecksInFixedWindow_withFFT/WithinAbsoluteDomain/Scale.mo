@@ -9,5 +9,8 @@ model Scale "Margin in units of a scale of 0.5"
 <p>Margin in units of a scale of 0.5.</p>
 <p>MC/DC role: pairs with <code>Base</code>: the margin doubles</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"spectrum-functions.through-the-blocks/definition",
+      "spectrum-within-absolute-domain.margin/definition",
+      "spectrum-within-absolute-domain.verdict/definition"}));
 end Scale;

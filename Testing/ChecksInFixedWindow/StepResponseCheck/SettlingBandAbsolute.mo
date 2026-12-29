@@ -21,5 +21,8 @@ model SettlingBandAbsolute "An absolute band of 0.15 is left for the last time b
 <p>An absolute band of 0.15 is left for the last time before 3.4 s.</p>
 <p>MC/DC role: pairs with <code>SettlingTime</code> for <code>bandIsFraction</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-step-response-check.settling-time/margin",
+      "fixed-step-response-check.settling-time/value",
+      "fixed-step-response-check.settling-time/verdict"}));
 end SettlingBandAbsolute;

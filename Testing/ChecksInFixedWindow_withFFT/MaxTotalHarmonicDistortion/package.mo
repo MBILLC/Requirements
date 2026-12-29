@@ -6,6 +6,7 @@ package MaxTotalHarmonicDistortion "Tests of Requirements.ChecksInFixedWindow_wi
 <table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
 <tr><th>Decision</th><th>Condition</th><th>shown true by</th><th>shown false by</th></tr>
 <tr><td>property</td><td>THD &lt;= THDmax</td><td><code>Base</code></td><td><code>Exceeded</code></td></tr>
+<tr><td>computation of the FFT</td><td>terminal() and time &lt; nextTime</td><td><code>EndsWhileFilling</code></td><td><code>Base</code>: the run ends with no buffer open</td></tr>
 </table>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));

@@ -1,0 +1,4806 @@
+{
+ "tool": "Dymola 2027x",
+ "first": [
+  {
+   "id": "ChecksInFixedWindow.BandDuration#1",
+   "file": "ChecksInFixedWindow/BandDuration.mo",
+   "line": 20,
+   "kind": "limit included or not",
+   "was": "Property.Violated elseif actualDuration >= durationMin then",
+   "now": "Property.Violated elseif actualDuration > durationMin then",
+   "tests": 12,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimumInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.BandDuration#2",
+   "file": "ChecksInFixedWindow/BandDuration.mo",
+   "line": 24,
+   "kind": "sign",
+   "was": "duration = actualDuration + (if condition and startCheck then time - startTime else 0);",
+   "now": "duration = actualDuration + (if condition and startCheck then time + startTime else 0);",
+   "tests": 12,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandDuration.Base",
+    "Testing.ChecksInFixedWindow.BandDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.BandDuration.Exceeded",
+    "Testing.ChecksInFixedWindow.BandDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.BandDuration.FallsAtLimit",
+    "Testing.ChecksInFixedWindow.BandDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.BandDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.BandDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.BandDuration.Scale",
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimum",
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimumInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.BandDuration#3",
+   "file": "ChecksInFixedWindow/BandDuration.mo",
+   "line": 25,
+   "kind": "min / max",
+   "was": "robustness = min(duration - durationMin, durationMax - duration);",
+   "now": "robustness = max(duration - durationMin, durationMax - duration);",
+   "tests": 12,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandDuration.Base",
+    "Testing.ChecksInFixedWindow.BandDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.BandDuration.Exceeded",
+    "Testing.ChecksInFixedWindow.BandDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.BandDuration.FallsAtLimit",
+    "Testing.ChecksInFixedWindow.BandDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.BandDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.BandDuration.NeverTrue",
+    "Testing.ChecksInFixedWindow.BandDuration.Scale",
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimum",
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimumInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.BandDuration#4",
+   "file": "ChecksInFixedWindow/BandDuration.mo",
+   "line": 37,
+   "kind": "and / or",
+   "was": "elsewhen condition and check then",
+   "now": "elsewhen condition or check then",
+   "tests": 12,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandDuration.Base",
+    "Testing.ChecksInFixedWindow.BandDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.BandDuration.Exceeded",
+    "Testing.ChecksInFixedWindow.BandDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.BandDuration.FallsAtLimit",
+    "Testing.ChecksInFixedWindow.BandDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.BandDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.BandDuration.Scale",
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimum",
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimumInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.BandRising#1",
+   "file": "ChecksInFixedWindow/BandRising.mo",
+   "line": 16,
+   "kind": "not dropped",
+   "was": "y = if not condition then Property.Undefined elseif nRisingMin==0 and nRisingMax>=0 then Property.Satisfied else Property.Undecided;",
+   "now": "y = if  condition then Property.Undefined elseif nRisingMin==0 and nRisingMax>=0 then Property.Satisfied else Property.Undecided;",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandRising.Base",
+    "Testing.ChecksInFixedWindow.BandRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.BandRising.Exceeded",
+    "Testing.ChecksInFixedWindow.BandRising.InitialPhase",
+    "Testing.ChecksInFixedWindow.BandRising.NoEdge",
+    "Testing.ChecksInFixedWindow.BandRising.NoMargin",
+    "Testing.ChecksInFixedWindow.BandRising.Scale",
+    "Testing.ChecksInFixedWindow.BandRising.Zero",
+    "Testing.ChecksInFixedWindow.BandRising.ZeroInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.BandRising#2",
+   "file": "ChecksInFixedWindow/BandRising.mo",
+   "line": 16,
+   "kind": "wrong verdict",
+   "was": "y = if not condition then Property.Undefined elseif nRisingMin==0 and nRisingMax>=0 then Property.Satisfied else Property.Undecided;",
+   "now": "y = if not condition then Property.Undefined elseif nRisingMin==0 and nRisingMax>=0 then Property.Satisfied else Property.Satisfied;",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandRising.InitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.BandRising#3",
+   "file": "ChecksInFixedWindow/BandRising.mo",
+   "line": 23,
+   "kind": "sign",
+   "was": "countRising = pre(countRising) + 1;",
+   "now": "countRising = pre(countRising) - 1;",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandRising.Base",
+    "Testing.ChecksInFixedWindow.BandRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.BandRising.Exceeded",
+    "Testing.ChecksInFixedWindow.BandRising.InitialPhase",
+    "Testing.ChecksInFixedWindow.BandRising.NoMargin",
+    "Testing.ChecksInFixedWindow.BandRising.Scale",
+    "Testing.ChecksInFixedWindow.BandRising.Zero",
+    "Testing.ChecksInFixedWindow.BandRising.ZeroInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.During#1",
+   "file": "ChecksInFixedWindow/During.mo",
+   "line": 14,
+   "kind": "relation reversed",
+   "was": "band = useUncertainty and condition and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "band = useUncertainty and condition and rhoLow < 0 and rhoHigh <= 0;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.During.InitialPhase",
+    "Testing.ChecksInFixedWindow.During.Uncertainty"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.During#2",
+   "file": "ChecksInFixedWindow/During.mo",
+   "line": 14,
+   "kind": "limit included or not",
+   "was": "band = useUncertainty and condition and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "band = useUncertainty and condition and rhoLow < 0 and rhoHigh > 0;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.During.InitialPhase",
+    "Testing.ChecksInFixedWindow.During.Uncertainty"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.FixedRising#1",
+   "file": "ChecksInFixedWindow/FixedRising.mo",
+   "line": 22,
+   "kind": "wrong verdict",
+   "was": "(if countRising < nRising then Property.Undecided else Property.Violated);",
+   "now": "(if countRising < nRising then Property.Satisfied else Property.Violated);",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.FixedRising.Base",
+    "Testing.ChecksInFixedWindow.FixedRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.FixedRising.InitialPhase",
+    "Testing.ChecksInFixedWindow.FixedRising.Met",
+    "Testing.ChecksInFixedWindow.FixedRising.NoMargin",
+    "Testing.ChecksInFixedWindow.FixedRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.FixedRising#2",
+   "file": "ChecksInFixedWindow/FixedRising.mo",
+   "line": 23,
+   "kind": "not dropped",
+   "was": "elsewhen not condition then",
+   "now": "elsewhen  condition then",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.FixedRising.Base",
+    "Testing.ChecksInFixedWindow.FixedRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.FixedRising.Met",
+    "Testing.ChecksInFixedWindow.FixedRising.NoEdge",
+    "Testing.ChecksInFixedWindow.FixedRising.NoMargin",
+    "Testing.ChecksInFixedWindow.FixedRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.GreaterEqual#1",
+   "file": "ChecksInFixedWindow/GreaterEqual.mo",
+   "line": 4,
+   "kind": "relation reversed",
+   "was": "extends Requirements.Interfaces.PartialCheck(final check=u_max >= uMinAct);",
+   "now": "extends Requirements.Interfaces.PartialCheck(final check=u_max <= uMinAct);",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.GreaterEqual.Base",
+    "Testing.ChecksInFixedWindow.GreaterEqual.Delay",
+    "Testing.ChecksInFixedWindow.GreaterEqual.DelayInitialPhase",
+    "Testing.ChecksInFixedWindow.GreaterEqual.InitialPhase",
+    "Testing.ChecksInFixedWindow.GreaterEqual.NoMargin",
+    "Testing.ChecksInFixedWindow.GreaterEqual.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.GreaterEqual#2",
+   "file": "ChecksInFixedWindow/GreaterEqual.mo",
+   "line": 22,
+   "kind": "sign",
+   "was": "robustness = u_max - uMinAct;",
+   "now": "robustness = u_max + uMinAct;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.GreaterEqual.Base",
+    "Testing.ChecksInFixedWindow.GreaterEqual.Delay",
+    "Testing.ChecksInFixedWindow.GreaterEqual.DelayInitialPhase",
+    "Testing.ChecksInFixedWindow.GreaterEqual.InitialPhase",
+    "Testing.ChecksInFixedWindow.GreaterEqual.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxDuration#1",
+   "file": "ChecksInFixedWindow/MaxDuration.mo",
+   "line": 41,
+   "kind": "wrong verdict",
+   "was": "y :=Property.Violated;",
+   "now": "y :=Property.Satisfied;",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.MaxDuration.ZeroMaximum"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxDuration#2",
+   "file": "ChecksInFixedWindow/MaxDuration.mo",
+   "line": 44,
+   "kind": "not dropped",
+   "was": "elsewhen condition and startCheck and pre(actualDuration) + time - pre(startTime) <= durationMax and not check then",
+   "now": "elsewhen condition and startCheck and pre(actualDuration) + time - pre(startTime) <= durationMax and  check then",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxDuration.Base",
+    "Testing.ChecksInFixedWindow.MaxDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.MaxDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.MaxDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxDuration#3",
+   "file": "ChecksInFixedWindow/MaxDuration.mo",
+   "line": 47,
+   "kind": "sign",
+   "was": "actualDuration := pre(actualDuration) + time - pre(startTime);",
+   "now": "actualDuration := pre(actualDuration) + time + pre(startTime);",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxDuration.Base",
+    "Testing.ChecksInFixedWindow.MaxDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxDuration#4",
+   "file": "ChecksInFixedWindow/MaxDuration.mo",
+   "line": 62,
+   "kind": "relation reversed",
+   "was": "y :=if actualDuration <= durationMax then Property.Satisfied else Property.Violated;",
+   "now": "y :=if actualDuration >= durationMax then Property.Satisfied else Property.Violated;",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxDuration.Base",
+    "Testing.ChecksInFixedWindow.MaxDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.MaxDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.MaxDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.MaxDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.MaxDuration.NeverTrue",
+    "Testing.ChecksInFixedWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxDuration.Scale",
+    "Testing.ChecksInFixedWindow.MaxDuration.ZeroMaximum"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxRising#1",
+   "file": "ChecksInFixedWindow/MaxRising.mo",
+   "line": 21,
+   "kind": "relation reversed",
+   "was": "y = if countRising <= nRisingMax then Property.Satisfied else Property.Violated;",
+   "now": "y = if countRising >= nRisingMax then Property.Satisfied else Property.Violated;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxRising.Base",
+    "Testing.ChecksInFixedWindow.MaxRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.MaxRising.InitialPhase",
+    "Testing.ChecksInFixedWindow.MaxRising.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxRising.Scale",
+    "Testing.ChecksInFixedWindow.MaxRising.Zero"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxRising#2",
+   "file": "ChecksInFixedWindow/MaxRising.mo",
+   "line": 21,
+   "kind": "wrong verdict",
+   "was": "y = if countRising <= nRisingMax then Property.Satisfied else Property.Violated;",
+   "now": "y = if countRising <= nRisingMax then Property.Satisfied else Property.Satisfied;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxRising.Base",
+    "Testing.ChecksInFixedWindow.MaxRising.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxRising.Scale",
+    "Testing.ChecksInFixedWindow.MaxRising.Zero"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxRisingFrequency#1",
+   "file": "ChecksInFixedWindow/MaxRisingFrequency.mo",
+   "line": 45,
+   "kind": "and / or",
+   "was": "freqHz = if pre(computeFrequency) and T >= eps then 1/T else 0.0;",
+   "now": "freqHz = if pre(computeFrequency) or T >= eps then 1/T else 0.0;",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.Base",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.InitialPhase",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxRisingFrequency#2",
+   "file": "ChecksInFixedWindow/MaxRisingFrequency.mo",
+   "line": 45,
+   "kind": "relation reversed",
+   "was": "freqHz = if pre(computeFrequency) and T >= eps then 1/T else 0.0;",
+   "now": "freqHz = if pre(computeFrequency) and T <= eps then 1/T else 0.0;",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.Base",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.InitialPhase",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MinDuration#1",
+   "file": "ChecksInFixedWindow/MinDuration.mo",
+   "line": 20,
+   "kind": "not dropped",
+   "was": "y = if not condition then Property.Undefined elseif actualDuration >= durationMin then",
+   "now": "y = if  condition then Property.Undefined elseif actualDuration >= durationMin then",
+   "tests": 10,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MinDuration.Base",
+    "Testing.ChecksInFixedWindow.MinDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.MinDuration.FallsAtLimit",
+    "Testing.ChecksInFixedWindow.MinDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.MinDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.MinDuration.NeverTrue",
+    "Testing.ChecksInFixedWindow.MinDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MinDuration.Scale",
+    "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimum",
+    "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimumInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MinDuration#2",
+   "file": "ChecksInFixedWindow/MinDuration.mo",
+   "line": 24,
+   "kind": "sign",
+   "was": "duration = actualDuration + (if condition and startCheck then time - startTime else 0);",
+   "now": "duration = actualDuration - (if condition and startCheck then time - startTime else 0);",
+   "tests": 10,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MinDuration.Base",
+    "Testing.ChecksInFixedWindow.MinDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.MinDuration.FallsAtLimit",
+    "Testing.ChecksInFixedWindow.MinDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.MinDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.MinDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MinDuration.Scale",
+    "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimum",
+    "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimumInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MinDuration#3",
+   "file": "ChecksInFixedWindow/MinDuration.mo",
+   "line": 35,
+   "kind": "and / or",
+   "was": "elsewhen condition and check then",
+   "now": "elsewhen condition or check then",
+   "tests": 10,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MinDuration.Base",
+    "Testing.ChecksInFixedWindow.MinDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.MinDuration.FallsAtLimit",
+    "Testing.ChecksInFixedWindow.MinDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.MinDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MinDuration.Scale",
+    "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimum",
+    "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimumInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MinRising#1",
+   "file": "ChecksInFixedWindow/MinRising.mo",
+   "line": 22,
+   "kind": "not dropped",
+   "was": "elsewhen not condition then",
+   "now": "elsewhen  condition then",
+   "tests": 8,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MinRising.Base",
+    "Testing.ChecksInFixedWindow.MinRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.MinRising.NoEdge",
+    "Testing.ChecksInFixedWindow.MinRising.NoMargin",
+    "Testing.ChecksInFixedWindow.MinRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MinRising#2",
+   "file": "ChecksInFixedWindow/MinRising.mo",
+   "line": 26,
+   "kind": "sign",
+   "was": "robustness = countRising - nRisingMin;",
+   "now": "robustness = countRising + nRisingMin;",
+   "tests": 8,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MinRising.Base",
+    "Testing.ChecksInFixedWindow.MinRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.MinRising.InitialPhase",
+    "Testing.ChecksInFixedWindow.MinRising.NoEdge",
+    "Testing.ChecksInFixedWindow.MinRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.NoRising#1",
+   "file": "ChecksInFixedWindow/NoRising.mo",
+   "line": 17,
+   "kind": "and / or",
+   "was": "elsewhen condition and check then",
+   "now": "elsewhen condition or check then",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.NoRising.Base",
+    "Testing.ChecksInFixedWindow.NoRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.NoRising.InitialPhase",
+    "Testing.ChecksInFixedWindow.NoRising.NoEdge",
+    "Testing.ChecksInFixedWindow.NoRising.NoMargin",
+    "Testing.ChecksInFixedWindow.NoRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.NoRising#2",
+   "file": "ChecksInFixedWindow/NoRising.mo",
+   "line": 19,
+   "kind": "wrong verdict",
+   "was": "y = Property.Violated;",
+   "now": "y = Property.Satisfied;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.NoRising.Base",
+    "Testing.ChecksInFixedWindow.NoRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.NoRising.InitialPhase",
+    "Testing.ChecksInFixedWindow.NoRising.NoMargin",
+    "Testing.ChecksInFixedWindow.NoRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.RegionFraction#1",
+   "file": "ChecksInFixedWindow/RegionFraction.mo",
+   "line": 4,
+   "kind": "and / or",
+   "was": "extends Requirements.Interfaces.PartialCheck(final check=fraction >= fractionMin and fraction <= fractionMax);",
+   "now": "extends Requirements.Interfaces.PartialCheck(final check=fraction >= fractionMin or fraction <= fractionMax);",
+   "tests": 8,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.RegionFraction.BothLimits",
+    "Testing.ChecksInFixedWindow.RegionFraction.InitialPhase",
+    "Testing.ChecksInFixedWindow.RegionFraction.LowerLimit",
+    "Testing.ChecksInFixedWindow.RegionFraction.Scale",
+    "Testing.ChecksInFixedWindow.RegionFraction.UpperLimit",
+    "Testing.ChecksInFixedWindow.RegionFraction.Weighted"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.RegionFraction#2",
+   "file": "ChecksInFixedWindow/RegionFraction.mo",
+   "line": 28,
+   "kind": "sign",
+   "was": "if fractionMax < 1 then fractionMax - fraction else 1);",
+   "now": "if fractionMax < 1 then fractionMax + fraction else 1);",
+   "tests": 8,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.RegionFraction.BothLimits",
+    "Testing.ChecksInFixedWindow.RegionFraction.InitialPhase",
+    "Testing.ChecksInFixedWindow.RegionFraction.Scale",
+    "Testing.ChecksInFixedWindow.RegionFraction.UpperLimit",
+    "Testing.ChecksInFixedWindow.RegionFraction.Weighted"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StableSignal#1",
+   "file": "ChecksInFixedWindow/StableSignal.mo",
+   "line": 54,
+   "kind": "limit included or not",
+   "was": "unstable = not pre(unstable) and rateAverage > upperLimit or pre(unstable) and rateAverage > upperLimit - h;",
+   "now": "unstable = not pre(unstable) and rateAverage >= upperLimit or pre(unstable) and rateAverage > upperLimit - h;",
+   "tests": 5,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StableSignal#2",
+   "file": "ChecksInFixedWindow/StableSignal.mo",
+   "line": 55,
+   "kind": "wrong verdict",
+   "was": "y = if not active then Property.Undefined elseif not windowFilled.y then Property.Undecided",
+   "now": "y = if not active then Property.Undefined elseif not windowFilled.y then Property.Satisfied",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StableSignal.Base",
+    "Testing.ChecksInFixedWindow.StableSignal.Delay",
+    "Testing.ChecksInFixedWindow.StableSignal.Hysteresis",
+    "Testing.ChecksInFixedWindow.StableSignal.ShortPhase",
+    "Testing.ChecksInFixedWindow.StableSignal.UnstableAtOnce"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#1",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 138,
+   "kind": "relation reversed",
+   "was": "early := th >= 0 or rho < 0;",
+   "now": "early := th <= 0 or rho < 0;",
+   "tests": 31,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTime",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeExceeded",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeNeverReached"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#2",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 146,
+   "kind": "not dropped",
+   "was": "early := time > ts + bound and not ib;",
+   "now": "early := time > ts + bound and  ib;",
+   "tests": 31,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingBandAbsolute",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTime",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeExceeded"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#3",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 149,
+   "kind": "min / max",
+   "was": "rho := -max(bound, samplePeriod);",
+   "now": "rho := -min(bound, samplePeriod);",
+   "tests": 31,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeNeverSettled"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#4",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 163,
+   "kind": "and / or",
+   "was": "early := neClosed >= 2 and zetaClosed - bound < 0;",
+   "now": "early := neClosed >= 2 or zetaClosed - bound < 0;",
+   "tests": 31,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatio"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#5",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 165,
+   "kind": "limit included or not",
+   "was": "val := if ne >= 3 and aa1 > 0 then aa3/aa1 else 0;",
+   "now": "val := if ne > 3 and aa1 > 0 then aa3/aa1 else 0;",
+   "tests": 31,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatio",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioExceeded"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#6",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 166,
+   "kind": "sign",
+   "was": "rho := bound - val;",
+   "now": "rho := bound + val;",
+   "tests": 31,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatio",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioEarly",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioExceeded"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#7",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 215,
+   "kind": "wrong verdict",
+   "was": "y = Property.Undefined;",
+   "now": "y = Property.Satisfied;",
+   "tests": 31,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.Base",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.BelowThreshold",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.ClosedByNextStep",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatio",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatioMissed",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatio",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioEarly",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioExceeded",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTime",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeExceeded",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeNeverReached",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.Disturbance",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DisturbanceAbsolute",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.NextStepBeforeWindowEnds",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.NoMargin",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootAbsolute",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootExceeded",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTime",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAfterDeadTime",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeExceeded",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeNeverRises",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeUpperLevelMissed",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.Scale",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingBandAbsolute",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTime",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeExceeded",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeNeverSettled",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateError",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateErrorAbsolute",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.Undershoot",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.UndershootExceeded"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenChanging#1",
+   "file": "ChecksInFixedWindow/WhenChanging.mo",
+   "line": 16,
+   "kind": "wrong verdict",
+   "was": "y = Property.Undefined;",
+   "now": "y = Property.Satisfied;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WhenChanging.Base",
+    "Testing.ChecksInFixedWindow.WhenChanging.DefaultRho",
+    "Testing.ChecksInFixedWindow.WhenChanging.InitialPhase",
+    "Testing.ChecksInFixedWindow.WhenChanging.NoMargin",
+    "Testing.ChecksInFixedWindow.WhenChanging.Scale",
+    "Testing.ChecksInFixedWindow.WhenChanging.Uncertainty"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenChanging#2",
+   "file": "ChecksInFixedWindow/WhenChanging.mo",
+   "line": 23,
+   "kind": "relation reversed",
+   "was": "bandHeld = useUncertainty and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "bandHeld = useUncertainty and rhoLow < 0 and rhoHigh <= 0;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WhenChanging.InitialPhase",
+    "Testing.ChecksInFixedWindow.WhenChanging.Uncertainty"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenFalling#1",
+   "file": "ChecksInFixedWindow/WhenFalling.mo",
+   "line": 16,
+   "kind": "not dropped",
+   "was": "y=if not condition then BooleanToProperty(check) else Property.Undefined;",
+   "now": "y=if  condition then BooleanToProperty(check) else Property.Undefined;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WhenFalling.Base",
+    "Testing.ChecksInFixedWindow.WhenFalling.DefaultRho",
+    "Testing.ChecksInFixedWindow.WhenFalling.InitiallyFalse",
+    "Testing.ChecksInFixedWindow.WhenFalling.NoMargin",
+    "Testing.ChecksInFixedWindow.WhenFalling.Scale",
+    "Testing.ChecksInFixedWindow.WhenFalling.Uncertainty"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenFalling#2",
+   "file": "ChecksInFixedWindow/WhenFalling.mo",
+   "line": 18,
+   "kind": "limit included or not",
+   "was": "bandHeld = useUncertainty and not condition and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "bandHeld = useUncertainty and not condition and rhoLow <= 0 and rhoHigh >= 0;",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenRising#1",
+   "file": "ChecksInFixedWindow/WhenRising.mo",
+   "line": 17,
+   "kind": "relation reversed",
+   "was": "bandHeld = useUncertainty and condition and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "bandHeld = useUncertainty and condition and rhoLow > 0 and rhoHigh >= 0;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WhenRising.InitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenRising#2",
+   "file": "ChecksInFixedWindow/WhenRising.mo",
+   "line": 22,
+   "kind": "limit included or not",
+   "was": "bandHeld = useUncertainty and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "bandHeld = useUncertainty and rhoLow <= 0 and rhoHigh >= 0;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WhenRising.Uncertainty"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WithinBand#1",
+   "file": "ChecksInFixedWindow/WithinBand.mo",
+   "line": 22,
+   "kind": "wrong verdict",
+   "was": "y = if active then (if check then Property.Satisfied else Property.Violated) else Property.Undefined;",
+   "now": "y = if active then (if check then Property.Satisfied else Property.Satisfied) else Property.Undefined;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WithinBand.Base",
+    "Testing.ChecksInFixedWindow.WithinBand.Delay",
+    "Testing.ChecksInFixedWindow.WithinBand.DelayInitialPhase",
+    "Testing.ChecksInFixedWindow.WithinBand.InitialPhase",
+    "Testing.ChecksInFixedWindow.WithinBand.NoMargin",
+    "Testing.ChecksInFixedWindow.WithinBand.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WithinBand#2",
+   "file": "ChecksInFixedWindow/WithinBand.mo",
+   "line": 23,
+   "kind": "sign",
+   "was": "robustness = min(uAct - u_min, u_max - uAct);",
+   "now": "robustness = min(uAct - u_min, u_max + uAct);",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WithinBand.Base",
+    "Testing.ChecksInFixedWindow.WithinBand.Delay",
+    "Testing.ChecksInFixedWindow.WithinBand.DelayInitialPhase",
+    "Testing.ChecksInFixedWindow.WithinBand.InitialPhase",
+    "Testing.ChecksInFixedWindow.WithinBand.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WithinDomain#1",
+   "file": "ChecksInFixedWindow/WithinDomain.mo",
+   "line": 79,
+   "kind": "sign",
+   "was": "circle2 = {{poly_px-10, poly_py-10}, {poly_px+10, poly_py+10}};",
+   "now": "circle2 = {{poly_px-10, poly_py-10}, {poly_px-10, poly_py+10}};",
+   "tests": 3,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WithinDomain#2",
+   "file": "ChecksInFixedWindow/WithinDomain.mo",
+   "line": 81,
+   "kind": "relation reversed",
+   "was": "fillColor = if distance >= 0 then {245,245,245} else {255,218,213};",
+   "now": "fillColor = if distance <= 0 then {245,245,245} else {255,218,213};",
+   "tests": 3,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion#1",
+   "file": "ChecksInFixedWindow_withFFT/MaxTotalHarmonicDistortion.mo",
+   "line": 46,
+   "kind": "and / or",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() or time < nextTime} then",
+   "tests": 3,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Base",
+    "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Exceeded",
+    "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.FewHarmonics"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion#2",
+   "file": "ChecksInFixedWindow_withFFT/MaxTotalHarmonicDistortion.mo",
+   "line": 46,
+   "kind": "limit included or not",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() and time <= nextTime} then",
+   "tests": 3,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.WithinAbsoluteDomain#1",
+   "file": "ChecksInFixedWindow_withFFT/WithinAbsoluteDomain.mo",
+   "line": 16,
+   "kind": "limit included or not",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() and time <= nextTime} then",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.WithinAbsoluteDomain#2",
+   "file": "ChecksInFixedWindow_withFFT/WithinAbsoluteDomain.mo",
+   "line": 16,
+   "kind": "relation reversed",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() and time > nextTime} then",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.WithinRelativeDomain#1",
+   "file": "ChecksInFixedWindow_withFFT/WithinRelativeDomain.mo",
+   "line": 49,
+   "kind": "and / or",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() or time < nextTime} then",
+   "tests": 2,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Base",
+    "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Exceeded"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.WithinRelativeDomain#2",
+   "file": "ChecksInFixedWindow_withFFT/WithinRelativeDomain.mo",
+   "line": 49,
+   "kind": "relation reversed",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() and time > nextTime} then",
+   "tests": 2,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.BandAccumulatedDuration#1",
+   "file": "ChecksInSlidingWindow/BandAccumulatedDuration.mo",
+   "line": 57,
+   "kind": "and / or",
+   "was": "(if first and accumulatedDuration <= upperLimit then Property.Undecided else Property.Violated);",
+   "now": "(if first or accumulatedDuration <= upperLimit then Property.Undecided else Property.Violated);",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Base",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.ExceededInFirstWindow",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.BandAccumulatedDuration#2",
+   "file": "ChecksInSlidingWindow/BandAccumulatedDuration.mo",
+   "line": 57,
+   "kind": "wrong verdict",
+   "was": "(if first and accumulatedDuration <= upperLimit then Property.Undecided else Property.Violated);",
+   "now": "(if first and accumulatedDuration <= upperLimit then Property.Satisfied else Property.Violated);",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Base",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.ExceededInFirstWindow",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.BandDuration#1",
+   "file": "ChecksInSlidingWindow/BandDuration.mo",
+   "line": 56,
+   "kind": "relation reversed",
+   "was": "y = if maxDuration >= lowerLimit and maxDuration <= upperLimit then Property.Satisfied else",
+   "now": "y = if maxDuration <= lowerLimit and maxDuration <= upperLimit then Property.Satisfied else",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.BandDuration.Base",
+    "Testing.ChecksInSlidingWindow.BandDuration.ExceededInFirstWindow",
+    "Testing.ChecksInSlidingWindow.BandDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.BandDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.BandDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.BandDuration#2",
+   "file": "ChecksInSlidingWindow/BandDuration.mo",
+   "line": 58,
+   "kind": "sign",
+   "was": "robustness = min(maxDuration - lowerLimit, upperLimit - maxDuration);",
+   "now": "robustness = min(maxDuration + lowerLimit, upperLimit - maxDuration);",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.BandDuration.Base",
+    "Testing.ChecksInSlidingWindow.BandDuration.ExceededInFirstWindow",
+    "Testing.ChecksInSlidingWindow.BandDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.BandDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.BandRising#1",
+   "file": "ChecksInSlidingWindow/BandRising.mo",
+   "line": 75,
+   "kind": "wrong verdict",
+   "was": "(if first and nRising <= nRisingMax then Property.Undecided else Property.Violated);",
+   "now": "(if first and nRising <= nRisingMax then Property.Satisfied else Property.Violated);",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandRising.Base",
+    "Testing.ChecksInSlidingWindow.BandRising.FirstWindowMissed",
+    "Testing.ChecksInSlidingWindow.BandRising.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandRising.NeverRising",
+    "Testing.ChecksInSlidingWindow.BandRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.BandRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.BandRising#2",
+   "file": "ChecksInSlidingWindow/BandRising.mo",
+   "line": 76,
+   "kind": "min / max",
+   "was": "robustness = min(nRising - nRisingMin, nRisingMax - nRising);",
+   "now": "robustness = max(nRising - nRisingMin, nRisingMax - nRising);",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandRising.Base",
+    "Testing.ChecksInSlidingWindow.BandRising.FirstWindowMissed",
+    "Testing.ChecksInSlidingWindow.BandRising.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandRising.NeverRising",
+    "Testing.ChecksInSlidingWindow.BandRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxAccumulatedDuration#1",
+   "file": "ChecksInSlidingWindow/MaxAccumulatedDuration.mo",
+   "line": 41,
+   "kind": "limit included or not",
+   "was": "y = accumulatedDuration <= upperLimit;",
+   "now": "y = accumulatedDuration < upperLimit;",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxAccumulatedDuration#2",
+   "file": "ChecksInSlidingWindow/MaxAccumulatedDuration.mo",
+   "line": 42,
+   "kind": "sign",
+   "was": "robustness = upperLimit - accumulatedDuration;",
+   "now": "robustness = upperLimit + accumulatedDuration;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Base",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxDuration#1",
+   "file": "ChecksInSlidingWindow/MaxDuration.mo",
+   "line": 41,
+   "kind": "limit included or not",
+   "was": "y = maxDuration <= upperLimit;",
+   "now": "y = maxDuration < upperLimit;",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxDuration#2",
+   "file": "ChecksInSlidingWindow/MaxDuration.mo",
+   "line": 42,
+   "kind": "sign",
+   "was": "robustness = upperLimit - maxDuration;",
+   "now": "robustness = upperLimit + maxDuration;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.MaxDuration.Base",
+    "Testing.ChecksInSlidingWindow.MaxDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxFrequency#1",
+   "file": "ChecksInSlidingWindow/MaxFrequency.mo",
+   "line": 19,
+   "kind": "limit included or not",
+   "was": "freqHzMean :=if nCrossing > 1 then 1/(window/((nCrossing - 1)/2)) else 0;",
+   "now": "freqHzMean :=if nCrossing >= 1 then 1/(window/((nCrossing - 1)/2)) else 0;",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxFrequency.Base",
+    "Testing.ChecksInSlidingWindow.MaxFrequency.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxFrequency.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxFrequency.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxFrequency#2",
+   "file": "ChecksInSlidingWindow/MaxFrequency.mo",
+   "line": 70,
+   "kind": "sign",
+   "was": "robustness = freqHzMeanMax - freqHzMean;",
+   "now": "robustness = freqHzMeanMax + freqHzMean;",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxFrequency.Base",
+    "Testing.ChecksInSlidingWindow.MaxFrequency.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxFrequency.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxIncrease#1",
+   "file": "ChecksInSlidingWindow/MaxIncrease.mo",
+   "line": 30,
+   "kind": "sign",
+   "was": "increase = u - delay(u,window);",
+   "now": "increase = u + delay(u,window);",
+   "tests": 4,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxIncrease.Base",
+    "Testing.ChecksInSlidingWindow.MaxIncrease.FirstWindow",
+    "Testing.ChecksInSlidingWindow.MaxIncrease.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxIncrease.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxIncrease#2",
+   "file": "ChecksInSlidingWindow/MaxIncrease.mo",
+   "line": 31,
+   "kind": "relation reversed",
+   "was": "y = increase <= upperLimit;",
+   "now": "y = increase >= upperLimit;",
+   "tests": 4,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxIncrease.Base",
+    "Testing.ChecksInSlidingWindow.MaxIncrease.FirstWindow",
+    "Testing.ChecksInSlidingWindow.MaxIncrease.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxIncrease.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxPercentageIncrease#1",
+   "file": "ChecksInSlidingWindow/MaxPercentageIncrease.mo",
+   "line": 35,
+   "kind": "min / max",
+   "was": "percentageIncrease = 100*(u - u_delayed)/noEvent(max( abs(u_delayed), u_small));",
+   "now": "percentageIncrease = 100*(u - u_delayed)/noEvent(min( abs(u_delayed), u_small));",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.Base",
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NegativeValue",
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.Scale"
+   ],
+   "not_run": [
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.ZeroReference"
+   ],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxPercentageIncrease#2",
+   "file": "ChecksInSlidingWindow/MaxPercentageIncrease.mo",
+   "line": 36,
+   "kind": "limit included or not",
+   "was": "y = percentageIncrease <= upperPercentageLimit;",
+   "now": "y = percentageIncrease < upperPercentageLimit;",
+   "tests": 5,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxRising#1",
+   "file": "ChecksInSlidingWindow/MaxRising.mo",
+   "line": 56,
+   "kind": "limit included or not",
+   "was": "y := nRising <= nRisingMax;",
+   "now": "y := nRising < nRisingMax;",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxRising.Base",
+    "Testing.ChecksInSlidingWindow.MaxRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxRising#2",
+   "file": "ChecksInSlidingWindow/MaxRising.mo",
+   "line": 56,
+   "kind": "relation reversed",
+   "was": "y := nRising <= nRisingMax;",
+   "now": "y := nRising >= nRisingMax;",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxRising.Base",
+    "Testing.ChecksInSlidingWindow.MaxRising.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxRisingFrequency#1",
+   "file": "ChecksInSlidingWindow/MaxRisingFrequency.mo",
+   "line": 19,
+   "kind": "sign",
+   "was": "freqHzMean :=if nRising > 1 then 1/(window/(nRising - 1)) else 0;",
+   "now": "freqHzMean :=if nRising > 1 then 1/(window/(nRising + 1)) else 0;",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxRisingFrequency.Base",
+    "Testing.ChecksInSlidingWindow.MaxRisingFrequency.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxRisingFrequency.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxRisingFrequency#2",
+   "file": "ChecksInSlidingWindow/MaxRisingFrequency.mo",
+   "line": 41,
+   "kind": "relation reversed",
+   "was": "when {checkRising, time >= pre(t_next)} then",
+   "now": "when {checkRising, time <= pre(t_next)} then",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxRisingFrequency.Base",
+    "Testing.ChecksInSlidingWindow.MaxRisingFrequency.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxRisingFrequency.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinAccumulatedDuration#1",
+   "file": "ChecksInSlidingWindow/MinAccumulatedDuration.mo",
+   "line": 29,
+   "kind": "sign",
+   "was": "t_first = time + window;",
+   "now": "t_first = time - window;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.Base",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinAccumulatedDuration#2",
+   "file": "ChecksInSlidingWindow/MinAccumulatedDuration.mo",
+   "line": 53,
+   "kind": "limit included or not",
+   "was": "y = if accumulatedDuration >= lowerLimit then Property.Satisfied else",
+   "now": "y = if accumulatedDuration > lowerLimit then Property.Satisfied else",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinAccumulatedDuration2#1",
+   "file": "ChecksInSlidingWindow/MinAccumulatedDuration2.mo",
+   "line": 42,
+   "kind": "limit included or not",
+   "was": "y = accumulatedDuration >= lowerLimit;",
+   "now": "y = accumulatedDuration > lowerLimit;",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinAccumulatedDuration2#2",
+   "file": "ChecksInSlidingWindow/MinAccumulatedDuration2.mo",
+   "line": 43,
+   "kind": "sign",
+   "was": "robustness = accumulatedDuration - lowerLimit;",
+   "now": "robustness = accumulatedDuration + lowerLimit;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.Base",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.NeverTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinDuration#1",
+   "file": "ChecksInSlidingWindow/MinDuration.mo",
+   "line": 29,
+   "kind": "sign",
+   "was": "t_first = time + window;",
+   "now": "t_first = time - window;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinDuration.Base",
+    "Testing.ChecksInSlidingWindow.MinDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MinDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.MinDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MinDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinDuration#2",
+   "file": "ChecksInSlidingWindow/MinDuration.mo",
+   "line": 53,
+   "kind": "relation reversed",
+   "was": "y = if maxDuration >= lowerLimit then Property.Satisfied else",
+   "now": "y = if maxDuration <= lowerLimit then Property.Satisfied else",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.MinDuration.Base",
+    "Testing.ChecksInSlidingWindow.MinDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MinDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.MinDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MinDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinRising#1",
+   "file": "ChecksInSlidingWindow/MinRising.mo",
+   "line": 70,
+   "kind": "limit included or not",
+   "was": "y = if nRising >= nRisingMin then Property.Satisfied else",
+   "now": "y = if nRising > nRisingMin then Property.Satisfied else",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinRising.Base",
+    "Testing.ChecksInSlidingWindow.MinRising.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MinRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.MinRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinRising#2",
+   "file": "ChecksInSlidingWindow/MinRising.mo",
+   "line": 71,
+   "kind": "wrong verdict",
+   "was": "(if first then Property.Undecided else Property.Violated);",
+   "now": "(if first then Property.Satisfied else Property.Violated);",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinRising.Base",
+    "Testing.ChecksInSlidingWindow.MinRising.FirstWindowMissed",
+    "Testing.ChecksInSlidingWindow.MinRising.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MinRising.NeverRising",
+    "Testing.ChecksInSlidingWindow.MinRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.MinRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#1",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 71,
+   "kind": "relation reversed",
+   "was": "if nElem > 0 then",
+   "now": "if nElem < 0 then",
+   "tests": 19,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#2",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 86,
+   "kind": "not dropped",
+   "was": "if not finished then",
+   "now": "if  finished then",
+   "tests": 19,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandRising.Base",
+    "Testing.ChecksInSlidingWindow.BandRising.FirstWindowMissed",
+    "Testing.ChecksInSlidingWindow.BandRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.BandRising.Scale",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Base",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Scale",
+    "Testing.ChecksInSlidingWindow.MaxDuration.Base",
+    "Testing.ChecksInSlidingWindow.MaxDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxDuration.Scale",
+    "Testing.Functions.SlidingWindow.OwnTests"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#3",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 189,
+   "kind": "not dropped",
+   "was": "if not finished then",
+   "now": "if  finished then",
+   "tests": 19,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandRising.Base",
+    "Testing.ChecksInSlidingWindow.BandRising.FirstWindowMissed",
+    "Testing.ChecksInSlidingWindow.BandRising.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.BandRising.Scale",
+    "Testing.Functions.SlidingWindow.OwnTests"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#4",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 238,
+   "kind": "sign",
+   "was": "t - buffer.T - buffer.T;",
+   "now": "t + buffer.T - buffer.T;",
+   "tests": 19,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#5",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 308,
+   "kind": "sign",
+   "was": "b :=buffer.b[nBuffer - (index - first) + 1];",
+   "now": "b :=buffer.b[nBuffer - (index + first) + 1];",
+   "tests": 19,
+   "caught_by": [
+    "Testing.Functions.SlidingWindow.OwnTests"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#6",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 337,
+   "kind": "limit included or not",
+   "was": "if first >= index then",
+   "now": "if first > index then",
+   "tests": 19,
+   "caught_by": [
+    "Testing.Functions.SlidingWindow.OwnTests"
+   ],
+   "not_run": [
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Base",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Scale",
+    "Testing.ChecksInSlidingWindow.MaxDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.MaxDuration.Base",
+    "Testing.ChecksInSlidingWindow.MaxDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxDuration.Scale"
+   ],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#7",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 399,
+   "kind": "min / max",
+   "was": "duration :=max(0, min(t - t1, T));",
+   "now": "duration :=max(0, max(t - t1, T));",
+   "tests": 19,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.MaxDuration.Base",
+    "Testing.ChecksInSlidingWindow.MaxDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxDuration.Scale",
+    "Testing.Functions.SlidingWindow.OwnTests"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#8",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 425,
+   "kind": "min / max",
+   "was": "duration :=max(duration, t1 - t2);",
+   "now": "duration :=min(duration, t1 - t2);",
+   "tests": 19,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxDuration.Base",
+    "Testing.ChecksInSlidingWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxDuration.Scale",
+    "Testing.Functions.SlidingWindow.OwnTests"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.EigenvaluesWithinRegion#1",
+   "file": "LinearAnalysis/EigenvaluesWithinRegion.mo",
+   "line": 14,
+   "kind": "limit included or not",
+   "was": "final parameter Property p[nx] = {if k <= n then (if m[k] >= 0 then Property.Satisfied else Property.Violated) else Property.Undefined for k in 1:nx}",
+   "now": "final parameter Property p[nx] = {if k <= n then (if m[k] > 0 then Property.Satisfied else Property.Violated) else Property.Undefined for k in 1:nx}",
+   "tests": 5,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.EigenvaluesWithinRegion#2",
+   "file": "LinearAnalysis/EigenvaluesWithinRegion.mo",
+   "line": 14,
+   "kind": "wrong verdict",
+   "was": "final parameter Property p[nx] = {if k <= n then (if m[k] >= 0 then Property.Satisfied else Property.Violated) else Property.Undefined for k in 1:nx}",
+   "now": "final parameter Property p[nx] = {if k <= n then (if m[k] >= 0 then Property.Violated else Property.Violated) else Property.Undefined for k in 1:nx}",
+   "tests": 5,
+   "caught_by": [
+    "Testing.LinearAnalysis.EigenvaluesWithinRegion.Base",
+    "Testing.LinearAnalysis.EigenvaluesWithinRegion.Parasitic",
+    "Testing.LinearAnalysis.EigenvaluesWithinRegion.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.ModeTableCheck#1",
+   "file": "LinearAnalysis/ModeTableCheck.mo",
+   "line": 16,
+   "kind": "and / or",
+   "was": "final parameter Boolean known = damped or metric == EigenMetric.FrequencyMin or metric == EigenMetric.FrequencyMax \"The predicate is decided by the table (false: a damping-dependent predicate on an undamped table)\";",
+   "now": "final parameter Boolean known = damped and metric == EigenMetric.FrequencyMin or metric == EigenMetric.FrequencyMax \"The predicate is decided by the table (false: a damping-dependent predicate on an undamped table)\";",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LinearAnalysis.ModeTableCheck.Band",
+    "Testing.LinearAnalysis.ModeTableCheck.Base",
+    "Testing.LinearAnalysis.ModeTableCheck.DampingMissed",
+    "Testing.LinearAnalysis.ModeTableCheck.RealPart",
+    "Testing.LinearAnalysis.ModeTableCheck.Scale",
+    "Testing.LinearAnalysis.ModeTableCheck.TimeConstant",
+    "Testing.LinearAnalysis.ModeTableCheck.UndampedFrequency"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.ModeTableCheck#2",
+   "file": "LinearAnalysis/ModeTableCheck.mo",
+   "line": 21,
+   "kind": "wrong verdict",
+   "was": "final parameter Property p[nModes] = {if known and meff[k] >= meffMin then pAll[k] else Property.Undefined for k in 1:nModes} \"The property per mode (Undefined outside the band, below the mass fraction, or not decided by the table)\";",
+   "now": "final parameter Property p[nModes] = {if known and meff[k] >= meffMin then pAll[k] else Property.Satisfied for k in 1:nModes} \"The property per mode (Undefined outside the band, below the mass fraction, or not decided by the table)\";",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LinearAnalysis.ModeTableCheck.MassFilter",
+    "Testing.LinearAnalysis.ModeTableCheck.Undamped"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.ModesWithinRegion#1",
+   "file": "LinearAnalysis/ModesWithinRegion.mo",
+   "line": 16,
+   "kind": "limit included or not",
+   "was": "final parameter Property p[nModes] = {if not damped then Property.Undefined elseif m[k] >= 0 then Property.Satisfied else Property.Violated for k in 1:nModes}",
+   "now": "final parameter Property p[nModes] = {if not damped then Property.Undefined elseif m[k] > 0 then Property.Satisfied else Property.Violated for k in 1:nModes}",
+   "tests": 4,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.ModesWithinRegion#2",
+   "file": "LinearAnalysis/ModesWithinRegion.mo",
+   "line": 16,
+   "kind": "wrong verdict",
+   "was": "final parameter Property p[nModes] = {if not damped then Property.Undefined elseif m[k] >= 0 then Property.Satisfied else Property.Violated for k in 1:nModes}",
+   "now": "final parameter Property p[nModes] = {if not damped then Property.Undefined elseif m[k] >= 0 then Property.Violated else Property.Violated for k in 1:nModes}",
+   "tests": 4,
+   "caught_by": [
+    "Testing.LinearAnalysis.ModesWithinRegion.Base",
+    "Testing.LinearAnalysis.ModesWithinRegion.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.BooleanToProperty#1",
+   "file": "LogicalBlocks/BooleanToProperty.mo",
+   "line": 11,
+   "kind": "wrong verdict",
+   "was": "y = if u then Property.Satisfied else Property.Violated;",
+   "now": "y = if u then Property.Violated else Property.Violated;",
+   "tests": 1,
+   "caught_by": [
+    "Testing.LogicalBlocks.BooleanToProperty.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.BooleanToProperty#2",
+   "file": "LogicalBlocks/BooleanToProperty.mo",
+   "line": 11,
+   "kind": "wrong verdict",
+   "was": "y = if u then Property.Satisfied else Property.Violated;",
+   "now": "y = if u then Property.Satisfied else Property.Satisfied;",
+   "tests": 1,
+   "caught_by": [
+    "Testing.LogicalBlocks.BooleanToProperty.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.DelayedRising#1",
+   "file": "LogicalBlocks/DelayedRising.mo",
+   "line": 22,
+   "kind": "and / or",
+   "was": "y = u and time >= startTime + duration;",
+   "now": "y = u or time >= startTime + duration;",
+   "tests": 3,
+   "caught_by": [
+    "Testing.LogicalBlocks.DelayedRising.Base",
+    "Testing.LogicalBlocks.DelayedRising.InitiallyTrue",
+    "Testing.LogicalBlocks.DelayedRising.ZeroDuration"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.DelayedRising#2",
+   "file": "LogicalBlocks/DelayedRising.mo",
+   "line": 22,
+   "kind": "sign",
+   "was": "y = u and time >= startTime + duration;",
+   "now": "y = u and time >= startTime - duration;",
+   "tests": 3,
+   "caught_by": [
+    "Testing.LogicalBlocks.DelayedRising.Base",
+    "Testing.LogicalBlocks.DelayedRising.InitiallyTrue"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.FallingEdgeTerminate#1",
+   "file": "LogicalBlocks/FallingEdgeTerminate.mo",
+   "line": 16,
+   "kind": "sign",
+   "was": "t_stop = time + delay;",
+   "now": "t_stop = time - delay;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.FallingEdgeTerminate.Delayed"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.FallingEdgeTerminate#2",
+   "file": "LogicalBlocks/FallingEdgeTerminate.mo",
+   "line": 21,
+   "kind": "and / or",
+   "was": "when delay > 0 and pre(t_stop) >= 0 and time >= pre(t_stop) then",
+   "now": "when delay > 0 and pre(t_stop) >= 0 or time >= pre(t_stop) then",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.FallingEdgeTerminate.Delayed"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.GreaterEqualThreshold#1",
+   "file": "LogicalBlocks/GreaterEqualThreshold.mo",
+   "line": 6,
+   "kind": "relation reversed",
+   "was": "y = u >= threshold;",
+   "now": "y = u <= threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.GreaterEqualThreshold.Base",
+    "Testing.LogicalBlocks.GreaterEqualThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.GreaterEqualThreshold#2",
+   "file": "LogicalBlocks/GreaterEqualThreshold.mo",
+   "line": 6,
+   "kind": "limit included or not",
+   "was": "y = u >= threshold;",
+   "now": "y = u > threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.GreaterEqualThreshold.Base",
+    "Testing.LogicalBlocks.GreaterEqualThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.GreaterThreshold#1",
+   "file": "LogicalBlocks/GreaterThreshold.mo",
+   "line": 6,
+   "kind": "limit included or not",
+   "was": "y = u > threshold;",
+   "now": "y = u >= threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.GreaterThreshold.Base",
+    "Testing.LogicalBlocks.GreaterThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.GreaterThreshold#2",
+   "file": "LogicalBlocks/GreaterThreshold.mo",
+   "line": 6,
+   "kind": "relation reversed",
+   "was": "y = u > threshold;",
+   "now": "y = u < threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.GreaterThreshold.Base",
+    "Testing.LogicalBlocks.GreaterThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.IntegerToProperty#1",
+   "file": "LogicalBlocks/IntegerToProperty.mo",
+   "line": 13,
+   "kind": "wrong verdict",
+   "was": "y = if u == 4 then Property.Undefined else (if u == 3 then Property.Satisfied else",
+   "now": "y = if u == 4 then Property.Undefined else (if u == 3 then Property.Violated else",
+   "tests": 1,
+   "caught_by": [
+    "Testing.LogicalBlocks.IntegerToProperty.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.IntegerToProperty#2",
+   "file": "LogicalBlocks/IntegerToProperty.mo",
+   "line": 14,
+   "kind": "wrong verdict",
+   "was": "(if u == 2 then Property.Undecided else Property.Violated));",
+   "now": "(if u == 2 then Property.Undecided else Property.Satisfied));",
+   "tests": 1,
+   "caught_by": [
+    "Testing.LogicalBlocks.IntegerToProperty.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.LessEqualThreshold#1",
+   "file": "LogicalBlocks/LessEqualThreshold.mo",
+   "line": 6,
+   "kind": "limit included or not",
+   "was": "y = u <= threshold;",
+   "now": "y = u < threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.LessEqualThreshold.Base",
+    "Testing.LogicalBlocks.LessEqualThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.LessEqualThreshold#2",
+   "file": "LogicalBlocks/LessEqualThreshold.mo",
+   "line": 6,
+   "kind": "relation reversed",
+   "was": "y = u <= threshold;",
+   "now": "y = u >= threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.LessEqualThreshold.Base",
+    "Testing.LogicalBlocks.LessEqualThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.LessThreshold#1",
+   "file": "LogicalBlocks/LessThreshold.mo",
+   "line": 5,
+   "kind": "limit included or not",
+   "was": "y = u < threshold;",
+   "now": "y = u <= threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.LessThreshold.Base",
+    "Testing.LogicalBlocks.LessThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.LessThreshold#2",
+   "file": "LogicalBlocks/LessThreshold.mo",
+   "line": 5,
+   "kind": "relation reversed",
+   "was": "y = u < threshold;",
+   "now": "y = u > threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.LessThreshold.Base",
+    "Testing.LogicalBlocks.LessThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.PropertyToBoolean#1",
+   "file": "LogicalBlocks/PropertyToBoolean.mo",
+   "line": 14,
+   "kind": "wrong verdict",
+   "was": "y = if u == Property.Satisfied then true else",
+   "now": "y = if u == Property.Violated then true else",
+   "tests": 3,
+   "caught_by": [
+    "Testing.LogicalBlocks.PropertyToBoolean.Base",
+    "Testing.LogicalBlocks.PropertyToBoolean.Undecided",
+    "Testing.LogicalBlocks.PropertyToBoolean.Undefined"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.PropertyToBoolean#2",
+   "file": "LogicalBlocks/PropertyToBoolean.mo",
+   "line": 15,
+   "kind": "wrong verdict",
+   "was": "(if u == Property.Undecided then undecided else",
+   "now": "(if u == Property.Satisfied then undecided else",
+   "tests": 3,
+   "caught_by": [
+    "Testing.LogicalBlocks.PropertyToBoolean.Undecided"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.WithinBand#1",
+   "file": "LogicalBlocks/WithinBand.mo",
+   "line": 17,
+   "kind": "limit included or not",
+   "was": "y = u >= u_min and u <= u_max;",
+   "now": "y = u > u_min and u <= u_max;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.WithinBand.Asymmetric",
+    "Testing.LogicalBlocks.WithinBand.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.WithinBand#2",
+   "file": "LogicalBlocks/WithinBand.mo",
+   "line": 17,
+   "kind": "and / or",
+   "was": "y = u >= u_min and u <= u_max;",
+   "now": "y = u >= u_min or u <= u_max;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.WithinBand.Asymmetric",
+    "Testing.LogicalBlocks.WithinBand.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#1",
+   "file": "LogicalFunctions.mo",
+   "line": 68,
+   "kind": "relation reversed",
+   "was": "result :=card(b) > 0;",
+   "now": "result :=card(b) < 0;",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.BooleanVectors.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#2",
+   "file": "LogicalFunctions.mo",
+   "line": 646,
+   "kind": "limit included or not",
+   "was": "if size(p,1) < 1 then",
+   "now": "if size(p,1) <= 1 then",
+   "tests": 12,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#3",
+   "file": "LogicalFunctions.mo",
+   "line": 906,
+   "kind": "wrong verdict",
+   "was": "elseif a == Property.Violated or b == Property.Violated then Property.Violated",
+   "now": "elseif a == Property.Violated or b == Property.Violated then Property.Satisfied",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.And4.Table",
+    "Testing.LogicalFunctions.And4All.Table",
+    "Testing.LogicalFunctions.Bands.Table",
+    "Testing.LogicalFunctions.Forall3.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#4",
+   "file": "LogicalFunctions.mo",
+   "line": 1159,
+   "kind": "min / max",
+   "was": "result := if any then min(result, m[i]) else m[i];",
+   "now": "result := if any then max(result, m[i]) else m[i];",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.Margins.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#5",
+   "file": "LogicalFunctions.mo",
+   "line": 1234,
+   "kind": "not dropped",
+   "was": "if p[i] == Property.Violated and not b[i] then",
+   "now": "if p[i] == Property.Violated and  b[i] then",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.Bands.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#6",
+   "file": "LogicalFunctions.mo",
+   "line": 1240,
+   "kind": "and / or",
+   "was": "if p[i] == Property.Satisfied and b[i] then",
+   "now": "if p[i] == Property.Satisfied or b[i] then",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.Bands.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#7",
+   "file": "LogicalFunctions.mo",
+   "line": 1285,
+   "kind": "not dropped",
+   "was": "if p[i] == Property.Satisfied and not b[i] then",
+   "now": "if p[i] == Property.Satisfied and  b[i] then",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.Bands.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#8",
+   "file": "LogicalFunctions.mo",
+   "line": 1291,
+   "kind": "and / or",
+   "was": "if p[i] == Property.Violated and b[i] then",
+   "now": "if p[i] == Property.Violated or b[i] then",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.Bands.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.ApproximateDerivativeWithWindow#1",
+   "file": "SignalAnalysis/ApproximateDerivativeWithWindow.mo",
+   "line": 13,
+   "kind": "sign",
+   "was": "y = (u - delay(u, dt))/dt;",
+   "now": "y = (u + delay(u, dt))/dt;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.SignalAnalysis.ApproximateDerivativeWithWindow.Base",
+    "Testing.SignalAnalysis.ApproximateDerivativeWithWindow.LongWindow"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.CrossingMonitoring#1",
+   "file": "SignalAnalysis/CrossingMonitoring.mo",
+   "line": 14,
+   "kind": "limit included or not",
+   "was": "u <= threshold + max(10*Modelica.Constants.eps, abs(threshold)*10*Modelica.Constants.eps);",
+   "now": "u < threshold + max(10*Modelica.Constants.eps, abs(threshold)*10*Modelica.Constants.eps);",
+   "tests": 2,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.CrossingMonitoring#2",
+   "file": "SignalAnalysis/CrossingMonitoring.mo",
+   "line": 16,
+   "kind": "relation reversed",
+   "was": "b = u >= threshold;",
+   "now": "b = u <= threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.SignalAnalysis.CrossingMonitoring.Base",
+    "Testing.SignalAnalysis.CrossingMonitoring.Threshold"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.MovingAverage#1",
+   "file": "SignalAnalysis/MovingAverage.mo",
+   "line": 9,
+   "kind": "sign",
+   "was": "der(uFilt) = (u - delay(u,T))/T;",
+   "now": "der(uFilt) = (u + delay(u,T))/T;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.SignalAnalysis.MovingAverage.AlwaysActive",
+    "Testing.SignalAnalysis.MovingAverage.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#1",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 95,
+   "kind": "and / or",
+   "was": "if pre(active) and closed and not stepNow and pre(segSign) <> 0 then",
+   "now": "if pre(active) and closed or not stepNow and pre(segSign) <> 0 then",
+   "tests": 5,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.Base",
+    "Testing.SignalAnalysis.StepResponse.Levels",
+    "Testing.SignalAnalysis.StepResponse.Monotone",
+    "Testing.SignalAnalysis.StepResponse.Negative",
+    "Testing.SignalAnalysis.StepResponse.OneExtremum"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 147,
+   "kind": "limit included or not",
+   "was": "s := if abs(u - yInf) >= pre(maxDev) then (if u - yInf >= 0 then 1 else -1) else pre(s);",
+   "now": "s := if abs(u - yInf) >= pre(maxDev) then (if u - yInf > 0 then 1 else -1) else pre(s);",
+   "tests": 5,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#3",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 153,
+   "kind": "sign",
+   "was": "e := s*(u - yInf);",
+   "now": "e := s*(u + yInf);",
+   "tests": 5,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.Base",
+    "Testing.SignalAnalysis.StepResponse.Levels",
+    "Testing.SignalAnalysis.StepResponse.Monotone",
+    "Testing.SignalAnalysis.StepResponse.Negative",
+    "Testing.SignalAnalysis.StepResponse.OneExtremum"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#4",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 162,
+   "kind": "limit included or not",
+   "was": "if tLevel1 < 0 and s*(u - (y0 + level1*deltaY)) >= 0 then",
+   "now": "if tLevel1 < 0 and s*(u - (y0 + level1*deltaY)) > 0 then",
+   "tests": 5,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#5",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 166,
+   "kind": "and / or",
+   "was": "if tLevel2 < 0 and s*(u - (y0 + level2*deltaY)) >= 0 then",
+   "now": "if tLevel2 < 0 or s*(u - (y0 + level2*deltaY)) >= 0 then",
+   "tests": 5,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.Base",
+    "Testing.SignalAnalysis.StepResponse.Levels",
+    "Testing.SignalAnalysis.StepResponse.Monotone",
+    "Testing.SignalAnalysis.StepResponse.Negative",
+    "Testing.SignalAnalysis.StepResponse.OneExtremum"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#6",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 180,
+   "kind": "not dropped",
+   "was": "elseif pre(wasOutside) and not stepNow then",
+   "now": "elseif pre(wasOutside) and  stepNow then",
+   "tests": 5,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#7",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 183,
+   "kind": "min / max",
+   "was": "/max(1e-300, abs(pre(uS) - yInfS) - abs(u - yInf));",
+   "now": "/min(1e-300, abs(pre(uS) - yInfS) - abs(u - yInf));",
+   "tests": 5,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.Base",
+    "Testing.SignalAnalysis.StepResponse.Levels",
+    "Testing.SignalAnalysis.StepResponse.Monotone",
+    "Testing.SignalAnalysis.StepResponse.Negative",
+    "Testing.SignalAnalysis.StepResponse.OneExtremum"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#8",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 188,
+   "kind": "relation reversed",
+   "was": "reached := reached or e >= 0;",
+   "now": "reached := reached or e <= 0;",
+   "tests": 5,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.Base",
+    "Testing.SignalAnalysis.StepResponse.Levels",
+    "Testing.SignalAnalysis.StepResponse.Monotone",
+    "Testing.SignalAnalysis.StepResponse.Negative",
+    "Testing.SignalAnalysis.StepResponse.OneExtremum"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "TimeLocators.AfterFor#1",
+   "file": "TimeLocators/AfterFor.mo",
+   "line": 23,
+   "kind": "and / or",
+   "was": "elsewhen pre(startDuration) and time >= pre(startTime) + duration then",
+   "now": "elsewhen pre(startDuration) or time >= pre(startTime) + duration then",
+   "tests": 4,
+   "caught_by": [
+    "Testing.TimeLocators.AfterFor.Base",
+    "Testing.TimeLocators.AfterFor.InitiallyTrue",
+    "Testing.TimeLocators.AfterFor.Retriggered",
+    "Testing.TimeLocators.AfterFor.RetriggeredInitially"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "TimeLocators.AfterFor#2",
+   "file": "TimeLocators/AfterFor.mo",
+   "line": 23,
+   "kind": "relation reversed",
+   "was": "elsewhen pre(startDuration) and time >= pre(startTime) + duration then",
+   "now": "elsewhen pre(startDuration) and time <= pre(startTime) + duration then",
+   "tests": 4,
+   "caught_by": [
+    "Testing.TimeLocators.AfterFor.Base",
+    "Testing.TimeLocators.AfterFor.InitiallyTrue",
+    "Testing.TimeLocators.AfterFor.Retriggered",
+    "Testing.TimeLocators.AfterFor.RetriggeredInitially"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "TimeLocators.Every#1",
+   "file": "TimeLocators/Every.mo",
+   "line": 19,
+   "kind": "relation reversed",
+   "was": "y = time >= pre(durationStart) and time < pre(durationStart) + duration;",
+   "now": "y = time >= pre(durationStart) and time > pre(durationStart) + duration;",
+   "tests": 3,
+   "caught_by": [
+    "Testing.TimeLocators.Every.StartsAfterDuration",
+    "Testing.TimeLocators.Every.StartsInsideDuration"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "TimeLocators.Every#2",
+   "file": "TimeLocators/Every.mo",
+   "line": 19,
+   "kind": "limit included or not",
+   "was": "y = time >= pre(durationStart) and time < pre(durationStart) + duration;",
+   "now": "y = time >= pre(durationStart) and time <= pre(durationStart) + duration;",
+   "tests": 3,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "TimeLocators.Until#1",
+   "file": "TimeLocators/Until.mo",
+   "line": 9,
+   "kind": "not dropped",
+   "was": "y = not u;",
+   "now": "y =  u;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.TimeLocators.Until.Base",
+    "Testing.TimeLocators.Until.InitiallyTrue"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#1",
+   "file": "Utilities.mo",
+   "line": 57,
+   "kind": "min / max",
+   "was": "lambda :=max(min(lambda,1),0) \"Restrict lambda to the range 0..1\";",
+   "now": "lambda :=max(max(lambda,1),0) \"Restrict lambda to the range 0..1\";",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Distance"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#2",
+   "file": "Utilities.mo",
+   "line": 180,
+   "kind": "sign",
+   "was": "if abs((x - x1)*(y2 - y1) - (y - y1)*(x2 - x1)) <=",
+   "now": "if abs((x + x1)*(y2 - y1) - (y - y1)*(x2 - x1)) <=",
+   "tests": 2,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#3",
+   "file": "Utilities.mo",
+   "line": 180,
+   "kind": "sign",
+   "was": "if abs((x - x1)*(y2 - y1) - (y - y1)*(x2 - x1)) <=",
+   "now": "if abs((x - x1)*(y2 - y1) - (y + y1)*(x2 - x1)) <=",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Inside"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#4",
+   "file": "Utilities.mo",
+   "line": 182,
+   "kind": "relation reversed",
+   "was": "x1 <= x and x <= x2 and min(y1, y2) <= y and y <= max(y1, y2) then",
+   "now": "x1 >= x and x <= x2 and min(y1, y2) <= y and y <= max(y1, y2) then",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Inside"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#5",
+   "file": "Utilities.mo",
+   "line": 182,
+   "kind": "and / or",
+   "was": "x1 <= x and x <= x2 and min(y1, y2) <= y and y <= max(y1, y2) then",
+   "now": "x1 <= x or x <= x2 and min(y1, y2) <= y and y <= max(y1, y2) then",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Distance",
+    "Testing.Functions.Polygon.Inside"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#6",
+   "file": "Utilities.mo",
+   "line": 182,
+   "kind": "limit included or not",
+   "was": "x1 <= x and x <= x2 and min(y1, y2) <= y and y <= max(y1, y2) then",
+   "now": "x1 <= x and x <= x2 and min(y1, y2) < y and y <= max(y1, y2) then",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Inside"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#7",
+   "file": "Utilities.mo",
+   "line": 187,
+   "kind": "relation reversed",
+   "was": "if (x_new < x) == (x <= x_old) and",
+   "now": "if (x_new > x) == (x <= x_old) and",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Distance",
+    "Testing.Functions.Polygon.Inside"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#8",
+   "file": "Utilities.mo",
+   "line": 190,
+   "kind": "not dropped",
+   "was": "inside := not inside;",
+   "now": "inside :=  inside;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Distance",
+    "Testing.Functions.Polygon.Inside"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Verify.ViolationStatistics#1",
+   "file": "Verify/ViolationStatistics.mo",
+   "line": 98,
+   "kind": "wrong verdict",
+   "was": "Boolean decided = property == Property.Violated or property == Property.Satisfied",
+   "now": "Boolean decided = property == Property.Satisfied or property == Property.Satisfied",
+   "tests": 9,
+   "caught_by": [
+    "Testing.Verify.ViolationStatistics.Base",
+    "Testing.Verify.ViolationStatistics.MergeGap",
+    "Testing.Verify.ViolationStatistics.MergedAndLong",
+    "Testing.Verify.ViolationStatistics.MinDuration",
+    "Testing.Verify.ViolationStatistics.Ratchet",
+    "Testing.Verify.ViolationStatistics.RunningViolation",
+    "Testing.Verify.ViolationStatistics.ViolatedAtStart"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Verify.ViolationStatistics#2",
+   "file": "Verify/ViolationStatistics.mo",
+   "line": 168,
+   "kind": "min / max",
+   "was": "violatedFraction = totalDuration/max(applicableDuration, Modelica.Constants.small);",
+   "now": "violatedFraction = totalDuration/min(applicableDuration, Modelica.Constants.small);",
+   "tests": 9,
+   "caught_by": [],
+   "not_run": [
+    "Testing.Verify.ViolationStatistics.Base",
+    "Testing.Verify.ViolationStatistics.MergeGap",
+    "Testing.Verify.ViolationStatistics.MergedAndLong",
+    "Testing.Verify.ViolationStatistics.MinDuration",
+    "Testing.Verify.ViolationStatistics.NeverViolated",
+    "Testing.Verify.ViolationStatistics.NoMargin",
+    "Testing.Verify.ViolationStatistics.Ratchet",
+    "Testing.Verify.ViolationStatistics.RunningViolation",
+    "Testing.Verify.ViolationStatistics.ViolatedAtStart"
+   ],
+   "result": "stops the run",
+   "detail": "sting.Verify.ViolationStatistics.Base#text$dut.continuousWorst:x\">dut.continuousWorst.x</a>\nWarning: WARNINGS have been issued.\nFailed\nNot possible to open file \"Testing.Verify.ViolationStatistics.Base.mat\": No such file or directory\nDeclaring variable: Boolean ok ;\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"Testing.Verify.ViolationStatistics.Base.err\");\nWarning: The following error was detected at time: 0\n\nModel error - division by zero: (1.0) / (min(dut.applicableDuration, 2.2250738585072014E-308)) = (1) / (0)\n\n\nFixInitials:Init: Integrator failed to start model."
+  },
+  {
+   "id": "Verify.ViolationStatistics#3",
+   "file": "Verify/ViolationStatistics.mo",
+   "line": 171,
+   "kind": "and / or",
+   "was": "tLongestStart = if episodeCounts and noEvent(episodeDuration > longestClosed) then tEpisodeStart else tLongestClosed;",
+   "now": "tLongestStart = if episodeCounts or noEvent(episodeDuration > longestClosed) then tEpisodeStart else tLongestClosed;",
+   "tests": 9,
+   "caught_by": [
+    "Testing.Verify.ViolationStatistics.Base",
+    "Testing.Verify.ViolationStatistics.MergeGap",
+    "Testing.Verify.ViolationStatistics.MinDuration",
+    "Testing.Verify.ViolationStatistics.NoMargin",
+    "Testing.Verify.ViolationStatistics.Ratchet",
+    "Testing.Verify.ViolationStatistics.ViolatedAtStart"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  }
+ ],
+ "again": [
+  {
+   "id": "ChecksInFixedWindow.StableSignal#1",
+   "file": "ChecksInFixedWindow/StableSignal.mo",
+   "line": 54,
+   "kind": "limit included or not",
+   "was": "unstable = not pre(unstable) and rateAverage > upperLimit or pre(unstable) and rateAverage > upperLimit - h;",
+   "now": "unstable = not pre(unstable) and rateAverage >= upperLimit or pre(unstable) and rateAverage > upperLimit - h;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StableSignal.AtLimit"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenFalling#2",
+   "file": "ChecksInFixedWindow/WhenFalling.mo",
+   "line": 18,
+   "kind": "limit included or not",
+   "was": "bandHeld = useUncertainty and not condition and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "bandHeld = useUncertainty and not condition and rhoLow <= 0 and rhoHigh >= 0;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WhenFalling.LowAtLimit"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WithinDomain#1",
+   "file": "ChecksInFixedWindow/WithinDomain.mo",
+   "line": 79,
+   "kind": "sign",
+   "was": "circle2 = {{poly_px-10, poly_py-10}, {poly_px+10, poly_py+10}};",
+   "now": "circle2 = {{poly_px-10, poly_py-10}, {poly_px-10, poly_py+10}};",
+   "tests": 3,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WithinDomain#2",
+   "file": "ChecksInFixedWindow/WithinDomain.mo",
+   "line": 81,
+   "kind": "relation reversed",
+   "was": "fillColor = if distance >= 0 then {245,245,245} else {255,218,213};",
+   "now": "fillColor = if distance <= 0 then {245,245,245} else {255,218,213};",
+   "tests": 3,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion#2",
+   "file": "ChecksInFixedWindow_withFFT/MaxTotalHarmonicDistortion.mo",
+   "line": 46,
+   "kind": "limit included or not",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() and time <= nextTime} then",
+   "tests": 4,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.WithinAbsoluteDomain#1",
+   "file": "ChecksInFixedWindow_withFFT/WithinAbsoluteDomain.mo",
+   "line": 16,
+   "kind": "limit included or not",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() and time <= nextTime} then",
+   "tests": 7,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.WithinAbsoluteDomain#2",
+   "file": "ChecksInFixedWindow_withFFT/WithinAbsoluteDomain.mo",
+   "line": 16,
+   "kind": "relation reversed",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() and time > nextTime} then",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.WithinRelativeDomain#2",
+   "file": "ChecksInFixedWindow_withFFT/WithinRelativeDomain.mo",
+   "line": 49,
+   "kind": "relation reversed",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() and time > nextTime} then",
+   "tests": 3,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxAccumulatedDuration#1",
+   "file": "ChecksInSlidingWindow/MaxAccumulatedDuration.mo",
+   "line": 41,
+   "kind": "limit included or not",
+   "was": "y = accumulatedDuration <= upperLimit;",
+   "now": "y = accumulatedDuration < upperLimit;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AtLimit"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxDuration#1",
+   "file": "ChecksInSlidingWindow/MaxDuration.mo",
+   "line": 41,
+   "kind": "limit included or not",
+   "was": "y = maxDuration <= upperLimit;",
+   "now": "y = maxDuration < upperLimit;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxDuration.AtLimit"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxPercentageIncrease#2",
+   "file": "ChecksInSlidingWindow/MaxPercentageIncrease.mo",
+   "line": 36,
+   "kind": "limit included or not",
+   "was": "y = percentageIncrease <= upperPercentageLimit;",
+   "now": "y = percentageIncrease < upperPercentageLimit;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.AtLimit"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinAccumulatedDuration#2",
+   "file": "ChecksInSlidingWindow/MinAccumulatedDuration.mo",
+   "line": 53,
+   "kind": "limit included or not",
+   "was": "y = if accumulatedDuration >= lowerLimit then Property.Satisfied else",
+   "now": "y = if accumulatedDuration > lowerLimit then Property.Satisfied else",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.AtLimit"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinAccumulatedDuration2#1",
+   "file": "ChecksInSlidingWindow/MinAccumulatedDuration2.mo",
+   "line": 42,
+   "kind": "limit included or not",
+   "was": "y = accumulatedDuration >= lowerLimit;",
+   "now": "y = accumulatedDuration > lowerLimit;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.AtLimit"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#1",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 71,
+   "kind": "relation reversed",
+   "was": "if nElem > 0 then",
+   "now": "if nElem < 0 then",
+   "tests": 22,
+   "caught_by": [
+    "Testing.Functions.SlidingWindow.Contents"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#4",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 238,
+   "kind": "sign",
+   "was": "t - buffer.T - buffer.T;",
+   "now": "t + buffer.T - buffer.T;",
+   "tests": 22,
+   "caught_by": [
+    "Testing.Functions.SlidingWindow.Contents"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.EigenvaluesWithinRegion#1",
+   "file": "LinearAnalysis/EigenvaluesWithinRegion.mo",
+   "line": 14,
+   "kind": "limit included or not",
+   "was": "final parameter Property p[nx] = {if k <= n then (if m[k] >= 0 then Property.Satisfied else Property.Violated) else Property.Undefined for k in 1:nx}",
+   "now": "final parameter Property p[nx] = {if k <= n then (if m[k] > 0 then Property.Satisfied else Property.Violated) else Property.Undefined for k in 1:nx}",
+   "tests": 6,
+   "caught_by": [
+    "Testing.LinearAnalysis.EigenvaluesWithinRegion.OnBoundary"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.ModesWithinRegion#1",
+   "file": "LinearAnalysis/ModesWithinRegion.mo",
+   "line": 16,
+   "kind": "limit included or not",
+   "was": "final parameter Property p[nModes] = {if not damped then Property.Undefined elseif m[k] >= 0 then Property.Satisfied else Property.Violated for k in 1:nModes}",
+   "now": "final parameter Property p[nModes] = {if not damped then Property.Undefined elseif m[k] > 0 then Property.Satisfied else Property.Violated for k in 1:nModes}",
+   "tests": 5,
+   "caught_by": [
+    "Testing.LinearAnalysis.ModesWithinRegion.OnBoundary"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#2",
+   "file": "LogicalFunctions.mo",
+   "line": 646,
+   "kind": "limit included or not",
+   "was": "if size(p,1) < 1 then",
+   "now": "if size(p,1) <= 1 then",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.Forall3.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.CrossingMonitoring#1",
+   "file": "SignalAnalysis/CrossingMonitoring.mo",
+   "line": 14,
+   "kind": "limit included or not",
+   "was": "u <= threshold + max(10*Modelica.Constants.eps, abs(threshold)*10*Modelica.Constants.eps);",
+   "now": "u < threshold + max(10*Modelica.Constants.eps, abs(threshold)*10*Modelica.Constants.eps);",
+   "tests": 2,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 147,
+   "kind": "limit included or not",
+   "was": "s := if abs(u - yInf) >= pre(maxDev) then (if u - yInf >= 0 then 1 else -1) else pre(s);",
+   "now": "s := if abs(u - yInf) >= pre(maxDev) then (if u - yInf > 0 then 1 else -1) else pre(s);",
+   "tests": 7,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#4",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 162,
+   "kind": "limit included or not",
+   "was": "if tLevel1 < 0 and s*(u - (y0 + level1*deltaY)) >= 0 then",
+   "now": "if tLevel1 < 0 and s*(u - (y0 + level1*deltaY)) > 0 then",
+   "tests": 7,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.RestsOnLevel"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#6",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 180,
+   "kind": "not dropped",
+   "was": "elseif pre(wasOutside) and not stepNow then",
+   "now": "elseif pre(wasOutside) and  stepNow then",
+   "tests": 7,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.CoarseSamples"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "TimeLocators.Every#2",
+   "file": "TimeLocators/Every.mo",
+   "line": 19,
+   "kind": "limit included or not",
+   "was": "y = time >= pre(durationStart) and time < pre(durationStart) + duration;",
+   "now": "y = time >= pre(durationStart) and time <= pre(durationStart) + duration;",
+   "tests": 3,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#2",
+   "file": "Utilities.mo",
+   "line": 180,
+   "kind": "sign",
+   "was": "if abs((x - x1)*(y2 - y1) - (y - y1)*(x2 - x1)) <=",
+   "now": "if abs((x + x1)*(y2 - y1) - (y - y1)*(x2 - x1)) <=",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Inside"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Verify.ViolationStatistics#2",
+   "file": "Verify/ViolationStatistics.mo",
+   "line": 168,
+   "kind": "min / max",
+   "was": "violatedFraction = totalDuration/max(applicableDuration, Modelica.Constants.small);",
+   "now": "violatedFraction = totalDuration/min(applicableDuration, Modelica.Constants.small);",
+   "tests": 9,
+   "caught_by": [],
+   "not_run": [
+    "Testing.Verify.ViolationStatistics.Base",
+    "Testing.Verify.ViolationStatistics.MergeGap",
+    "Testing.Verify.ViolationStatistics.MergedAndLong",
+    "Testing.Verify.ViolationStatistics.MinDuration",
+    "Testing.Verify.ViolationStatistics.NeverViolated",
+    "Testing.Verify.ViolationStatistics.NoMargin",
+    "Testing.Verify.ViolationStatistics.Ratchet",
+    "Testing.Verify.ViolationStatistics.RunningViolation",
+    "Testing.Verify.ViolationStatistics.ViolatedAtStart"
+   ],
+   "result": "stops the run",
+   "detail": "sting.Verify.ViolationStatistics.Base#text$dut.continuousWorst:x\">dut.continuousWorst.x</a>\nWarning: WARNINGS have been issued.\nFailed\nNot possible to open file \"Testing.Verify.ViolationStatistics.Base.mat\": No such file or directory\nDeclaring variable: Boolean ok ;\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"Testing.Verify.ViolationStatistics.Base.err\");\nWarning: The following error was detected at time: 0\n\nModel error - division by zero: (1.0) / (min(dut.applicableDuration, 2.2250738585072014E-308)) = (1) / (0)\n\n\nFixInitials:Init: Integrator failed to start model."
+  }
+ ],
+ "second": [
+  {
+   "id": "ChecksInFixedWindow.BandDuration#2.1",
+   "file": "ChecksInFixedWindow/BandDuration.mo",
+   "line": 19,
+   "kind": "not dropped",
+   "was": "y = if not condition then Property.Undefined elseif check and actualDuration >= durationMax then",
+   "now": "y = if  condition then Property.Undefined elseif check and actualDuration >= durationMax then",
+   "tests": 13,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandDuration.Base",
+    "Testing.ChecksInFixedWindow.BandDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.BandDuration.Exceeded",
+    "Testing.ChecksInFixedWindow.BandDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.BandDuration.FallsAtLimit",
+    "Testing.ChecksInFixedWindow.BandDuration.FallsAtMaximum",
+    "Testing.ChecksInFixedWindow.BandDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.BandDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.BandDuration.NeverTrue",
+    "Testing.ChecksInFixedWindow.BandDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.BandDuration.Scale",
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimum",
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimumInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.BandDuration#2.2",
+   "file": "ChecksInFixedWindow/BandDuration.mo",
+   "line": 34,
+   "kind": "relation reversed",
+   "was": "y :=if check and actualDuration >= durationMax then Property.Violated elseif actualDuration >= durationMin then",
+   "now": "y :=if check and actualDuration <= durationMax then Property.Violated elseif actualDuration >= durationMin then",
+   "tests": 13,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.BandDuration.InitialCheckOnly"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.BandDuration#2.3",
+   "file": "ChecksInFixedWindow/BandDuration.mo",
+   "line": 49,
+   "kind": "sign",
+   "was": "actualDuration := pre(actualDuration) + time - pre(startTime);",
+   "now": "actualDuration := pre(actualDuration) - time - pre(startTime);",
+   "tests": 13,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandDuration.Base",
+    "Testing.ChecksInFixedWindow.BandDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.BandDuration.Exceeded",
+    "Testing.ChecksInFixedWindow.BandDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.BandDuration.FallsAtLimit",
+    "Testing.ChecksInFixedWindow.BandDuration.FallsAtMaximum",
+    "Testing.ChecksInFixedWindow.BandDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.BandDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.BandDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.BandDuration.Scale",
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimum",
+    "Testing.ChecksInFixedWindow.BandDuration.ZeroMinimumInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.BandRising#2.1",
+   "file": "ChecksInFixedWindow/BandRising.mo",
+   "line": 21,
+   "kind": "and / or",
+   "was": "y = if countRising >= nRisingMin and countRising <= nRisingMax then Property.Satisfied else Property.Undecided;",
+   "now": "y = if countRising >= nRisingMin or countRising <= nRisingMax then Property.Satisfied else Property.Undecided;",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandRising.Base",
+    "Testing.ChecksInFixedWindow.BandRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.BandRising.Exceeded",
+    "Testing.ChecksInFixedWindow.BandRising.NoEdge",
+    "Testing.ChecksInFixedWindow.BandRising.NoMargin",
+    "Testing.ChecksInFixedWindow.BandRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.BandRising#2.2",
+   "file": "ChecksInFixedWindow/BandRising.mo",
+   "line": 24,
+   "kind": "limit included or not",
+   "was": "y = if countRising >= nRisingMin and countRising <= nRisingMax then Property.Satisfied elseif countRising > nRisingMax then Property.Violated else Property.Undecided;",
+   "now": "y = if countRising >= nRisingMin and countRising < nRisingMax then Property.Satisfied elseif countRising > nRisingMax then Property.Violated else Property.Undecided;",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.BandRising.Base",
+    "Testing.ChecksInFixedWindow.BandRising.Exceeded",
+    "Testing.ChecksInFixedWindow.BandRising.NoMargin",
+    "Testing.ChecksInFixedWindow.BandRising.Scale",
+    "Testing.ChecksInFixedWindow.BandRising.Zero"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.During#2.1",
+   "file": "ChecksInFixedWindow/During.mo",
+   "line": 14,
+   "kind": "relation reversed",
+   "was": "band = useUncertainty and condition and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "band = useUncertainty and condition and rhoLow < 0 and rhoHigh <= 0;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.During.InitialPhase",
+    "Testing.ChecksInFixedWindow.During.LowAtLimit",
+    "Testing.ChecksInFixedWindow.During.Uncertainty"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.FixedRising#2.1",
+   "file": "ChecksInFixedWindow/FixedRising.mo",
+   "line": 22,
+   "kind": "wrong verdict",
+   "was": "(if countRising < nRising then Property.Undecided else Property.Violated);",
+   "now": "(if countRising < nRising then Property.Undecided else Property.Satisfied);",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.FixedRising.Base",
+    "Testing.ChecksInFixedWindow.FixedRising.NoMargin",
+    "Testing.ChecksInFixedWindow.FixedRising.Scale",
+    "Testing.ChecksInFixedWindow.FixedRising.Zero",
+    "Testing.ChecksInFixedWindow.FixedRising.ZeroInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.GreaterEqual#2.1",
+   "file": "ChecksInFixedWindow/GreaterEqual.mo",
+   "line": 4,
+   "kind": "relation reversed",
+   "was": "extends Requirements.Interfaces.PartialCheck(final check=u_max >= uMinAct);",
+   "now": "extends Requirements.Interfaces.PartialCheck(final check=u_max <= uMinAct);",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.GreaterEqual.Base",
+    "Testing.ChecksInFixedWindow.GreaterEqual.Delay",
+    "Testing.ChecksInFixedWindow.GreaterEqual.DelayInitialPhase",
+    "Testing.ChecksInFixedWindow.GreaterEqual.InitialPhase",
+    "Testing.ChecksInFixedWindow.GreaterEqual.NoMargin",
+    "Testing.ChecksInFixedWindow.GreaterEqual.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxDuration#2.1",
+   "file": "ChecksInFixedWindow/MaxDuration.mo",
+   "line": 20,
+   "kind": "not dropped",
+   "was": "y = if not condition then Property.Undefined elseif check and actualDuration >= durationMax then",
+   "now": "y = if  condition then Property.Undefined elseif check and actualDuration >= durationMax then",
+   "tests": 10,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxDuration.Base",
+    "Testing.ChecksInFixedWindow.MaxDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.MaxDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.MaxDuration.FallsAtMaximum",
+    "Testing.ChecksInFixedWindow.MaxDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.MaxDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.MaxDuration.NeverTrue",
+    "Testing.ChecksInFixedWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxDuration.Scale",
+    "Testing.ChecksInFixedWindow.MaxDuration.ZeroMaximum"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxDuration#2.2",
+   "file": "ChecksInFixedWindow/MaxDuration.mo",
+   "line": 44,
+   "kind": "and / or",
+   "was": "elsewhen condition and startCheck and pre(actualDuration) + time - pre(startTime) <= durationMax and not check then",
+   "now": "elsewhen condition and startCheck and pre(actualDuration) + time - pre(startTime) <= durationMax or not check then",
+   "tests": 10,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxDuration.Base",
+    "Testing.ChecksInFixedWindow.MaxDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.MaxDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.MaxDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.MaxDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxDuration.Scale",
+    "Testing.ChecksInFixedWindow.MaxDuration.ZeroMaximum"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxDuration#2.3",
+   "file": "ChecksInFixedWindow/MaxDuration.mo",
+   "line": 52,
+   "kind": "wrong verdict",
+   "was": "y :=Property.Violated;",
+   "now": "y :=Property.Satisfied;",
+   "tests": 10,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxDuration.Base",
+    "Testing.ChecksInFixedWindow.MaxDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.MaxDuration.ExceededThenAgain",
+    "Testing.ChecksInFixedWindow.MaxDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.MaxDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxRising#2.1",
+   "file": "ChecksInFixedWindow/MaxRising.mo",
+   "line": 22,
+   "kind": "not dropped",
+   "was": "elsewhen not condition then",
+   "now": "elsewhen  condition then",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxRising.Base",
+    "Testing.ChecksInFixedWindow.MaxRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.MaxRising.InitialPhase",
+    "Testing.ChecksInFixedWindow.MaxRising.NoEdge",
+    "Testing.ChecksInFixedWindow.MaxRising.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxRising.Scale",
+    "Testing.ChecksInFixedWindow.MaxRising.Zero"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MaxRisingFrequency#2.1",
+   "file": "ChecksInFixedWindow/MaxRisingFrequency.mo",
+   "line": 45,
+   "kind": "and / or",
+   "was": "freqHz = if pre(computeFrequency) and T >= eps then 1/T else 0.0;",
+   "now": "freqHz = if pre(computeFrequency) or T >= eps then 1/T else 0.0;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.AtLimit",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.Base",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.InitialPhase",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.NoMargin",
+    "Testing.ChecksInFixedWindow.MaxRisingFrequency.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MinDuration#2.1",
+   "file": "ChecksInFixedWindow/MinDuration.mo",
+   "line": 43,
+   "kind": "sign",
+   "was": "actualDuration := pre(actualDuration) + time - pre(startTime);",
+   "now": "actualDuration := pre(actualDuration) + time + pre(startTime);",
+   "tests": 10,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MinDuration.Base",
+    "Testing.ChecksInFixedWindow.MinDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.MinDuration.FallsAtLimit",
+    "Testing.ChecksInFixedWindow.MinDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.MinDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MinDuration.Scale",
+    "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimum"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MinDuration#2.2",
+   "file": "ChecksInFixedWindow/MinDuration.mo",
+   "line": 44,
+   "kind": "relation reversed",
+   "was": "y :=if actualDuration >= durationMin then Property.Satisfied else Property.Undecided;",
+   "now": "y :=if actualDuration <= durationMin then Property.Satisfied else Property.Undecided;",
+   "tests": 10,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MinDuration.Base",
+    "Testing.ChecksInFixedWindow.MinDuration.CheckOverlapsEnd",
+    "Testing.ChecksInFixedWindow.MinDuration.FallsAtLimit",
+    "Testing.ChecksInFixedWindow.MinDuration.InitialCheckOnly",
+    "Testing.ChecksInFixedWindow.MinDuration.InitialPhase",
+    "Testing.ChecksInFixedWindow.MinDuration.NoMargin",
+    "Testing.ChecksInFixedWindow.MinDuration.Scale",
+    "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimum",
+    "Testing.ChecksInFixedWindow.MinDuration.ZeroMinimumInitialPhase"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.MinRising#2.1",
+   "file": "ChecksInFixedWindow/MinRising.mo",
+   "line": 18,
+   "kind": "limit included or not",
+   "was": "y = if countRising >= nRisingMin then Property.Satisfied else Property.Undecided;",
+   "now": "y = if countRising > nRisingMin then Property.Satisfied else Property.Undecided;",
+   "tests": 8,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.MinRising.Zero"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.NoRising#2.1",
+   "file": "ChecksInFixedWindow/NoRising.mo",
+   "line": 20,
+   "kind": "not dropped",
+   "was": "elsewhen not condition then",
+   "now": "elsewhen  condition then",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.NoRising.CheckTrueAtStart",
+    "Testing.ChecksInFixedWindow.NoRising.NoEdge"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.RegionFraction#2.1",
+   "file": "ChecksInFixedWindow/RegionFraction.mo",
+   "line": 27,
+   "kind": "sign",
+   "was": "robustness = min(if fractionMin > 0 then fraction - fractionMin else 1,",
+   "now": "robustness = min(if fractionMin > 0 then fraction + fractionMin else 1,",
+   "tests": 8,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.RegionFraction.BothLimits",
+    "Testing.ChecksInFixedWindow.RegionFraction.InitialPhase",
+    "Testing.ChecksInFixedWindow.RegionFraction.LowerLimit",
+    "Testing.ChecksInFixedWindow.RegionFraction.Scale",
+    "Testing.ChecksInFixedWindow.RegionFraction.Weighted"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StableSignal#2.1",
+   "file": "ChecksInFixedWindow/StableSignal.mo",
+   "line": 54,
+   "kind": "not dropped",
+   "was": "unstable = not pre(unstable) and rateAverage > upperLimit or pre(unstable) and rateAverage > upperLimit - h;",
+   "now": "unstable =  pre(unstable) and rateAverage > upperLimit or pre(unstable) and rateAverage > upperLimit - h;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StableSignal.Base",
+    "Testing.ChecksInFixedWindow.StableSignal.Hysteresis",
+    "Testing.ChecksInFixedWindow.StableSignal.ShortPhase",
+    "Testing.ChecksInFixedWindow.StableSignal.UnstableAtOnce"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#2.1",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 109,
+   "kind": "relation reversed",
+   "was": "decayClosed := if ne >= 3 and aa1 > 0 then aa3/aa1 else 0;",
+   "now": "decayClosed := if ne <= 3 and aa1 > 0 then aa3/aa1 else 0;",
+   "tests": 31,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#2.2",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 130,
+   "kind": "limit included or not",
+   "was": "early := tl2 >= 0 or rho < 0;",
+   "now": "early := tl2 >= 0 or rho <= 0;",
+   "tests": 31,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#2.3",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 149,
+   "kind": "min / max",
+   "was": "rho := -max(bound, samplePeriod);",
+   "now": "rho := -min(bound, samplePeriod);",
+   "tests": 31,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeNeverSettled"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#2.4",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 173,
+   "kind": "wrong verdict",
+   "was": "yNew := Property.Undecided;",
+   "now": "yNew := Property.Satisfied;",
+   "tests": 31,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.ClosedByNextStep",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.NextStepBeforeWindowEnds"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#2.5",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 188,
+   "kind": "not dropped",
+   "was": "if not closingByStep then",
+   "now": "if  closingByStep then",
+   "tests": 31,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#2.6",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 199,
+   "kind": "and / or",
+   "was": "if boundIsPercent and nb and (metric == StepMetric.Overshoot or metric == StepMetric.Undershoot or metric == StepMetric.SteadyStateError) then",
+   "now": "if boundIsPercent or nb and (metric == StepMetric.Overshoot or metric == StepMetric.Undershoot or metric == StepMetric.SteadyStateError) then",
+   "tests": 31,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatioMissed",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioEarly",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTime",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeExceeded",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeNeverReached",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DisturbanceAbsolute",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.OvershootExceeded",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTime",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAfterDeadTime",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeExceeded",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeNeverRises",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeUpperLevelMissed",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingBandAbsolute",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTime",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeExceeded",
+    "Testing.ChecksInFixedWindow.StepResponseCheck.UndershootExceeded"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenChanging#2.1",
+   "file": "ChecksInFixedWindow/WhenChanging.mo",
+   "line": 23,
+   "kind": "and / or",
+   "was": "bandHeld = useUncertainty and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "bandHeld = useUncertainty or rhoLow < 0 and rhoHigh >= 0;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WhenChanging.InitialPhase",
+    "Testing.ChecksInFixedWindow.WhenChanging.LowAtLimit",
+    "Testing.ChecksInFixedWindow.WhenChanging.Uncertainty"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenFalling#2.1",
+   "file": "ChecksInFixedWindow/WhenFalling.mo",
+   "line": 16,
+   "kind": "not dropped",
+   "was": "y=if not condition then BooleanToProperty(check) else Property.Undefined;",
+   "now": "y=if  condition then BooleanToProperty(check) else Property.Undefined;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WhenFalling.Base",
+    "Testing.ChecksInFixedWindow.WhenFalling.DefaultRho",
+    "Testing.ChecksInFixedWindow.WhenFalling.InitiallyFalse",
+    "Testing.ChecksInFixedWindow.WhenFalling.LowAtLimit",
+    "Testing.ChecksInFixedWindow.WhenFalling.NoMargin",
+    "Testing.ChecksInFixedWindow.WhenFalling.Scale",
+    "Testing.ChecksInFixedWindow.WhenFalling.Uncertainty"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenRising#2.1",
+   "file": "ChecksInFixedWindow/WhenRising.mo",
+   "line": 17,
+   "kind": "relation reversed",
+   "was": "bandHeld = useUncertainty and condition and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "bandHeld = useUncertainty and condition and rhoLow < 0 and rhoHigh <= 0;",
+   "tests": 7,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WithinBand#2.1",
+   "file": "ChecksInFixedWindow/WithinBand.mo",
+   "line": 4,
+   "kind": "limit included or not",
+   "was": "extends Requirements.Interfaces.PartialCheck(final check=uAct >= u_min and uAct <= u_max);",
+   "now": "extends Requirements.Interfaces.PartialCheck(final check=uAct > u_min and uAct <= u_max);",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WithinBand.Base",
+    "Testing.ChecksInFixedWindow.WithinBand.Delay",
+    "Testing.ChecksInFixedWindow.WithinBand.NoMargin",
+    "Testing.ChecksInFixedWindow.WithinBand.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WithinDomain#2.1",
+   "file": "ChecksInFixedWindow/WithinDomain.mo",
+   "line": 72,
+   "kind": "wrong verdict",
+   "was": "(if distance >= 0 then Property.Satisfied else Property.Violated) else",
+   "now": "(if distance >= 0 then Property.Violated else Property.Violated) else",
+   "tests": 3,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WithinDomain.Base",
+    "Testing.ChecksInFixedWindow.WithinDomain.NoMargin",
+    "Testing.ChecksInFixedWindow.WithinDomain.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion#2.1",
+   "file": "ChecksInFixedWindow_withFFT/MaxTotalHarmonicDistortion.mo",
+   "line": 46,
+   "kind": "limit included or not",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() and time <= nextTime} then",
+   "tests": 4,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.WithinAbsoluteDomain#2.1",
+   "file": "ChecksInFixedWindow_withFFT/WithinAbsoluteDomain.mo",
+   "line": 16,
+   "kind": "and / or",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() or time < nextTime} then",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.WithinRelativeDomain#2.1",
+   "file": "ChecksInFixedWindow_withFFT/WithinRelativeDomain.mo",
+   "line": 49,
+   "kind": "and / or",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() or time < nextTime} then",
+   "tests": 3,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Base",
+    "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling",
+    "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Exceeded"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.BandAccumulatedDuration#2.1",
+   "file": "ChecksInSlidingWindow/BandAccumulatedDuration.mo",
+   "line": 57,
+   "kind": "wrong verdict",
+   "was": "(if first and accumulatedDuration <= upperLimit then Property.Undecided else Property.Violated);",
+   "now": "(if first and accumulatedDuration <= upperLimit then Property.Undecided else Property.Satisfied);",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AtLowerLimit",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.AtUpperLimit",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Base",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.ExceededInFirstWindow",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.BandAccumulatedDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.BandDuration#2.1",
+   "file": "ChecksInSlidingWindow/BandDuration.mo",
+   "line": 32,
+   "kind": "sign",
+   "was": "t_first = time + window;",
+   "now": "t_first = time - window;",
+   "tests": 9,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandDuration.AtLowerLimit",
+    "Testing.ChecksInSlidingWindow.BandDuration.AtUpperLimit",
+    "Testing.ChecksInSlidingWindow.BandDuration.Base",
+    "Testing.ChecksInSlidingWindow.BandDuration.ExceededInFirstWindow",
+    "Testing.ChecksInSlidingWindow.BandDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.BandDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.BandDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.BandRising#2.1",
+   "file": "ChecksInSlidingWindow/BandRising.mo",
+   "line": 40,
+   "kind": "limit included or not",
+   "was": "when time >= t_first then",
+   "now": "when time > t_first then",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxAccumulatedDuration#2.1",
+   "file": "ChecksInSlidingWindow/MaxAccumulatedDuration.mo",
+   "line": 41,
+   "kind": "relation reversed",
+   "was": "y = accumulatedDuration <= upperLimit;",
+   "now": "y = accumulatedDuration >= upperLimit;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.AtLimit",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Base",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxAccumulatedDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxDuration#2.1",
+   "file": "ChecksInSlidingWindow/MaxDuration.mo",
+   "line": 41,
+   "kind": "limit included or not",
+   "was": "y = maxDuration <= upperLimit;",
+   "now": "y = maxDuration < upperLimit;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxDuration.AtLimit"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxFrequency#2.1",
+   "file": "ChecksInSlidingWindow/MaxFrequency.mo",
+   "line": 67,
+   "kind": "limit included or not",
+   "was": "y := freqHzMean <= freqHzMeanMax;",
+   "now": "y := freqHzMean < freqHzMeanMax;",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxFrequency.AtLimit"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxIncrease#2.1",
+   "file": "ChecksInSlidingWindow/MaxIncrease.mo",
+   "line": 30,
+   "kind": "sign",
+   "was": "increase = u - delay(u,window);",
+   "now": "increase = u + delay(u,window);",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxIncrease.AtLimit",
+    "Testing.ChecksInSlidingWindow.MaxIncrease.Base",
+    "Testing.ChecksInSlidingWindow.MaxIncrease.FirstWindow",
+    "Testing.ChecksInSlidingWindow.MaxIncrease.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxIncrease.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxPercentageIncrease#2.1",
+   "file": "ChecksInSlidingWindow/MaxPercentageIncrease.mo",
+   "line": 35,
+   "kind": "sign",
+   "was": "percentageIncrease = 100*(u - u_delayed)/noEvent(max( abs(u_delayed), u_small));",
+   "now": "percentageIncrease = 100*(u + u_delayed)/noEvent(max( abs(u_delayed), u_small));",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.AtLimit",
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.Base",
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NegativeValue",
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.Scale",
+    "Testing.ChecksInSlidingWindow.MaxPercentageIncrease.ZeroReference"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxRising#2.1",
+   "file": "ChecksInSlidingWindow/MaxRising.mo",
+   "line": 25,
+   "kind": "relation reversed",
+   "was": "y = nRising <= nRisingMax;",
+   "now": "y = nRising >= nRisingMax;",
+   "tests": 5,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxRising.Base",
+    "Testing.ChecksInSlidingWindow.MaxRising.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MaxRising.NeverRising",
+    "Testing.ChecksInSlidingWindow.MaxRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxRisingFrequency#2.1",
+   "file": "ChecksInSlidingWindow/MaxRisingFrequency.mo",
+   "line": 41,
+   "kind": "limit included or not",
+   "was": "when {checkRising, time >= pre(t_next)} then",
+   "now": "when {checkRising, time > pre(t_next)} then",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinAccumulatedDuration#2.1",
+   "file": "ChecksInSlidingWindow/MinAccumulatedDuration.mo",
+   "line": 54,
+   "kind": "wrong verdict",
+   "was": "(if first then Property.Undecided else Property.Violated);",
+   "now": "(if first then Property.Satisfied else Property.Violated);",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.AtLimit",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.Base",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinAccumulatedDuration2#2.1",
+   "file": "ChecksInSlidingWindow/MinAccumulatedDuration2.mo",
+   "line": 42,
+   "kind": "relation reversed",
+   "was": "y = accumulatedDuration >= lowerLimit;",
+   "now": "y = accumulatedDuration <= lowerLimit;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.AlwaysTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.AtLimit",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.Base",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.NeverTrue",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.NoMargin",
+    "Testing.ChecksInSlidingWindow.MinAccumulatedDuration2.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinDuration#2.1",
+   "file": "ChecksInSlidingWindow/MinDuration.mo",
+   "line": 29,
+   "kind": "sign",
+   "was": "t_first = time + window;",
+   "now": "t_first = time - window;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinDuration.AtLimit",
+    "Testing.ChecksInSlidingWindow.MinDuration.Base",
+    "Testing.ChecksInSlidingWindow.MinDuration.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MinDuration.NeverTrue",
+    "Testing.ChecksInSlidingWindow.MinDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MinDuration.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MinRising#2.1",
+   "file": "ChecksInSlidingWindow/MinRising.mo",
+   "line": 36,
+   "kind": "relation reversed",
+   "was": "when time >= t_first then",
+   "now": "when time <= t_first then",
+   "tests": 6,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MinRising.Base",
+    "Testing.ChecksInSlidingWindow.MinRising.FirstWindowMissed",
+    "Testing.ChecksInSlidingWindow.MinRising.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.MinRising.NeverRising",
+    "Testing.ChecksInSlidingWindow.MinRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.MinRising.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#2.1",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 189,
+   "kind": "not dropped",
+   "was": "if not finished then",
+   "now": "if  finished then",
+   "tests": 22,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandRising.Base",
+    "Testing.ChecksInSlidingWindow.BandRising.FirstWindowMissed",
+    "Testing.ChecksInSlidingWindow.BandRising.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.BandRising.Scale",
+    "Testing.Functions.SlidingWindow.Contents",
+    "Testing.Functions.SlidingWindow.OwnTests"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#2.2",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 192,
+   "kind": "relation reversed",
+   "was": "if buffer.t[i] <= tOld then",
+   "now": "if buffer.t[i] >= tOld then",
+   "tests": 22,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.BandRising.Base",
+    "Testing.ChecksInSlidingWindow.BandRising.FirstWindowMissed",
+    "Testing.ChecksInSlidingWindow.BandRising.InitiallyTrue",
+    "Testing.ChecksInSlidingWindow.BandRising.NoMargin",
+    "Testing.ChecksInSlidingWindow.BandRising.Scale",
+    "Testing.Functions.SlidingWindow.Contents",
+    "Testing.Functions.SlidingWindow.OwnTests"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#2.3",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 413,
+   "kind": "limit included or not",
+   "was": "if t2 > t - T then",
+   "now": "if t2 >= t - T then",
+   "tests": 22,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#2.4",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 425,
+   "kind": "min / max",
+   "was": "duration :=max(duration, t1 - t2);",
+   "now": "duration :=min(duration, t1 - t2);",
+   "tests": 22,
+   "caught_by": [
+    "Testing.ChecksInSlidingWindow.MaxDuration.Base",
+    "Testing.ChecksInSlidingWindow.MaxDuration.NoMargin",
+    "Testing.ChecksInSlidingWindow.MaxDuration.Scale",
+    "Testing.Functions.SlidingWindow.OwnTests"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.EigenvaluesWithinRegion#2.1",
+   "file": "LinearAnalysis/EigenvaluesWithinRegion.mo",
+   "line": 14,
+   "kind": "wrong verdict",
+   "was": "final parameter Property p[nx] = {if k <= n then (if m[k] >= 0 then Property.Satisfied else Property.Violated) else Property.Undefined for k in 1:nx}",
+   "now": "final parameter Property p[nx] = {if k <= n then (if m[k] >= 0 then Property.Satisfied else Property.Violated) else Property.Satisfied for k in 1:nx}",
+   "tests": 6,
+   "caught_by": [
+    "Testing.LinearAnalysis.EigenvaluesWithinRegion.Base",
+    "Testing.LinearAnalysis.EigenvaluesWithinRegion.Parasitic",
+    "Testing.LinearAnalysis.EigenvaluesWithinRegion.Scale"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.ModeTableCheck#2.1",
+   "file": "LinearAnalysis/ModeTableCheck.mo",
+   "line": 16,
+   "kind": "and / or",
+   "was": "final parameter Boolean known = damped or metric == EigenMetric.FrequencyMin or metric == EigenMetric.FrequencyMax \"The predicate is decided by the table (false: a damping-dependent predicate on an undamped table)\";",
+   "now": "final parameter Boolean known = damped and metric == EigenMetric.FrequencyMin or metric == EigenMetric.FrequencyMax \"The predicate is decided by the table (false: a damping-dependent predicate on an undamped table)\";",
+   "tests": 13,
+   "caught_by": [
+    "Testing.LinearAnalysis.ModeTableCheck.AtBound",
+    "Testing.LinearAnalysis.ModeTableCheck.Band",
+    "Testing.LinearAnalysis.ModeTableCheck.Base",
+    "Testing.LinearAnalysis.ModeTableCheck.DampingMissed",
+    "Testing.LinearAnalysis.ModeTableCheck.RealPart",
+    "Testing.LinearAnalysis.ModeTableCheck.Scale",
+    "Testing.LinearAnalysis.ModeTableCheck.TimeConstant",
+    "Testing.LinearAnalysis.ModeTableCheck.UndampedFrequency"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LinearAnalysis.ModesWithinRegion#2.1",
+   "file": "LinearAnalysis/ModesWithinRegion.mo",
+   "line": 16,
+   "kind": "wrong verdict",
+   "was": "final parameter Property p[nModes] = {if not damped then Property.Undefined elseif m[k] >= 0 then Property.Satisfied else Property.Violated for k in 1:nModes}",
+   "now": "final parameter Property p[nModes] = {if not damped then Property.Satisfied elseif m[k] >= 0 then Property.Satisfied else Property.Violated for k in 1:nModes}",
+   "tests": 5,
+   "caught_by": [
+    "Testing.LinearAnalysis.ModesWithinRegion.Undamped"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.BooleanToProperty#2.1",
+   "file": "LogicalBlocks/BooleanToProperty.mo",
+   "line": 11,
+   "kind": "wrong verdict",
+   "was": "y = if u then Property.Satisfied else Property.Violated;",
+   "now": "y = if u then Property.Violated else Property.Violated;",
+   "tests": 1,
+   "caught_by": [
+    "Testing.LogicalBlocks.BooleanToProperty.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.DelayedRising#2.1",
+   "file": "LogicalBlocks/DelayedRising.mo",
+   "line": 22,
+   "kind": "limit included or not",
+   "was": "y = u and time >= startTime + duration;",
+   "now": "y = u and time > startTime + duration;",
+   "tests": 3,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.FallingEdgeTerminate#2.1",
+   "file": "LogicalBlocks/FallingEdgeTerminate.mo",
+   "line": 21,
+   "kind": "relation reversed",
+   "was": "when delay > 0 and pre(t_stop) >= 0 and time >= pre(t_stop) then",
+   "now": "when delay < 0 and pre(t_stop) >= 0 and time >= pre(t_stop) then",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.FallingEdgeTerminate.Delayed"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.GreaterEqualThreshold#2.1",
+   "file": "LogicalBlocks/GreaterEqualThreshold.mo",
+   "line": 6,
+   "kind": "relation reversed",
+   "was": "y = u >= threshold;",
+   "now": "y = u <= threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.GreaterEqualThreshold.Base",
+    "Testing.LogicalBlocks.GreaterEqualThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.GreaterThreshold#2.1",
+   "file": "LogicalBlocks/GreaterThreshold.mo",
+   "line": 6,
+   "kind": "limit included or not",
+   "was": "y = u > threshold;",
+   "now": "y = u >= threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.GreaterThreshold.Base",
+    "Testing.LogicalBlocks.GreaterThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.IntegerToProperty#2.1",
+   "file": "LogicalBlocks/IntegerToProperty.mo",
+   "line": 13,
+   "kind": "wrong verdict",
+   "was": "y = if u == 4 then Property.Undefined else (if u == 3 then Property.Satisfied else",
+   "now": "y = if u == 4 then Property.Undefined else (if u == 3 then Property.Violated else",
+   "tests": 1,
+   "caught_by": [
+    "Testing.LogicalBlocks.IntegerToProperty.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.LessEqualThreshold#2.1",
+   "file": "LogicalBlocks/LessEqualThreshold.mo",
+   "line": 6,
+   "kind": "relation reversed",
+   "was": "y = u <= threshold;",
+   "now": "y = u >= threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.LessEqualThreshold.Base",
+    "Testing.LogicalBlocks.LessEqualThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.LessThreshold#2.1",
+   "file": "LogicalBlocks/LessThreshold.mo",
+   "line": 5,
+   "kind": "relation reversed",
+   "was": "y = u < threshold;",
+   "now": "y = u > threshold;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.LessThreshold.Base",
+    "Testing.LogicalBlocks.LessThreshold.Negative"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.PropertyToBoolean#2.1",
+   "file": "LogicalBlocks/PropertyToBoolean.mo",
+   "line": 16,
+   "kind": "wrong verdict",
+   "was": "(if u == Property.Undefined then undefined else false));",
+   "now": "(if u == Property.Satisfied then undefined else false));",
+   "tests": 3,
+   "caught_by": [
+    "Testing.LogicalBlocks.PropertyToBoolean.Undefined"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.WithinBand#2.1",
+   "file": "LogicalBlocks/WithinBand.mo",
+   "line": 17,
+   "kind": "relation reversed",
+   "was": "y = u >= u_min and u <= u_max;",
+   "now": "y = u <= u_min and u <= u_max;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.LogicalBlocks.WithinBand.Asymmetric",
+    "Testing.LogicalBlocks.WithinBand.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#2.1",
+   "file": "LogicalFunctions.mo",
+   "line": 646,
+   "kind": "relation reversed",
+   "was": "if size(p,1) < 1 then",
+   "now": "if size(p,1) > 1 then",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.Forall3.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#2.2",
+   "file": "LogicalFunctions.mo",
+   "line": 646,
+   "kind": "limit included or not",
+   "was": "if size(p,1) < 1 then",
+   "now": "if size(p,1) <= 1 then",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.Forall3.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#2.3",
+   "file": "LogicalFunctions.mo",
+   "line": 1196,
+   "kind": "min / max",
+   "was": "result := if any then max(result, m[i]) else m[i];",
+   "now": "result := if any then min(result, m[i]) else m[i];",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.Margins.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "LogicalFunctions#2.4",
+   "file": "LogicalFunctions.mo",
+   "line": 1285,
+   "kind": "not dropped",
+   "was": "if p[i] == Property.Satisfied and not b[i] then",
+   "now": "if p[i] == Property.Satisfied and  b[i] then",
+   "tests": 12,
+   "caught_by": [
+    "Testing.LogicalFunctions.Bands.Table"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.ApproximateDerivativeWithWindow#2.1",
+   "file": "SignalAnalysis/ApproximateDerivativeWithWindow.mo",
+   "line": 13,
+   "kind": "sign",
+   "was": "y = (u - delay(u, dt))/dt;",
+   "now": "y = (u + delay(u, dt))/dt;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.SignalAnalysis.ApproximateDerivativeWithWindow.Base",
+    "Testing.SignalAnalysis.ApproximateDerivativeWithWindow.LongWindow"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.CrossingMonitoring#2.1",
+   "file": "SignalAnalysis/CrossingMonitoring.mo",
+   "line": 19,
+   "kind": "not dropped",
+   "was": "elsewhen not b then",
+   "now": "elsewhen  b then",
+   "tests": 2,
+   "caught_by": [
+    "Testing.SignalAnalysis.CrossingMonitoring.Base",
+    "Testing.SignalAnalysis.CrossingMonitoring.Threshold"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.MovingAverage#2.1",
+   "file": "SignalAnalysis/MovingAverage.mo",
+   "line": 9,
+   "kind": "sign",
+   "was": "der(uFilt) = (u - delay(u,T))/T;",
+   "now": "der(uFilt) = (u + delay(u,T))/T;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.SignalAnalysis.MovingAverage.AlwaysActive",
+    "Testing.SignalAnalysis.MovingAverage.Base"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.1",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 95,
+   "kind": "and / or",
+   "was": "if pre(active) and closed and not stepNow and pre(segSign) <> 0 then",
+   "now": "if pre(active) or closed and not stepNow and pre(segSign) <> 0 then",
+   "tests": 7,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.Base",
+    "Testing.SignalAnalysis.StepResponse.CoarseSamples",
+    "Testing.SignalAnalysis.StepResponse.Levels",
+    "Testing.SignalAnalysis.StepResponse.Monotone",
+    "Testing.SignalAnalysis.StepResponse.Negative",
+    "Testing.SignalAnalysis.StepResponse.OneExtremum",
+    "Testing.SignalAnalysis.StepResponse.RestsOnLevel"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.2",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 144,
+   "kind": "limit included or not",
+   "was": "s := if deltaY > 0 then 1 else -1;",
+   "now": "s := if deltaY >= 0 then 1 else -1;",
+   "tests": 7,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.3",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 151,
+   "kind": "min / max",
+   "was": "base := max(abs(deltaY), maxDev);",
+   "now": "base := min(abs(deltaY), maxDev);",
+   "tests": 7,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.4",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 166,
+   "kind": "limit included or not",
+   "was": "if tLevel2 < 0 and s*(u - (y0 + level2*deltaY)) >= 0 then",
+   "now": "if tLevel2 <= 0 and s*(u - (y0 + level2*deltaY)) >= 0 then",
+   "tests": 7,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.5",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 167,
+   "kind": "relation reversed",
+   "was": "tLevel2 := if stepNow or s*(pre(uS) - (y0 + level2*deltaY)) >= 0 then time else",
+   "now": "tLevel2 := if stepNow or s*(pre(uS) - (y0 + level2*deltaY)) <= 0 then time else",
+   "tests": 7,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.6",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 185,
+   "kind": "not dropped",
+   "was": "wasOutside := not inBand;",
+   "now": "wasOutside :=  inBand;",
+   "tests": 7,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.Base",
+    "Testing.SignalAnalysis.StepResponse.CoarseSamples",
+    "Testing.SignalAnalysis.StepResponse.Levels",
+    "Testing.SignalAnalysis.StepResponse.Monotone",
+    "Testing.SignalAnalysis.StepResponse.Negative",
+    "Testing.SignalAnalysis.StepResponse.OneExtremum",
+    "Testing.SignalAnalysis.StepResponse.RestsOnLevel"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.7",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 219,
+   "kind": "sign",
+   "was": "zeta := 2*log(a1/a2)/sqrt(4*Modelica.Constants.pi^2 + (2*log(a1/a2))^2);",
+   "now": "zeta := 2*log(a1/a2)/sqrt(4*Modelica.Constants.pi^2 - (2*log(a1/a2))^2);",
+   "tests": 7,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "TimeLocators.AfterFor#2.1",
+   "file": "TimeLocators/AfterFor.mo",
+   "line": 23,
+   "kind": "and / or",
+   "was": "elsewhen pre(startDuration) and time >= pre(startTime) + duration then",
+   "now": "elsewhen pre(startDuration) or time >= pre(startTime) + duration then",
+   "tests": 4,
+   "caught_by": [
+    "Testing.TimeLocators.AfterFor.Base",
+    "Testing.TimeLocators.AfterFor.InitiallyTrue",
+    "Testing.TimeLocators.AfterFor.Retriggered",
+    "Testing.TimeLocators.AfterFor.RetriggeredInitially"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "TimeLocators.Every#2.1",
+   "file": "TimeLocators/Every.mo",
+   "line": 19,
+   "kind": "and / or",
+   "was": "y = time >= pre(durationStart) and time < pre(durationStart) + duration;",
+   "now": "y = time >= pre(durationStart) or time < pre(durationStart) + duration;",
+   "tests": 3,
+   "caught_by": [
+    "Testing.TimeLocators.Every.StartsAfterDuration"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "TimeLocators.Until#2.1",
+   "file": "TimeLocators/Until.mo",
+   "line": 9,
+   "kind": "not dropped",
+   "was": "y = not u;",
+   "now": "y =  u;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.TimeLocators.Until.Base",
+    "Testing.TimeLocators.Until.InitiallyTrue"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#2.1",
+   "file": "Utilities.mo",
+   "line": 50,
+   "kind": "limit included or not",
+   "was": "p2  := if i < nPoly then polygon[i + 1, :] else polygon[1, :];",
+   "now": "p2  := if i <= nPoly then polygon[i + 1, :] else polygon[1, :];",
+   "tests": 2,
+   "caught_by": [],
+   "not_run": [
+    "Testing.Functions.Polygon.Distance"
+   ],
+   "result": "stops the run",
+   "detail": "ygon.Distance.mat\": No such file or directory\nDeclaring variable: Boolean ok ;\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"Testing.Functions.Polygon.Distance.err\");\nInitial values for the following variables cannot be used:\n_derdummy\n_dummy\nWarning: The following error was detected at time: 0\n  Array subscripting: scalar index out of range\n  Failed condition: (i>=1)&&(i<=a.dims[a_dim])\nThe stack of functions is:\nRequirements.Utilities.distancePointToPolygon\nRequirements.Utilities.distancePointToPolygon(L, {1, 1})\n\n\nFixInitials:Init: Integrator failed to start model."
+  },
+  {
+   "id": "Utilities#2.2",
+   "file": "Utilities.mo",
+   "line": 57,
+   "kind": "min / max",
+   "was": "lambda :=max(min(lambda,1),0) \"Restrict lambda to the range 0..1\";",
+   "now": "lambda :=min(min(lambda,1),0) \"Restrict lambda to the range 0..1\";",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Distance"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#2.3",
+   "file": "Utilities.mo",
+   "line": 187,
+   "kind": "and / or",
+   "was": "if (x_new < x) == (x <= x_old) and",
+   "now": "if (x_new < x) == (x <= x_old) or",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Distance",
+    "Testing.Functions.Polygon.Inside"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#2.4",
+   "file": "Utilities.mo",
+   "line": 190,
+   "kind": "not dropped",
+   "was": "inside := not inside;",
+   "now": "inside :=  inside;",
+   "tests": 2,
+   "caught_by": [
+    "Testing.Functions.Polygon.Distance",
+    "Testing.Functions.Polygon.Inside"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Verify.ViolationStatistics#2.1",
+   "file": "Verify/ViolationStatistics.mo",
+   "line": 143,
+   "kind": "relation reversed",
+   "was": "if episode > 0 and tEpisodeEnd - tEpisodeStart >= minDuration then",
+   "now": "if episode < 0 and tEpisodeEnd - tEpisodeStart >= minDuration then",
+   "tests": 9,
+   "caught_by": [
+    "Testing.Verify.ViolationStatistics.Base",
+    "Testing.Verify.ViolationStatistics.MergeGap",
+    "Testing.Verify.ViolationStatistics.MergedAndLong",
+    "Testing.Verify.ViolationStatistics.MinDuration",
+    "Testing.Verify.ViolationStatistics.NoMargin",
+    "Testing.Verify.ViolationStatistics.Ratchet",
+    "Testing.Verify.ViolationStatistics.RunningViolation",
+    "Testing.Verify.ViolationStatistics.ViolatedAtStart"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Verify.ViolationStatistics#2.2",
+   "file": "Verify/ViolationStatistics.mo",
+   "line": 193,
+   "kind": "not dropped",
+   "was": "if not useMargin then",
+   "now": "if  useMargin then",
+   "tests": 9,
+   "caught_by": [],
+   "not_run": [
+    "Testing.Verify.ViolationStatistics.Base",
+    "Testing.Verify.ViolationStatistics.MergeGap",
+    "Testing.Verify.ViolationStatistics.MergedAndLong",
+    "Testing.Verify.ViolationStatistics.MinDuration",
+    "Testing.Verify.ViolationStatistics.NeverViolated",
+    "Testing.Verify.ViolationStatistics.NoMargin",
+    "Testing.Verify.ViolationStatistics.Ratchet",
+    "Testing.Verify.ViolationStatistics.RunningViolation",
+    "Testing.Verify.ViolationStatistics.ViolatedAtStart"
+   ],
+   "result": "not translated",
+   "detail": "tinuousWorst.tEpisodeWorst;</a>\nWarning: The problem is structurally singular for the element type Integer.\n\nThe number of scalar Integer unknown elements are 4.\nThe number of scalar Integer equation elements are 5.\nWarning: There are no unknowns that can be solved from the equations:\n  dut.property = p_.y;\n  which was derived from\n    dut.property = p_.y;\nTranslation aborted.\nWarning: WARNINGS have been issued.\nError: ERRORS have been issued.\nDeclaring variable: Boolean ok ;\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"Testing.Verify.ViolationStatistics.Base.err\");\n"
+  }
+ ],
+ "again2": [
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#2.1",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 109,
+   "kind": "relation reversed",
+   "was": "decayClosed := if ne >= 3 and aa1 > 0 then aa3/aa1 else 0;",
+   "now": "decayClosed := if ne <= 3 and aa1 > 0 then aa3/aa1 else 0;",
+   "tests": 36,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#2.2",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 130,
+   "kind": "limit included or not",
+   "was": "early := tl2 >= 0 or rho < 0;",
+   "now": "early := tl2 >= 0 or rho <= 0;",
+   "tests": 36,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAtBound"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.StepResponseCheck#2.5",
+   "file": "ChecksInFixedWindow/StepResponseCheck.mo",
+   "line": 188,
+   "kind": "not dropped",
+   "was": "if not closingByStep then",
+   "now": "if  closingByStep then",
+   "tests": 36,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.StepResponseCheck.DecidedAfterNextStep"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow.WhenRising#2.1",
+   "file": "ChecksInFixedWindow/WhenRising.mo",
+   "line": 17,
+   "kind": "relation reversed",
+   "was": "bandHeld = useUncertainty and condition and rhoLow < 0 and rhoHigh >= 0;",
+   "now": "bandHeld = useUncertainty and condition and rhoLow < 0 and rhoHigh <= 0;",
+   "tests": 8,
+   "caught_by": [
+    "Testing.ChecksInFixedWindow.WhenRising.BandAtStart"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion#2.1",
+   "file": "ChecksInFixedWindow_withFFT/MaxTotalHarmonicDistortion.mo",
+   "line": 46,
+   "kind": "limit included or not",
+   "was": "when {iTick == ns, terminal() and time < nextTime} then",
+   "now": "when {iTick == ns, terminal() and time <= nextTime} then",
+   "tests": 4,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.BandRising#2.1",
+   "file": "ChecksInSlidingWindow/BandRising.mo",
+   "line": 40,
+   "kind": "limit included or not",
+   "was": "when time >= t_first then",
+   "now": "when time > t_first then",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "ChecksInSlidingWindow.MaxRisingFrequency#2.1",
+   "file": "ChecksInSlidingWindow/MaxRisingFrequency.mo",
+   "line": 41,
+   "kind": "limit included or not",
+   "was": "when {checkRising, time >= pre(t_next)} then",
+   "now": "when {checkRising, time > pre(t_next)} then",
+   "tests": 6,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "Internal.SlidingWindow#2.3",
+   "file": "Internal/SlidingWindow.mo",
+   "line": 413,
+   "kind": "limit included or not",
+   "was": "if t2 > t - T then",
+   "now": "if t2 >= t - T then",
+   "tests": 22,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "LogicalBlocks.DelayedRising#2.1",
+   "file": "LogicalBlocks/DelayedRising.mo",
+   "line": 22,
+   "kind": "limit included or not",
+   "was": "y = u and time >= startTime + duration;",
+   "now": "y = u and time > startTime + duration;",
+   "tests": 3,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.2",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 144,
+   "kind": "limit included or not",
+   "was": "s := if deltaY > 0 then 1 else -1;",
+   "now": "s := if deltaY >= 0 then 1 else -1;",
+   "tests": 9,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.3",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 151,
+   "kind": "min / max",
+   "was": "base := max(abs(deltaY), maxDev);",
+   "now": "base := min(abs(deltaY), maxDev);",
+   "tests": 9,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.4",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 166,
+   "kind": "limit included or not",
+   "was": "if tLevel2 < 0 and s*(u - (y0 + level2*deltaY)) >= 0 then",
+   "now": "if tLevel2 <= 0 and s*(u - (y0 + level2*deltaY)) >= 0 then",
+   "tests": 9,
+   "caught_by": [],
+   "not_run": [],
+   "result": "SURVIVED",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.5",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 167,
+   "kind": "relation reversed",
+   "was": "tLevel2 := if stepNow or s*(pre(uS) - (y0 + level2*deltaY)) >= 0 then time else",
+   "now": "tLevel2 := if stepNow or s*(pre(uS) - (y0 + level2*deltaY)) <= 0 then time else",
+   "tests": 9,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.CoarseSamples"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "SignalAnalysis.StepResponse#2.7",
+   "file": "SignalAnalysis/StepResponse.mo",
+   "line": 219,
+   "kind": "sign",
+   "was": "zeta := 2*log(a1/a2)/sqrt(4*Modelica.Constants.pi^2 + (2*log(a1/a2))^2);",
+   "now": "zeta := 2*log(a1/a2)/sqrt(4*Modelica.Constants.pi^2 - (2*log(a1/a2))^2);",
+   "tests": 9,
+   "caught_by": [
+    "Testing.SignalAnalysis.StepResponse.StronglyDamped"
+   ],
+   "not_run": [],
+   "result": "caught",
+   "detail": ""
+  },
+  {
+   "id": "Utilities#2.1",
+   "file": "Utilities.mo",
+   "line": 50,
+   "kind": "limit included or not",
+   "was": "p2  := if i < nPoly then polygon[i + 1, :] else polygon[1, :];",
+   "now": "p2  := if i <= nPoly then polygon[i + 1, :] else polygon[1, :];",
+   "tests": 2,
+   "caught_by": [],
+   "not_run": [
+    "Testing.Functions.Polygon.Distance"
+   ],
+   "result": "stops the run",
+   "detail": "ygon.Distance.mat\": No such file or directory\nDeclaring variable: Boolean ok ;\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"Testing.Functions.Polygon.Distance.err\");\nInitial values for the following variables cannot be used:\n_derdummy\n_dummy\nWarning: The following error was detected at time: 0\n  Array subscripting: scalar index out of range\n  Failed condition: (i>=1)&&(i<=a.dims[a_dim])\nThe stack of functions is:\nRequirements.Utilities.distancePointToPolygon\nRequirements.Utilities.distancePointToPolygon(L, {1, 1})\n\n\nFixInitials:Init: Integrator failed to start model."
+  },
+  {
+   "id": "Verify.ViolationStatistics#2.2",
+   "file": "Verify/ViolationStatistics.mo",
+   "line": 193,
+   "kind": "not dropped",
+   "was": "if not useMargin then",
+   "now": "if  useMargin then",
+   "tests": 9,
+   "caught_by": [],
+   "not_run": [
+    "Testing.Verify.ViolationStatistics.Base",
+    "Testing.Verify.ViolationStatistics.MergeGap",
+    "Testing.Verify.ViolationStatistics.MergedAndLong",
+    "Testing.Verify.ViolationStatistics.MinDuration",
+    "Testing.Verify.ViolationStatistics.NeverViolated",
+    "Testing.Verify.ViolationStatistics.NoMargin",
+    "Testing.Verify.ViolationStatistics.Ratchet",
+    "Testing.Verify.ViolationStatistics.RunningViolation",
+    "Testing.Verify.ViolationStatistics.ViolatedAtStart"
+   ],
+   "result": "not translated",
+   "detail": "tinuousWorst.tEpisodeWorst;</a>\nWarning: The problem is structurally singular for the element type Integer.\n\nThe number of scalar Integer unknown elements are 4.\nThe number of scalar Integer equation elements are 5.\nWarning: There are no unknowns that can be solved from the equations:\n  dut.property = p_.y;\n  which was derived from\n    dut.property = p_.y;\nTranslation aborted.\nWarning: WARNINGS have been issued.\nError: ERRORS have been issued.\nDeclaring variable: Boolean ok ;\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"Testing.Verify.ViolationStatistics.Base.err\");\n"
+  }
+ ]
+}

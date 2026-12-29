@@ -48,5 +48,8 @@ equation
 <p>No rising edge allowed; three rising edges in the first phase, one in the second.</p>
 <p>MC/DC role: violated in both phases</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-no-rising.count-rising/definition",
+      "fixed-no-rising.margin/definition",
+      "fixed-no-rising.verdict/definition"}));
 end Base;

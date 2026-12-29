@@ -1,0 +1,182 @@
+# Copyright © 2026 Model Based Innovation LLC. All rights reserved.
+# The component-family partition of Requirements: the unit one CMP record (MTMD) is written for.
+# Drafted by csp modelica families --propose on 2026-12-28 from the package
+# tree: one family per top-level package, plus the structural classes. Split families by
+# referent, write each title and summary, and keep every class in exactly one family
+# (csp modelica families --lint). Each family with claims starts at CL1, the lowest level the
+# schema accepts, marked 'unevidenced: true': remove the marker once the family's
+# establishing tests have run and passed (families --lint reports it until then). The
+# structural family's CL1 is nominal: structure carries no claims.
+# mathematical-algorithmic: the classes are right when they compute their definition. A
+# class that must match nature belongs in a family with role physics instead. A package
+# named here stands for the functions directly in it.
+schema: 1
+families:
+  four-valued-logic:
+    role: mathematical-algorithmic
+    level: CL1
+    unevidenced: true
+    title: 'Four-valued logic'
+    summary: 'Conjunction, disjunction and negation of the values Violated, Undecided, Satisfied and Undefined, their folds, counts, margins and bands, and the conversions. Referents: the published truth tables (CRML/ETL) and the documented tables.'
+    classes:
+    - Requirements.LogicalFunctions
+    - Requirements.LogicalBlocks.PropertyAnd
+    - Requirements.LogicalBlocks.PropertyOr
+    - Requirements.LogicalBlocks.PropertyNot
+    - Requirements.LogicalBlocks.AllTrue
+    - Requirements.LogicalBlocks.AnyTrue
+    - Requirements.LogicalBlocks.BooleanToProperty
+    - Requirements.LogicalBlocks.IntegerToProperty
+    - Requirements.LogicalBlocks.PropertyToBoolean
+    - Requirements.LogicalBlocks.PropertyToInteger
+  fixed-window-checks:
+    role: mathematical-algorithmic
+    level: CL1
+    unevidenced: true
+    title: 'Checks in a fixed window'
+    summary: 'Verdict, margin and measured quantity of a check while a condition holds: durations, counts of rising edges, bands, regions and conditions. Referents: sets of instants, counts and distances worked out from the stimuli in exact arithmetic.'
+    classes:
+    - Requirements.ChecksInFixedWindow.MinDuration
+    - Requirements.ChecksInFixedWindow.MaxDuration
+    - Requirements.ChecksInFixedWindow.BandDuration
+    - Requirements.ChecksInFixedWindow.NoRising
+    - Requirements.ChecksInFixedWindow.FixedRising
+    - Requirements.ChecksInFixedWindow.MinRising
+    - Requirements.ChecksInFixedWindow.MaxRising
+    - Requirements.ChecksInFixedWindow.BandRising
+    - Requirements.ChecksInFixedWindow.MaxRisingFrequency
+    - Requirements.ChecksInFixedWindow.During
+    - Requirements.ChecksInFixedWindow.WhenRising
+    - Requirements.ChecksInFixedWindow.WhenFalling
+    - Requirements.ChecksInFixedWindow.WhenChanging
+    - Requirements.ChecksInFixedWindow.WithinBand
+    - Requirements.ChecksInFixedWindow.GreaterEqual
+    - Requirements.ChecksInFixedWindow.RegionFraction
+    - Requirements.ChecksInFixedWindow.WithinDomain
+    - Requirements.ChecksInFixedWindow.StableSignal
+    - Requirements.Utilities
+  sliding-window-checks:
+    role: mathematical-algorithmic
+    level: CL1
+    unevidenced: true
+    title: 'Checks in a sliding window'
+    summary: 'Durations, counts, frequencies and increases over the last window, and the ring buffer behind them. Referents: the same sets and counts over [t - window, t], in exact arithmetic.'
+    classes:
+    - Requirements.ChecksInSlidingWindow.MaxDuration
+    - Requirements.ChecksInSlidingWindow.MinDuration
+    - Requirements.ChecksInSlidingWindow.BandDuration
+    - Requirements.ChecksInSlidingWindow.MaxAccumulatedDuration
+    - Requirements.ChecksInSlidingWindow.MinAccumulatedDuration
+    - Requirements.ChecksInSlidingWindow.MinAccumulatedDuration2
+    - Requirements.ChecksInSlidingWindow.BandAccumulatedDuration
+    - Requirements.ChecksInSlidingWindow.MaxRising
+    - Requirements.ChecksInSlidingWindow.MinRising
+    - Requirements.ChecksInSlidingWindow.BandRising
+    - Requirements.ChecksInSlidingWindow.MaxRisingFrequency
+    - Requirements.ChecksInSlidingWindow.MaxFrequency
+    - Requirements.ChecksInSlidingWindow.MaxIncrease
+    - Requirements.ChecksInSlidingWindow.MaxPercentageIncrease
+    - Requirements.Internal.SlidingWindow
+    - Requirements.Internal.TestSlidingWindow
+    explained:
+      Requirements.Internal.TestSlidingWindow: 'test functions of the ring buffer: they establish the claims of Internal.SlidingWindow and are not used by any block'
+  spectrum-checks:
+    role: mathematical-algorithmic
+    level: CL1
+    unevidenced: true
+    title: 'Checks of a spectrum'
+    summary: 'Amplitude limits over the frequency and the total harmonic distortion of a sampled phase of a signal. Referent: the line spectrum of a sum of sines at multiples of the frequency resolution.'
+    classes:
+    - Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain
+    - Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain
+    - Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion
+    - Requirements.ChecksInFixedWindow_withFFT.Internal
+  step-response:
+    role: mathematical-algorithmic
+    level: CL1
+    unevidenced: true
+    title: 'Step-response metrics'
+    summary: 'Overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio of a sampled response, and their bounds. Referent: the corner points of a polygonal response.'
+    classes:
+    - Requirements.SignalAnalysis.StepResponse
+    - Requirements.ChecksInFixedWindow.StepResponseCheck
+  eigenvalue-checks:
+    role: mathematical-algorithmic
+    level: CL1
+    unevidenced: true
+    title: 'Eigenvalue checks'
+    summary: 'Real part, damping, frequency and time constant of the modes of a state matrix or a mode table, and regions of the complex plane. Referent: closed forms of the eigenvalues of second-order blocks.'
+    classes:
+    - Requirements.LinearAnalysis
+    - Requirements.LinearAnalysis.EigenvalueCheck
+    - Requirements.LinearAnalysis.EigenvaluesWithinRegion
+    - Requirements.LinearAnalysis.ModeTableCheck
+    - Requirements.LinearAnalysis.ModesWithinRegion
+  signals-and-locators:
+    role: mathematical-algorithmic
+    level: CL1
+    unevidenced: true
+    title: 'Time locators, signal analysis, sources and units'
+    summary: 'Blocks that say when a check applies, that prepare its signals, or that supply constants and data, and the unit conversions. Referents: truth tables, exact integrals and derivatives, unit definitions.'
+    classes:
+    - Requirements.TimeLocators.After
+    - Requirements.TimeLocators.Until
+    - Requirements.TimeLocators.AfterFor
+    - Requirements.TimeLocators.AfterUntil
+    - Requirements.TimeLocators.Every
+    - Requirements.SignalAnalysis.TimeMonitoring
+    - Requirements.SignalAnalysis.TriggeredIntegrator
+    - Requirements.SignalAnalysis.MovingAverage
+    - Requirements.SignalAnalysis.CrossingMonitoring
+    - Requirements.SignalAnalysis.ApproximateDerivativeWithWindow
+    - Requirements.SignalAnalysis.ApproximateDerivativeWithFilter
+    - Requirements.SignalAnalysis.ExactDerivative
+    - Requirements.LogicalBlocks.DelayedRising
+    - Requirements.LogicalBlocks.GreaterThreshold
+    - Requirements.LogicalBlocks.GreaterEqualThreshold
+    - Requirements.LogicalBlocks.LessThreshold
+    - Requirements.LogicalBlocks.LessEqualThreshold
+    - Requirements.LogicalBlocks.WithinBand
+    - Requirements.LogicalBlocks.FallingEdgeTerminate
+    - Requirements.Sources.RealConstant
+    - Requirements.Sources.IntegerConstant
+    - Requirements.Sources.BooleanConstant
+    - Requirements.Sources.PropertyConstant
+    - Requirements.Sources.RealExpression
+    - Requirements.Sources.IntegerExpression
+    - Requirements.Sources.BooleanExpression
+    - Requirements.Sources.PropertyTable
+    - Requirements.Internal.CSV
+    - Requirements.Units.Conversions
+    - Requirements.Units.Phasors
+  verdicts-and-statistics:
+    role: mathematical-algorithmic
+    level: CL1
+    unevidenced: true
+    title: 'Verdicts of a run, log file and violation statistics'
+    summary: 'The verdict of a requirement over a run, its line in the log file, and how often, how long and how badly it was violated. Referents: the documented rules and formats, applied by hand to given verdicts.'
+    classes:
+    - Requirements.Verify.Requirement
+    - Requirements.Verify.BooleanRequirement
+    - Requirements.Verify.PrintViolations
+    - Requirements.Verify.ViolationStatistics
+    - Requirements.Internal
+    - Requirements.Internal.ContinuousWorst
+    - Requirements.Internal.RatchetWorst
+    - Requirements.Internal.StatisticsLogger
+    - Requirements.Internal.SortingPort
+    explained:
+      Requirements.Internal.ContinuousWorst: 'part of Verify.ViolationStatistics, where its result (worstMargin, episodeWorstMargin with method Continuous) is claimed'
+      Requirements.Internal.RatchetWorst: 'part of Verify.ViolationStatistics, where its result (worstMargin, episodeWorstMargin with method Ratchet) is claimed'
+      Requirements.Internal.StatisticsLogger: 'writes the statistics line of the log file; that line is claimed at Verify.Requirement'
+      Requirements.Internal.SortingPort: 'connector-like port that orders the log lines; no value is computed'
+  structure:
+    role: structural
+    level: CL1
+    title: 'Connectors, partial classes and types'
+    summary: 'Connectors, partial blocks, enumerations and unit types: they carry no claims, and the CL1 is nominal.'
+    classes:
+    - Requirements.Interfaces
+    - Requirements.Types
+    - Requirements.Units.NonSI
+    - Requirements.Sources.PartialSignalsFromFile

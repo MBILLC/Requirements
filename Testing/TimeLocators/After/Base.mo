@@ -19,5 +19,6 @@ model Base "The input rises twice"
 <p>The input rises twice.</p>
 <p>MC/DC role: before and after the first rising edge; the falling edge and the second rise change nothing</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"locator-after.output/definition"}));
 end Base;

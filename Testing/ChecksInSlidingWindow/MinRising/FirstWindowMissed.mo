@@ -16,5 +16,8 @@ model FirstWindowMissed "The minimum is 3; only two edges come in the first wind
 <p>The minimum is 3; only two edges come in the first window.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>first</code>: the verdict must become Violated when the first window is complete</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-min-rising.margin/definition",
+      "sliding-min-rising.n-rising/definition",
+      "sliding-min-rising.verdict/definition"}));
 end FirstWindowMissed;

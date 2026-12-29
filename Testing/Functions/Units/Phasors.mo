@@ -17,5 +17,6 @@ model Phasors "Polar and rectangular form of phasors"
 <p>Polar and rectangular form of phasors.</p>
 <p>MC/DC role: every quadrant, and the wrapping on both sides</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"phasors.polar-form/definition"}));
 end Phasors;

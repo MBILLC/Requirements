@@ -49,5 +49,8 @@ equation
 <p>Exactly 2 rising edges required; three rising edges in the first phase, one in the second.</p>
 <p>MC/DC role: reached and then exceeded (first phase), not reached (second phase)</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-fixed-rising.count-rising/definition",
+      "fixed-fixed-rising.margin/definition",
+      "fixed-fixed-rising.verdict/definition"}));
 end Base;

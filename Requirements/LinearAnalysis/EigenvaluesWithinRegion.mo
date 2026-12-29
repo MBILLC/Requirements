@@ -38,5 +38,26 @@ signed distance of any mode (or its conjugate) to it --
 <a href=\"modelica://Requirements.Utilities.distancePointToPolygon\">Utilities.distancePointToPolygon</a>,
 positive inside -- over the requirement's scale. Evaluated once on parameters, constant over the run.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "704fb6cee782f3a751b78f929414f43434a3d8b35527d0f1c725eb1f742fd6f5",
+      effects = {
+        __CMP_Effect(id = "linear-eigenvalues-within-region.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "linear-eigenvalues-within-region.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand. The region is a rectangle, so the distance to its nearest side is read off",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: nx = 1, 3; tauFast = 0.8; scale = 0.5",
+            evidence = "report sec 3.6; 6 tests in Testing.LinearAnalysis.EigenvaluesWithinRegion")}),
+        __CMP_Effect(id = "linear-eigenvalues-within-region.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "linear-eigenvalues-within-region.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand. The region is a rectangle, so the distance to its nearest side is read off",
+            tolerance = "1e-9 absolute, checked in every establishing test",
+            domain = "as run: nx = 1, 3; tauFast = 0.8; scale = 0.5",
+            evidence = "report sec 3.6; 6 tests in Testing.LinearAnalysis.EigenvaluesWithinRegion")})}));
 end EigenvaluesWithinRegion;

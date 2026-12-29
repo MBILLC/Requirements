@@ -2,6 +2,8 @@ Base
 InitiallyTrue
 AlwaysTrue
 NeverTrue
+AtLowerLimit
+AtUpperLimit
 ExceededInFirstWindow
 Scale
 NoMargin

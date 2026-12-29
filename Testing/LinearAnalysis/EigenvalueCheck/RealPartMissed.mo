@@ -24,5 +24,8 @@ model RealPartMissed "Not every real part is below -0.7"
 <p>Not every real part is below -0.7.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the bound</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.real-part/margin",
+      "linear-eigenvalue-check.real-part/verdict",
+      "mode-functions.predicates/definition"}));
 end RealPartMissed;

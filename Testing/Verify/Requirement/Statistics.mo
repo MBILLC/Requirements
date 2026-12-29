@@ -33,5 +33,7 @@ equation
 <p>The statistics are logged beside the verdict.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>computeStatistics</code> and <code>useMargin</code>: one violation of 2 s in 5 s of applicable time, a fraction of 0.4</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"log-functions.lines/definition",
+      "verify-requirement.statistics/log-line"}));
 end Statistics;

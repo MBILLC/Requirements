@@ -70,5 +70,13 @@ model Constants "Constants, expressions and a property table"
 <p>Constants, expressions and a property table.</p>
 <p>MC/DC role: each block with a value other than its default</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"source-boolean-constant.output/definition",
+      "source-boolean-expression.output/definition",
+      "source-integer-constant.output/definition",
+      "source-integer-expression.output/definition",
+      "source-property-constant.output/definition",
+      "source-property-table.output/definition",
+      "source-real-constant.output/definition",
+      "source-real-expression.output/definition"}));
 end Constants;

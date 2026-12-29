@@ -236,5 +236,28 @@ inside a polygon). The signed distance is the margin of the polygonal-region che
 <a href=\"modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion\">LinearAnalysis.EigenvaluesWithinRegion</a>:
 positive while a point stays inside its domain, negative when it leaves it.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.3", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "3048be73a7cf8f11001ac1e0cd97a1960d64d8ccca0f67c947df58dc83e0511e",
+      effects = {
+        __CMP_Effect(id = "polygon.distance", provides = {"distancePointToPolygon"},
+          covers = {"distancePointToPolygon"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "polygon.distance/definition",
+            referent = "closed-form",
+            statement = "The signed distance of a point to a polygon with right angles is the distance read off the drawing, positive inside, for both orientations",
+            tolerance = "1e-6 absolute, logic exact, checked in every establishing test",
+            domain = "as run: arguments = 10 points at one concave polygon",
+            evidence = "report sec 3.2; Testing.Functions.Polygon.Distance")}),
+        __CMP_Effect(id = "polygon.inside", provides = {"isInsidePolygon"},
+          covers = {"isInsidePolygon"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "polygon.inside/definition",
+            referent = "closed-form",
+            statement = "isInsidePolygon is true for points inside, on an edge and on a corner of a triangle, and false outside",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: arguments = 15 points at a triangle, at the origin and away from it",
+            evidence = "report sec 3.2; Testing.Functions.Polygon.Inside")})}));
 end Utilities;

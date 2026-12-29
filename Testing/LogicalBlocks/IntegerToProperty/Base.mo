@@ -19,5 +19,6 @@ model Base "All four codes"
 <p>All four codes.</p>
 <p>MC/DC role: all four values; other codes are refused (see the refusal cases)</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-integer-to-property.verdict/definition"}));
 end Base;

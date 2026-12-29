@@ -92,5 +92,17 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "44b83274ef19a002dd7f3f4625abfa0d6d6555ac896eb753b4853ffa53e5182a",
+      effects = {
+        __CMP_Effect(id = "locator-after.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "locator-after.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: true from the first instant at which u has been true",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: the stimuli of the establishing tests",
+            evidence = "report sec 3.7; 2 tests in Testing.TimeLocators.After")})}));
 end After;

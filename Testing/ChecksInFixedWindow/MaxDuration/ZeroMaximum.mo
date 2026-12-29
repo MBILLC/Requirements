@@ -11,5 +11,8 @@ model ZeroMaximum "A maximum of 0"
 <p>A maximum of 0.</p>
 <p>MC/DC role: pairs with <code>Base</code>: any true instant of check violates</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-max-duration.duration/definition",
+      "fixed-max-duration.margin/definition",
+      "fixed-max-duration.verdict/definition"}));
 end ZeroMaximum;

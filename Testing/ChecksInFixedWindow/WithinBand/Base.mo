@@ -47,5 +47,7 @@ equation
 <p>A band of -1 to 1; u inside, on both limits, above and below.</p>
 <p>MC/DC role: both limits, each crossed while the other holds</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-within-band.margin/definition",
+      "fixed-within-band.verdict/definition"}));
 end Base;

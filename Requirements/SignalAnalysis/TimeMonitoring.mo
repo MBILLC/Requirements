@@ -96,5 +96,17 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "48512a676b20982e289127236fd0265945b8a4c2ad5a4165e9977014f8a1fa45",
+      effects = {
+        __CMP_Effect(id = "signal-time-monitoring.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "signal-time-monitoring.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the time since the last rising edge of u while u is true, else 0",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: the stimuli of the establishing tests",
+            evidence = "report sec 3.7; 2 tests in Testing.SignalAnalysis.TimeMonitoring")})}));
 end TimeMonitoring;

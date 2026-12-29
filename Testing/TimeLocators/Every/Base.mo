@@ -16,5 +16,6 @@ model Base "1.5 s of every 4 s"
 <p>1.5 s of every 4 s.</p>
 <p>MC/DC role: start and end of three intervals</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"locator-every.output/definition"}));
 end Base;

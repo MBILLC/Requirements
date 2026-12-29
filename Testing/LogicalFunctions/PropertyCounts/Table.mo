@@ -13,5 +13,6 @@ model Table "cardSatisfied, cardUndecided, cardViolated and cardUndefined for al
 <p>cardSatisfied, cardUndecided, cardViolated and cardUndefined for all 64 triples.</p>
 <p>MC/DC role: every combination of the inputs</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logic-functions.property-counts/definition"}));
 end Table;

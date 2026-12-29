@@ -83,6 +83,13 @@ def durations(cls, kind, lo, hi, boolean=False):
     if hi is not None:
         rows.append(("y", f"{out} <= upperLimit", C("Base") + ", t = 4", C("Base") + ", t = 8.3"))
     variants = [TRUE0, ALWAYS, NEVER]
+    both = lo is not None and hi is not None
+    for x in [x for x in params if x != "window"]:
+        name = "At" + x[0].upper() + x[1:] if both else "AtLimit"
+        variants.append(dict(name=name, desc="A true phase of exactly the limit, 1.5 s", sig=dict(check=Bool(0, 1, "2.5")),
+                             params={"lowerLimit": fr("0.5"), "upperLimit": 3, x: fr("1.5")} if both else {x: fr("1.5")},
+                             role="pairs with <code>Base</code> for the relation with the limit: the limit itself is allowed"))
+        rows.append(("y", f"{out} exactly at {x}", C(name) + ", t = 3", C("Base")))
     if lo is not None and hi is not None:
         variants.append(dict(name="ExceededInFirstWindow", desc="The upper limit is exceeded before the first window is complete",
                              sig=dict(check=Bool(0, "0.2", 9)),
@@ -144,12 +151,16 @@ family("BandRising", count, CNT, "nRising",
 FD = dict(sig=dict(check=EDG), params=dict(window=W, freqHzMeanMax=fr("0.4")))
 family("MaxRisingFrequency", lambda s, p: O.sliding_frequency(s["check"], p["window"], p["freqHzMeanMax"], False),
        "Referent: (n - 1)/window with n the number of rising edges in (t - window, t], 0 for n &lt; 2.", "freqHzMean",
-       dict(desc="Three rising edges in 4 s, at most 0.4 Hz", **FD, role="0, 1, 2 and 3 edges in the window"), CV,
+       dict(desc="Three rising edges in 4 s, at most 0.4 Hz", **FD, role="0, 1, 2 and 3 edges in the window"),
+       [*CV, dict(name="AtLimit", desc="Three rising edges in 4 s are exactly the limit of 0.5 Hz", params=dict(freqHzMeanMax=fr("0.5")),
+                  role="pairs with <code>Base</code> for <code>freqHzMean &lt;= freqHzMeanMax</code>: the limit itself is allowed")],
        [*CROW, ("mean frequency", "nRising > 1", C("Base") + ", t = 2", C("Base") + ", t = 1"),
         ("y", "freqHzMean <= freqHzMeanMax", C("Base") + ", t = 2", C("Base") + ", t = 3")], True)
 family("MaxFrequency", lambda s, p: O.sliding_frequency(s["check"], p["window"], p["freqHzMeanMax"], True),
        "Referent: (n - 1)/(2*window) with n the number of changes of check in (t - window, t], 0 for n &lt; 2.", "freqHzMean",
-       dict(desc="Six changes in 4 s, at most 0.4 Hz", **FD, role="0 to 6 changes in the window"), CV,
+       dict(desc="Six changes in 4 s, at most 0.4 Hz", **FD, role="0 to 6 changes in the window"),
+       [*CV, dict(name="AtLimit", desc="Six changes in 4 s are exactly the limit of 0.625 Hz", params=dict(freqHzMeanMax=fr("0.625")),
+                  role="pairs with <code>Base</code> for <code>freqHzMean &lt;= freqHzMeanMax</code>: the limit itself is allowed")],
        [("buffer updated", "check changes", C("Base") + ", t = 1", C("NeverRising")),
         ("buffer updated", "oldest change leaves", C("Base") + ", t = 5", C("NeverRising")),
         ("mean frequency", "nCrossing > 1", C("Base") + ", t = 1.5", C("Base") + ", t = 1"),
@@ -159,7 +170,9 @@ family("MaxRising".replace("Rising", "Increase"), lambda s, p: O.max_increase(s[
        dict(desc="A ramp of 1 for 3 s, a rest, a fall", sig=dict(u=PWL((0, 1), (2, 1, 1), (5, 4), (11, 4, -1), (14, 1))),
             params=dict(window=W, upperLimit=fr("2.4")), role="the increase passes the limit upwards and downwards; a decrease never violates"),
        [dict(name="FirstWindow", desc="The increase comes in the first window", sig=dict(u=PWL((0, 1, 1), (3, 4))),
-             role="pairs with <code>Base</code>: before t = window the increase counts from the initial value")],
+             role="pairs with <code>Base</code>: before t = window the increase counts from the initial value"),
+        dict(name="AtLimit", desc="A step of exactly the limit", sig=dict(u=PWL((0, 1), (2, 3))), params=dict(upperLimit=2),
+             role="pairs with <code>Base</code> for <code>increase &lt;= upperLimit</code>: the limit itself is allowed")],
        [("y", "increase <= upperLimit", C("Base") + ", t = 4", C("Base") + ", t = 5")], True, "1e-4")
 family("MaxPercentageIncrease", lambda s, p: O.max_percentage_increase(s["u"], p["window"], p["upperPercentageLimit"]),
        "Referent: 100*(u(t) - u(t - window))/|u(t - window)| of a piecewise constant u.", "percentageIncrease",
@@ -168,6 +181,8 @@ family("MaxPercentageIncrease", lambda s, p: O.max_percentage_increase(s["u"], p
        [dict(name="NegativeValue", desc="A negative u rises towards 0", sig=dict(u=PWL((0, -4), (2, -3), (7, -1))),
              role="pairs with <code>Base</code> for the sign of the reference value: its magnitude is the base"),
         dict(name="ZeroReference", desc="The value at the start of the window is 0", sig=dict(u=PWL((0, 0), (2, 0), (7, fr("0.000000000001")))),
-             role="pairs with <code>Base</code> for <code>max(|u|, u_small)</code>: u_small is the base, no division by zero")],
+             role="pairs with <code>Base</code> for <code>max(|u|, u_small)</code>: u_small is the base, no division by zero"),
+        dict(name="AtLimit", desc="A step of exactly the limit, 25 %", sig=dict(u=PWL((0, 4), (2, 5))), params=dict(upperPercentageLimit=25),
+             role="pairs with <code>Base</code> for <code>percentageIncrease &lt;= upperPercentageLimit</code>: the limit itself is allowed")],
        [("denominator", "|u(t - window)| > u_small", C("Base"), C("ZeroReference")),
         ("y", "percentageIncrease <= upperPercentageLimit", C("Base") + ", t = 3", C("Base") + ", t = 8")], True, "1e-4")

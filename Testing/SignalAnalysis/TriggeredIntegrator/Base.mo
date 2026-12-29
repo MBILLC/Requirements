@@ -26,5 +26,6 @@ model Base "Two active phases"
 <p>Two active phases.</p>
 <p>MC/DC role: active true and false, reset at the second rising edge</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"signal-triggered-integrator.output/definition"}));
 end Base;

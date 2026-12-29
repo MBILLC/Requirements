@@ -33,5 +33,8 @@ model Base "A distortion of 20 % against a limit of 30 %"
 <p>A distortion of 20 % against a limit of 30 %.</p>
 <p>MC/DC role: Satisfied</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"spectrum-functions.through-the-blocks/definition",
+      "spectrum-max-total-harmonic-distortion.margin/definition",
+      "spectrum-max-total-harmonic-distortion.verdict/definition"}));
 end Base;

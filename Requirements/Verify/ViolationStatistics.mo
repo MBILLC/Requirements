@@ -306,5 +306,82 @@ does the same for a stand-alone instance). Examples:
 <tr><td valign=\"top\"> Oct. 19, 2026 </td>
     <td valign=\"top\"> New block (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "68f3a84bedb66df6180c9339f821454f2450e0bf411dca71f3c0ec32bc9e5747",
+      effects = {
+        __CMP_Effect(id = "verify-violation-statistics.n-violations", provides = {"nViolations"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-violation-statistics.n-violations/definition",
+            referent = "closed-form",
+            statement = "The output nViolations equals the value computed outside the library from the definition, at every check instant. Definition: the violated phases of a given property, counted and measured by hand rules; the least value of a piecewise linear margin over the decided phases. The method Continuous finds a minimum about T = 0.01 s late, the method Ratchet to a resolution of 0.01: with slopes up to 1 the stated tolerance on the margin is 0.03",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: minDuration = 0, 0.9, 1.8; mergeGap = 0, 0.3; method = Ratchet, Continuous; useMargin = true, false",
+            evidence = "report sec 3.8; 9 tests in Testing.Verify.ViolationStatistics")}),
+        __CMP_Effect(id = "verify-violation-statistics.total-duration", provides = {"totalDuration"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-violation-statistics.total-duration/definition",
+            referent = "closed-form",
+            statement = "The output totalDuration equals the value computed outside the library from the definition, at every check instant. Definition: the violated phases of a given property, counted and measured by hand rules; the least value of a piecewise linear margin over the decided phases. The method Continuous finds a minimum about T = 0.01 s late, the method Ratchet to a resolution of 0.01: with slopes up to 1 the stated tolerance on the margin is 0.03",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: minDuration = 0, 0.9, 1.8; mergeGap = 0, 0.3; method = Ratchet, Continuous; useMargin = true, false",
+            evidence = "report sec 3.8; 9 tests in Testing.Verify.ViolationStatistics")}),
+        __CMP_Effect(id = "verify-violation-statistics.current-duration", provides = {"currentDuration"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-violation-statistics.current-duration/definition",
+            referent = "closed-form",
+            statement = "The output currentDuration equals the value computed outside the library from the definition, at every check instant. Definition: the violated phases of a given property, counted and measured by hand rules; the least value of a piecewise linear margin over the decided phases. The method Continuous finds a minimum about T = 0.01 s late, the method Ratchet to a resolution of 0.01: with slopes up to 1 the stated tolerance on the margin is 0.03",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: minDuration = 0, 0.9, 1.8; mergeGap = 0, 0.3; method = Ratchet, Continuous; useMargin = true, false",
+            evidence = "report sec 3.8; 9 tests in Testing.Verify.ViolationStatistics")}),
+        __CMP_Effect(id = "verify-violation-statistics.longest-duration", provides = {"longestDuration"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-violation-statistics.longest-duration/definition",
+            referent = "closed-form",
+            statement = "The output longestDuration equals the value computed outside the library from the definition, at every check instant. Definition: the violated phases of a given property, counted and measured by hand rules; the least value of a piecewise linear margin over the decided phases. The method Continuous finds a minimum about T = 0.01 s late, the method Ratchet to a resolution of 0.01: with slopes up to 1 the stated tolerance on the margin is 0.03",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: minDuration = 0, 0.9, 1.8; mergeGap = 0, 0.3; method = Ratchet, Continuous; useMargin = true, false",
+            evidence = "report sec 3.8; 9 tests in Testing.Verify.ViolationStatistics")}),
+        __CMP_Effect(id = "verify-violation-statistics.violated-fraction", provides = {"violatedFraction"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-violation-statistics.violated-fraction/definition",
+            referent = "closed-form",
+            statement = "The output violatedFraction equals the value computed outside the library from the definition, at every check instant. Definition: the violated phases of a given property, counted and measured by hand rules; the least value of a piecewise linear margin over the decided phases. The method Continuous finds a minimum about T = 0.01 s late, the method Ratchet to a resolution of 0.01: with slopes up to 1 the stated tolerance on the margin is 0.03",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: minDuration = 0, 0.9, 1.8; mergeGap = 0, 0.3; method = Ratchet, Continuous; useMargin = true, false",
+            evidence = "report sec 3.8; 9 tests in Testing.Verify.ViolationStatistics")}),
+        __CMP_Effect(id = "verify-violation-statistics.t-longest-start", provides = {"tLongestStart"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-violation-statistics.t-longest-start/definition",
+            referent = "closed-form",
+            statement = "The output tLongestStart equals the value computed outside the library from the definition, at every check instant. Definition: the violated phases of a given property, counted and measured by hand rules; the least value of a piecewise linear margin over the decided phases. The method Continuous finds a minimum about T = 0.01 s late, the method Ratchet to a resolution of 0.01: with slopes up to 1 the stated tolerance on the margin is 0.03",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: minDuration = 0, 0.9, 1.8; mergeGap = 0, 0.3; method = Ratchet, Continuous; useMargin = true, false",
+            evidence = "report sec 3.8; 9 tests in Testing.Verify.ViolationStatistics")}),
+        __CMP_Effect(id = "verify-violation-statistics.worst-margin", provides = {"worstMargin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-violation-statistics.worst-margin/definition",
+            referent = "closed-form",
+            statement = "The output worstMargin equals the value computed outside the library from the definition, at every check instant. Definition: the violated phases of a given property, counted and measured by hand rules; the least value of a piecewise linear margin over the decided phases. The method Continuous finds a minimum about T = 0.01 s late, the method Ratchet to a resolution of 0.01: with slopes up to 1 the stated tolerance on the margin is 0.03",
+            tolerance = "0.03 absolute, checked in every establishing test",
+            domain = "as run: minDuration = 0, 0.9, 1.8; mergeGap = 0, 0.3; method = Ratchet, Continuous; useMargin = true, false",
+            evidence = "report sec 3.8; 9 tests in Testing.Verify.ViolationStatistics")}),
+        __CMP_Effect(id = "verify-violation-statistics.episode-worst-margin", provides = {"episodeWorstMargin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-violation-statistics.episode-worst-margin/definition",
+            referent = "closed-form",
+            statement = "The output episodeWorstMargin equals the value computed outside the library from the definition, at every check instant. Definition: the violated phases of a given property, counted and measured by hand rules; the least value of a piecewise linear margin over the decided phases. The method Continuous finds a minimum about T = 0.01 s late, the method Ratchet to a resolution of 0.01: with slopes up to 1 the stated tolerance on the margin is 0.03",
+            tolerance = "0.03 absolute, checked in every establishing test",
+            domain = "as run: minDuration = 0, 0.9, 1.8; mergeGap = 0, 0.3; method = Ratchet, Continuous; useMargin = true, false",
+            evidence = "report sec 3.8; 9 tests in Testing.Verify.ViolationStatistics")})},
+      limitations = {"sees what the solver resolves: a plant without a state lets the solver step over short violations",
+        "the worst margin is late by about T (Continuous) or known to resolution (Ratchet)"}));
 end ViolationStatistics;

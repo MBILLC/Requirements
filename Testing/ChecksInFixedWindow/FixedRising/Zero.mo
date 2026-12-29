@@ -11,5 +11,8 @@ model Zero "No rising edge required"
 <p>No rising edge required.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>nRising == 0</code> at the start of a phase</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-fixed-rising.count-rising/definition",
+      "fixed-fixed-rising.margin/definition",
+      "fixed-fixed-rising.verdict/definition"}));
 end Zero;

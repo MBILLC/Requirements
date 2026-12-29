@@ -40,5 +40,6 @@ equation
 <p>A window of 8 s is closed by the next step after 5 s.</p>
 <p>MC/DC role: pairs with <code>ClosedByNextStep</code> for <code>T_window &gt; 0</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-step-response-check.steady-state-error/verdict"}));
 end NextStepBeforeWindowEnds;

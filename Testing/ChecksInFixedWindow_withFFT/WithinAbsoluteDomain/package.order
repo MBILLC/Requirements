@@ -4,3 +4,4 @@ SlopedLimit
 LimitEndsBelow
 LimitStartsAbove
 Scale
+EndsWhileFilling

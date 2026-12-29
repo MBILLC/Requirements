@@ -20,5 +20,6 @@ model Base "Both values"
 <p>Both values.</p>
 <p>MC/DC role: both values of <code>u</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-boolean-to-property.verdict/definition"}));
 end Base;

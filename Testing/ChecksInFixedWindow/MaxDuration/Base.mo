@@ -50,5 +50,8 @@ equation
 <p>Two phases: the maximum is exceeded over two true phases of check, then kept.</p>
 <p>MC/DC role: both outcomes of every run-time condition: exceeded (first phase), kept (second phase)</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-max-duration.duration/definition",
+      "fixed-max-duration.margin/definition",
+      "fixed-max-duration.verdict/definition"}));
 end Base;

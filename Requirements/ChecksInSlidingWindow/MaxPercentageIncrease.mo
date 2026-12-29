@@ -161,5 +161,43 @@ requirement's tolerance so that margins of different requirements compare; with 
 is the raw robustness in the quantity's unit. The block computes the instantaneous value only; the worst value
 over a run and the instant it occurs are taken from the stored trajectory.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "cd40c1ea3221c02526c363f7f5d38172fa025f011ef4cca94a64529ac0e40130",
+      effects = {
+        __CMP_Effect(id = "sliding-max-percentage-increase.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "sliding-max-percentage-increase.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: 100*(u(t) - u(t - window))/|u(t - window)| of a piecewise constant u",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: window = 4; upperPercentageLimit = 25, 50; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.3; 6 tests in Testing.ChecksInSlidingWindow.MaxPercentageIncrease")}),
+        __CMP_Effect(id = "sliding-max-percentage-increase.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "sliding-max-percentage-increase.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: 100*(u(t) - u(t - window))/|u(t - window)| of a piecewise constant u",
+            tolerance = "1e-4 absolute, checked in every establishing test",
+            domain = "as run: window = 4; upperPercentageLimit = 25, 50; scale = 1, 0.5; computeMargin = true",
+            evidence = "report sec 3.3; 5 tests in Testing.ChecksInSlidingWindow.MaxPercentageIncrease"),
+          __CMP_Claim(id = "sliding-max-percentage-increase.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.3; Testing.ChecksInSlidingWindow.MaxPercentageIncrease.NoMargin")}),
+        __CMP_Effect(id = "sliding-max-percentage-increase.percentage-increase", provides = {"percentageIncrease"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "sliding-max-percentage-increase.percentage-increase/definition",
+            referent = "closed-form",
+            statement = "The output percentageIncrease equals the value computed outside the library from the definition, at every check instant. Definition: 100*(u(t) - u(t - window))/|u(t - window)| of a piecewise constant u",
+            tolerance = "1e-4 absolute, checked in every establishing test",
+            domain = "as run: window = 4; upperPercentageLimit = 25, 50; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.3; 6 tests in Testing.ChecksInSlidingWindow.MaxPercentageIncrease")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid",
+        "before the end of the first window the change counts from the initial value"}));
 end MaxPercentageIncrease;

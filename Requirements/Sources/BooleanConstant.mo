@@ -24,5 +24,17 @@ could be used to define a constant. The advantage of BooleanConstant is that a l
 given as parameter can still be changed after model translation which is not the case for a
 literal value defined with BooleanExpression.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "9c10fc72ffd8154b5a5dfef2bac14b3686662fa9429e8fcf3faa7ef2fc754bba",
+      effects = {
+        __CMP_Effect(id = "source-boolean-constant.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "source-boolean-constant.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the given constant, expression or table at every check instant",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: c = false",
+            evidence = "report sec 3.7; Testing.Sources.ConstantsAndTables.Constants")})}));
 end BooleanConstant;

@@ -10,5 +10,8 @@ model ShortPhase "The second phase ends before the window is full"
 <p>The second phase ends before the window is full.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>windowFilled</code>: Undecided to the end of the phase</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-stable-signal.margin/definition",
+      "fixed-stable-signal.rate-average/definition",
+      "fixed-stable-signal.verdict/definition"}));
 end ShortPhase;

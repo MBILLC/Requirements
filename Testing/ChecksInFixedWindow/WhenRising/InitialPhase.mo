@@ -15,5 +15,8 @@ model InitialPhase "The condition is true at initialization: that counts as a de
 <p>The condition is true at initialization: that counts as a decision.</p>
 <p>MC/DC role: pairs with <code>Uncertainty</code> for <code>condition</code> at initialization</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-when-rising.in-band/definition",
+      "fixed-when-rising.margin/definition",
+      "fixed-when-rising.verdict/definition"}));
 end InitialPhase;

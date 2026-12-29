@@ -115,5 +115,42 @@ over a run and the instant it occurs are taken from the stored trajectory.
         Line(
           points={{-12,96},{-12,22}},
           color={255,0,0},
-          smooth=Smooth.None)}));
+          smooth=Smooth.None)}),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "e43fbaf0e5557614e7fa8b8724a7ad8b77802d8f80c7bbf207ebc215c76fec1d",
+      effects = {
+        __CMP_Effect(id = "fixed-when-falling.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-when-falling.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the value of check at the last falling edge of the condition",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: scale = 1, 0.5; computeMargin = true, false; useUncertainty = true, false",
+            evidence = "report sec 3.2; 8 tests in Testing.ChecksInFixedWindow.WhenFalling")}),
+        __CMP_Effect(id = "fixed-when-falling.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-when-falling.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the value of check at the last falling edge of the condition",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: scale = 1, 0.5; computeMargin = true; useUncertainty = true, false",
+            evidence = "report sec 3.2; 7 tests in Testing.ChecksInFixedWindow.WhenFalling"),
+          __CMP_Claim(id = "fixed-when-falling.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.2; Testing.ChecksInFixedWindow.WhenFalling.NoMargin")}),
+        __CMP_Effect(id = "fixed-when-falling.in-band", provides = {"inBand"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-when-falling.in-band/definition",
+            referent = "closed-form",
+            statement = "The flag inBand equals the value computed outside the library from the definition, at every check instant. Definition: the value of check at the last falling edge of the condition",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: scale = 1; computeMargin = true; useUncertainty = true",
+            evidence = "report sec 3.2; 4 tests in Testing.ChecksInFixedWindow.WhenFalling")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end WhenFalling;

@@ -12,5 +12,6 @@ model Table "during and during3 for all inputs"
 <p>during and during3 for all inputs.</p>
 <p>MC/DC role: every combination of the inputs</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logic-functions.during/definition"}));
 end Table;

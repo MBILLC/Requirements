@@ -8,5 +8,8 @@ model Hysteresis "Once unstable, stable again only at 0.3"
 <p>Once unstable, stable again only at 0.3.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>pre(unstable) and rateAverage &gt; upperLimit - h</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-stable-signal.margin/definition",
+      "fixed-stable-signal.rate-average/definition",
+      "fixed-stable-signal.verdict/definition"}));
 end Hysteresis;

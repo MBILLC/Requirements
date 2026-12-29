@@ -548,5 +548,41 @@ can be held in one window. If more occur, <code>push</code> prints a warning and
 be correct (as stated in the documentation of the <a href=\"modelica://Requirements\">Requirements</a> package). The functions are tested by
 <a href=\"modelica://Requirements.Internal.TestSlidingWindow\">TestSlidingWindow</a>.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.3", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "46a857caa30efb6682a61597b77f3af5258b0b582d657b27db2230b19df10d58",
+      effects = {
+        __CMP_Effect(id = "ring-buffer.durations", provides = {"maxDuration",
+          "accumulatedDuration"},
+          covers = {"maxDuration",
+            "accumulatedDuration"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "ring-buffer.durations/definition",
+            referent = "closed-form",
+            statement = "The longest and the accumulated duration from the ring buffer equal the lengths of the intervals pushed, also after the buffer has overflowed",
+            tolerance = "library test functions stop the run on a deviation above their own eps, checked in every establishing test",
+            domain = "as run: arguments = up to 25 changes in a buffer of 20 elements",
+            evidence = "report sec 3.3; Testing.Functions.SlidingWindow.OwnTests")}),
+        __CMP_Effect(id = "ring-buffer.contents", provides = {"push",
+          "removeOldest",
+          "numberOfValues",
+          "nextLeaving"},
+          covers = {"init",
+            "push",
+            "removeOldest",
+            "nextLeaving",
+            "firstValue",
+            "lastValue",
+            "indexValue",
+            "indexTime",
+            "numberOfValues"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "ring-buffer.contents/definition",
+            referent = "closed-form",
+            statement = "The buffer holds exactly the values of the last window, in order; a value exactly one window old has left, and nextLeaving is the instant at which the oldest one leaves, or two windows back for an empty buffer",
+            tolerance = "exact; instants 1e-9 s, checked in every establishing test",
+            domain = "as run: arguments = one window of 4 s, 28 values, once around the ring of 20 elements",
+            evidence = "report sec 3.3; Testing.Functions.SlidingWindow.Contents")})}));
 end SlidingWindow;

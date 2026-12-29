@@ -7,5 +7,7 @@ model RowEvents "The solver stops at every row"
 <p>The solver stops at every row.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>rowEvents</code>: the same values</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"csv-reader.derivative/definition",
+      "csv-reader.values/definition"}));
 end RowEvents;

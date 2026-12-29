@@ -8,5 +8,7 @@ model RunTimeFile "The file is named at run time"
 <p>The file is named at run time.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>runTimeFileName</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"csv-reader.derivative/definition",
+      "csv-reader.values/definition"}));
 end RunTimeFile;

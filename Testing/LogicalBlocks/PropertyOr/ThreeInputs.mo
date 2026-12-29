@@ -29,5 +29,6 @@ model ThreeInputs "All 64 combinations of three inputs"
 <p>All 64 combinations of three inputs.</p>
 <p>MC/DC role: pairs with <code>Base</code>: the fold over more than two inputs</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-property-or.verdict/definition"}));
 end ThreeInputs;

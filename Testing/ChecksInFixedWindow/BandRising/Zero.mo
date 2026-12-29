@@ -13,5 +13,8 @@ model Zero "0 to 3 rising edges required"
 <p>0 to 3 rising edges required.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>nRisingMin == 0</code> at the start of a phase</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-band-rising.count-rising/definition",
+      "fixed-band-rising.margin/definition",
+      "fixed-band-rising.verdict/definition"}));
 end Zero;

@@ -32,5 +32,8 @@ model Base "The lines stay below 1.5 in the first phase and exceed it in the sec
 <p>The lines stay below 1.5 in the first phase and exceed it in the second.</p>
 <p>MC/DC role: both outcomes of the check</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"spectrum-functions.through-the-blocks/definition",
+      "spectrum-within-absolute-domain.margin/definition",
+      "spectrum-within-absolute-domain.verdict/definition"}));
 end Base;

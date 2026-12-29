@@ -15,5 +15,8 @@ model InitiallyFalse "The condition is false at initialization: that counts as a
 <p>The condition is false at initialization: that counts as a decision.</p>
 <p>MC/DC role: pairs with <code>Uncertainty</code> for <code>not condition</code> at initialization</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-when-falling.in-band/definition",
+      "fixed-when-falling.margin/definition",
+      "fixed-when-falling.verdict/definition"}));
 end InitiallyFalse;

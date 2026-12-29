@@ -8,5 +8,6 @@ model Undefined "Undefined counts as true"
 <p>Undefined counts as true.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>undefined</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-property-to-boolean.output/definition"}));
 end Undefined;

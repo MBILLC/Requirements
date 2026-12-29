@@ -33,5 +33,7 @@ equation
 <p>Boolean requirements: always true, and false for a while.</p>
 <p>MC/DC role: both values of the input</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"log-functions.lines/definition",
+      "verify-boolean-requirement.verdict/log-line"}));
 end BooleanRequirements;

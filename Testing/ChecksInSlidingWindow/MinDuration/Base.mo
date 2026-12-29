@@ -48,5 +48,8 @@ equation
 <p>Short and long true phases, and a gap longer than the window.</p>
 <p>MC/DC role: each phase enters the window, is cut by its start, and leaves it</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-min-duration.margin/definition",
+      "sliding-min-duration.max-duration/definition",
+      "sliding-min-duration.verdict/definition"}));
 end Base;

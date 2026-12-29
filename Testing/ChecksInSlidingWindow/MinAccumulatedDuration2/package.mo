@@ -10,6 +10,7 @@ package MinAccumulatedDuration2 "Tests of Requirements.ChecksInSlidingWindow.Min
 <tr><td>newest value</td><td>check</td><td><code>Base</code>, t = 5.5</td><td><code>Base</code>, t = 9</td></tr>
 <tr><td>value before the first change</td><td>check</td><td><code>InitiallyTrue</code></td><td><code>Base</code></td></tr>
 <tr><td>y</td><td>accumulatedDuration &gt;= lowerLimit</td><td><code>Base</code>, t = 8</td><td><code>Base</code>, t = 13</td></tr>
+<tr><td>y</td><td>accumulatedDuration exactly at lowerLimit</td><td><code>AtLimit</code>, t = 3</td><td><code>Base</code></td></tr>
 </table>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));

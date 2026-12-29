@@ -21,5 +21,8 @@ model DecayRatioEarly "A fourth extremum closes the third one"
 <p>A fourth extremum closes the third one.</p>
 <p>MC/DC role: pairs with <code>DecayRatioExceeded</code> for <code>neClosed &gt;= 3</code>: Violated before the close</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-step-response-check.decay-ratio/margin",
+      "fixed-step-response-check.decay-ratio/value",
+      "fixed-step-response-check.decay-ratio/verdict"}));
 end DecayRatioEarly;

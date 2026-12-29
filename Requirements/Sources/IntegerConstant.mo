@@ -26,5 +26,17 @@ could be used to define a constant. The advantage of IntegerConstant is that a l
 given as parameter can still be changed after model translation which is not the case for a
 literal value defined with IntegerExpression.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "85bc2b419dd945d1c035af42e1f2fcd460beed65a8e3161b32feb0bc9af479f8",
+      effects = {
+        __CMP_Effect(id = "source-integer-constant.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "source-integer-constant.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the given constant, expression or table at every check instant",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: c = 7",
+            evidence = "report sec 3.7; Testing.Sources.ConstantsAndTables.Constants")})}));
 end IntegerConstant;

@@ -203,5 +203,35 @@ As can be seen, the first FFT fulfills the check (scaledDistance = 0), whereas t
      Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "dc18d2779eb57bcbbe561fc65a92291deaae30e4c6e5587ee7c0226068f1f9a0",
+      effects = {
+        __CMP_Effect(id = "spectrum-within-absolute-domain.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "spectrum-within-absolute-domain.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and 0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, hence the stated tolerance of 0.002 on the margin",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: f_resolution = 1; storeFFTonFile = false; scale = 1, 0.5; f_max = 10",
+            evidence = "report sec 3.4; 7 tests in Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain"),
+          __CMP_Claim(id = "spectrum-within-absolute-domain.verdict/end-of-run",
+            referent = "closed-form",
+            statement = "In the last event of a run that ends while a buffer is being filled, the verdict is Undecided unless the partly filled buffer violates the limit. Shown for the first case",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10",
+            evidence = "report sec 3.4; Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling")}),
+        __CMP_Effect(id = "spectrum-within-absolute-domain.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "spectrum-within-absolute-domain.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and 0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, hence the stated tolerance of 0.002 on the margin",
+            tolerance = "2e-3 absolute; 4e-3 absolute, checked in every establishing test",
+            domain = "as run: f_resolution = 1; storeFFTonFile = false; scale = 1, 0.5; f_max = 10",
+            evidence = "report sec 3.4; 7 tests in Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid",
+        "a line between two multiples of f_resolution leaks into its neighbours: exact amplitudes only for multiples of the resolution",
+        "the limit curve is raised by 0.1 percent before it is compared"}));
 end WithinAbsoluteDomain;

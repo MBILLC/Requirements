@@ -20,5 +20,6 @@ model Base "A long and a short pulse"
 <p>A long and a short pulse.</p>
 <p>MC/DC role: the duration runs out in the first pulse, not in the second</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-delayed-rising.output/definition"}));
 end Base;

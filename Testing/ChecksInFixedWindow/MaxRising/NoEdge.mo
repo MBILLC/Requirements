@@ -15,5 +15,8 @@ model NoEdge "No rising edge in any phase"
 <p>No rising edge in any phase.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>check</code>; the edges between the phases must not count</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-max-rising.count-rising/definition",
+      "fixed-max-rising.margin/definition",
+      "fixed-max-rising.verdict/definition"}));
 end NoEdge;

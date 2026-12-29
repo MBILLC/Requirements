@@ -1,0 +1,212 @@
+[
+ {
+  "id": "Every_NoDuration",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "Every_WholeInterval",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "FFT_MaximumFrequency",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "FFT_Resolution",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: ize for variable dut.u_buf.\nFor dimension 1 the size is -100.\nErrors or failure to expand vector or matrix expressions.\nTranslation aborted.\nError: ERRORS have been issued.\nDeclaring variable: Boolean ok ;\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"FFT_Resolution.err\");\n"
+ },
+ {
+  "id": "FixedBandDuration_Limits",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "FixedBandRising_Limits",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "FixedWithinBand_Limits",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "IntegerToPropertyFunction_Above",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "IntegerToPropertyFunction_Below",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "IntegerToProperty_Above",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "IntegerToProperty_Below",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "LogicalWithinBand_Limits",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "Modes_DampingNegative",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "Modes_DampingOne",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "Modes_Frequency",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "Polygon_OnePoint",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "ReadModeColumn_Empty",
+  "result": "never ends",
+  "detail": "stopped, but not with the guard's message: stopped at the time limit"
+ },
+ {
+  "id": "ReadModeColumn_NoColumn",
+  "result": "never ends",
+  "detail": "stopped, but not with the guard's message: stopped at the time limit"
+ },
+ {
+  "id": "ReadModeColumn_ShortRow",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "ReadModeColumn_TooFewRows",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: reams.error\nModelica.Utilities.Strings.syntaxError\nModelica.Utilities.Strings.scanReal\nRequirements.LinearAnalysis.readModeColumn\nRequirements.LinearAnalysis.readModeColumn(Dymola_ResolveURI(\"modelica://Testing/Resources/Data/Modes.csv\"), 3, \"f\")\n\n\nFixInitials:Init: Integrator failed to start model."
+ },
+ {
+  "id": "RegionFraction_Limits",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "RegionFraction_Weights",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: ands.System.getLastError(), \"RegionFraction_Weights.err\");\nInitial values for the following variables cannot be used:\n_derdummy\n_dummy\nWarning: The following error was detected at time: 0\n\nModel error - division by zero: (0.0) / (0.0) = (0) / (0)\n\n\nFixInitials:Init: Integrator failed to start model."
+ },
+ {
+  "id": "SignalsFromFile_AfterLastRow",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SignalsFromFile_NoColumn",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SignalsFromFile_NoFile",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: s if it did not start.\n\nSimulating: Initialization\nNot possible to open file \"SignalsFromFile_NoFile.mat\": No such file or directory\nError: ERRORS have been issued.\nDeclaring variable: Boolean ok ;\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"SignalsFromFile_NoFile.err\");\n"
+ },
+ {
+  "id": "SlidingBandAccumulatedDuration_Limits",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingBandAccumulatedDuration_Window",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingBandDuration_Limits",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingBandDuration_Window",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingBandRising_Limits",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingMaxAccumulatedDuration_Limit",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingMaxDuration_Limit",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingMaxPercentageIncrease_Small",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingMinAccumulatedDuration2_Limit",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingMinAccumulatedDuration_Limit",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingMinDuration_Limit",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingWindow_FirstValue",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: ing function evaluations   : 100\n   Number of model time events               : 1\n   Number of state events                    : 0\n   Number of step events                     : 0\n   Maximum integration order                 : 1\n\nERROR: The simulation of RefusalCases.SlidingWindow_FirstValue FAILED\n"
+ },
+ {
+  "id": "SlidingWindow_IndexTime",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingWindow_IndexValue",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingWindow_LastValue",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: sing function evaluations   : 100\n   Number of model time events               : 1\n   Number of state events                    : 0\n   Number of step events                     : 0\n   Maximum integration order                 : 1\n\nERROR: The simulation of RefusalCases.SlidingWindow_LastValue FAILED\n"
+ },
+ {
+  "id": "SlidingWindow_accumulatedDuration",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "SlidingWindow_maxDuration",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ }
+]

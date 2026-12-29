@@ -51,5 +51,8 @@ equation
 <p>Two phases: the duration ends inside the band, then below it.</p>
 <p>MC/DC role: inside the band at the end (first phase), below it (second phase)</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-band-duration.duration/definition",
+      "fixed-band-duration.margin/definition",
+      "fixed-band-duration.verdict/definition"}));
 end Base;

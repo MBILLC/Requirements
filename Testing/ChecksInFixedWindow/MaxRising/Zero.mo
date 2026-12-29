@@ -11,5 +11,8 @@ model Zero "No rising edge allowed"
 <p>No rising edge allowed.</p>
 <p>MC/DC role: pairs with <code>Base</code>: the first edge violates</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-max-rising.count-rising/definition",
+      "fixed-max-rising.margin/definition",
+      "fixed-max-rising.verdict/definition"}));
 end Zero;

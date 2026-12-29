@@ -119,5 +119,17 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "7e297486187f033e5994bc906621a29d2a85c04937bde0dfedd19ff62fe0fe25",
+      effects = {
+        __CMP_Effect(id = "logical-delayed-rising.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-delayed-rising.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: u has been true without a break for at least the duration",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: duration = 0, 1.5",
+            evidence = "report sec 3.7; 3 tests in Testing.LogicalBlocks.DelayedRising")})}));
 end DelayedRising;

@@ -113,5 +113,17 @@ results in
           borderPattern=BorderPattern.Raised),           Text(
           extent={{-40,15},{40,-15}},
           lineColor={0,0,0},
-          textString="or")}));
+          textString="or")}),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "df77a67cac9b44cf7802c7ecdeb103965071680e85376265800f5edd6feac30b",
+      effects = {
+        __CMP_Effect(id = "logical-property-or.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-property-or.verdict/definition",
+            referent = "published-analytical",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the published four-valued disjunction (CRML/ETL): Undefined is neutral, then the greatest of Violated < Undecided < Satisfied",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: nu = 0, 1, 2, 3",
+            evidence = "report sec 3.1; 4 tests in Testing.LogicalBlocks.PropertyOr")})}));
 end PropertyOr;

@@ -7,5 +7,8 @@ model NoMargin "No margin output"
 <p>No margin output.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>computeMargin</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-min-accumulated-duration2.accumulated-duration/definition",
+      "sliding-min-accumulated-duration2.margin/absent-without-option",
+      "sliding-min-accumulated-duration2.output/definition"}));
 end NoMargin;

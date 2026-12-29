@@ -177,5 +177,42 @@ requirement's tolerance so that margins of different requirements compare; with 
 is the raw robustness in the quantity's unit. The block computes the instantaneous value only; the worst value
 over a run and the instant it occurs are taken from the stored trajectory.
 During a phase in which the property is still Undecided the margin is provisional (the duration is still accumulating); a consumer takes the worst value over the decided points only.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "e5c9982eb5d21e1edbc12623dc2c0a087446a49d229daf8df79c9ace2e1fa93e",
+      effects = {
+        __CMP_Effect(id = "fixed-band-duration.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-band-duration.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the length of the set of instants of the phase at which check is true",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: durationMin = 0, 1, 2, 0.4, 0.5; durationMax = 1, 2, 1.5, 1.8, 3.2; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 13 tests in Testing.ChecksInFixedWindow.BandDuration")}),
+        __CMP_Effect(id = "fixed-band-duration.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-band-duration.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the length of the set of instants of the phase at which check is true",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: durationMin = 0, 1, 2, 0.4, 0.5; durationMax = 1, 2, 1.5, 1.8, 3.2; scale = 1, 0.5; computeMargin = true",
+            evidence = "report sec 3.2; 12 tests in Testing.ChecksInFixedWindow.BandDuration"),
+          __CMP_Claim(id = "fixed-band-duration.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.2; Testing.ChecksInFixedWindow.BandDuration.NoMargin")}),
+        __CMP_Effect(id = "fixed-band-duration.duration", provides = {"duration"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-band-duration.duration/definition",
+            referent = "closed-form",
+            statement = "The output duration equals the value computed outside the library from the definition, at every check instant. Definition: the length of the set of instants of the phase at which check is true",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: durationMin = 0, 1, 2, 0.4, 0.5; durationMax = 1, 2, 1.5, 1.8, 3.2; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 13 tests in Testing.ChecksInFixedWindow.BandDuration")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end BandDuration;

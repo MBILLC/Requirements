@@ -51,5 +51,7 @@ equation
 <p>u_max above, equal to and below u_min.</p>
 <p>MC/DC role: both outcomes and the equality</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-greater-equal.margin/definition",
+      "fixed-greater-equal.verdict/definition"}));
 end Base;

@@ -8,5 +8,6 @@ ExceededThenAgain
 ZeroMinimum
 ZeroMinimumInitialPhase
 FallsAtLimit
+FallsAtMaximum
 Scale
 NoMargin

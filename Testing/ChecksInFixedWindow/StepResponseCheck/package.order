@@ -29,3 +29,8 @@ ClosedByNextStep
 NextStepBeforeWindowEnds
 BelowThreshold
 NoMargin
+RiseTimeAtBound
+DelayTimeAtBound
+OvershootAtBound
+OvershootEqualsBound
+DecidedAfterNextStep

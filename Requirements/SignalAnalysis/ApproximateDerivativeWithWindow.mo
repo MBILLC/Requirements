@@ -115,5 +115,18 @@ no information about the derivative of the signal is known. For this reason, the
 ApproximateDerivativeWithFilter block starts, for example, with steady-state (so zero derivative), and then
 needs some time until the approximation of the derivative is fine.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "5df5287939bf0ff84d4feecf3b0f220d5fe9da81c4b1638c645328e5371c8321",
+      effects = {
+        __CMP_Effect(id = "signal-approximate-derivative-with-window.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "signal-approximate-derivative-with-window.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: (u(t) - u(t - dt))/dt of a piecewise linear u",
+            tolerance = "1e-4 absolute, checked in every establishing test",
+            domain = "as run: dt = 2, 0.5",
+            evidence = "report sec 3.7; 2 tests in Testing.SignalAnalysis.ApproximateDerivativeWithWindow")})},
+      limitations = {"an approximation of the derivative over dt, not at an instant"}));
 end ApproximateDerivativeWithWindow;

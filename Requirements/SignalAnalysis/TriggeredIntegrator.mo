@@ -104,5 +104,17 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "bb80b7460a009a22da67cf4d53744f3d838e21f3ae076066eefbce7be28bfd03",
+      effects = {
+        __CMP_Effect(id = "signal-triggered-integrator.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "signal-triggered-integrator.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the exact integral of a piecewise constant u since the last rising edge of active; the value is held while active is false",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: the stimuli of the establishing tests",
+            evidence = "report sec 3.7; 2 tests in Testing.SignalAnalysis.TriggeredIntegrator")})}));
 end TriggeredIntegrator;

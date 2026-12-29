@@ -102,5 +102,17 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "1caff63c82fd1914c4dfd269c2a0a924be89c5358170cc45ef46cbfa4ebf9879",
+      effects = {
+        __CMP_Effect(id = "logical-property-and.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-property-and.verdict/definition",
+            referent = "published-analytical",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the published four-valued conjunction (CRML/ETL): Undefined is neutral, then the least of Violated < Undecided < Satisfied",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: nu = 0, 1, 2, 3",
+            evidence = "report sec 3.1; 4 tests in Testing.LogicalBlocks.PropertyAnd")})}));
 end PropertyAnd;

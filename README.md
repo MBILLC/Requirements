@@ -63,6 +63,12 @@ Every example builds and simulates in **Dymola**, **OpenModelica** and **Modelon
 
 The regression baselines of all three tools are kept beside the library, in `Requirements/Resources/ModCheck/`, and run with ModCheck, my own, currently private regression testing tool; the library does not depend on it. Every example has a reference in each tool's list: the tool's own result where it was stored, Modelon Impact's otherwise (`reference_from: impact`). Since 0.18.1 every case of the Dymola list has a Dymola reference.
 
+## Tests and credibility report
+
+The top-level package `Testing` checks the library against its definitions: every test has its own expected value, worked out without the library, so no stored result is needed. `Testing/README.md` tells how to run it and how to add a test.
+
+The credibility report in `Resources/Notebooks` (three notebooks) shows for each claim about a block what was compared, with what tolerance, and what is not covered. The library is mathematics, not physics, so it is verified against definitions; there is no measured data to validate it with. It reads the stored results of a test run; nothing is simulated when the notebooks run.
+
 ## Using the Claude skill
 
 Since version 0.23.1 the library ships a skill for Claude Code, Anthropic's coding agent, in `Requirements/Resources/skills/requirements-library`. It helps a person, or an agent, use the library stand-alone: which check block fits the shape of a requirement, how to wire it next to a plant, how to run it, and how to read the verdict that `Verify.PrintViolations` prints, including why a requirement is violated or untested and what its margin says. For an agent that iterates a design, and for compliance evidence, it describes the two-run file workflow. Its script `scripts/find_examples.py` lists the examples of the library that use a class.

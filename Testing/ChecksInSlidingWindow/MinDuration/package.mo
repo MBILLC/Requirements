@@ -11,6 +11,7 @@ package MinDuration "Tests of Requirements.ChecksInSlidingWindow.MinDuration"
 <tr><td>value before the first change</td><td>check</td><td><code>InitiallyTrue</code></td><td><code>Base</code></td></tr>
 <tr><td>y</td><td>maxDuration &gt;= lowerLimit</td><td><code>Base</code>, t = 8</td><td><code>Base</code>, t = 13</td></tr>
 <tr><td>y</td><td>first</td><td><code>NeverTrue</code>, t = 3</td><td><code>NeverTrue</code>, t = 5</td></tr>
+<tr><td>y</td><td>maxDuration exactly at lowerLimit</td><td><code>AtLimit</code>, t = 3</td><td><code>Base</code></td></tr>
 </table>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));

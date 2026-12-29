@@ -94,5 +94,42 @@ be ... over at least / at most &lt;p&gt; % of the region\"), which Chaperone dec
 solver's places and this block decides over the places of a Modelica model.
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "cb636fdb97f28f1f8e174e6c87a2e9375734477f4096c70ebf98e7618802254d",
+      effects = {
+        __CMP_Effect(id = "fixed-region-fraction.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-region-fraction.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the weighted share of the places at which the state holds, by hand",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: n = 4; fractionMin = 0, 0.3; fractionMax = 1, 0.8; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 8 tests in Testing.ChecksInFixedWindow.RegionFraction")}),
+        __CMP_Effect(id = "fixed-region-fraction.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-region-fraction.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the weighted share of the places at which the state holds, by hand",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: n = 4; fractionMin = 0, 0.3; fractionMax = 1, 0.8; scale = 1, 0.5; computeMargin = true",
+            evidence = "report sec 3.2; 7 tests in Testing.ChecksInFixedWindow.RegionFraction"),
+          __CMP_Claim(id = "fixed-region-fraction.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.2; Testing.ChecksInFixedWindow.RegionFraction.NoMargin")}),
+        __CMP_Effect(id = "fixed-region-fraction.fraction", provides = {"fraction"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-region-fraction.fraction/definition",
+            referent = "closed-form",
+            statement = "The output fraction equals the value computed outside the library from the definition, at every check instant. Definition: the weighted share of the places at which the state holds, by hand",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: n = 4; fractionMin = 0, 0.3; fractionMax = 1, 0.8; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 8 tests in Testing.ChecksInFixedWindow.RegionFraction")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end RegionFraction;

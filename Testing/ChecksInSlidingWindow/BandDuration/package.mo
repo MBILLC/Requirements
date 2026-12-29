@@ -12,6 +12,8 @@ package BandDuration "Tests of Requirements.ChecksInSlidingWindow.BandDuration"
 <tr><td>y</td><td>maxDuration &gt;= lowerLimit</td><td><code>Base</code>, t = 8</td><td><code>Base</code>, t = 13</td></tr>
 <tr><td>y</td><td>first</td><td><code>NeverTrue</code>, t = 3</td><td><code>NeverTrue</code>, t = 5</td></tr>
 <tr><td>y</td><td>maxDuration &lt;= upperLimit</td><td><code>Base</code>, t = 4</td><td><code>Base</code>, t = 8.3</td></tr>
+<tr><td>y</td><td>maxDuration exactly at lowerLimit</td><td><code>AtLowerLimit</code>, t = 3</td><td><code>Base</code></td></tr>
+<tr><td>y</td><td>maxDuration exactly at upperLimit</td><td><code>AtUpperLimit</code>, t = 3</td><td><code>Base</code></td></tr>
 <tr><td>Undecided in the first window</td><td>maxDuration &lt;= upperLimit</td><td><code>NeverTrue</code>, t = 3</td><td><code>ExceededInFirstWindow</code>, t = 3.8</td></tr>
 </table>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>

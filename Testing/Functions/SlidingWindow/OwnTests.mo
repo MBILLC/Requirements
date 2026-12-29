@@ -11,5 +11,6 @@ equation
 <p>Calls the three test functions of the library.</p>
 <p>MC/DC role: maximum and accumulated duration, and the overflow of the buffer</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"ring-buffer.durations/definition"}));
 end OwnTests;

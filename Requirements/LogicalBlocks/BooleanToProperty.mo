@@ -59,5 +59,17 @@ with a Property input, such as <a href=\"modelica://Requirements.Verify.Requirem
 This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.Conversions\">Conversions</a>.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "0272a277b28fc193b8d4b56e1fcc05bd0d2729df62c8c8ec89bcff219658aa9a",
+      effects = {
+        __CMP_Effect(id = "logical-boolean-to-property.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-boolean-to-property.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: false is Violated, true is Satisfied",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: the stimuli of the establishing tests",
+            evidence = "report sec 3.1; Testing.LogicalBlocks.BooleanToProperty.Base")})}));
 end BooleanToProperty;

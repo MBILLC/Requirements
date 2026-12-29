@@ -22,5 +22,6 @@ model Base "A ramp through the second-order filter"
 <p>A ramp through the second-order filter.</p>
 <p>MC/DC role: transient and steady part</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"signal-approximate-derivative-with-filter.output/definition"}));
 end Base;

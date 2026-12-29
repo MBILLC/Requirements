@@ -75,5 +75,7 @@ equation
 <p>The robustness rho is given; no uncertainty band.</p>
 <p>MC/DC role: decisions with check true and check false, each held until the next one</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-when-rising.margin/definition",
+      "fixed-when-rising.verdict/definition"}));
 end Base;

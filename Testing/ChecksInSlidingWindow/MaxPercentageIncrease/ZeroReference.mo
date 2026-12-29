@@ -17,5 +17,8 @@ model ZeroReference "The value at the start of the window is 0"
 <p>The value at the start of the window is 0.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>max(|u|, u_small)</code>: u_small is the base, no division by zero</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-percentage-increase.margin/definition",
+      "sliding-max-percentage-increase.output/definition",
+      "sliding-max-percentage-increase.percentage-increase/definition"}));
 end ZeroReference;

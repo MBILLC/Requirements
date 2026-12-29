@@ -13,5 +13,8 @@ model InitialPhase "The condition is true at initialization: no decision before 
 <p>The condition is true at initialization: no decision before the first change.</p>
 <p>MC/DC role: pairs with <code>Uncertainty</code>: the initial value of the condition must not matter</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-when-changing.in-band/definition",
+      "fixed-when-changing.margin/definition",
+      "fixed-when-changing.verdict/definition"}));
 end InitialPhase;

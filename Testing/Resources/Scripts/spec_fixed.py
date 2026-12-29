@@ -120,6 +120,8 @@ family("MaxDuration", O.max_duration, "Referent: the length of the set of instan
         dict(name="ExceededThenAgain", desc="Check rises again after the maximum was exceeded", params=dict(durationMax=fr("0.6")),
              role="pairs with <code>Base</code> for <code>duration &gt; durationMax</code> at a falling and a rising edge of check: "
                   "the verdict must stay Violated until the phase ends"),
+        dict(name="FallsAtMaximum", desc="Check is true for exactly the maximum, 1.5 s", params=dict(durationMax=fr("1.5")), sig=dict(check=Bool(0, 2, "3.5", 9, "9.5")),
+             role="pairs with <code>ExceededThenAgain</code> for <code>actualDuration &lt;= durationMax</code>: the maximum itself is allowed"),
         dict(name="ZeroMaximum", desc="A maximum of 0", params=dict(durationMax=0),
              role="pairs with <code>Base</code>: any true instant of check violates"),
         *common()], ("duration",),
@@ -153,6 +155,8 @@ family("BandDuration", O.band_duration, "Referent: the length of the set of inst
              sig=dict(check=Bool(0, 2, 3, 9, "9.5")),
              role="coincidence of <code>duration &gt;= durationMin</code> with the falling edge of check: the duration must stop "
                   "growing, and the phase ends inside the band"),
+        dict(name="FallsAtMaximum", desc="Check is true for exactly the maximum, 1.5 s", params=dict(durationMin=fr("0.5"), durationMax=fr("1.5")), sig=dict(check=Bool(0, 2, "3.5", 9, "9.5")),
+             role="pairs with <code>Exceeded</code> for <code>actualDuration &lt;= durationMax</code>: the maximum itself is allowed"),
         *common()], ("duration",),
        [("initial y", "condition", C("InitialPhase"), C("Base")),
         ("initial y", "actualDuration >= durationMin", C("ZeroMinimumInitialPhase"), C("InitialPhase")),
@@ -252,6 +256,9 @@ family("MaxRisingFrequency", O.max_rising_frequency,
         dict(name="CheckTrueAtStart", desc="Check is already true when each phase begins",
              sig=dict(condition=Bool(0, 2, 6, 8, 11), check=Bool(1, 3, "3.3", 4, "4.5", 5, 7)),
              role="pairs with <code>Base</code> for <code>computeFrequency</code>: a check that is true at the start gives no first edge"),
+        dict(name="AtLimit", desc="Two rising edges 2 s apart are exactly the limit of 0.5 Hz", params=dict(freqHzMax=fr("0.5")),
+             sig=dict(condition=Bool(0, 1, 8), check=Bool(0, "1.5", 2, "3.5", 4)),
+             role="pairs with <code>Base</code> for <code>freqHz &lt;= freqHzMax</code>: the limit itself is allowed"),
         *common()], ("freqHz",),
        [("initial y", "condition", C("InitialPhase"), C("Base")),
         ("frequency computed", "computeFrequency", C("Base") + ", t = 3.5", C("Base") + ", t = 1.5"),
@@ -273,14 +280,15 @@ UTAP_EQ = TAP_EQ + '''  connect(dut.inBand, inBand) annotation (Line(points={{1,
 RHO = PWL((0, 3), (2, "0.5"), (4, "-0.5"), (6, -3), (8, "0.5"), (10, 2))
 LOW = PWL((0, 2), (2, "-0.5"), (4, "-1.5"), (6, -4), (8, 0), (10, 1))
 HIGH = PWL((0, 4), (2, "1.5"), (4, 0), (6, -2), (8, 1), (10, 3))
+ZERO = PWL((0, 0), (2, "-0.5"), (4, "-1.5"), (6, -4), (8, 0), (10, 1))      # as LOW, but at the limit from the start
 CHK = Bool(1, 4, 8)          # = (rho >= 0)
 
 
 def at_instant(cls, orc, doc, conds, rows, role):
     s = Suite(G, cls, f"Requirements.ChecksInFixedWindow.{cls}", doc)
 
-    def comps(cond, scale=1, rho=True, stop=12):
-        sig = dict(condition=cond, check=CHK, **(dict(rho=RHO, rhoLow=LOW, rhoHigh=HIGH) if rho else {}))
+    def comps(cond, scale=1, rho=True, stop=12, low=LOW):
+        sig = dict(condition=cond, check=CHK, **(dict(rho=RHO, rhoLow=low, rhoHigh=HIGH) if rho else {}))
         c = build(cls, orc, sig if rho else {**sig}, {}, stop, scale=scale, outs=())
         if rho:
             exp = orc(**sig)
@@ -295,6 +303,14 @@ def at_instant(cls, orc, doc, conds, rows, role):
               "<code>rhoHigh &gt;= 0</code> takes both values while the other holds", comps(conds[0][0]), 12, {"useUncertainty": True})
     for cond, name, desc, r in conds[1:]:
         s.variant(name, desc, r, comps(cond), 12, {"useUncertainty": True})
+    if len(conds) > 1:
+        s.variant("LowAtLimit", "The lower end of the uncertainty interval is exactly 0 at the first decision",
+                  f"pairs with <code>{conds[1][1]}</code> for <code>rhoLow &lt; 0</code>: a lower end at the limit cannot flip the verdict",
+                  comps(conds[1][0], low=ZERO), 12, {"useUncertainty": True})
+        s.variant("BandAtStart", "The uncertainty interval contains 0 at the first decision",
+                  "pairs with <code>LowAtLimit</code> for <code>rhoLow &lt; 0</code> at initialization: the band is reported at once",
+                  comps(conds[1][0], low=PWL((0, "-0.5"), (4, "-1.5"), (6, -4), (8, 0), (10, 1))), 12, {"useUncertainty": True})
+        s.decide("initial band", "rhoLow < 0", C("BandAtStart") + ", t = 0", C("LowAtLimit") + ", t = 0")
     s.variant("Scale", "Margin in units of a scale of 0.5", "pairs with <code>Base</code>: the margin doubles, the verdict stays",
               comps(conds[0][0], fr("0.5")), 12)
     s.variant("NoMargin", "No margin output", "pairs with <code>Base</code> for <code>computeMargin</code>", comps(conds[0][0]), 12,

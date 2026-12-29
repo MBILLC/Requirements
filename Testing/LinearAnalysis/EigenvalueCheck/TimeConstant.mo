@@ -24,5 +24,8 @@ model TimeConstant "Every time constant is at most 3 s"
 <p>Every time constant is at most 3 s.</p>
 <p>MC/DC role: pairs with <code>TimeConstantExceeded</code> for the bound</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.time-constant/margin",
+      "linear-eigenvalue-check.time-constant/verdict",
+      "mode-functions.predicates/definition"}));
 end TimeConstant;

@@ -110,5 +110,17 @@ the report of this run exists.
 <tr><td valign=\"top\"> Oct. 16, 2026 </td>
     <td valign=\"top\"> The verdict is printed once in a tool that evaluates its when-equations twice at the event (Modelon Impact printed every requirement twice): the HTML report of an earlier run is removed at initialization and the summary is not printed again once the report exists; the log file holds one line per requirement (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "202d5afad8b35f39542b3e2a1b2ed751d3428d87e165468a4ff36796862a9b67",
+      effects = {
+        __CMP_Effect(id = "verify-print-violations.satisfaction", provides = {"satisfaction"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "verify-print-violations.satisfaction/share-satisfied",
+            referent = "closed-form",
+            statement = "The satisfaction is the share of all requirements that are Satisfied, in percent, and the log file holds one line per requirement",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: requirements = 1, 4",
+            evidence = "report sec 3.8; 3 tests in Testing.Verify.Requirement")})}));
 end PrintViolations;

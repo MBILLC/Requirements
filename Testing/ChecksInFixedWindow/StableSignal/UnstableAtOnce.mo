@@ -11,5 +11,8 @@ model UnstableAtOnce "Above the limit as soon as the window is full"
 <p>Above the limit as soon as the window is full.</p>
 <p>MC/DC role: pairs with <code>Base</code>: the first decided verdict is Violated</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-stable-signal.margin/definition",
+      "fixed-stable-signal.rate-average/definition",
+      "fixed-stable-signal.verdict/definition"}));
 end UnstableAtOnce;

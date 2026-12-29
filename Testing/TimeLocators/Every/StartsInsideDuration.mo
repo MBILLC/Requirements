@@ -17,5 +17,6 @@ model StartsInsideDuration "The run starts at 9 s, inside the true part of the t
 <p>The run starts at 9 s, inside the true part of the third interval.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the interval in which the run starts</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"locator-every.output/definition"}));
 end StartsInsideDuration;

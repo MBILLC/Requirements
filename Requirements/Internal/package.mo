@@ -29,5 +29,26 @@ model; their interfaces may change without notice.
 <li><b>File reading</b>: <a href=\"modelica://Requirements.Internal.CSV\">CSV</a>, the MA-HS-CSV reader of
     <a href=\"modelica://Requirements.Sources.PartialSignalsFromFile\">Sources.PartialSignalsFromFile</a>.</li>
 </ul>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.3", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "8e0603a00d5edbb6570e6ab4b5bf730a51ad7465c47b454cc8bd599c8f5a8afb",
+      effects = {
+        __CMP_Effect(id = "log-functions.lines", provides = {"printViolationsToLogFile",
+          "printStatisticsToLogFile"},
+          covers = {"initializeLogFile",
+            "printViolationsToLogFile",
+            "printStatisticsToLogFile"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "log-functions.lines/definition",
+            referent = "closed-form",
+            statement = "Seen through Verify.PrintViolations: the log file is emptied at the start and then holds one line per requirement in the documented format",
+            tolerance = "exact text, checked in every establishing test",
+            domain = "as run: arguments = the requirements of these tests",
+            evidence = "report sec 3.8; 5 tests in Testing.Verify.Requirement")})},
+      explained = {__CMP_Explained(name = "getFirstName", reason = "gives the default file names; no verdict uses it"),
+        __CMP_Explained(name = "removeFirstName", reason = "shortens names for the output window and the file names; no verdict uses it"),
+        __CMP_Explained(name = "printViolationsToOutput", reason = "prints to the output window only; no result uses it"),
+        __CMP_Explained(name = "getElements", reason = "splits a log line for the HTML report; no verdict uses it"),
+        __CMP_Explained(name = "removeFirstElement", reason = "splits a log line for the HTML report; no verdict uses it")}));
 end Internal;

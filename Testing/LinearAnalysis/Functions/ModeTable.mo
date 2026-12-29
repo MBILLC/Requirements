@@ -21,5 +21,6 @@ model ModeTable "Columns of a mode table"
 <p>Columns of a mode table.</p>
 <p>MC/DC role: a column found and not found, the last column, a quoted name</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"mode-functions.tables/definition"}));
 end ModeTable;

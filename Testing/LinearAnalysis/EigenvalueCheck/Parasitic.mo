@@ -25,5 +25,8 @@ model Parasitic "With tauFast = 0.8 s the pair is left out"
 <p>With tauFast = 0.8 s the pair is left out.</p>
 <p>MC/DC role: pairs with <code>DampingMissed</code> for the parasitic cut: only the damping ratio 1 is left</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.damping/margin",
+      "linear-eigenvalue-check.damping/verdict",
+      "mode-functions.predicates/definition"}));
 end Parasitic;

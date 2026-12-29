@@ -18,5 +18,6 @@ model Distance "Signed distance of points to a concave polygon"
 <p>Signed distance of points to a concave polygon.</p>
 <p>MC/DC role: inside, outside, in the notch, on an edge, on a corner, both orientations</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"polygon.distance/definition"}));
 end Distance;

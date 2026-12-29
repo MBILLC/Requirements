@@ -15,5 +15,6 @@ model Base "Terminates at the falling edge at 3 s"
 <p>Terminates at the falling edge at 3 s.</p>
 <p>MC/DC role: <code>delay &lt;= 0</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-falling-edge-terminate.behaviour/definition"}));
 end Base;

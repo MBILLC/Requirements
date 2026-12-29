@@ -57,5 +57,17 @@ results in
 <p>
 This block is similar to block <a href=\"modelica://Modelica.Blocks.MathBoolean.And\">And</a>, but has a slightly different icon, the internal function call is inlined (so it is a bit more efficient), and y = true instead of false, if there are no connections.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "cc135901e2abebef0990d8762a68d834549466578edd5faaf8c13f82072f4b68",
+      effects = {
+        __CMP_Effect(id = "logical-all-true.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-all-true.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the truth table of the conjunction",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: nu = 0, 1, 3",
+            evidence = "report sec 3.1; 3 tests in Testing.LogicalBlocks.AllTrue")})}));
 end AllTrue;

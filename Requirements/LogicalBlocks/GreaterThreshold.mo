@@ -28,5 +28,17 @@ See also <a href=\"modelica://Requirements.LogicalBlocks.GreaterEqualThreshold\"
 This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.ThresholdComparisons\">ThresholdComparisons</a>.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "9bd99388395d767c2e00474c7cd805de49316a13dca3399d3d27d2668538753f",
+      effects = {
+        __CMP_Effect(id = "logical-greater-threshold.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "logical-greater-threshold.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: u > threshold on steps below, at and above the threshold",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: threshold = 2, -2",
+            evidence = "report sec 3.7; 2 tests in Testing.LogicalBlocks.GreaterThreshold")})}));
 end GreaterThreshold;

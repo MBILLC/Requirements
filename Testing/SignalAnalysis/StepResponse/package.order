@@ -3,3 +3,7 @@ Negative
 OneExtremum
 Monotone
 Levels
+RestsOnLevel
+CoarseSamples
+StronglyDamped
+DisturbanceWithRipple

@@ -393,7 +393,7 @@ This release changes requirement semantics.
 
     annotation (Documentation(info="<html>
 <p>
-<b>Bug fixes found by the new test package Testing</b> (394 tests, at the top level of the library's repository).
+<b>Bug fixes found by the new test package Testing</b> (435 tests, at the top level of the library's repository).
 Interfaces and parameters are unchanged, but verdicts, margins and counts can change in the cases below.
 </p>
 <ul>

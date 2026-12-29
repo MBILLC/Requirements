@@ -153,5 +153,18 @@ no information about the derivative of the signal is known. For this reason, the
 ApproximateDerivativeWithFilter block starts, for example, with steady-state (so zero derivative), and then
 needs some time until the approximation of the derivative is fine.
 </p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "f761b20bec83121c1e42a41e68e78d12b3b19688efe2a5598a8c19851c9b74cd",
+      effects = {
+        __CMP_Effect(id = "signal-approximate-derivative-with-filter.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "signal-approximate-derivative-with-filter.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the closed form of the filtered derivative of a ramp for critical damping, with the -3 dB frequency at f_cut",
+            tolerance = "1e-5 absolute, checked in every establishing test",
+            domain = "as run: f_cut = 0.5; order = 1, 2",
+            evidence = "report sec 3.7; 2 tests in Testing.SignalAnalysis.ApproximateDerivativeWithFilter")})},
+      limitations = {"an approximation of the derivative, delayed by the filter"}));
 end ApproximateDerivativeWithFilter;

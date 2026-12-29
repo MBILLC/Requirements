@@ -18,5 +18,8 @@ model Exceeded "The maximum is exceeded while check is true"
 <p>The maximum is exceeded while check is true.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>duration &gt; durationMax</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-band-duration.duration/definition",
+      "fixed-band-duration.margin/definition",
+      "fixed-band-duration.verdict/definition"}));
 end Exceeded;

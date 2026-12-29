@@ -145,5 +145,43 @@ Before the end of the first window the margin is provisional; a consumer takes t
         Text(
           extent={{-180,90},{0,65}},
           lineColor={95,95,95},
-          textString="#edges >=")}));
+          textString="#edges >=")}),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "3480646f84d65e4a9e7cf70c08680c55ec9a8499364a14ca934e59de5513dc5d",
+      effects = {
+        __CMP_Effect(id = "sliding-min-rising.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "sliding-min-rising.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges of check in (t - window, t]",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: window = 4; nRisingMin = 1, 3; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.3; 6 tests in Testing.ChecksInSlidingWindow.MinRising")}),
+        __CMP_Effect(id = "sliding-min-rising.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "sliding-min-rising.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges of check in (t - window, t]",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: window = 4; nRisingMin = 1, 3; scale = 1, 0.5; computeMargin = true",
+            evidence = "report sec 3.3; 5 tests in Testing.ChecksInSlidingWindow.MinRising"),
+          __CMP_Claim(id = "sliding-min-rising.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.3; Testing.ChecksInSlidingWindow.MinRising.NoMargin")}),
+        __CMP_Effect(id = "sliding-min-rising.n-rising", provides = {"nRising"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "sliding-min-rising.n-rising/definition",
+            referent = "closed-form",
+            statement = "The output nRising equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges of check in (t - window, t]",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: window = 4; nRisingMin = 1, 3; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.3; 6 tests in Testing.ChecksInSlidingWindow.MinRising")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid",
+        "the ring buffer holds 20 changes: with more changes in one window the result covers only the newest ones"}));
 end MinRising;

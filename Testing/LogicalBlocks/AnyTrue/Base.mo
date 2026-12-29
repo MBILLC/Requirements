@@ -28,5 +28,6 @@ model Base "All eight combinations of three inputs"
 <p>All eight combinations of three inputs.</p>
 <p>MC/DC role: every row of the truth table</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-any-true.output/definition"}));
 end Base;

@@ -112,5 +112,18 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "fff1fb7cdfc56460e98994f102df98c3b1a3f7e2ef7c6e537eaf7c22f9d53436",
+      effects = {
+        __CMP_Effect(id = "signal-crossing-monitoring.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "signal-crossing-monitoring.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the side of the threshold after a crossing. The run starts below the threshold: the output for a start above it is not documented, so no test expects one",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: threshold = 0, -2",
+            evidence = "report sec 3.7; 2 tests in Testing.SignalAnalysis.CrossingMonitoring")})},
+      limitations = {"the output for a run that starts above the threshold is not documented and not tested"}));
 end CrossingMonitoring;

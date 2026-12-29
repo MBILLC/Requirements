@@ -87,5 +87,6 @@ model Conversions "All 80 conversion functions"
 <p>All 80 conversion functions.</p>
 <p>MC/DC role: each factor, and each inverse</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"unit-conversions.factors/definition"}));
 end Conversions;

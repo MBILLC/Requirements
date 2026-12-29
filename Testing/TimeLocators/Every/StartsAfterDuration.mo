@@ -17,5 +17,6 @@ model StartsAfterDuration "The run starts at 7 s, after the true part of the sec
 <p>The run starts at 7 s, after the true part of the second interval.</p>
 <p>MC/DC role: pairs with <code>StartsInsideDuration</code> for <code>time &lt;= durationStart + duration</code> at initialization</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"locator-every.output/definition"}));
 end StartsAfterDuration;

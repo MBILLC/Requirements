@@ -18,5 +18,8 @@ model CheckTrueAtStart "Check is already true when each phase begins"
 <p>Check is already true when each phase begins.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>computeFrequency</code>: a check that is true at the start gives no first edge</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"fixed-max-rising-frequency.freq-hz/definition",
+      "fixed-max-rising-frequency.margin/definition",
+      "fixed-max-rising-frequency.verdict/definition"}));
 end CheckTrueAtStart;

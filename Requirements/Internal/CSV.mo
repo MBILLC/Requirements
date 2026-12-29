@@ -170,5 +170,34 @@ The C implementation is header-only, <code>Resources/Include/RequirementsCsv.h</
 <code>ModelicaUtilities.h</code>), pulled in through the <code>Include</code> annotation of every function; <code>Resources/C-Sources/RequirementsCsv.c</code>
 is the same code as a compilation unit for a <code>Library=</code> build. <code>Resources/C-Sources/test/</code> tests the C reader against an independent Python reader.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.3", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "8f7f798f771ea6f87e4b9cb1ed52aca1b76fe41bcd9fe13e2f5e8edb70d0f67d",
+      effects = {
+        __CMP_Effect(id = "csv-reader.values", provides = {"getReal",
+          "getBoolean",
+          "getInteger"},
+          covers = {"nextTimeEvent",
+            "getReal",
+            "getBoolean",
+            "getInteger"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "csv-reader.values/definition",
+            referent = "closed-form",
+            statement = "Seen through a reader that extends Sources.PartialSignalsFromFile: Real, Boolean and Integer columns have the values of the file, linear between rows, with the jump at a repeated time and the last value held after the end",
+            tolerance = "1e-6 absolute, logic exact, checked in every establishing test",
+            domain = "as run: arguments = one file with 3 columns; extrapolateHold and rowEvents true and false",
+            evidence = "report sec 3.7; 4 tests in Testing.Sources.SignalsFromFile")}),
+        __CMP_Effect(id = "csv-reader.derivative", provides = {"getRealDer"},
+          covers = {"getRealDer"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "csv-reader.derivative/definition",
+            referent = "closed-form",
+            statement = "The time derivative of a Real column is the slope of the segment between two rows, and zero after the last row",
+            tolerance = "1e-6 absolute, logic exact, checked in every establishing test",
+            domain = "as run: arguments = one Real column with segments of slope 2, 0 and -0.5; extrapolateHold and rowEvents true and false",
+            evidence = "report sec 3.7; 4 tests in Testing.Sources.SignalsFromFile")})},
+      limitations = {"one header line and scalar columns; no array fields"}));
 end CSV;

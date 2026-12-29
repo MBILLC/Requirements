@@ -25,5 +25,8 @@ model Integrator "With tauSlow = 1.5 s the pair counts as undamped"
 <p>With tauSlow = 1.5 s the pair counts as undamped.</p>
 <p>MC/DC role: pairs with <code>Damping</code> for the integrator rule: its real part is 0</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-eigenvalue-check.damping/margin",
+      "linear-eigenvalue-check.damping/verdict",
+      "mode-functions.predicates/definition"}));
 end Integrator;

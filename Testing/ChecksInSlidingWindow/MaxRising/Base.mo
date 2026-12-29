@@ -44,5 +44,8 @@ equation
 <p>At most 2 rising edges in 4 s; three come, then one.</p>
 <p>MC/DC role: exceeded when the third edge comes, kept again when the first one leaves</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-rising.margin/definition",
+      "sliding-max-rising.n-rising/definition",
+      "sliding-max-rising.output/definition"}));
 end Base;

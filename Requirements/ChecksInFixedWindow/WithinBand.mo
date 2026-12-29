@@ -95,5 +95,33 @@ The Regents of the University of California, through Lawrence Berkeley National 
 see <a href=\"modelica://Requirements.UsersGuide.BuildingsLicense\">UsersGuide.BuildingsLicense</a>.
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC (the port). All rights reserved.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "648d34df6a161571d19239d36ed69addbac565a49889ccaff5864032fdb9dbf7",
+      effects = {
+        __CMP_Effect(id = "fixed-within-band.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-within-band.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: min(u - u_min, u_max - u) >= 0, evaluated by hand on steps of u",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: u_min = -1; u_max = 1; delayTime = 0, 1.5; scale = 1, 0.5; computeMargin = true, false",
+            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.WithinBand")}),
+        __CMP_Effect(id = "fixed-within-band.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "fixed-within-band.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: min(u - u_min, u_max - u) >= 0, evaluated by hand on steps of u",
+            tolerance = "1e-6 absolute, checked in every establishing test",
+            domain = "as run: u_min = -1; u_max = 1; delayTime = 0, 1.5; scale = 1, 0.5; computeMargin = true",
+            evidence = "report sec 3.2; 5 tests in Testing.ChecksInFixedWindow.WithinBand"),
+          __CMP_Claim(id = "fixed-within-band.margin/absent-without-option",
+            referent = "closed-form",
+            statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
+            tolerance = "translation of the test succeeds, checked in every establishing test",
+            domain = "as run: computeMargin = false",
+            evidence = "report sec 3.2; Testing.ChecksInFixedWindow.WithinBand.NoMargin")})},
+      limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end WithinBand;

@@ -9,5 +9,6 @@ model ZeroDuration "Without a delay the output is the input"
 <p>Without a delay the output is the input.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the elapsed time</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"logical-delayed-rising.output/definition"}));
 end ZeroDuration;

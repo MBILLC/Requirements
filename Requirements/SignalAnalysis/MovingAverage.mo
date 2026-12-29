@@ -82,5 +82,17 @@ results in
     <td align=\"center\">simulation result</td>
    </tr>
 </table>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "22b936ae19bf5054b380ad6910bce4b814e3da67cf872fe85087069c6082d5b9",
+      effects = {
+        __CMP_Effect(id = "signal-moving-average.output", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "signal-moving-average.output/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the exact average of a piecewise constant u over the last 2 s, with u = u(0) before the start",
+            tolerance = "1e-3 absolute, checked in every establishing test",
+            domain = "as run: T = 2",
+            evidence = "report sec 3.7; 2 tests in Testing.SignalAnalysis.MovingAverage")})}));
 end MovingAverage;

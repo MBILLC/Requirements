@@ -27,5 +27,8 @@ model MassFilter "The mode of 3 Hz carries too little mass to be checked"
 <p>The mode of 3 Hz carries too little mass to be checked.</p>
 <p>MC/DC role: pairs with <code>FrequencyMax</code> for <code>meff &gt;= meffMin</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"linear-mode-table-check.frequency-max/margin",
+      "linear-mode-table-check.frequency-max/verdict",
+      "mode-functions.predicates/definition"}));
 end MassFilter;

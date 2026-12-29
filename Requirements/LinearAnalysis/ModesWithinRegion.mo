@@ -40,5 +40,26 @@ the modes is <code>and4All</code> and the <code>margin</code> output is the leas
 (see <a href=\"modelica://Requirements.LinearAnalysis.worstMargin\">worstMargin</a>) divided by <code>scale</code>, both constant over the run. Connect <code>y</code> to a
 <a href=\"modelica://Requirements.Verify.Requirement\">Verify.Requirement</a>.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+      semanticHash = "4e717ec51a01759f40e101dd51e3103ff9e730d4970a69ebc8d08de01ccbb01f",
+      effects = {
+        __CMP_Effect(id = "linear-modes-within-region.verdict", provides = {"y"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "linear-modes-within-region.verdict/definition",
+            referent = "closed-form",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: nModes = 1, 2; damped = false; scale = 0.5",
+            evidence = "report sec 3.6; 5 tests in Testing.LinearAnalysis.ModesWithinRegion")}),
+        __CMP_Effect(id = "linear-modes-within-region.margin", provides = {"margin"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "linear-modes-within-region.margin/definition",
+            referent = "closed-form",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f",
+            tolerance = "1e-9 absolute, checked in every establishing test",
+            domain = "as run: nModes = 1, 2; damped = false; scale = 0.5",
+            evidence = "report sec 3.6; 5 tests in Testing.LinearAnalysis.ModesWithinRegion")})}));
 end ModesWithinRegion;

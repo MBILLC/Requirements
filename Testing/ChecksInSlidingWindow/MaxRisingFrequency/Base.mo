@@ -45,5 +45,8 @@ equation
 <p>Three rising edges in 4 s, at most 0.4 Hz.</p>
 <p>MC/DC role: 0, 1, 2 and 3 edges in the window</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"sliding-max-rising-frequency.freq-hz-mean/definition",
+      "sliding-max-rising-frequency.margin/definition",
+      "sliding-max-rising-frequency.output/definition"}));
 end Base;
