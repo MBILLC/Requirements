@@ -35,6 +35,23 @@ def tool_path(p):
     return p[5].upper() + ":" + p[6:] if re.match(r"/mnt/[a-z]/", p) else p
 
 
+LIMIT = None        # seconds for one tool process; None = no limit
+
+
+def start(cmd, d):
+    """Runs the tool in folder d: (what it printed, whether it was stopped at the limit). Stops only processes that name this folder."""
+    p = subprocess.Popen(cmd, cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    try:
+        return p.communicate(timeout=LIMIT)[0], False
+    except subprocess.TimeoutExpired:
+        if tool_path(d) != str(d):      # Windows processes started from WSL outlive the process seen here
+            key = "/".join(d.parts[-2:])
+            subprocess.run(["powershell.exe", "-NoProfile", "-Command", "Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(Dymola|dymosim|omc)' -and "
+                            f"(($_.CommandLine -replace '\\\\','/') -match '{re.escape(key)}/') }} | ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force }}"], capture_output=True)
+        p.kill()
+        return p.communicate()[0], True
+
+
 def tests(pattern):
     out = []
     for f in sorted((ROOT / "Testing").rglob("*.mo")):
@@ -86,13 +103,13 @@ def openmodelica(cases, d, libs):
               f'variableFilter="passed|nFail|.*[.]nFail|.*[.]tFirst|.*[.]maxErr");\ngetErrorString();\n')
     (d / "run.mos").write_text(s)
     omc = os.environ.get("OMC", "/mnt/c/Program Files/OpenModelica1.28.0-64bit/bin/omc.exe")
-    p = subprocess.run([omc, "run.mos"], cwd=d, capture_output=True, text=True, errors="replace")
-    said = p.stdout.split("@@")
+    printed, late = start([omc, tool_path(d / "run.mos")], d)
+    said = printed.split("@@")
     said = dict(zip(said[1::2], said[2::2]))
     out = []
     for c in cases:
         r, log, last = d / f"{c['name']}_res.csv", d / f"{c['name']}.log", None
-        text = said.get(c["name"], "the tool stopped before this case: " + p.stdout[-300:]) + (log.read_text(errors="replace") if log.exists() else "")
+        text = said.get(c["name"], "stopped at the time limit" if late else "the tool stopped before this case: " + printed[-300:]) + (log.read_text(errors="replace") if log.exists() else "")
         if r.exists():
             rows = [x for x in csv.DictReader(r.open()) if x.get("time")]
             if rows:
@@ -111,10 +128,10 @@ def dymola(cases, d, libs):
               f'  Modelica.Utilities.Files.copy("dslog.txt", "{n}.dslog", true);\nend if;\n')
     (d / "run.mos").write_text(s + "exit();\n")
     dym = os.environ.get("DYMOLA", "/mnt/c/Program Files/Dymola 2027x/bin64/Dymola.exe")
-    subprocess.run([dym, "/nowindow", tool_path(d / "run.mos")], cwd=d, capture_output=True, text=True, errors="replace")
+    late = start([dym, "/nowindow", tool_path(d / "run.mos")], d)[1]
     out = []
     for c in cases:
-        log = "".join(f.read_text(errors="replace") for f in (d / f"{c['name']}.txt", d / f"{c['name']}.err", d / f"{c['name']}.dslog") if f.exists()) or "no log"
+        log = "".join(f.read_text(errors="replace") for f in (d / f"{c['name']}.txt", d / f"{c['name']}.err", d / f"{c['name']}.dslog") if f.exists()) or ("stopped at the time limit" if late else "no log")
         r, last = d / f"{c['name']}.mat", None
         if r.exists():
             try:
