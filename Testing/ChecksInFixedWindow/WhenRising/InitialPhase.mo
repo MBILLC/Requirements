@@ -1,0 +1,19 @@
+within Testing.ChecksInFixedWindow.WhenRising;
+model InitialPhase "The condition is true at initialization: that counts as a decision"
+  import P = Requirements.Types.Property;
+  extends Base(
+    useUncertainty=true,
+    condition_(y0=true,
+                t={2, 3, 6, 7}),
+    yCheck(t={0, 7},
+            expected={P.Satisfied, P.Violated}),
+    marginCheck(t={0, 3, 7},
+                 y0={3, 0.5, -3},
+                 slope={0, 0, 0}));
+  annotation (experiment(StopTime=12, Tolerance=1e-8),
+    Documentation(info="<html>
+<p>The condition is true at initialization: that counts as a decision.</p>
+<p>MC/DC role: pairs with <code>Uncertainty</code> for <code>condition</code> at initialization</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+end InitialPhase;
