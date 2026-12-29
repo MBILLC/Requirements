@@ -749,7 +749,15 @@ lines. Nothing is stored if <code>iTick &le; 1</code>. Called by
     end if;
     (info,A) := Modelica.Math.FastFourierTransform.Internal.rawRealFFT(u_buf2);
     assert(info==0,"FFT not computed; info = " + String(info));
-    A_buf    := A[1:nf];
+    // Correction for the Modelica Standard Library 4.1.0: ModelicaFFT_kiss_fftr
+    // (Resources/C-Sources/ModelicaFFT.c, line 565) divides by the number of
+    // frequency points ns/2+1. The amplitude of a sine is |X|/(ns/2), so all
+    // amplitudes are too low by (ns/2)/(ns/2+1), 2 % at ns = 100. Remove the
+    // factor when the Modelica Standard Library is corrected.
+    // Mean value: replaced by u_DC, not affected. Nyquist frequency (A[ns/2+1]):
+    // would need half of this factor, but the FFT blocks never use it, since
+    // get_ns gives a maximum FFT frequency >= 5*f_max.
+    A_buf    := A[1:nf]*((div(ns,2) + 1)/div(ns,2));
     A_buf[1] := u_DC;
 
     annotation (Documentation(info="<html>
@@ -758,6 +766,9 @@ Computes the amplitude spectrum of the samples <code>u_buf</code> (sample period
 <code>Modelica.Math.FastFourierTransform.Internal.rawRealFFT</code> and returns the amplitudes of the
 first <code>nf</code> frequency points in <code>A_buf</code>; <code>A_buf[1]</code> is the mean value of
 the samples. The mean value is removed from the samples before the FFT.
+The amplitudes are multiplied by <code>(ns/2+1)/(ns/2)</code>, <code>ns = size(u_buf,1)</code>, because
+version 4.1.0 of the Modelica Standard Library divides by <code>ns/2+1</code> instead of <code>ns/2</code>. At the
+Nyquist frequency (<code>nf = ns/2+1</code>, not used by the FFT blocks) the returned value is twice the amplitude.
 </p>
 <p>
 If the buffer is not completely filled (<code>iTick &lt; size(u_buf,1)</code>, e.g. because the simulation
@@ -778,6 +789,8 @@ with the required and the actual period is printed; otherwise <code>periods_ok</
      The research leading to these results has received funding from the European Union’s Seventh
      Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
+<tr><td valign=\"top\"> Dec. 29, 2026 </td>
+    <td valign=\"top\"> Amplitudes corrected by the factor <code>(ns/2+1)/(ns/2)</code>: the Modelica Standard Library 4.1.0 returns them too low by <code>(ns/2)/(ns/2+1)</code></td></tr>
 </table>
 </html>"));
   end fftScaled;
