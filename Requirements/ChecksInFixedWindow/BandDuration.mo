@@ -44,14 +44,14 @@ algorithm
      y :=if actualDuration < durationMin then Property.Undecided elseif actualDuration <= durationMax then
             Property.Satisfied else Property.Violated;
 
-  elsewhen condition and startCheck and
-           pre(actualDuration) + time - pre(startTime) >= durationMin then
-     // Minimum duration reached
-     y :=Property.Satisfied;
-
   elsewhen condition and check and pre(actualDuration) + time - pre(startTime) > durationMax then
      // Maximum duration has been exceeded before the falling edge of check
       y :=Property.Violated;
+
+  elsewhen condition and startCheck and pre(y) == Property.Undecided and
+           pre(actualDuration) + time - pre(startTime) >= durationMin then
+     // Minimum duration reached (only from Undecided: Violated is kept until the phase ends)
+     y :=Property.Satisfied;
 
   elsewhen not condition then
      // condition has a falling edge (true condition phase terminated)
