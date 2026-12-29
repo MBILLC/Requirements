@@ -128,6 +128,10 @@ algorithm
       val := rt;
       rho := bound - val;
       early := tl2 >= 0 or rho < 0;
+      if stepResponse.closed and tl2 < 0 and rho >= 0 then
+        // the window closes before the upper level is reached: there is no rise time that could keep the bound
+        rho := -max(bound, samplePeriod);
+      end if;
     elseif metric == StepMetric.DelayTime then
       val := dl;
       rho := bound - val;
@@ -241,7 +245,8 @@ at the window's close otherwise (the peak is only known then; the steady-state e
 window closes at the next step of r or <b>T_window</b> after the step; a window that runs to the end of the
 run stays Undecided, its running <b>value</b> and margin the evidence. A window closed by the next step is
 judged on the previous sample's metrics (the step resets them) and the new window is Undecided from the
-sample after.
+sample after. A rise time whose upper level is not reached when the window closes is Violated, also when the response
+never rises at all.
 </p>
 <p>
 The bound of an overshoot, undershoot or steady-state error is a percent of the change |deltaY| when
@@ -255,7 +260,9 @@ Output <b>margin</b> (present if <b>computeMargin</b> = true) is the signed dist
 its bound -- <code>bound - value</code>, <code>zeta - bound</code> for the damping ratio -- divided by
 <b>scale</b>, followed while the window is open (after an early decision too, so a violated overshoot's
 margin reaches the eventual peak's) and held after the close: at every decided sample margin &ge; 0 exactly
-when the check holds, and at the window's close it is the margin of the closed window. Set
+when the check holds, and at the window's close it is the margin of the closed window. For a rise time whose upper
+level is not reached by then, <b>value</b> is only a lower bound, and a distance to the bound that is still &ge; 0 is
+replaced by <code>-bound</code> (at least one <b>samplePeriod</b> below 0). Set
 <b>scale</b> to the requirement's tolerance.
 </p>
 <p>

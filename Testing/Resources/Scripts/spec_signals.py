@@ -146,7 +146,7 @@ GEO = ("Referent: the metrics of a polygonal response, read off its corner point
 s = Suite(FW, "StepResponseCheck", "Requirements.ChecksInFixedWindow.StepResponseCheck", GEO + " The second step of r gets no response.")
 
 
-def step(metric, bound, ycheck, v1, v2, percent=True, u=RESP, r=STEP2, sign=-1, stop=11, tol="0.02", **par):
+def step(metric, bound, ycheck, v1, v2, percent=True, u=RESP, r=STEP2, sign=-1, stop=11, tol="0.02", m2=None, **par):
     """v1, v2: the metric after the first and second window; sign -1: value at most the bound."""
     d = dict(u=R("u_.y"), r=R("r_.y"), metric=R(SM + metric), bound=bound, boundIsPercent=percent, samplePeriod=R("0.01"),
              T_window=4, band=fr("0.05"), threshold=0, scale=1, level1=fr("0.1"), level2=fr("0.9"), bandIsFraction=True)
@@ -158,7 +158,7 @@ def step(metric, bound, ycheck, v1, v2, percent=True, u=RESP, r=STEP2, sign=-1, 
          Comp("Requirements.ChecksInFixedWindow.StepResponseCheck", "dut", d, "Block under test", 1),
          Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *ycheck)}, "The verdict against its definition", 2),
          const("value1", "dut.value", repr(float(v1)), tol, A1), const("value2", "dut.value", repr(float(v2)), tol, A2),
-         const("margin1", "dut.margin", m(v1), tol, A1), const("margin2", "dut.margin", m(v2), tol, A2)]
+         const("margin1", "dut.margin", m(v1), tol, A1), const("margin2", "dut.margin", m2 or m(v2), tol, A2)]
     return c
 
 
@@ -196,6 +196,12 @@ sv("RiseTimeExceeded", "The rise time of 0.533 s exceeds its bound of 0.3 s", P1
 sv("RiseTimeAfterDeadTime", "The response starts 2 s after the step and rises within 0.4 s, bound 1 s",
    P1 + "<code>RiseTime</code> for <code>tLevel1 &gt;= 0</code>: the time before the lower level is reached is not part of the rise time",
    step("RiseTime", 1, Y("3.5", 3, second=("7.1", 1)), "0.4", "3.905", u=PWL((0, 0), (3, 0, 2), ("3.5", 1), (6, 1, 1), ("6.5", "1.5"))))
+sv("RiseTimeNeverRises", "The second step gets no response: the lower level is never reached",
+   P1 + "<code>RiseTime</code> for <code>tl2 &lt; 0</code> when the window closes: Violated with margin -bound, although the running value is 0",
+   step("RiseTime", 1, Y("1.9", 3, second=(10, 1)), "0.533333", 0, m2="-1.0"))
+sv("RiseTimeUpperLevelMissed", "The second response stops half way, and the window closes before the bound of 5 s has passed",
+   P1 + "<code>RiseTime</code> for <code>rho &lt; 0</code>: Violated only when the window closes",
+   step("RiseTime", 5, Y("1.9", 3, second=(10, 1)), "0.533333", "3.905", u=HALF, m2="-5.0"))
 sv("DelayTime", "The delay time of 0.667 s keeps its bound of 1 s", P1 + "<code>DelayTimeExceeded</code>",
    step("DelayTime", 1, Y("1.7", 3, second=(7, 1)), "0.666667", 4))
 sv("DelayTimeExceeded", "The delay time of 0.667 s exceeds its bound of 0.5 s", P1 + "<code>DelayTime</code>",

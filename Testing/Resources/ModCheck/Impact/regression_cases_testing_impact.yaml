@@ -1203,6 +1203,26 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ChecksInFixedWindow_StepResponseCheck_RiseTimeNeverRises
+    enabled: true
+    model: Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeNeverRises
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ChecksInFixedWindow_StepResponseCheck_RiseTimeUpperLevelMissed
+    enabled: true
+    model: Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeUpperLevelMissed
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ChecksInFixedWindow_StepResponseCheck_Scale
     enabled: true
     model: Testing.ChecksInFixedWindow.StepResponseCheck.Scale

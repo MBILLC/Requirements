@@ -6,6 +6,8 @@ UndershootExceeded
 RiseTime
 RiseTimeExceeded
 RiseTimeAfterDeadTime
+RiseTimeNeverRises
+RiseTimeUpperLevelMissed
 DelayTime
 DelayTimeExceeded
 SettlingTime
