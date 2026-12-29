@@ -16,7 +16,8 @@ initial equation
   actualDuration = 0.0;
   startTime = time;
   startCheck = condition and check;
-  y = if not condition then Property.Undefined elseif actualDuration >= durationMin then
+  y = if not condition then Property.Undefined elseif check and actualDuration >= durationMax then
+         Property.Violated elseif actualDuration >= durationMin then
          Property.Satisfied else Property.Undecided;
 
 equation
@@ -30,12 +31,17 @@ algorithm
      actualDuration :=0.0;
      startTime :=time;
      startCheck :=check;
-     y :=if actualDuration >= durationMin then Property.Satisfied else Property.Undecided;
+     y :=if check and actualDuration >= durationMax then Property.Violated elseif actualDuration >= durationMin then
+            Property.Satisfied else Property.Undecided;
 
   elsewhen condition and check then
      // true condition phase and rising edge of check
      startTime := time;
      startCheck := true;
+     if pre(actualDuration) >= durationMax then
+        // Maximum duration already used up: exceeded from now on (no crossing of the limit follows)
+        y :=Property.Violated;
+     end if;
 
   elsewhen condition and not check then
      // true condition phase and falling edge of check (before the next branches: a limit may be reached at the same instant)
@@ -127,7 +133,8 @@ the Boolean input <b>check</b> must be true at least for the time span defined b
 defined by parameter <b>durationMax</b>.
 Whenever this property is fulfilled, property output y = Satisfied.
 If this property is not fulfilled during a true condition phase, property output y = Violated.
-If condition=true and durationMin=0 during initialization, property output y = Satisfied,
+If condition=true and durationMin=0 during initialization, property output y = Satisfied
+(Violated, if also durationMax=0 and check=true),
 if condition=true and durationMin&gt;0 then y = Undecided, and if condition=false then
 y = Undefined (not applicable). Output y keeps its value, until one of the above conditions occur.
 </p>

@@ -17,7 +17,8 @@ initial equation
   actualDuration = 0.0;
   startTime = time;
   startCheck = condition and check;
-  y = if condition then Property.Satisfied else Property.Undefined;
+  y = if not condition then Property.Undefined elseif check and actualDuration >= durationMax then
+         Property.Violated else Property.Satisfied;
 
 equation
   duration = actualDuration + (if condition and startCheck then time - startTime else 0);
@@ -29,12 +30,16 @@ algorithm
      actualDuration :=0.0;
      startTime :=time;
      startCheck :=check;
-     y :=Property.Satisfied;
+     y :=if check and actualDuration >= durationMax then Property.Violated else Property.Satisfied;
 
   elsewhen condition and check then
      // true condition phase and rising edge of check
      startTime := time;
      startCheck := true;
+     if pre(actualDuration) >= durationMax then
+        // Maximum duration already used up: exceeded from now on (no crossing of the limit follows)
+        y :=Property.Violated;
+     end if;
 
   elsewhen condition and startCheck and pre(actualDuration) + time - pre(startTime) <= durationMax and not check then
      // true condition phase and falling edge of check before the Maximum duration expired;
