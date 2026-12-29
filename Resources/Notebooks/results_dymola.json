@@ -1,5 +1,5 @@
 {
- "finished": "2026-12-29T07:02:09Z",
+ "finished": "2026-12-29T17:33:32Z",
  "refusals": {
   "Every_NoDuration": {
    "detail": "",
@@ -170,8 +170,8 @@
    "verdict": "PASS"
   }
  },
- "source": "88345b5a538c4c15535aa2685497b6c9985a603c484bf07e678b4c31fd287f3a",
- "started": "2026-12-29T06:45:59Z",
+ "source": "bcac64a089b9c54c35734a287a902e4b86bd737327f360318b3ae6d64e24a1f4",
+ "started": "2026-12-29T16:37:25Z",
  "tests": {
   "Testing.ChecksInFixedWindow.BandDuration.Base": {
    "checks": {
