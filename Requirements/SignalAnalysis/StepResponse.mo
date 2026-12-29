@@ -49,7 +49,7 @@ block StepResponse
   Modelica.Blocks.Interfaces.RealOutput tLevel1(unit="s") "Instant the lower level is first reached (-1 until then)";
   Modelica.Blocks.Interfaces.RealOutput tLevel2(unit="s") "Instant the upper level is first reached (-1 until then)";
   Modelica.Blocks.Interfaces.RealOutput tHalf(unit="s") "Instant half the change is first reached (-1 until then)";
-  Modelica.Blocks.Interfaces.RealOutput riseTime(unit="s") "The rise time: tLevel2 - tLevel1 once both are reached, else the time since tLevel1 (or the step) so far -- a lower bound";
+  Modelica.Blocks.Interfaces.RealOutput riseTime(unit="s") "The rise time: tLevel2 - tLevel1 once both are reached, else the time since tLevel1 so far -- a lower bound (0 until tLevel1 is reached)";
   Modelica.Blocks.Interfaces.RealOutput delayTime(unit="s") "The delay time: tHalf - tStep once reached, else the time since the step so far";
   Modelica.Blocks.Interfaces.RealOutput settlingTime(unit="s") "The last exit from the settling band so far, relative to the step (the time since the step while outside)";
   Modelica.Blocks.Interfaces.BooleanOutput inBand "= true while |u - yInf| <= the band";
@@ -133,11 +133,13 @@ algorithm
     elseif pre(active) and closed then
       active := false;
     end if;
-    // -- the target and the orientation
+    // -- the target and the orientation (a metric that a step resets is read without pre() from
+    //    here on: its reset value at the sample of a step, the previous sample's value otherwise; where
+    //    pre() of such a metric is left, it is not reached at the sample of a step)
     if active then
       yInf := if target == StepTarget.Reference then yRefInternal else rAfter;
       deltaY := yInf - y0;
-      maxDev := max(pre(maxDev), abs(u - yInf));
+      maxDev := max(maxDev, abs(u - yInf));
       if abs(deltaY) > max(1e-12, 0.25*maxDev) then
         s := if deltaY > 0 then 1 else -1;
       elseif not stepNow and pre(active) then
@@ -151,11 +153,11 @@ algorithm
       e := s*(u - yInf);
       eS := if stepNow then s*(pre(uS) - yInf) else pre(e);
       // -- the peaks
-      if e > pre(overshoot) then
+      if e > overshoot then
         overshoot := e;
         tPeak := time;
       end if;
-      undershoot := max(pre(undershoot), -s*(u - y0));
+      undershoot := max(undershoot, -s*(u - y0));
       // -- the level crossings, interpolated between the two samples
       if tLevel1 < 0 and s*(u - (y0 + level1*deltaY)) >= 0 then
         tLevel1 := if stepNow or s*(pre(uS) - (y0 + level1*deltaY)) >= 0 then time else
@@ -169,8 +171,7 @@ algorithm
         tHalf := if stepNow or s*(pre(uS) - (y0 + 0.5*deltaY)) >= 0 then time else
           time - samplePeriod*(s*(u - (y0 + 0.5*deltaY)))/(s*(u - pre(uS)));
       end if;
-      riseTime := if tLevel2 >= 0 then tLevel2 - (if tLevel1 >= 0 then tLevel1 else tStep) else
-        time - (if tLevel1 >= 0 then tLevel1 else tStep);
+      riseTime := if tLevel1 < 0 then 0 else (if tLevel2 >= 0 then tLevel2 else time) - tLevel1;
       delayTime := if tHalf >= 0 then tHalf - tStep else time - tStep;
       // -- the settling band: the last exit
       inBand := abs(u - yInf) <= (if bandIsFraction then band*abs(deltaY) else band);
@@ -184,11 +185,11 @@ algorithm
       wasOutside := not inBand;
       error := abs(u - yInf);
       // -- the extrema beyond the target, counted from the first reach
-      reached := pre(reached) or e >= 0;
+      reached := reached or e >= 0;
       if reached then
-        if e > peakFraction*base and pre(segSign) <> 1 or e < -peakFraction*base and pre(segSign) <> -1 then
+        if e > peakFraction*base and segSign <> 1 or e < -peakFraction*base and segSign <> -1 then
           // a new segment on the other side: the previous one closes
-          if pre(segSign) <> 0 then
+          if segSign <> 0 then
             nExtrema := pre(nExtrema) + 1;
             if nExtrema == 1 then
               a1 := pre(segMax);
@@ -298,7 +299,7 @@ largest deviation) by the side of that deviation, so <b>overshoot</b> is the pea
 <p>
 Outputs: <b>overshoot</b> and <b>undershoot</b> with <b>tPeak</b>; the level crossings <b>tLevel1</b>,
 <b>tLevel2</b>, <b>tHalf</b> interpolated between the two samples around them, and from them
-<b>riseTime</b> (a lower bound -- the time since the lower level -- until the upper level is reached)
+<b>riseTime</b> (a lower bound -- the time since the lower level, 0 before it -- until the upper level is reached)
 and <b>delayTime</b>; <b>settlingTime</b> the last exit from the <b>band</b> around the target so far
 (the time since the step while outside, the interpolated re-entry once inside); <b>error</b> the current
 deviation from the target (the steady-state error when the window closes); the extrema beyond the

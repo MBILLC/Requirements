@@ -22,11 +22,9 @@ protected
   Boolean checkRising "= true at a rising edge of check";
 
 initial equation
-  buffer = if check then SlidingWindow.push(SlidingWindow.init(window,time), time) else
-              SlidingWindow.init(window,time);
-  t_next = if check then time + window else time - 1.0;
-  nRising = if check then 1 else 0;
-  y = if nRising >= nRisingMin then Property.Satisfied else Property.Undecided;
+  buffer = SlidingWindow.init(window,time);
+  t_next = time - window;
+  nRising = 0;
   first = true;
   pre(check) = check;
 
@@ -66,10 +64,11 @@ algorithm
           time);
      nRising := SlidingWindow.numberOfValues(buffer);
      t_next := SlidingWindow.nextLeaving(buffer, time);
-     y := if nRising >= nRisingMin then Property.Satisfied else
-         (if first then Property.Undecided else Property.Violated);
   end when;
 equation
+  // Outside of the when-clause: y also changes when the first window is complete, without an edge
+  y = if nRising >= nRisingMin then Property.Satisfied else
+     (if first then Property.Undecided else Property.Violated);
   robustness = nRising - nRisingMin;
 
   annotation(defaultComponentName="minRising1", Documentation(info="<html>

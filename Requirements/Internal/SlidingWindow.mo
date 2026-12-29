@@ -43,8 +43,8 @@ window of length <code>T</code> that starts at <code>t0</code>: all times 0, all
 the duration checks (e.g. <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinDuration\">MinDuration</a>) as
 <code>buffer = push(init(window, time), time, check)</code>, so that the first element is the value of the
 checked signal at the start time; the counting checks (e.g.
-<a href=\"modelica://Requirements.ChecksInSlidingWindow.MinRising\">MinRising</a>) push the start time only if
-the signal is true then.
+<a href=\"modelica://Requirements.ChecksInSlidingWindow.MinRising\">MinRising</a>) start with this empty buffer:
+a signal that is already true at the start time is not a rising edge.
 </p>
 </html>"));
    end init;

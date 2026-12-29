@@ -402,8 +402,12 @@ for why this is one function rather than several equations in a when-clause.</p>
     n :=iMax - iMin + 1;
 
     // Compute difference over the checked band
-    f[1:n] := linspace((iMin - 1)*df, (iMax - 1)*df, n);
-    diff[1:n] := interpolate(maxAmplitude*1.001, f[1:n]) - A[iMin:iMax];
+    // (f is limited to the band, because (i-1)*df can lie outside of it by rounding;
+    // the factor 1.001 enlarges the amplitudes only, not the frequencies)
+    for i in 1:n loop
+       f[i] := min(max((iMin + i - 2)*df, fMin), fMax);
+    end for;
+    diff[1:n] := 1.001*interpolate(maxAmplitude, f[1:n]) - A[iMin:iMax];
 
     // Compute scaled distance
     // guarded: a limit curve that is still all zeros (the relative domain
@@ -419,7 +423,7 @@ lie below the limit curve <code>maxAmplitude</code> (a polygon [frequency in Hz,
 Only the frequency band covered by both the FFT and the limit curve is checked, that is from
 <code>max(0, maxAmplitude[1,1])</code> to <code>min(f_max, maxAmplitude[end,1])</code>.
 The limit curve is linearly interpolated with
-<a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.interpolate\">interpolate</a> at the frequency points of this band and enlarged by 0.1 %
+<a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.interpolate\">interpolate</a> at the frequency points of this band, and the interpolated amplitudes are enlarged by 0.1 %
 to tolerate rounding.
 </p>
 <p>
@@ -443,6 +447,8 @@ Used by <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.WithinAbso
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
 <tr><td valign=\"top\"> Sept. 14, 2026 </td>
     <td valign=\"top\"> Local arrays <code>diff</code> and <code>f</code> sized by the input <code>A</code> instead of <code>[:]</code>, the checked band as the slice <code>1:n</code>; division by the limit curve's maximum guarded against an all-zero curve. Modelon Impact refuses a local array of undefined size (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+<tr><td valign=\"top\"> Dec. 29, 2026 </td>
+    <td valign=\"top\"> The factor 1.001 enlarges the amplitudes of the limit curve only; before, it also scaled the frequencies, and a limit curve that starts above 0 Hz stopped the simulation (\"u out of range\")</td></tr>
 </table>
 </html>"));
   end checkDomain;
@@ -525,7 +531,7 @@ computes efficiently. Requires <code>f_resolution &gt; 0</code> and <code>f_max 
 
         // Interpolate all u values (assuming polygon and u are monotonically increasing)
         for k in j+1:np loop
-           if u[i] < polygon[k,1] then
+           if u[i] < polygon[k,1] or k == np then
               j:= k - 1;
               break;
            end if;
@@ -743,7 +749,15 @@ lines. Nothing is stored if <code>iTick &le; 1</code>. Called by
     end if;
     (info,A) := Modelica.Math.FastFourierTransform.Internal.rawRealFFT(u_buf2);
     assert(info==0,"FFT not computed; info = " + String(info));
-    A_buf    := A[1:nf];
+    // Correction for the Modelica Standard Library 4.1.0: ModelicaFFT_kiss_fftr
+    // (Resources/C-Sources/ModelicaFFT.c, line 565) divides by the number of
+    // frequency points ns/2+1. The amplitude of a sine is |X|/(ns/2), so all
+    // amplitudes are too low by (ns/2)/(ns/2+1), 2 % at ns = 100. Remove the
+    // factor when the Modelica Standard Library is corrected.
+    // Mean value: replaced by u_DC, not affected. Nyquist frequency (A[ns/2+1]):
+    // would need half of this factor, but the FFT blocks never use it, since
+    // get_ns gives a maximum FFT frequency >= 5*f_max.
+    A_buf    := A[1:nf]*((div(ns,2) + 1)/div(ns,2));
     A_buf[1] := u_DC;
 
     annotation (Documentation(info="<html>
@@ -752,6 +766,9 @@ Computes the amplitude spectrum of the samples <code>u_buf</code> (sample period
 <code>Modelica.Math.FastFourierTransform.Internal.rawRealFFT</code> and returns the amplitudes of the
 first <code>nf</code> frequency points in <code>A_buf</code>; <code>A_buf[1]</code> is the mean value of
 the samples. The mean value is removed from the samples before the FFT.
+The amplitudes are multiplied by <code>(ns/2+1)/(ns/2)</code>, <code>ns = size(u_buf,1)</code>, because
+version 4.1.0 of the Modelica Standard Library divides by <code>ns/2+1</code> instead of <code>ns/2</code>. At the
+Nyquist frequency (<code>nf = ns/2+1</code>, not used by the FFT blocks) the returned value is twice the amplitude.
 </p>
 <p>
 If the buffer is not completely filled (<code>iTick &lt; size(u_buf,1)</code>, e.g. because the simulation
@@ -772,6 +789,8 @@ with the required and the actual period is printed; otherwise <code>periods_ok</
      The research leading to these results has received funding from the European Union’s Seventh
      Framework Programme (FP7/2007-2016) for the Clean Sky Joint Technology Initiative under
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
+<tr><td valign=\"top\"> Dec. 29, 2026 </td>
+    <td valign=\"top\"> Amplitudes corrected by the factor <code>(ns/2+1)/(ns/2)</code>: the Modelica Standard Library 4.1.0 returns them too low by <code>(ns/2)/(ns/2+1)</code></td></tr>
 </table>
 </html>"));
   end fftScaled;

@@ -12,11 +12,11 @@ protected
   constant Real startTime = 0 "Start instant of the first interval";
 initial equation
   if time >= startTime then
-     durationStart = startTime + interval*mod(time-startTime,interval);
+     durationStart = startTime + interval*floor((time-startTime)/interval);
   else
      durationStart = startTime;
   end if;
-  y = time >= pre(durationStart) and time <= pre(durationStart) + duration;
+  y = time >= pre(durationStart) and time < pre(durationStart) + duration;
 equation
   assert(0 < duration and duration < interval,
          "Relationship 0 < duration < interval required");

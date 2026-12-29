@@ -388,6 +388,46 @@ This release changes requirement semantics.
 </html>"));
   end Summary2026;
 
+  class Version_0_24_0 "Version 0.24.0 (not released yet)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>Bug fixes found by the new test package Testing</b> (394 tests, at the top level of the library's repository).
+Interfaces and parameters are unchanged, but verdicts, margins and counts can change in the cases below.
+</p>
+<ul>
+<li> <a href=\"modelica://Requirements.ChecksInSlidingWindow.MinRising\">ChecksInSlidingWindow.MinRising</a> and
+     <a href=\"modelica://Requirements.ChecksInSlidingWindow.BandRising\">BandRising</a> give their verdict at the instant
+     the first window is complete, also when no edge occurs then. Before, y could stay Undecided.</li>
+<li> In ChecksInSlidingWindow.MinRising, <a href=\"modelica://Requirements.ChecksInSlidingWindow.MaxRising\">MaxRising</a>
+     and BandRising, a check that is already true at the start of the simulation no longer counts as a rising edge, as in
+     the other blocks.</li>
+<li> <a href=\"modelica://Requirements.ChecksInFixedWindow.MaxRising\">ChecksInFixedWindow.MaxRising</a> keeps countRising,
+     and the margin that follows from it, after the condition phase instead of resetting it to 0.</li>
+<li> <a href=\"modelica://Requirements.ChecksInFixedWindow.BandDuration\">BandDuration</a> keeps Violated until the end of
+     the condition phase, also when check becomes true again after the maximum was exceeded.</li>
+<li> <a href=\"modelica://Requirements.ChecksInFixedWindow.MinDuration\">MinDuration</a> and BandDuration stop accumulating
+     duration when check falls at the exact instant at which the minimum is reached.</li>
+<li> <a href=\"modelica://Requirements.ChecksInFixedWindow.MaxDuration\">MaxDuration</a> and BandDuration report Violated at
+     once when check is true with the maximum duration already used up, including durationMax = 0.</li>
+<li> <a href=\"modelica://Requirements.TimeLocators.Every\">TimeLocators.Every</a> gives the correct output in the first
+     interval when the simulation does not start at 0.</li>
+<li> <a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">StepResponse</a> and
+     <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">StepResponseCheck</a>: from the second step
+     on, the peak, undershoot, largest deviation and extrema no longer carry over from the previous step's window.</li>
+<li> StepResponse and StepResponseCheck: the rise time is 0 until the lower level is reached, so dead time no longer counts
+     as rise time. A rise time whose upper level, or a delay time whose half change, is not reached when
+     the window closes is Violated, and so is a settling time when the signal is outside of the band then.</li>
+<li> <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain\">WithinAbsoluteDomain</a> and
+     <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain\">WithinRelativeDomain</a> accept
+     limit curves that start above 0 Hz, and the 0.1 % tolerance applies to the amplitudes only.</li>
+<li> FFT amplitudes are corrected for a scaling error in the Modelica Standard Library 4.1.0 (2 % too low at 100 samples),
+     so margins close to a limit can change. The total harmonic distortion is not affected.</li>
+</ul>
+</html>"));
+  end Version_0_24_0;
+
   class Version_0_23_1 "Version 0.23.1 (Dec. 17, 2026)"
   extends Modelica.Icons.ReleaseNotes;
 

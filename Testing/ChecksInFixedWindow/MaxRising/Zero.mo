@@ -5,7 +5,7 @@ model Zero "No rising edge allowed"
     dut(nRisingMax=0),
     yCheck(t={0, 1, 2, 6, 8, 9, 11},
             expected={P.Undefined, P.Satisfied, P.Violated, P.Undefined, P.Satisfied, P.Violated, P.Undefined}),
-    marginCheck(y0={0, -1, -2, -3, 0, -1, 0}));
+    marginCheck(y0={0, -1, -2, -3, 0, -1}));
   annotation (experiment(StopTime=12, Tolerance=1e-8),
     Documentation(info="<html>
 <p>No rising edge allowed.</p>

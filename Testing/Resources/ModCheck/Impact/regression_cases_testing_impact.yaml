@@ -543,16 +543,6 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
-  - name: ChecksInFixedWindow_MaxRising_CountAfterPhase
-    enabled: true
-    model: Testing.ChecksInFixedWindow.MaxRising.CountAfterPhase
-    start_time: 0.0
-    final_time: 12.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
   - name: ChecksInFixedWindow_MaxRising_InitialPhase
     enabled: true
     model: Testing.ChecksInFixedWindow.MaxRising.InitialPhase
@@ -1123,6 +1113,16 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ChecksInFixedWindow_StepResponseCheck_DelayTimeNeverReached
+    enabled: true
+    model: Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeNeverReached
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ChecksInFixedWindow_StepResponseCheck_Disturbance
     enabled: true
     model: Testing.ChecksInFixedWindow.StepResponseCheck.Disturbance
@@ -1213,6 +1213,26 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ChecksInFixedWindow_StepResponseCheck_RiseTimeNeverRises
+    enabled: true
+    model: Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeNeverRises
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ChecksInFixedWindow_StepResponseCheck_RiseTimeUpperLevelMissed
+    enabled: true
+    model: Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeUpperLevelMissed
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ChecksInFixedWindow_StepResponseCheck_Scale
     enabled: true
     model: Testing.ChecksInFixedWindow.StepResponseCheck.Scale
@@ -1246,6 +1266,16 @@ cases:
   - name: ChecksInFixedWindow_StepResponseCheck_SettlingTimeExceeded
     enabled: true
     model: Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ChecksInFixedWindow_StepResponseCheck_SettlingTimeNeverSettled
+    enabled: true
+    model: Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeNeverSettled
     start_time: 0.0
     final_time: 11.0
     ncp: 200

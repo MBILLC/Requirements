@@ -6,10 +6,14 @@ UndershootExceeded
 RiseTime
 RiseTimeExceeded
 RiseTimeAfterDeadTime
+RiseTimeNeverRises
+RiseTimeUpperLevelMissed
 DelayTime
 DelayTimeExceeded
+DelayTimeNeverReached
 SettlingTime
 SettlingTimeExceeded
+SettlingTimeNeverSettled
 SettlingBandAbsolute
 SteadyStateError
 SteadyStateErrorAbsolute
