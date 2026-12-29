@@ -20,7 +20,7 @@ equation
      countRising = pre(countRising) + 1;
      y = if countRising <= nRisingMax then Property.Satisfied else Property.Violated;
   elsewhen not condition then
-     countRising = 0;
+     countRising = pre(countRising);
      y = Property.Undefined;
   end when;
   robustness = nRisingMax - countRising;
