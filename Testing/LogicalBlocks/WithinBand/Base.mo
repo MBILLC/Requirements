@@ -1,0 +1,26 @@
+within Testing.LogicalBlocks.WithinBand;
+model Base "A band of -2 to 2"
+  extends Modelica.Icons.Example;
+  Testing.Utilities.RealSignal u_(
+    t={0, 1, 2, 3, 4, 5, 6, 7},
+    y0={0, 1, 2, 3, 1.5, -1.5, -2, -3},
+    slope={0, 0, 0, 0, 0, 0, 0, 0}) "Stimulus of u"
+    annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
+  Requirements.LogicalBlocks.WithinBand dut(
+    u=u_.y,
+    u_min=-2,
+    u_max=2) "Block under test"
+    annotation (Placement(transformation(extent={{-20,60},{0,80}})));
+  Testing.Utilities.CheckBoolean yCheck(
+    actual=dut.y,
+    t={0, 3, 4, 7},
+    expected={true, false, true, false}) "The output against its definition"
+    annotation (Placement(transformation(extent={{40,60},{60,80}})));
+  Boolean passed = yCheck.passed "= true, if every check of this test passed";
+  annotation (experiment(StopTime=12, Tolerance=1e-8),
+    Documentation(info="<html>
+<p>A band of -2 to 2.</p>
+<p>MC/DC role: each limit crossed while the other holds</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+end Base;

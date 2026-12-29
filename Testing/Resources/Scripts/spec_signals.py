@@ -1,0 +1,785 @@
+# Copyright © 2026 Model Based Innovation LLC. All rights reserved.
+"""Tests of the remaining checks (domain, stability, step response, FFT), of SignalAnalysis, Sources,
+LinearAnalysis, Units, Utilities and Verify."""
+
+import math
+from fractions import Fraction as F
+
+from gen import NOTICE, U, Comp, Raw, Suite, check_mods, lit, stim
+from oracle import PWL, Bool, Prop, fr
+from spec_fixed import FLAG, TAP, TAP_EQ, C
+
+R = Raw
+CB, CR, CI, CP = U + "CheckBoolean", U + "CheckReal", U + "CheckInteger", U + "CheckProperty"
+
+
+def tl(kind, *seg):
+    """The expected time line of a piecewise constant output, written out: (from, value), ..."""
+    P = {1: "P.Violated", 2: "P.Undecided", 3: "P.Satisfied", 4: "P.Undefined"}
+    v = [R(P[x]) if kind == "P" else x for _, x in seg]
+    return {"t": R(lit([fr(t) for t, _ in seg])), "expected": R(lit(v))}
+
+
+def const(name, actual, value, tol="1e-6", active=None, doc=None, **more):
+    m = {"actual": R(actual), "y0": R("{" + str(value) + "}"), "tol": R(tol), **more}
+    if active:
+        m["active"] = R(active)
+    return Comp(CR, name, m, doc or f"Closed form of {actual.replace('dut.', '')}", 2)
+
+
+# ---- WithinDomain ---------------------------------------------------------------------------------------------------
+FW = "ChecksInFixedWindow"
+SQ = "[-2, -1; 2, -1; 2, 1; -2, 1]"
+s = Suite(FW, "WithinDomain", "Requirements.ChecksInFixedWindow.WithinDomain",
+          "Referent: the distance of a point to a rectangle, worked out by hand; the sign by the side.")
+X = PWL((0, 0, 1), (4, 4, -1), (12, -4, 1))
+
+
+def dom(cond, scale, sig):
+    d = lambda t: (min(F(1), 2 - abs(sig.at(t))) if abs(sig.at(t)) <= 2 else 2 - abs(sig.at(t)))
+    y = lambda t: 4 if not cond.at(t) else (3 if d(t) >= 0 else 1)
+    return [stim("condition_", cond, "Stimulus of condition"), stim("x_", sig, "x of the point; y is 0"),
+            Comp("Requirements.ChecksInFixedWindow.WithinDomain", "dut", dict(condition=R("condition_.y"), point=R("{x_.y, 0}"),
+                 polygon=R(SQ), scale=scale, computeMargin=R("computeMargin")), "Block under test", 1),
+            Comp(CP, "yCheck", {"actual": R("dut.y"), **check_mods(y, "Property", 14)}, "The verdict against its definition", 2),
+            Comp(CR, "distanceCheck", {"actual": R("dut.distance"), **check_mods(d, "Real", 14)}, "The signed distance", 2),
+            Comp(CR, "marginCheck", {"enable": R("computeMargin"), "actual": R("margin"),
+                 **check_mods(lambda t: d(t) / fr(scale), "Real", 14)}, "The margin", 2)]
+
+
+cnd = Bool(0, 1, 7, 9, 13)
+s.model("Base", "The point moves through a rectangle of 4 by 2 along its axis", "inside and outside, with the condition true and false",
+        dom(cnd, 1, X), 14, [FLAG], TAP, TAP_EQ)
+s.variant("Scale", "Margin in units of a scale of 0.5", "pairs with <code>Base</code>: the margin doubles", dom(cnd, fr("0.5"), X), 14)
+s.variant("NoMargin", "No margin output", "pairs with <code>Base</code> for <code>computeMargin</code>", dom(cnd, 1, X), 14, {"computeMargin": False})
+s.decide("Conditional output margin", "computeMargin", C("Base"), C("NoMargin"))
+s.decide("y", "condition", C("Base") + ", t = 3", C("Base") + ", t = 8")
+s.decide("y", "distance >= 0", C("Base") + ", t = 1.5", C("Base") + ", t = 3")
+
+# ---- StableSignal ---------------------------------------------------------------------------------------------------
+s = Suite(FW, "StableSignal", "Requirements.ChecksInFixedWindow.StableSignal",
+          "Referent: the total variation of a piecewise linear u over the last window, divided by the window. The block approximates du/dt "
+          "with a filter of time constant Td = 1 ms; its error is at most 2*Td/window = 0.001 for slopes up to 1, the stated tolerance is 0.002.")
+UU = PWL((0, 0), (2, 0, 1), (4, 2), (8, 2, -1), (9, 1))
+
+
+def stable(cond, limit, h, delay, sig=UU, stop=16):
+    w = 2
+
+    def start(t):
+        r = [x for x in cond.t if x <= t and cond.at(x + F(1, 1000))]
+        return (max(r) if r else F(0)) + fr(delay)
+
+    def var(a, b):
+        cuts = sorted({a, b, *[x[0] for x in sig.seg if a < x[0] < b]})
+        slope = lambda x: [g[2] for g in sig.seg if g[0] <= x][-1]
+        return sum(abs(slope((p + q) / 2)) * (q - p) for p, q in zip(cuts, cuts[1:]))
+
+    def act(t):
+        return cond.at(t) and t >= start(t)
+
+    def filled(t):
+        return act(t) and t >= start(t) + w
+
+    def rate(t):
+        return var(t - w, t) / w if filled(t) else F(0)
+    states = {}
+    un = False
+    n = int(fr(stop) * 10)
+    for i in range(n):
+        t = F(i, 10) + F(1, 20)
+        x = rate(t)
+        un = x > fr(limit) or (un and x > fr(limit) - fr(h))
+        states[i] = un
+    y = lambda t: 4 if not act(t) else 2 if not filled(t) else (1 if states[int(t * 10)] else 3)
+    return [stim("condition_", cond, "Stimulus of condition"), stim("u_", sig, "Stimulus of u"),
+            Comp("Requirements.ChecksInFixedWindow.StableSignal", "dut", dict(condition=R("condition_.y"), u=R("u_.y"), window=w, upperLimit=limit,
+                 h=h, delayTime=delay, Td=R("1e-3")), "Block under test", 1),
+            Comp(CP, "yCheck", {"actual": R("dut.y"), **check_mods(y, "Property", stop)}, "The verdict against its definition", 2),
+            Comp(CR, "rateCheck", {"actual": R("dut.rateAverage"), **check_mods(rate, "Real", stop), "tol": R("2e-3")}, "The average rate", 2),
+            Comp(CR, "marginCheck", {"actual": R("dut.margin"), **check_mods(lambda t: fr(limit) - rate(t), "Real", stop), "tol": R("2e-3")}, "The margin", 2)]
+
+
+cs = Bool(0, 1, 11, 12)
+s.model("Base", "A ramp makes the signal unstable for a while; a second phase stays quiet", "not active, window not filled, stable, unstable, stable again",
+        stable(cs, fr("0.7"), 0, 0), 16)
+s.variant("Hysteresis", "Once unstable, stable again only at 0.3", "pairs with <code>Base</code> for <code>pre(unstable) and rateAverage &gt; upperLimit - h</code>",
+          stable(cs, fr("0.7"), fr("0.4"), 0), 16)
+s.variant("Delay", "The averaging starts 2 s after the condition", "pairs with <code>Base</code> for the delayed condition: Undefined during the delay",
+          stable(cs, fr("0.7"), 0, 2), 16)
+s.variant("UnstableAtOnce", "Above the limit as soon as the window is full", "pairs with <code>Base</code>: the first decided verdict is Violated",
+          stable(cs, fr("0.4"), 0, 0), 16)
+s.variant("ShortPhase", "The second phase ends before the window is full", "pairs with <code>Base</code> for <code>windowFilled</code>: Undecided to the end of the phase",
+          stable(Bool(0, 1, 11, 12, "13.5"), fr("0.7"), 0, 0), 16)
+s.decide("unstable", "pre(unstable)", C("Hysteresis") + ", t = 5", C("Base") + ", t = 3.2")
+s.decide("unstable", "rateAverage > upperLimit", C("Base") + ", t = 4", C("Base") + ", t = 3.2")
+s.decide("unstable", "rateAverage > upperLimit - h", C("Hysteresis") + ", t = 5", C("Hysteresis") + ", t = 5.5")
+s.decide("y", "active", C("Base") + ", t = 2", C("Delay") + ", t = 2")
+s.decide("y", "windowFilled", C("Base") + ", t = 14.5", C("ShortPhase") + ", t = 13.4")
+s.decide("y", "check", C("Base") + ", t = 3.2", C("Base") + ", t = 4")
+
+# ---- Step response --------------------------------------------------------------------------------------------------
+SM = "Requirements.Types.StepMetric."
+ST = "Requirements.Types.StepTarget."
+
+
+def poly(*p):
+    """A polygon through the points (t, value), constant after the last one."""
+    seg = []
+    if fr(p[0][0]) > 0:
+        seg.append((0, p[0][1]))
+    for (a, x), (b, y) in zip(p, p[1:]):
+        a, x, b, y = map(fr, (a, x, b, y))
+        seg.append((a, x, (y - x) / (b - a)))
+    return PWL(*seg, p[-1])
+
+
+# undershoot 0.2, the target 1 reached at 2, extrema 0.4, 0.2, 0.1, settled at 4
+RESP = poly((1, 0), ("1.2", "-0.2"), (2, 1), ("2.4", "1.4"), ("3.2", "0.8"), ("3.6", "1.1"), (4, 1))
+RESP4 = poly((1, 0), ("1.2", "-0.2"), (2, 1), ("2.4", "1.4"), ("3.2", "0.8"), ("3.6", "1.1"), (4, "0.95"), ("4.2", 1))
+STEP2 = PWL((0, 0), (1, 1), (6, 2))
+z = lambda q: 2 * math.log(q) / math.sqrt(4 * math.pi**2 + (2 * math.log(q))**2)
+ZETA = repr(z(2.0))
+GEO = ("Referent: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and "
+       "has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: "
+       "the stated tolerance is 0.02 in the metric's unit (2 in percent).")
+s = Suite(FW, "StepResponseCheck", "Requirements.ChecksInFixedWindow.StepResponseCheck", GEO + " The second step of r gets no response.")
+
+
+def step(metric, bound, ycheck, v1, v2, percent=True, u=RESP, r=STEP2, sign=-1, stop=11, tol="0.02", **par):
+    """v1, v2: the metric after the first and second window; sign -1: value at most the bound."""
+    d = dict(u=R("u_.y"), r=R("r_.y"), metric=R(SM + metric), bound=bound, boundIsPercent=percent, samplePeriod=R("0.01"),
+             T_window=4, band=fr("0.05"), threshold=0, scale=1, level1=fr("0.1"), level2=fr("0.9"), bandIsFraction=True)
+    d.update(par)
+    b = float(bound)
+    m = lambda v: repr((b - float(v) if sign < 0 else float(v) - b) / float(d["scale"]))
+    A1, A2 = "time > 5.02 and time < 6", "time > 10.02"
+    c = [stim("u_", u, "The response"), stim("r_", r, "The stepping signal"),
+         Comp("Requirements.ChecksInFixedWindow.StepResponseCheck", "dut", d, "Block under test", 1),
+         Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *ycheck)}, "The verdict against its definition", 2),
+         const("value1", "dut.value", repr(float(v1)), tol, A1), const("value2", "dut.value", repr(float(v2)), tol, A2),
+         const("margin1", "dut.margin", m(v1), tol, A1), const("margin2", "dut.margin", m(v2), tol, A2)]
+    return c
+
+
+def Y(*first, second=None):
+    """Undefined, Undecided from the first step, the early decision or the close at 5; the same after the second step."""
+    out = [(0, 4), (1, 2), first, (6, 2)]
+    out.append(second)
+    return out
+
+
+s.model("Base", "The overshoot of 40 % keeps its bound of 50 %", "decided when the window closes",
+        step("Overshoot", 50, Y(5, 3, second=(10, 3)), 40, 0, tol="2.1"), 11)
+
+
+def sv(name, desc, role, comps, stop=11):
+    s.variant(name, desc, role, comps, stop)
+
+
+P1 = "pairs with "
+sv("OvershootExceeded", "The overshoot of 40 % exceeds its bound of 30 %", P1 + "<code>Base</code>: Violated as soon as 30 % is passed",
+   step("Overshoot", 30, Y("2.3", 1, second=(10, 3)), 40, 0, tol="2.1"))
+sv("OvershootAbsolute", "The overshoot of 0.4 against an absolute bound of 0.3", P1 + "<code>OvershootExceeded</code> for <code>boundIsPercent</code>",
+   step("Overshoot", fr("0.3"), Y("2.3", 1, second=(10, 3)), "0.4", 0, percent=False))
+sv("Undershoot", "The undershoot of 20 % keeps its bound of 25 %", P1 + "<code>UndershootExceeded</code>",
+   step("Undershoot", 25, Y(5, 3, second=(10, 3)), 20, 0, tol="2.1"))
+sv("UndershootExceeded", "The undershoot of 20 % exceeds its bound of 10 %", P1 + "<code>Undershoot</code>: Violated as soon as 10 % is passed",
+   step("Undershoot", 10, Y("1.1", 1, second=(10, 3)), 20, 0, tol="2.1"))
+# the second response passes the lower level at 6.1 s and stops half way
+HALF = PWL(*RESP.seg, (6, 1, 1), ("6.5", "1.5"))
+sv("RiseTime", "The rise time of 0.533 s keeps its bound of 1 s; the second response stops half way",
+   P1 + "<code>RiseTimeExceeded</code>: Satisfied when the upper level is reached; Violated when the bound has passed since the lower level",
+   step("RiseTime", 1, Y("1.9", 3, second=("7.1", 1)), "0.533333", "3.905", u=HALF))
+sv("RiseTimeExceeded", "The rise time of 0.533 s exceeds its bound of 0.3 s", P1 + "<code>RiseTime</code>",
+   step("RiseTime", fr("0.3"), Y("1.7", 1, second=("6.4", 1)), "0.533333", "3.905", u=HALF))
+sv("RiseTimeAfterDeadTime", "The response starts 2 s after the step and rises within 0.4 s, bound 1 s",
+   P1 + "<code>RiseTime</code> for <code>tLevel1 &gt;= 0</code>: the time before the lower level is reached is not part of the rise time",
+   step("RiseTime", 1, Y("3.5", 3, second=("7.1", 1)), "0.4", "3.905", u=PWL((0, 0), (3, 0, 2), ("3.5", 1), (6, 1, 1), ("6.5", "1.5"))))
+sv("DelayTime", "The delay time of 0.667 s keeps its bound of 1 s", P1 + "<code>DelayTimeExceeded</code>",
+   step("DelayTime", 1, Y("1.7", 3, second=(7, 1)), "0.666667", 4))
+sv("DelayTimeExceeded", "The delay time of 0.667 s exceeds its bound of 0.5 s", P1 + "<code>DelayTime</code>",
+   step("DelayTime", fr("0.5"), Y("1.5", 1, second=("6.5", 1)), "0.666667", 4))
+sv("SettlingTime", "Settled within 5 % after 2.8 s, bound 3 s", P1 + "<code>SettlingTimeExceeded</code>",
+   step("SettlingTime", 3, Y(5, 3, second=(9, 1)), "2.8", 4))
+sv("SettlingTimeExceeded", "Settled within 5 % after 2.8 s, bound 2.5 s", P1 + "<code>SettlingTime</code>: Violated when the band is left after the bound",
+   step("SettlingTime", fr("2.5"), Y("3.5", 1, second=("8.5", 1)), "2.8", 4))
+sv("SettlingBandAbsolute", "An absolute band of 0.15 is left for the last time before 3.4 s", P1 + "<code>SettlingTime</code> for <code>bandIsFraction</code>",
+   step("SettlingTime", fr("2.5"), Y(5, 3, second=("8.5", 1)), "2.266667", 4, band=fr("0.15"), bandIsFraction=False))
+sv("SteadyStateError", "No error at the end of the first window, 100 % at the end of the second", "both outcomes of the bound at the close",
+   step("SteadyStateError", 5, Y(5, 3, second=(10, 1)), 0, 100, tol="2.1"))
+sv("SteadyStateErrorAbsolute", "As SteadyStateError, bound 0.05 in the unit of u", P1 + "<code>SteadyStateError</code> for <code>boundIsPercent</code>",
+   step("SteadyStateError", fr("0.05"), Y(5, 3, second=(10, 1)), 0, 1, percent=False))
+sv("DampingRatio", "The damping ratio of 0.215 reaches its bound of 0.1; without an extremum it is 1", P1 + "<code>DampingRatioMissed</code>",
+   step("DampingRatio", fr("0.1"), Y(5, 3, second=(10, 3)), ZETA, 1, sign=1))
+sv("DampingRatioMissed", "The damping ratio of 0.215 misses its bound of 0.5", P1 + "<code>DampingRatio</code>: Violated when the second extremum has closed",
+   step("DampingRatio", fr("0.5"), Y("3.5", 1, second=(10, 3)), ZETA, 1, sign=1))
+sv("DecayRatio", "The decay ratio of 0.25 keeps its bound of 0.5", P1 + "<code>DecayRatioExceeded</code>",
+   step("DecayRatio", fr("0.5"), Y(5, 3, second=(10, 3)), "0.25", 0, tol="0.03"))
+sv("DecayRatioExceeded", "The decay ratio of 0.25 exceeds its bound of 0.1", P1 + "<code>DecayRatio</code>: the third extremum is open until the close",
+   step("DecayRatio", fr("0.1"), Y(5, 1, second=(10, 3)), "0.25", 0, tol="0.03"))
+sv("DecayRatioEarly", "A fourth extremum closes the third one", P1 + "<code>DecayRatioExceeded</code> for <code>neClosed &gt;= 3</code>: Violated before the close",
+   step("DecayRatio", fr("0.1"), Y("3.9", 1, second=(10, 3)), "0.25", 0, u=RESP4, tol="0.03"))
+sv("Scale", "Margin in units of a scale of 10", P1 + "<code>Base</code>: the margin is a tenth", step("Overshoot", 50, Y(5, 3, second=(10, 3)), 40, 0, tol="2.1", scale=10))
+
+
+def extra(name, desc, role, d, ystim, checks, more=(), decl="", eq="", stop=11, passed=None):
+    base = dict(u=R("u_.y"), r=R("r_.y"), samplePeriod=R("0.01"))
+    base.update(d)
+    s.model(name, desc, role, [*ystim, Comp("Requirements.ChecksInFixedWindow.StepResponseCheck", "dut", base, "Block under test", 1),
+            Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *checks)}, "The verdict against its definition", 2), *more], stop, decl=decl, eq=eq, passed=passed)
+
+
+DIST = [stim("u_", poly((1, 1), (2, 2), (3, 1)), "The response to a disturbance: away from 1 and back"),
+        stim("r_", PWL((0, 0), (1, 1)), "The disturbance")]
+extra("Disturbance", "A disturbance step against a constant reference has no base for a percent",
+      P1 + "<code>DisturbanceAbsolute</code>: Undefined", dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "Overshoot"), bound=50, T_window=4), DIST,
+      [(0, 4)], decl="", stop=6)
+extra("DisturbanceAbsolute", "The peak deviation of 1 against an absolute bound of 0.5", P1 + "<code>Disturbance</code> for <code>boundIsPercent</code>",
+      dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "Overshoot"), bound=fr("0.5"), boundIsPercent=False, T_window=4), DIST,
+      [(0, 4), (1, 2), ("1.5", 1)], stop=6)
+two = [stim("u_", RESP, "The response"), stim("r_", STEP2, "The stepping signal")]
+seen = ("  discrete Integer nSatisfied(start=0, fixed=true) \"Number of times the verdict became Satisfied\";\n"
+        "  discrete Integer nViolated(start=0, fixed=true) \"Number of times the verdict became Violated\";\n")
+SEQ = ("  when dut.y == P.Satisfied then\n    nSatisfied = pre(nSatisfied) + 1;\n  end when;\n"
+       "  when dut.y == P.Violated then\n    nViolated = pre(nViolated) + 1;\n  end when;\n")
+extra("ClosedByNextStep", "Without a window length the next step closes the window: the verdict lasts one sample, then the new window is Undecided",
+      P1 + "<code>Base</code> for the end of the window; the decision is counted, because it lasts one sample only",
+      dict(metric=R(SM + "Overshoot"), bound=50), two, [(0, 4), (1, 2)], decl=seen, eq=SEQ,
+      passed="yCheck.passed and nSatisfied == 1 and nViolated == 0")
+extra("NextStepBeforeWindowEnds", "A window of 8 s is closed by the next step after 5 s", P1 + "<code>ClosedByNextStep</code> for <code>T_window &gt; 0</code>",
+      dict(metric=R(SM + "SteadyStateError"), bound=5, T_window=8), two, [(0, 4), (1, 2), (14, 1)], decl=seen, eq=SEQ, stop=15,
+      passed="yCheck.passed and nSatisfied == 1 and nViolated == 1")
+extra("BelowThreshold", "Steps of 1 are ignored with a threshold of 1.5", P1 + "<code>Base</code> for <code>threshold</code>: no step, so Undefined",
+      dict(metric=R(SM + "Overshoot"), bound=50, threshold=fr("1.5")), two, [(0, 4)])
+extra("NoMargin", "No margin output", P1 + "<code>Base</code> for <code>computeMargin</code>", dict(metric=R(SM + "Overshoot"), bound=50, T_window=4, computeMargin=False),
+      two, [(0, 4), (1, 2), (5, 3), (6, 2), (10, 3)], decl="  Requirements.Interfaces.MarginOutput margin \"Must have no other equation\";", eq="  connect(dut.margin, margin);\n  margin = 0;\n")
+for d, a, b in (("metric Overshoot: rho < 0", "OvershootExceeded", "Base"), ("metric Undershoot: rho < 0", "UndershootExceeded", "Undershoot"),
+                ("metric RiseTime: tl2 >= 0", "RiseTime", "RiseTimeExceeded"), ("metric RiseTime: rho < 0", "RiseTimeExceeded", "RiseTime"),
+                ("rise time: tLevel1 >= 0", "RiseTime", "RiseTimeAfterDeadTime"),
+                ("metric DelayTime: th >= 0", "DelayTime", "DelayTimeExceeded"), ("metric DelayTime: rho < 0", "DelayTimeExceeded", "DelayTime"),
+                ("metric SettlingTime: time > ts + bound and not inBand", "SettlingTimeExceeded", "SettlingTime"),
+                ("metric DampingRatio: neClosed >= 2 and zeta < bound", "DampingRatioMissed", "DampingRatio"),
+                ("metric DecayRatio: neClosed >= 3", "DecayRatioEarly", "DecayRatioExceeded"), ("metric DecayRatio: decay > bound", "DecayRatioEarly", "DecayRatio"),
+                ("boundIsPercent", "SteadyStateError", "SteadyStateErrorAbsolute"), ("no base", "Disturbance", "Base"),
+                ("T_window > 0", "Base", "ClosedByNextStep"), ("closed by a step", "NextStepBeforeWindowEnds", "Base"),
+                ("|change of r| > threshold", "Base", "BelowThreshold"), ("bandIsFraction", "SettlingTime", "SettlingBandAbsolute"),
+                ("target == Reference", "DisturbanceAbsolute", "Base"), ("computeMargin", "Base", "NoMargin")):
+    s.decide("early decision" if d.startswith("metric") else "window and base", d, C(a), C(b))
+
+SA = "SignalAnalysis"
+s = Suite(SA, "StepResponse", "Requirements.SignalAnalysis.StepResponse", GEO)
+
+
+def resp(u, r, vals, ints, d=None, ref=False):
+    A = "time > 5.02"
+    m = dict(u=R("u_.y"), r=R("r_.y"), samplePeriod=R("0.01"), T_window=4, band=fr("0.05"))
+    m.update(d or {})
+    return [stim("u_", u, "The response"), stim("r_", r, "The stepping signal"),
+            Comp("Requirements.SignalAnalysis.StepResponse", "dut", m, "Block under test", 1),
+            *[const(k + "Check", "dut." + k, v, "0.02", A) for k, v in vals.items()],
+            *[Comp(CI, k + "Check", {"actual": R("dut." + k), **tl("I", *v)}, f"Output {k}", 2) for k, v in ints.items()],
+            Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (1, True), (5, False))}, "The window", 2)]
+
+
+ONE = PWL((0, 0), (1, 1))
+V = dict(y0=0, yInf=1, deltaY=1, overshoot="0.4", undershoot="0.2", tPeak="2.4", tLevel1="1.4", tHalf="1.666667", tLevel2="1.933333", riseTime="0.533333",
+         delayTime="0.666667", settlingTime="2.8", error=0, a1="0.4", a2="0.2", a3="0.1", zeta=ZETA, decayRatio="0.25")
+N = dict(nSteps=[(0, 0), (1, 1)], nExtrema=[(0, 0), ("2.9", 1), ("3.5", 2), (5, 3)])      # segments end at 2.933 and 3.467
+s.model("Base", "Every metric of an oscillating response", "all metrics in one window", resp(RESP, ONE, V, N), 6)
+neg = PWL(*[(a, -b, -c) for a, b, c in RESP.seg])
+s.variant("Negative", "The mirrored response to a step of -1", P1 + "<code>Base</code> for the sign of the change: the same metrics, the levels mirrored",
+          resp(neg, PWL((0, 0), (1, -1)), {**V, "yInf": -1, "deltaY": -1}, N), 6)
+s.variant("OneExtremum", "One extremum of 0.4 only: the damping ratio follows from the overshoot", P1 + "<code>Base</code> for <code>nExtrema &gt;= 2</code>",
+          resp(poly((1, 0), (2, 1), ("2.4", "1.4"), ("2.8", 1)), ONE, {**V, "undershoot": 0, "tLevel1": "1.1", "tHalf": "1.5", "tLevel2": "1.9", "riseTime": "0.8",
+               "delayTime": "0.5", "settlingTime": "1.75", "a2": 0, "a3": 0, "zeta": repr(-math.log(.4) / math.sqrt(math.pi**2 + math.log(.4)**2)), "decayRatio": 0},
+               dict(N, nExtrema=[(0, 0), (5, 1)])), 6)
+s.variant("Monotone", "No extremum: the damping ratio is 1", P1 + "<code>OneExtremum</code> for <code>nExtrema == 1</code>",
+          resp(poly((1, 0), (2, 1)), ONE, {**V, "overshoot": 0, "undershoot": 0, "tPeak": 1, "tLevel1": "1.1", "tHalf": "1.5", "tLevel2": "1.9", "riseTime": "0.8",
+               "delayTime": "0.5", "settlingTime": "0.95", "a1": 0, "a2": 0, "a3": 0, "zeta": 1, "decayRatio": 0}, dict(N, nExtrema=[(0, 0)])), 6)
+s.variant("Levels", "Levels of 25 % and 75 %, absolute band of 0.15", P1 + "<code>Base</code> for the levels and <code>bandIsFraction</code>",
+          resp(RESP, ONE, {**V, "tLevel1": "1.5", "tLevel2": "1.833333", "riseTime": "0.333333", "settlingTime": "2.266667"}, N,
+               dict(level1=fr("0.25"), level2=fr("0.75"), band=fr("0.15"), bandIsFraction=False)), 6)
+s.decide("damping ratio", "nExtrema >= 2", C("Base"), C("OneExtremum"))
+s.decide("damping ratio", "nExtrema == 1", C("OneExtremum"), C("Monotone"))
+s.decide("orientation", "deltaY > 0", C("Base"), C("Negative"))
+s.decide("band", "bandIsFraction", C("Base"), C("Levels"))
+
+# ---- the other blocks of SignalAnalysis ------------------------------------------------------------------------------
+W = PWL((0, 1), (2, 3), (4, -1), (7, 2))
+
+
+def sig(name, doc, mk, base, variants=(), rows=(), stop=12):
+    s = Suite(SA, name, "Requirements.SignalAnalysis." + name, doc)
+    s.model("Base", base[0], base[1], mk(**base[2]), stop)
+    for n, d, r, kw in variants:
+        s.variant(n, d, r, mk(**{**base[2], **kw}), stop)
+    for r in rows:
+        s.decide(*r)
+
+
+def m_timer(u):
+    y = lambda t: (t - max([x for x in u.t if x <= t], default=F(0))) if u.at(t) else F(0)
+    return [stim("u_", u, "Stimulus of u"), Comp("Requirements.SignalAnalysis.TimeMonitoring", "dut", dict(u=R("u_.y")), "Block under test", 1),
+            Comp(CR, "yCheck", {"actual": R("dut.y"), **check_mods(y, "Real", 12)}, "The output against its definition", 2)]
+
+
+sig("TimeMonitoring", "Referent: the time since the last rising edge of u while u is true, else 0.", m_timer,
+    ("Two true phases", "u true and false", dict(u=Bool(0, 2, 5, 7, 8))), [("InitiallyTrue", "The input is true from the start", P1 + "<code>Base</code> for u at initialization", dict(u=Bool(1, 3, 6)))],
+    [("y", "u", C("Base") + ", t = 3", C("Base") + ", t = 6")])
+
+
+def area(u, a, b):
+    cuts = sorted({a, b, *[x[0] for x in u.seg if a < x[0] < b]})
+    return sum((q - p) * u.at((p + q) / 2) for p, q in zip(cuts, cuts[1:]))
+
+
+def m_int(u, active):
+    def y(t):
+        r = [x for i, x in enumerate(active.t) if x <= t and active.at(x + F(1, 1000))]
+        a = max(r) if r else F(0)
+        e = min([x for x in active.t if x > a and not active.at(x + F(1, 1000))], default=t)
+        return area(u, a, min(e, t)) if (r or active.at(F(0))) else F(0)
+    return [stim("u_", u, "Stimulus of u"), stim("active_", active, "Stimulus of active"),
+            Comp("Requirements.SignalAnalysis.TriggeredIntegrator", "dut", dict(u=R("u_.y"), active=R("active_.y")), "Block under test", 1),
+            Comp(CR, "yCheck", {"actual": R("dut.y"), **check_mods(y, "Real", 12)}, "The output against its definition", 2)]
+
+
+sig("TriggeredIntegrator", "Referent: the exact integral of a piecewise constant u since the last rising edge of active; the value is held while active is false.", m_int,
+    ("Two active phases", "active true and false, reset at the second rising edge", dict(u=W, active=Bool(0, 1, 5, 8, 10))),
+    [("InitiallyActive", "Active from the start", P1 + "<code>Base</code> for active at initialization", dict(active=Bool(1, 5, 8, 10)))],
+    [("der(y)", "active", C("Base") + ", t = 3", C("Base") + ", t = 6"), ("reset", "active rises", C("Base") + ", t = 8", C("Base") + ", t = 9")])
+
+
+def m_avg(u, active):
+    T = 2
+    y = lambda t: area(u, t - T, t) / T if active.at(t) else F(0)
+    return [stim("u_", u, "Stimulus of u"), stim("active_", active, "Stimulus of active"),
+            Comp("Requirements.SignalAnalysis.MovingAverage", "dut", dict(u=R("u_.y"), active=R("active_.y"), T=T), "Block under test", 1),
+            Comp(CR, "yCheck", {"actual": R("dut.y"), **check_mods(y, "Real", 12), "tol": R("1e-3")}, "The output against its definition", 2)]
+
+
+sig("MovingAverage", "Referent: the exact average of a piecewise constant u over the last 2 s, with u = u(0) before the start.", m_avg,
+    ("The average is shown in two phases", "active true and false", dict(u=W, active=Bool(0, 1, 5, 6))),
+    [("AlwaysActive", "Active from the start", P1 + "<code>Base</code> for active", dict(active=Bool(1)))],
+    [("y", "active", C("AlwaysActive") + ", t = 5.5", C("Base") + ", t = 5.5")])
+
+
+def m_cross(u, threshold):
+    y = lambda t: u.at(t) >= fr(threshold)
+    return [stim("u_", u, "Stimulus of u"), Comp("Requirements.SignalAnalysis.CrossingMonitoring", "dut", dict(u=R("u_.y"), threshold=threshold), "Block under test", 1),
+            Comp(CB, "yCheck", {"actual": R("dut.y"), **check_mods(y, "Boolean", 12)}, "The output against its definition", 2)]
+
+
+sig("CrossingMonitoring", "Referent: the side of the threshold after a crossing. The run starts below the threshold: the output for a start above it is not documented, "
+    "so no test expects one.", m_cross,
+    ("The input crosses 0 upwards and downwards", "both crossings", dict(u=PWL((0, -1), (2, -1, 1), (4, 1, -1), (8, -3, 1)), threshold=0)),
+    [("Threshold", "A threshold of -2", P1 + "<code>Base</code> for the threshold", dict(threshold=-2, u=PWL((0, -3), (2, -3, 1), (4, -1, -1), (8, -5, 1))))],
+    [("y", "crossing upwards", C("Base") + ", t = 3", C("Base") + ", t = 1"), ("y", "crossing downwards", C("Base") + ", t = 5", C("Base") + ", t = 3.5")])
+
+
+def m_diff(u, dt):
+    y = lambda t: (u.at(t) - u.at(t - fr(dt))) / fr(dt)
+    return [stim("u_", u, "Stimulus of u"), Comp("Requirements.SignalAnalysis.ApproximateDerivativeWithWindow", "dut", dict(u=R("u_.y"), dt=dt), "Block under test", 1),
+            Comp(CR, "yCheck", {"actual": R("dut.y"), **check_mods(y, "Real", 12), "tol": R("1e-4")}, "The output against its definition", 2)]
+
+
+ZIG = PWL((0, 0), (1, 0, 1), (4, 3, -2), (6, -1))
+sig("ApproximateDerivativeWithWindow", "Referent: <code>(u(t) - u(t - dt))/dt</code> of a piecewise linear u.", m_diff,
+    ("A zigzag, window 0.5 s", "the derivative is exact where the slope is constant over the window", dict(u=ZIG, dt=fr("0.5"))),
+    [("LongWindow", "The same with a window of 2 s", P1 + "<code>Base</code> for dt", dict(dt=2))])
+
+
+def m_filt(order, f):
+    w = f"(2*Modelica.Constants.pi*{lit(fr(f))}/sqrt(10^(0.3/{order}) - 1))"
+    e = f"exp(-{w}*(time - 1))" if order == 1 else f"(1 + {w}*(time - 1))*exp(-{w}*(time - 1))"
+    return [stim("u_", PWL((0, 0), (1, 0, 3)), "A ramp of slope 3 from 1 s on"),
+            Comp("Requirements.SignalAnalysis.ApproximateDerivativeWithFilter", "dut", dict(u=R("u_.y"), f_cut=fr(f), order=order), "Block under test", 1),
+            Comp(CR, "yCheck", {"actual": R("dut.y"), "expected": R(f"if time < 1 then 0 else 3*(1 - {e})"), "tol": R("1e-5")}, "The output against the closed form", 2)]
+
+
+sig("ApproximateDerivativeWithFilter", "Referent: the closed form of the filtered derivative of a ramp for critical damping, with the -3 dB frequency at f_cut.", m_filt,
+    ("A ramp through the second-order filter", "transient and steady part", dict(order=2, f=fr("0.5"))),
+    [("FirstOrder", "Order 1", P1 + "<code>Base</code> for the order", dict(order=1))], stop=5)
+s = Suite(SA, "ExactDerivative", "Requirements.SignalAnalysis.ExactDerivative", "Referent: the derivative of sin(2 t) is 2 cos(2 t).")
+s.model("Base", "The derivative of a sine", "the only equation", [
+    Comp("Requirements.SignalAnalysis.ExactDerivative", "dut", dict(u=R("sin(2*time)")), "Block under test", 1),
+    Comp(CR, "yCheck", {"actual": R("dut.y"), "expected": R("2*cos(2*time)")}, "The output against the closed form", 2)], 5)
+
+# ---- FFT ---------------------------------------------------------------------------------------------------------------
+FT = "ChecksInFixedWindow_withFFT"
+SPEC = "0.3 + (if time < 2.5 then 1 else 2)*sin(4*Modelica.Constants.pi*time) + 0.2*sin(12*Modelica.Constants.pi*time)"
+FDOC = ("Referent: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and "
+        "0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, "
+        "hence the stated tolerance of 0.002 on the margin.")
+
+
+def fft(cls, par, yexp, marg, cond, tol="2e-3", scale=1, extra=()):
+    d = dict(condition=R("condition_.y"), u=R(SPEC), f_resolution=1, storeFFTonFile=False, scale=scale)
+    d.update(par)
+    return [stim("condition_", cond, "Stimulus of condition"), Comp(f"Requirements.ChecksInFixedWindow_withFFT.{cls}", "dut", d, "Block under test", 1),
+            Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *yexp)}, "The verdict against its definition", 2),
+            const("marginCheck", "dut.margin", marg, tol, "time > 2 and time < 3"), *extra]
+
+
+CC = Bool(0, 1, "1.5", 3, "3.5")
+s = Suite(FT, "WithinAbsoluteDomain", "Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain", FDOC)
+AB = "WithinAbsoluteDomain"
+s.model("Base", "The lines stay below 1.5 in the first phase and exceed it in the second", "both outcomes of the check",
+        fft(AB, dict(f_max=10, maxAmplitude=R("[0, 1.5; 10, 1.5]")), [(0, 4), (1, 2), (2, 3), (4, 1)], "1/3", CC), 5)
+s.variant("InitiallyTrue", "The condition is true from the start", P1 + "<code>Base</code> for the first edge",
+          fft(AB, dict(f_max=10, maxAmplitude=R("[0, 1.5; 10, 1.5]")), [(0, 2), (1, 3), (4, 1)], "1/3", Bool(1, "0.5", 3, "3.5")), 5)
+s.variant("SlopedLimit", "A limit that falls from 2 at 2 Hz to 0.1 at 6 Hz is exceeded there", P1 + "<code>Base</code> for the interpolation between the points",
+          fft(AB, dict(f_max=10, maxAmplitude=R("[0, 2; 2, 2; 6, 0.1; 10, 0.1]")), [(0, 4), (1, 2), (2, 1)], "-0.05", CC), 5)
+s.variant("LimitEndsBelow", "The limit ends at 5 Hz: the line at 6 Hz is not checked", P1 + "<code>SlopedLimit</code> for <code>min(f_max, maxAmplitude[end, 1])</code>",
+          fft(AB, dict(f_max=10, maxAmplitude=R("[0, 1.5; 5, 0.1]")), [(0, 4), (1, 2), (2, 1)], "(0.94 - 1)/1.5", CC), 5)
+s.variant("LimitStartsAbove", "The limit starts at 1 Hz: the mean value at 0 Hz is not checked", P1 + "<code>Base</code> for <code>max(0, maxAmplitude[1, 1])</code>",
+          fft(AB, dict(f_max=10, maxAmplitude=R("[1, 1.5; 10, 1.5]")), [(0, 4), (1, 2), (2, 3), (4, 1)], "1/3", CC), 5)
+s.variant("Scale", "Margin in units of a scale of 0.5", P1 + "<code>Base</code>: the margin doubles",
+          fft(AB, dict(f_max=10, maxAmplitude=R("[0, 1.5; 10, 1.5]")), [(0, 4), (1, 2), (2, 3), (4, 1)], "2/3", CC, "4e-3", fr("0.5")), 5)
+s.decide("property", "scaledDistance >= 0", C("Base") + ", t = 2.5", C("Base") + ", t = 4.5")
+s.decide("y", "condition has risen", C("InitiallyTrue") + ", t = 0.5", C("Base") + ", t = 0.5")
+s = Suite(FT, "WithinRelativeDomain", "Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain", FDOC + " The limit is in percent of the line at the base frequency.")
+RL = "WithinRelativeDomain"
+s.model("Base", "The other lines stay below 40 %: 30 % at 0 Hz, 20 % at 6 Hz", "Satisfied in both phases: the limit follows the base amplitude",
+        fft(RL, dict(f_max=10, f_base=2, maxAmplitude=R("[0, 40; 1, 40; 2, 110; 3, 40; 10, 40]")), [(0, 4), (1, 2), (2, 3)], "0.1/1.1", CC), 5)
+s.variant("Exceeded", "The lines may have 25 %: exceeded at 0 Hz, kept after the base amplitude has doubled", P1 + "<code>Base</code> for the limit",
+          fft(RL, dict(f_max=10, f_base=2, maxAmplitude=R("[0, 25; 1, 25; 2, 110; 3, 25; 10, 25]")), [(0, 4), (1, 2), (2, 1), (4, 3)], "-0.05/1.1", CC), 5)
+s.decide("property", "scaledDistance >= 0", C("Base"), C("Exceeded"))
+s = Suite(FT, "MaxTotalHarmonicDistortion", "Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion",
+          FDOC + " With the base frequency 2 Hz the only harmonic is the third: THD = 0.2/1 = 20 %, 10 % after t = 2.5 s.")
+s.model("Base", "A distortion of 20 % against a limit of 30 %", "Satisfied",
+        fft("MaxTotalHarmonicDistortion", dict(f_base=2, n_harmonics=4, THDmax=fr("0.3")), [(0, 4), (1, 2), (2, 3)], "0.1", CC, "1e-6"), 5)
+s.variant("Exceeded", "A distortion of 20 %, then 10 %, against a limit of 15 %", P1 + "<code>Base</code> for the limit",
+          fft("MaxTotalHarmonicDistortion", dict(f_base=2, n_harmonics=4, THDmax=fr("0.15")), [(0, 4), (1, 2), (2, 1), (4, 3)], "-0.05", CC, "1e-6"), 5)
+s.variant("FewHarmonics", "Only the second harmonic is taken into account: no distortion", P1 + "<code>Base</code> for <code>n_harmonics</code>",
+          fft("MaxTotalHarmonicDistortion", dict(f_base=2, n_harmonics=2, THDmax=fr("0.3")), [(0, 4), (1, 2), (2, 3)], "0.3", CC, "1e-6"), 5)
+s.decide("property", "THD <= THDmax", C("Base"), C("Exceeded"))
+
+
+# ---- tests of functions and constants ------------------------------------------------------------------------------------
+def values(suite, name, desc, role, checks, decl="", stop=1, tol="1e-9"):
+    """checks: (Modelica expression, expected expression) for Reals; a string alone is a Boolean expression that must hold."""
+    e = []
+    for c in checks:
+        cond = c if isinstance(c, str) else f"abs({c[0]} - ({c[1]})) <= {tol}*max(1, abs({c[1]}))"
+        e.append(f"(if {cond} then 0 else 1)")
+    d = decl + "  Integer nFail = " + "\n    + ".join(e) + " \"Number of deviations\";\n  Boolean passed = nFail == 0 \"= true, if every value agreed\";"
+    suite.model(name, desc, role, [], stop, decl=d)
+    suite.models[-1]["passed"] = None
+
+
+LA = "LinearAnalysis"
+LN = "Requirements.LinearAnalysis."
+EM = "Requirements.Types.EigenMetric."
+A3 = "[-1, 0, 0; 0, -0.5, 2; 0, -2, -0.5]"
+ZP = "0.5/sqrt(4.25)"
+F1, F2 = "1/(2*Modelica.Constants.pi)", "sqrt(4.25)/(2*Modelica.Constants.pi)"
+EDOC = ("Referent: the state matrix is block diagonal with the eigenvalues -1 and -0.5 &plusmn; 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants "
+        "follow by hand.")
+
+
+def eig(suite, block, rows, common, prefix=""):
+    """rows: (name, desc, role, modifiers, property, margin)."""
+    for name, desc, role, mods, y, m in rows:
+        d = {**common, **mods}
+        suite.model(name, desc, role, [
+            Comp(LN + block, "dut", d, "Block under test", 1),
+            Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", (0, y))}, "The verdict against its definition", 2),
+            *([const("marginCheck", "dut.margin", m, "1e-9")] if m is not None else [])], 1,
+            **(dict(decl="  Boolean infinite = dut.margin < -1e50 \"= true, if there is no finite margin\";", passed="yCheck.passed and infinite") if m is None else {}))
+
+
+BOTH = [("RealPart", "Every real part is below -0.4", "RealPartMissed", "RealPart", "-0.4", 3, "0.1"),
+        ("RealPartMissed", "Not every real part is below -0.7", "RealPart", "RealPart", "-0.7", 1, "-0.2"),
+        ("Damping", "Every damping ratio reaches 0.2", "DampingMissed", "Damping", "0.2", 3, ZP + " - 0.2"),
+        ("DampingMissed", "Not every damping ratio reaches 0.3", "Damping", "Damping", "0.3", 1, ZP + " - 0.3"),
+        ("FrequencyMin", "Every frequency reaches 0.1 Hz", "FrequencyMinMissed", "FrequencyMin", "0.1", 3, F1 + " - 0.1"),
+        ("FrequencyMinMissed", "Not every frequency reaches 0.2 Hz", "FrequencyMin", "FrequencyMin", "0.2", 1, F1 + " - 0.2"),
+        ("FrequencyMax", "Every frequency is at most 0.4 Hz", "FrequencyMaxExceeded", "FrequencyMax", "0.4", 3, "0.4 - " + F2),
+        ("FrequencyMaxExceeded", "Not every frequency is at most 0.3 Hz", "FrequencyMax", "FrequencyMax", "0.3", 1, "0.3 - " + F2),
+        ("TimeConstant", "Every time constant is at most 3 s", "TimeConstantExceeded", "TimeConstant", "3", 3, "1"),
+        ("TimeConstantExceeded", "Not every time constant is at most 1.5 s", "TimeConstant", "TimeConstant", "1.5", 1, "-0.5")]
+rows = [(n, d, f"pairs with <code>{p}</code> for the bound", dict(metric=R(EM + m), bound=R(b)), y, mg) for n, d, p, m, b, y, mg in BOTH]
+s = Suite(LA, "EigenvalueCheck", LN + "EigenvalueCheck", EDOC)
+rows[0] = ("Base", *rows[0][1:])
+rows = [(n, d, ro.replace("<code>RealPart</code>", "<code>Base</code>"), m, y, mg) for n, d, ro, m, y, mg in rows]
+rows += [("BandLow", "Only the mode above 0.2 Hz is checked: its time constant is 2 s", "pairs with <code>FrequencyMin</code> for <code>f &gt; fBandLo</code>",
+          dict(metric=R(EM + "FrequencyMin"), bound=R("0.2"), fBandLo=R("0.2")), 3, F2 + " - 0.2"),
+         ("BandHigh", "Only the mode below 0.2 Hz is checked", "pairs with <code>FrequencyMaxExceeded</code> for <code>f &lt; fBandHi</code>",
+          dict(metric=R(EM + "FrequencyMax"), bound=R("0.3"), fBandHi=R("0.2")), 3, "0.3 - " + F1),
+         ("EmptyBand", "No mode lies in the band", "pairs with <code>BandLow</code>: Undefined, margin 0",
+          dict(metric=R(EM + "FrequencyMin"), bound=R("0.2"), fBandLo=R("1")), 4, "0"),
+         ("NonDecaying", "An eigenvalue of +0.3 has no time constant", "pairs with <code>TimeConstant</code> for <code>re &lt; 0</code>: Violated without a finite margin",
+          dict(metric=R(EM + "TimeConstant"), bound=R("3"), A=R("[0.3, 0, 0; 0, -0.5, 2; 0, -2, -0.5]")), 1, None),
+         ("Integrator", "With tauSlow = 1.5 s the pair counts as undamped", "pairs with <code>Damping</code> for the integrator rule: its real part is 0",
+          dict(metric=R(EM + "Damping"), bound=R("0.2"), tauSlow=R("1.5")), 1, "-0.2"),
+         ("Parasitic", "With tauFast = 0.8 s the pair is left out", "pairs with <code>DampingMissed</code> for the parasitic cut: only the damping ratio 1 is left",
+          dict(metric=R(EM + "Damping"), bound=R("0.3"), tauFast=R("0.8")), 3, "0.7"),
+         ("Scale", "Margin in units of a scale of 0.5", "pairs with <code>Base</code>: the margin doubles", dict(metric=R(EM + "RealPart"), bound=R("-0.4"), scale=R("0.5")), 3, "0.2")]
+eig(s, "EigenvalueCheck", rows, dict(nx=3, A=R(A3)))
+DEC = [("RealPart: re < bound", "Base", "RealPartMissed"), ("Damping: zeta >= bound", "Damping", "DampingMissed"), ("FrequencyMin: f >= bound", "FrequencyMin", "FrequencyMinMissed"),
+       ("FrequencyMax: f <= bound", "FrequencyMax", "FrequencyMaxExceeded"), ("TimeConstant: -1/re <= bound", "TimeConstant", "TimeConstantExceeded")]
+for a, b, c in [*DEC, ("TimeConstant: re < 0", "TimeConstant", "NonDecaying"), ("mode checked: f > fBandLo", "BandLow", "EmptyBand"),
+                ("mode checked: f < fBandHi", "FrequencyMaxExceeded", "BandHigh"), ("|re| <= 1/tauSlow", "Integrator", "Damping"), ("|lambda| > 1/tauFast", "Parasitic", "DampingMissed")]:
+    s.decide("property of a mode", a, C(b), C(c))
+
+BOX = "[-2, -3; 0, -3; 0, 3; -2, 3]"
+s = Suite(LA, "EigenvaluesWithinRegion", LN + "EigenvaluesWithinRegion", EDOC + " The region is a rectangle, so the distance to its nearest side is read off.")
+eig(s, "EigenvaluesWithinRegion", [
+    ("Base", "All modes inside: the pair is 0.5 away from the imaginary axis", "pairs with <code>Outside</code>", dict(polygon=R(BOX)), 3, "0.5"),
+    ("Outside", "The region ends at a real part of -0.7: the pair is 0.2 outside", "pairs with <code>Base</code> for <code>m &gt;= 0</code>", dict(polygon=R("[-2, -3; -0.7, -3; -0.7, 3; -2, 3]")), 1, "-0.2"),
+    ("ConjugateOutside", "The region has no part below the real axis: the conjugate is 2 outside", "pairs with <code>Base</code> for the least of the mode and its conjugate",
+     dict(polygon=R("[-2, 0; 0, 0; 0, 3; -2, 3]")), 1, "-2"),
+    ("Parasitic", "The pair is outside but faster than tauFast = 0.8 s", "pairs with <code>Outside</code> for the modes kept", dict(polygon=R("[-2, -3; -0.7, -3; -0.7, 3; -2, 3]"), tauFast=R("0.8")), 3, "0.3"),
+    ("Scale", "Margin in units of a scale of 0.5", "pairs with <code>Base</code>: the margin doubles", dict(polygon=R(BOX), scale=R("0.5")), 3, "1")], dict(nx=3, A=R(A3)))
+s.decide("property of a mode", "m >= 0", C("Base"), C("Outside"))
+s.decide("property of a mode", "k <= n", C("Outside"), C("Parasitic"))
+
+TDOC = "Referent: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w &plusmn; i w sqrt(1 - zeta^2), w = 2 pi f."
+W1 = "2*Modelica.Constants.pi"
+s = Suite(LA, "ModeTableCheck", LN + "ModeTableCheck", TDOC)
+T2 = dict(nModes=2, f=R("{1, 3}"), zeta=R("{0.1, 0.3}"))
+mt = lambda m, b, **k: dict(metric=R(EM + m), bound=R(b), **{a: R(str(x)) if not isinstance(x, bool) else x for a, x in k.items()})
+eig(s, "ModeTableCheck", [
+    ("Base", "Every damping ratio reaches 0.05", "pairs with <code>DampingMissed</code>", mt("Damping", "0.05"), 3, "0.05"),
+    ("DampingMissed", "Not every damping ratio reaches 0.2", "pairs with <code>Base</code> for the bound", mt("Damping", "0.2"), 1, "-0.1"),
+    ("RealPart", "Every real part is below -0.5", "the predicate of the real part on a table", mt("RealPart", "-0.5"), 3, f"0.1*{W1} - 0.5"),
+    ("TimeConstant", "Every time constant is at most 1 s", "the predicate of the time constant on a table", mt("TimeConstant", "1"), 1, f"1 - 10/({W1})"),
+    ("FrequencyMin", "Every frequency reaches 0.5 Hz", "pairs with <code>UndampedFrequency</code>", mt("FrequencyMin", "0.5"), 3, "0.5"),
+    ("FrequencyMax", "Not every frequency is at most 2 Hz", "pairs with <code>MassFilter</code>", mt("FrequencyMax", "2"), 1, "-1"),
+    ("MassFilter", "The mode of 3 Hz carries too little mass to be checked", "pairs with <code>FrequencyMax</code> for <code>meff &gt;= meffMin</code>",
+     mt("FrequencyMax", "2", meff="{0.6, 0.05}", meffMin="0.1"), 3, "1"),
+    ("Band", "Only the mode above 2 Hz is checked", "pairs with <code>DampingMissed</code> for the band", mt("Damping", "0.2", fBandLo="2"), 3, "0.1"),
+    ("Undamped", "Without a damping column the damping is unknown", "pairs with <code>Base</code> for <code>damped</code>: Undefined", mt("Damping", "0.05", damped=False), 4, "0"),
+    ("UndampedFrequency", "Without a damping column a frequency is still decided", "pairs with <code>Undamped</code> for the metric", mt("FrequencyMin", "0.5", damped=False), 3, "0.5"),
+    ("UndampedFrequencyMax", "Without a damping column an upper frequency limit is still decided", "pairs with <code>Undamped</code> for the metric", mt("FrequencyMax", "2", damped=False), 1, "-1"),
+    ("Scale", "Margin in units of a scale of 0.5", "pairs with <code>Base</code>: the margin doubles", mt("Damping", "0.05", scale="0.5"), 3, "0.1")], T2)
+s.decide("known", "damped", C("Base"), C("Undamped"))
+s.decide("known", "metric == FrequencyMin", C("UndampedFrequency"), C("Undamped"))
+s.decide("known", "metric == FrequencyMax", C("UndampedFrequencyMax"), C("Undamped"))
+s.decide("mode checked", "meff >= meffMin", C("FrequencyMax"), C("MassFilter"))
+s = Suite(LA, "ModesWithinRegion", LN + "ModesWithinRegion", TDOC)
+eig(s, "ModesWithinRegion", [
+    ("Base", "Both modes left of the imaginary axis", "pairs with <code>Outside</code>", dict(polygon=R("[-20, -30; 0, -30; 0, 30; -20, 30]")), 3, f"0.1*{W1}"),
+    ("Outside", "The region ends at a real part of -1: the slow mode is outside", "pairs with <code>Base</code> for <code>m &gt;= 0</code>", dict(polygon=R("[-20, -30; -1, -30; -1, 30; -20, 30]")), 1, f"0.1*{W1} - 1"),
+    ("Undamped", "Without a damping column the real parts are unknown", "pairs with <code>Base</code> for <code>damped</code>: Undefined", dict(polygon=R("[-20, -30; 0, -30; 0, 30; -20, 30]"), damped=False), 4, "0"),
+    ("Scale", "Margin in units of a scale of 0.5", "pairs with <code>Base</code>: the margin doubles", dict(polygon=R("[-20, -30; 0, -30; 0, 30; -20, 30]"), scale=R("0.5")), 3, f"0.2*{W1}")], T2)
+s.decide("property of a mode", "damped", C("Base"), C("Undamped"))
+s.decide("property of a mode", "m >= 0", C("Base"), C("Outside"))
+
+s = Suite(LA, "Functions", "Requirements.LinearAnalysis", "The functions that read tables and matrices and convert modes. Referent: a small file with known contents, and the closed forms of the eigenvalues.")
+FILE = ("  parameter String file = Modelica.Utilities.Files.loadResource(\"modelica://Testing/Resources/Data/Modes.csv\") \"Table with the columns mode, f, zeta, meff_x\";\n")
+values(s, "ModeTable", "Columns of a mode table", "a column found and not found, the last column, a quoted name", [
+    ("f[1]", "1.5"), ("f[2]", "4"), ("m[1]", "0.625"), ("m[2]", "0.25"), "hasZeta", "not hasOther", f"{LN}columnIndex(\"mode,f, zeta \", \"zeta\") == 3",
+    f"{LN}columnIndex(\"mode,f\", \"g\") == 0", f"{LN}columnIndex(\"\\\"mode\\\",f\", \"mode\") == 1"],
+    FILE + f"  parameter Real f[2] = {LN}readModeColumn(file, 2, \"f\") \"Column f\";\n  parameter Real m[2] = {LN}readModeColumn(file, 2, \"meff_x\") \"The last column\";\n"
+    f"  parameter Boolean hasZeta = {LN}hasModeColumn(file, \"zeta\") \"The column exists\";\n  parameter Boolean hasOther = {LN}hasModeColumn(file, \"meff_z\") \"The column does not exist\";\n")
+values(s, "Modes", "Modes of a matrix and matrix of modes", "round trip: the matrix built from a mode table has the table's eigenvalues", [
+    "n == 2", ("re[1]", f"-0.1*{W1}"), ("im[1]", f"{W1}*sqrt(0.99)"), ("re[2]", f"-0.9*{W1}"), ("im[2]", f"3*{W1}*sqrt(0.91)"),
+    ("e[1]", f"-0.1*{W1}"), ("e[2]", f"-0.9*{W1}")],
+    f"  parameter Real A[4, 4] = {LN}stateMatrixOfModes({{3, 1}}, {{0.3, 0.1}}) \"Two modes, the fast one first\";\n"
+    f"  Real e[2] = {LN}eigenvaluesOfModes({{1, 3}}, {{0.1, 0.3}}) \"Real parts from the table\";\n"
+    "  Real re[4] \"Real parts of the modes\";\n  Real im[4] \"Imaginary parts of the modes\";\n  Integer n \"Number of modes\";\n", tol="1e-8")
+s.models[-1]["eq"] = f"  (re, im, n) = {LN}modes(A);\n"
+values(s, "StateMatrix", "A state matrix read from a MATLAB v4 file", "the reader against the same matrix built from its data", [
+    ("A[1, 1]", "0"), ("A[1, 2]", "1"), ("A[2, 1]", "A21"), ("A[2, 2]", "A22")],
+    "  parameter String file = Modelica.Utilities.Files.loadResource(\"modelica://Requirements/Resources/Data/SecondOrderLinearization.mat\") \"The library's example file\";\n"
+    f"  parameter Real A[2, 2] = {LN}readStateMatrix(file, 2) \"Matrix A of the file\";\n"
+    "  constant Real A21 = -4 \"Known value\";\n  constant Real A22 = -0.8 \"Known value\";\n")
+
+# ---- Utilities, Units --------------------------------------------------------------------------------------------------------
+UT = "Requirements.Utilities."
+s = Suite("Functions", "Polygon", "Requirements.Utilities", "Referent: distances read off polygons with right angles.")
+Lp = "[0, 0; 4, 0; 4, 4; 2, 4; 2, 2; 0, 2]"
+values(s, "Distance", "Signed distance of points to a concave polygon", "inside, outside, in the notch, on an edge, on a corner, both orientations", [
+    (f"{UT}distancePointToPolygon(L, {{{p}}})", d) for p, d in (("1, 1", "1"), ("3, 3", "1"), ("1, 3", "-1"), ("5, 1", "-1"), ("-3, -4", "-5"), ("2, 3", "0"), ("4, 4", "0"), ("7, 8", "-5"))]
+    + [(f"{UT}distancePointToPolygon({{L[7 - i, :] for i in 1:6}}, {{1, 1}})", "1"), (f"{UT}distancePointToPolygon({{L[7 - i, :] for i in 1:6}}, {{1, 3}})", "-1")],
+    f"  constant Real L[6, 2] = {Lp} \"An L-shaped polygon\";\n")
+values(s, "Inside", "Points inside, on and outside a triangle", "each condition of the crossing rule and of the edge rule", [
+    f"{UT}isInsidePolygon(T, {{1, 1}})", f"not {UT}isInsidePolygon(T, {{3, 3}})", f"{UT}isInsidePolygon(T, {{2, 2}})", f"{UT}isInsidePolygon(T, {{0, 2}})", f"{UT}isInsidePolygon(T, {{0, 0}})",
+    f"not {UT}isInsidePolygon(T, {{-1, 0}})", f"not {UT}isInsidePolygon(T, {{5, 0}})", f"not {UT}isInsidePolygon(T, {{0, 5}})", f"not {UT}isInsidePolygon(T, {{1, -1}})"],
+    "  constant Real T[3, 2] = [0, 0; 4, 0; 0, 4] \"A triangle\";\n")
+s = Suite("Functions", "Units", "Requirements.Units", "Referent: the definitions of the units (the foot is 0.3048 m exactly).")
+UN = {"ms": "1000", "mm": "1000", "cm": "100", "km": "1e-3", "ft": "1/0.3048", "kft": "1/304.8", "g": "1000", "kgpmin": "60", "ftps": "1/0.3048", "ftpmin": "60/0.3048",
+      "kPa": "1e-3", "MPa": "1e-6", "mbar": "1e-2", "kW": "1e-3", "percent": "100", "kJ": "1e-3", "degps": "180/Modelica.Constants.pi", "degps2": "180/Modelica.Constants.pi",
+      "lpmin": "60000", "m3ph": "3600", "kJpkg": "1e-3", "gpkg": "1000", "mH": "1000", "uH": "1e6", "mWb": "1000", "kOhm": "1e-3", "MOhm": "1e-6", "mOhm": "1000", "uF": "1e6",
+      "nF": "1e9", "pF": "1e12", "kVA": "1e-3", "kvar": "1e-3", "kJpkgK": "1e-3", "gpcm3": "1e-3", "mPas": "1000", "cm2": "1e4", "mm2": "1e6", "mT": "1000", "barps": "1e-5"}
+CV = "Requirements.Units.Conversions."
+values(s, "Conversions", f"All {2 * len(UN)} conversion functions", "each factor, and each inverse", [
+    f"abs({CV}to_{k}(2)/(2*({v})) - 1) < 1e-12" for k, v in UN.items()] + [f"abs({CV}from_{k}(2)*({v})/2 - 1) < 1e-12" for k, v in UN.items()])
+PH = "Requirements.Units.Phasors."
+pi = "Modelica.Constants.pi"
+values(s, "Phasors", "Polar and rectangular form of phasors", "every quadrant, and the wrapping on both sides", [
+    (f"{PH}magnitude(-3, 4)", "5"), (f"{PH}phaseAngle(-1, 1)", f"0.75*{pi}"), (f"{PH}phaseAngle(-1, -1)", f"-0.75*{pi}"), (f"{PH}phaseAngle(1, -1)", f"-0.25*{pi}"),
+    (f"{PH}realPart(2, {pi}/3)", "1"), (f"{PH}imaginaryPart(2, {pi}/6)", "1"), (f"{PH}wrapAngle(3.5*{pi})", f"-0.5*{pi}"), (f"{PH}wrapAngle(-2.5*{pi})", f"-0.5*{pi}"),
+    (f"{PH}wrapAngle(0.5*{pi})", f"0.5*{pi}"), (f"{PH}phaseDifference(0.9*{pi}, -0.9*{pi})", f"-0.2*{pi}")])
+s = Suite("Functions", "SlidingWindow", "Requirements.Internal.SlidingWindow", "The library's own test functions: they stop the run with an error when a value is wrong.")
+s.model("OwnTests", "Calls the three test functions of the library", "maximum and accumulated duration, and the overflow of the buffer", [], 1,
+        decl="  Boolean passed(start=false, fixed=true) \"= true, once the test functions have returned\";",
+        eq="  when sample(0.5, 10) then\n    passed = Testing.Utilities.runSlidingWindowTests(time);\n  end when;\n", passed=None)
+s.models[-1]["passed"] = None
+
+# ---- Sources -----------------------------------------------------------------------------------------------------------------
+SR = "Requirements.Sources."
+s = Suite("Sources", "ConstantsAndTables", "Requirements.Sources", "Referent: the values given.")
+s.model("Constants", "Constants, expressions and a property table", "each block with a value other than its default", [
+    Comp(SR + "RealConstant", "rc", dict(c=R("2.5")), "Real constant", 0), Comp(SR + "IntegerConstant", "ic", dict(c=7), "Integer constant", 0),
+    Comp(SR + "BooleanConstant", "bc", dict(c=False), "Boolean constant", 0), Comp(SR + "PropertyConstant", "pc", dict(c=R("P.Undecided")), "Property constant", 0),
+    Comp(SR + "RealExpression", "re", dict(y=R("3*time")), "Real expression", 1), Comp(SR + "IntegerExpression", "ie", dict(y=R("if time < 2 then 4 else 5")), "Integer expression", 1),
+    Comp(SR + "BooleanExpression", "be", dict(y=R("time >= 2")), "Boolean expression", 1),
+    Comp(SR + "PropertyTable", "pt", dict(table=R("[0, 4; 1, 2; 2, 3; 3, 1]")), "Property table", 1),
+    Comp(CR, "rcCheck", {"actual": R("rc.y"), "y0": R("{2.5}")}, "Real constant", 2), Comp(CI, "icCheck", {"actual": R("ic.y"), **tl("I", (0, 7))}, "Integer constant", 2),
+    Comp(CB, "bcCheck", {"actual": R("bc.y"), **tl("B", (0, False))}, "Boolean constant", 2), Comp(CP, "pcCheck", {"actual": R("pc.y"), **tl("P", (0, 2))}, "Property constant", 2),
+    Comp(CR, "reCheck", {"actual": R("re.y"), "slope": R("{3}")}, "Real expression", 3), Comp(CI, "ieCheck", {"actual": R("ie.y"), **tl("I", (0, 4), (2, 5))}, "Integer expression", 3),
+    Comp(CB, "beCheck", {"actual": R("be.y"), **tl("B", (0, False), (2, True))}, "Boolean expression", 3),
+    Comp(CP, "ptCheck", {"actual": R("pt.y"), **tl("P", (0, 4), (1, 2), (2, 3), (3, 1))}, "Property table", 3)], 4)
+s = Suite("Sources", "SignalsFromFile", "Requirements.Sources.PartialSignalsFromFile",
+          "Referent: the numbers in <code>Resources/Data/Signals.csv</code>: x rises from 1 to 5 in 2 s, jumps to 3 and falls to 2 at 5 s; b and n change at 2 s and 4 s.")
+
+
+def reader(stop, **par):
+    d = dict(fileName=R("\"modelica://Testing/Resources/Data/Signals.csv\""), extrapolateHold=True, rowEvents=False, runTimeFileName=R("\"\""))
+    d.update(par)
+    return [Comp(U + "SignalReader", "dut", d, "Reader of the columns x, b and n", 1),
+            Comp(CR, "xCheck", {"actual": R("dut.x"), "t": R("{0, 2, 3, 5}"), "y0": R("{1, 3, 3, 2}"), "slope": R("{2, 0, -0.5, 0}"), "tol": R("1e-6")}, "Column x", 2),
+            Comp(CB, "bCheck", {"actual": R("dut.b"), **tl("B", (0, False), (2, True), (4, False))}, "Column b", 2),
+            Comp(CI, "nCheck", {"actual": R("dut.n"), **tl("I", (0, 0), (2, -3), (4, 12))}, "Column n", 2)]
+
+
+s.model("Base", "Interpolation, an event row, and the last row held", "every column type, inside and after the file's range", reader(7), 7)
+s.variant("RowEvents", "The solver stops at every row", "pairs with <code>Base</code> for <code>rowEvents</code>: the same values", reader(7, rowEvents=True), 7)
+s.variant("WithinRange", "The run ends inside the file's range, without extrapolation", "pairs with <code>Base</code> for <code>extrapolateHold</code>; "
+          "beyond the range the reader must stop the run (see the refusal cases)", reader(fr("5.8"), extrapolateHold=False), fr("5.8"))
+s.variant("RunTimeFile", "The file is named at run time", "pairs with <code>Base</code> for <code>runTimeFileName</code>",
+          reader(7, fileName=R("\"modelica://Testing/Resources/Data/Modes.csv\""), runTimeFileName=R("Modelica.Utilities.Files.loadResource(\"modelica://Testing/Resources/Data/Signals.csv\")")), 7)
+s.decide("file read", "isEmpty(runTimeFileName)", C("Base"), C("RunTimeFile"))
+
+# ---- Verify ------------------------------------------------------------------------------------------------------------------------
+VF = "Verify"
+PR = Prop((0, 4), (1, 2), (2, 1), (3, 3), ("3.2", 1), (4, 3), (6, 1), ("8.5", 3), (10, 4), (11, 1), (12, 4))
+MG = PWL((0, 5), (2, 0, -1), (3, "0.4"), ("3.2", 0, -1), (4, 2, "-1"), (6, 0, -1), (7, -1, "0.4"), ("8.5", "0.1", "0.1"), (11, "-0.5"), (12, 3))
+
+
+def stats(prop, marg, mind, gap, stop, method="Continuous", use=True, tol="0.03"):
+    edges = [x[0] for x in prop.seg] + [fr(stop)]
+    v = []
+    for (a, c, *_), b in zip(prop.seg, edges[1:]):
+        if c == 1:
+            v.append((a, b))
+
+    def episodes(t):
+        ep = []
+        for a, b in v:
+            if a <= t:
+                if ep and a - ep[-1][1] <= fr(gap):
+                    ep[-1][1] = min(b, t)
+                else:
+                    ep.append([a, min(b, t)])
+        return ep
+    counted = lambda t: [e for e in episodes(t) if e[1] - e[0] >= fr(mind)]
+    n = lambda t: len(counted(t))
+    tot = lambda t: sum((min(b, t) - a for a, b in v if a <= t), F(0))
+    cur = lambda t: sum((t - a for a, b in v if a <= t < b), F(0))
+    lon = lambda t: max((b - a for a, b in counted(t)), default=F(0))
+    ap = lambda t: sum((min(b, t) - a for (a, c, *_), b in zip(prop.seg, edges[1:]) if c != 4 and a <= t), F(0))
+
+    def least(t, keep):
+        best = None
+        k = 0
+        while F(k, 100) <= t:
+            x = F(k, 100) + F(1, 2000)
+            if x > t:
+                x = t
+            if keep(x):
+                m = marg.at(x)
+                best = m if best is None or m < best else best
+            k += 1
+        if keep(t):
+            best = marg.at(t) if best is None else min(best, marg.at(t))
+        return F(0) if best is None else best
+    dec = lambda x: int(prop.at(x)) in (1, 3)
+    end = fr(stop) - F(1, 20)
+    fin = f"time > {lit(fr(stop) - F(1, 10))}"
+    d = dict(property=R("p_.y"), minDuration=mind, mergeGap=gap, method=R("Requirements.Types.WorstMarginMethod." + method), useMargin=use)
+    c = [stim("p_", prop, "Stimulus of property"), stim("m_", marg, "Stimulus of margin"),
+         Comp("Requirements.Verify.ViolationStatistics", "dut", {**d, "margin": R("m_.y")}, "Block under test", 1),
+         Comp(CI, "nCheck", {"actual": R("dut.nViolations"), **check_mods(n, "Integer", stop)}, "Number of episodes", 2),
+         Comp(CR, "totalCheck", {"actual": R("dut.totalDuration"), **check_mods(tot, "Real", stop)}, "Total time violated", 2),
+         Comp(CR, "currentCheck", {"actual": R("dut.currentDuration"), **check_mods(cur, "Real", stop)}, "Duration of the running violation", 2),
+         Comp(CR, "longestCheck", {"actual": R("dut.longestDuration"), **check_mods(lon, "Real", stop)}, "Longest episode", 2),
+         const("fractionCheck", "dut.violatedFraction", lit(tot(end) / ap(end)) if False else f"{float(tot(end)):.10g}/{float(ap(end)):.10g}", "1e-6", fin)]
+    el = [e for e in counted(end) if e[1] - e[0] == lon(end)]
+    c.append(const("startCheck", "dut.tLongestStart", lit(el[0][0]) if el else "0", "1e-6", fin))
+    ep = episodes(end)
+    c.append(const("worstCheck", "dut.worstMargin", f"{float(least(end, dec)) if use else 0:.6g}", tol, fin))
+    inlast = (lambda x: int(prop.at(x)) == 1 and x >= ep[-1][0]) if ep else (lambda x: False)
+    c.append(const("episodeCheck", "dut.episodeWorstMargin", f"{float(least(end, inlast)) if use else 0:.6g}", tol, fin))
+    return c
+
+
+s = Suite(VF, "ViolationStatistics", "Requirements.Verify.ViolationStatistics",
+          "Referent: the violated phases of a given property, counted and measured by hand rules; the least value of a piecewise linear margin over the decided phases. "
+          "The method Continuous finds a minimum about T = 0.01 s late, the method Ratchet to a resolution of 0.01: with slopes up to 1 the stated tolerance on the margin is 0.03.")
+s.model("Base", "Four violations, one of them after a gap of 0.2 s, one after an inapplicable phase", "each output, every violation counted", stats(PR, MG, 0, 0, 14), 14)
+s.variant("MergeGap", "Violations less than 0.3 s apart are one episode", "pairs with <code>Base</code> for <code>time - tEpisodeEnd &lt;= mergeGap</code>", stats(PR, MG, 0, fr("0.3"), 14), 14)
+s.variant("MinDuration", "Episodes shorter than 0.9 s are not counted", "pairs with <code>Base</code> for <code>episodeDuration &gt;= minDuration</code>", stats(PR, MG, fr("0.9"), 0, 14), 14)
+s.variant("MergedAndLong", "Merged episodes count when they are long enough together", "pairs with <code>MinDuration</code> for the gap", stats(PR, MG, fr("1.8"), fr("0.3"), 14), 14)
+s.variant("Ratchet", "The worst margin by the ratchet method", "pairs with <code>Base</code> for <code>method</code>: the same margins", stats(PR, MG, 0, 0, 14, "Ratchet"), 14)
+s.variant("RunningViolation", "The run ends during the third episode", "pairs with <code>Base</code> for <code>violated</code> at the end: the running episode is included", stats(PR, MG, 0, 0, 8), 8)
+s.variant("NeverViolated", "The property is decided and never violated", "pairs with <code>Base</code>: no episode, the closest call as worst margin",
+          stats(Prop((0, 4), (1, 3)), PWL((0, -1), (1, 3, -1), (3, 1, "0.5")), 0, 0, 8), 8)
+s.variant("ViolatedAtStart", "The property is violated from the start", "pairs with <code>Base</code> for <code>violated</code> at initialization",
+          stats(Prop((0, 1), ("1.5", 3), (4, 1), (5, 3)), PWL((0, -1), ("1.5", 1), (4, -2), (5, 1)), 0, 0, 8), 8)
+s.model("NoMargin", "Without the margin input the margins are 0", "pairs with <code>Base</code> for <code>useMargin</code>",
+        [x if x.name != "dut" else Comp(x.cls, x.name, {k: v for k, v in x.mods.items() if k != "margin"}, x.doc, x.col) for x in stats(PR, MG, 0, 0, 14, use=False)], 14)
+s.decide("new episode", "time - tEpisodeEnd <= mergeGap", C("MergeGap"), C("Base"))
+s.decide("episode counted", "duration >= minDuration", C("Base"), C("MinDuration"))
+s.decide("duration of the episode", "violated", C("RunningViolation"), C("Base"))
+s.decide("worst margin", "decided", C("Base"), C("Base"))
+s.decide("Conditional input margin", "useMargin", C("Base"), C("NoMargin"))
+s.decide("method", "method == Continuous", C("Base"), C("Ratchet"))
+
+s = Suite(VF, "Requirement", "Requirements.Verify.Requirement",
+          "Referent: the documented verdict of a run and the documented format of the log line. The verdict is taken at a fixed instant (<code>useEvaluationTime</code>), so that the test "
+          "can read the log file afterwards; the verdict at <code>terminal()</code> is therefore not covered here, only by the library's examples.")
+RQ = "Requirements.Verify.Requirement"
+
+
+def req(name, desc, role, comps, lines, sat, n, stop=7):
+    log = f"Testing_{s.name}_{name}_log"
+    d = (f"  inner Requirements.Interfaces.ObservationID observationID(name=\"rig\") \"Name of the observed instance\";\n"
+         f"  inner Requirements.Verify.PrintViolations printViolations(\n    logFile=\"{log}.txt\",\n    htmlFile=\"{log}.html\",\n    useEvaluationTime=true,\n    evaluationTime=5) \"Collects the verdicts\";\n"
+         "  Integer nFail(start=0, fixed=true) \"Number of missing or wrong log lines\";\n  Boolean passed(start=false, fixed=true) \"= true, if the log file and the satisfaction are as documented\";")
+    e = "  when time >= 6 then\n    nFail = " + "\n      + ".join(f"(if Testing.Utilities.countLinesWith(\"{log}.txt\", {ln}, time) == 1 then 0 else 1)" for ln in lines)
+    e += (f"\n      + (if Testing.Utilities.countLinesWith(\"{log}.txt\", \",\", time) == {n} then 0 else 1);\n    passed = nFail == 0 and abs(printViolations.satisfaction - {sat}) < 1e-6;\n  end when;\n")
+    s.model(name, desc, role, comps, stop, decl=d, eq=e)
+    s.models[-1]["passed"] = None
+
+
+ln = lambda verdict, inst, rest, model="Base": f"\"{verdict},rig,{model}.{inst},{rest}\""
+req("Base", "Four requirements with the four verdicts", "Violated, Undecided and Undefined (both untested), Satisfied", [
+    Comp(U + "PropertySignal", "p_", dict(t=R("{0, 1, 2, 3, 4}"), c=R("{P.Undefined, P.Satisfied, P.Violated, P.Undefined, P.Satisfied}")), "Violated at 2 s, two attempts", 0),
+    Comp(U + "PropertySignal", "q_", dict(t=R("{0, 1, 2}"), c=R("{P.Undefined, P.Undecided, P.Satisfied}")), "Satisfied from 2 s on", 0),
+    Comp(RQ, "violated", dict(property=R("p_.y"), text=R("\"first\"")), "Violated once, then satisfied", 1), Comp(RQ, "undecided", dict(property=R("P.Undecided"), text=R("\"second\"")), "Never decided", 1),
+    Comp(RQ, "undefined", dict(property=R("P.Undefined"), text=R("\"third\"")), "Never applicable", 1), Comp(RQ, "satisfied", dict(property=R("q_.y"), text=R("\"fourth\"")), "Satisfied", 1)],
+    [ln("Violated", "violated", "2,2,first"), ln("Untested", "undecided", "1,second"), ln("Untested", "undefined", "0,third"), ln("Satisfied", "satisfied", "1,fourth")], "50", 4)
+req("ViolatedLater", "A violation after the evaluation instant does not count", "pairs with <code>Base</code> for <code>time &lt; evaluationTime</code>", [
+    Comp(U + "PropertySignal", "p_", dict(t=R("{0, 5.5}"), c=R("{P.Satisfied, P.Violated}")), "Violated after 5 s", 0), Comp(RQ, "late", dict(property=R("p_.y"), text=R("\"late\"")), "Satisfied at 5 s", 1)],
+    [ln("Satisfied", "late", "1,late", "ViolatedLater")], "100", 1)
+req("InitiallyViolated", "Violated at the start only", "pairs with <code>Base</code> for the verdict at initialization", [
+    Comp(U + "PropertySignal", "p_", dict(t=R("{0, 1}"), c=R("{P.Violated, P.Satisfied}")), "Violated in the first second", 0), Comp(RQ, "start", dict(property=R("p_.y"), text=R("\"start\"")), "Violated at 0", 1)],
+    [ln("Violated", "start", "0,1,start", "InitiallyViolated")], "0", 1)
+req("BooleanRequirements", "Boolean requirements: always true, and false for a while", "both values of the input", [
+    Comp(U + "BooleanSignal", "b_", dict(y0=True, t=R("{3, 4}")), "False from 3 s to 4 s", 0),
+    Comp("Requirements.Verify.BooleanRequirement", "kept", dict(u=R("true"), text=R("\"kept\"")), "Always true", 1),
+    Comp("Requirements.Verify.BooleanRequirement", "broken", dict(u=R("b_.y"), text=R("\"broken\"")), "False once", 1)], [ln("Satisfied", "kept", "1,kept", "BooleanRequirements"), ln("Violated", "broken", "3,1,broken", "BooleanRequirements")], "50", 2)
+req("Statistics", "The statistics are logged beside the verdict", "pairs with <code>Base</code> for <code>computeStatistics</code> and <code>useMargin</code>: "
+    "one violation of 2 s in 5 s of applicable time, a fraction of 0.4", [
+    Comp(U + "PropertySignal", "p_", dict(t=R("{0, 1, 3}"), c=R("{P.Satisfied, P.Violated, P.Satisfied}")), "Violated from 1 s to 3 s", 0),
+    Comp(RQ, "logged", dict(property=R("p_.y"), text=R("\"logged\""), computeStatistics=True, useMargin=True, margin=R("if time < 1 then 1 elseif time < 3 then -0.5 else 1")), "With statistics", 1)],
+    [ln("Violated", "logged", "1,1,logged", "Statistics"), "\"Statistics,rig,Statistics.logged,1,2,0.4,2,1,-0.5,1,0,0\""], "0", 2)
+s.decide("status", "atLeastOneFailure", C("Base"), C("ViolatedLater"))
+s.decide("status", "untested", C("Base"), C("ViolatedLater"))
+s.decide("verdict still open", "time < evaluationTime", C("Base"), C("ViolatedLater"))
+s.decide("Conditional statistics", "computeStatistics", C("Statistics"), C("Base"))

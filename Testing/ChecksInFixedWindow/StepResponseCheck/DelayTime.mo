@@ -1,0 +1,23 @@
+within Testing.ChecksInFixedWindow.StepResponseCheck;
+model DelayTime "The delay time of 0.667 s keeps its bound of 1 s"
+  import P = Requirements.Types.Property;
+  extends Base(
+    dut(metric=Requirements.Types.StepMetric.DelayTime,
+         bound=1),
+    yCheck(t={0, 1, 1.7, 6, 7},
+            expected={P.Undefined, P.Undecided, P.Satisfied, P.Undecided, P.Violated}),
+    value1(y0={0.666667},
+            tol=0.02),
+    value2(y0={4.0},
+            tol=0.02),
+    margin1(y0={0.333333},
+             tol=0.02),
+    margin2(y0={-3.0},
+             tol=0.02));
+  annotation (experiment(StopTime=11, Tolerance=1e-8),
+    Documentation(info="<html>
+<p>The delay time of 0.667 s keeps its bound of 1 s.</p>
+<p>MC/DC role: pairs with <code>DelayTimeExceeded</code></p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+end DelayTime;

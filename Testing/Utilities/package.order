@@ -1,0 +1,10 @@
+BooleanSignal
+RealSignal
+PropertySignal
+CheckProperty
+CheckBoolean
+CheckInteger
+CheckReal
+SignalReader
+countLinesWith
+runSlidingWindowTests

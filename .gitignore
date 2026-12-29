@@ -7,3 +7,6 @@ Requirements/Resources/Testing/Export/
 Requirements/Resources/HtmlReports/
 Requirements/Resources/InteractiveReports/
 Requirements/Resources/NotebookReports/
+
+# Python caches
+__pycache__/
