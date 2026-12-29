@@ -37,6 +37,13 @@ algorithm
      startTime := time;
      startCheck := true;
 
+  elsewhen condition and not check then
+     // true condition phase and falling edge of check (before the next branches: a limit may be reached at the same instant)
+     startCheck :=false;
+     actualDuration := pre(actualDuration) + time - pre(startTime);
+     y :=if actualDuration < durationMin then Property.Undecided elseif actualDuration <= durationMax then
+            Property.Satisfied else Property.Violated;
+
   elsewhen condition and startCheck and
            pre(actualDuration) + time - pre(startTime) >= durationMin then
      // Minimum duration reached
@@ -45,11 +52,6 @@ algorithm
   elsewhen condition and check and pre(actualDuration) + time - pre(startTime) > durationMax then
      // Maximum duration has been exceeded before the falling edge of check
       y :=Property.Violated;
-
-   elsewhen condition and not check then
-     // true condition phase and falling edge of check
-     startCheck :=false;
-     actualDuration := pre(actualDuration) + time - pre(startTime);
 
   elsewhen not condition then
      // condition has a falling edge (true condition phase terminated)
