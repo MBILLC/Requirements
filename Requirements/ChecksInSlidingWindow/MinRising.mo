@@ -95,6 +95,11 @@ y =  if nRising &ge; nRisingMin then Satisfied else
     (if first then Undecided else Violated);
 </pre></blockquote>
 
+<p>
+A check that is already true at the start of the simulation is not a rising edge. The verdict of the first
+window is given at the instant this window is complete, also when no edge occurs then.
+</p>
+
 
 <p>
 Violated, Undecided, and Satisfied are elements of enumeration

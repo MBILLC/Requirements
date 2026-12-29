@@ -1,13 +1,13 @@
 within ;
-package Requirements "Requirements (Version 0.23.1) - Defining requirements formally and checking them when simulating"
+package Requirements "Requirements (Version 0.24.0) - Defining requirements formally and checking them when simulating"
   extends Modelica.Icons.Package;
 
   annotation (preferredView="info",
   uses(Modelica(version="4.1.0")),
-version="0.23.1",
-versionDate="2026-12-17",
-dateModified = "2026-11-19",
-conversion(noneFromVersion="0.22.0", noneFromVersion="0.23.0", from(version={"0.7.1", "0.8.0", "0.9.0", "0.9.1", "0.10.0", "0.11.0", "0.11.1", "0.12.0", "0.12.1", "0.13.0", "0.13.1", "0.13.2", "0.14.0", "0.15.0", "0.16.0", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.20.0", "0.20.1", "0.20.2", "0.21.0", "0.21.1"}, script="modelica://Requirements/Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos")),
+version="0.24.0",
+versionDate="2026-12-29",
+dateModified = "2026-12-29",
+conversion(noneFromVersion="0.22.0", noneFromVersion="0.23.0", noneFromVersion="0.23.1", from(version={"0.7.1", "0.8.0", "0.9.0", "0.9.1", "0.10.0", "0.11.0", "0.11.1", "0.12.0", "0.12.1", "0.13.0", "0.13.1", "0.13.2", "0.14.0", "0.15.0", "0.16.0", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.20.0", "0.20.1", "0.20.2", "0.21.0", "0.21.1"}, script="modelica://Requirements/Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos")),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
 Documentation(info="<html>
 <p>
@@ -41,15 +41,12 @@ upper-case letters.
 </p>
 
 <p>
-This package uses basically Modelica 3.6 language elements and requires at least version 4.0.0 of
+This package uses basically Modelica 3.6 language elements and requires version 4.1.0 of
 the Modelica Standard Library.
-Additionally, the Modelica extension is used in some examples (but not outside of examples) to
-pass a model instance as argument to a function (and the function argument is a record).
-This feature is used to associate requirements in a reasonably convenient way with
-behavioral models. This approach is currently under discussion at the Modelica Association.
-Most likely a slightly different concept will be introduced in the next release of the
-Modelica language by providing the cast of a model to a record. Once this is clear and
-prototypes are available in Modelica tools, this new concept will be used in this library.
+Earlier versions passed a model instance as argument to a function in some examples, to associate requirements
+with behavioral models. Modelica 3.6 provides the cast of a model to a record for this (section 12.6.1), but of
+Dymola, OpenModelica and Modelon Impact only Dymola implements it, so since version 0.7.1 the examples build
+their observation records with explicit record constructors.
 Earlier versions of this library contained also examples utilizing
 the proposed new Modelica language element to \"call a block as a function\". These examples had been
 removed from this version.

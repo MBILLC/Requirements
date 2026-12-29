@@ -74,7 +74,8 @@ and is initialized to Satisfied if condition=true.
 When condition becomes true (so entering a duration), property output y = Satisfied,
 as long as the number of rising edges &le; nRisingMax. If condition is true and
 the number of rising edges &gt; nRisingMax, output y = Violated.
-If condition is false, output y = Undefined.
+If condition is false, output y = Undefined; <b>countRising</b>, and the margin that follows from it, keep their last value
+until condition becomes true again.
 </p>
 
 <p>

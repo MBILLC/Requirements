@@ -95,7 +95,8 @@ a Fast Fourier Transform (FFT) of the buffer u-values is computed.
 The amplitudes and frequencies of the computed FFT are stored on file and displayed in the icon.
 The ampltiudes must be below the polygon defined by parameter <b>maxAmplitude</b> (maxAmplitude[fi,Ai] defines
 the maximum amplitude Ai at frequency point fi in [Hz]. fi &ge; 0 required). The check is performed in the range:
-0 &le; f &le; min(f_max, maxAmplitude[end,1]) and the maxAmplitude values are linearly interpolated for this check.
+maxAmplitude[1,1] &le; f &le; min(f_max, maxAmplitude[end,1]) and the maxAmplitude values are linearly interpolated for this check.
+Below the first frequency point of maxAmplitude nothing is checked. The interpolated limits are enlarged by 0.1 %, to tolerate rounding.
 </p>
 
 <p>
@@ -142,7 +143,7 @@ Simulating this examples results in
 As can be seen, the simulation is terminate (via instance <b>terminate1</b> of block 
 <a href=\"modelica://Requirements.LogicalBlocks.FallingEdgeTerminate\">FallingEdgeTerminate</a>) once
 the FFT has been computed (signaled via the falling edge of FFT_computation).
-Since all FFT amplitudes between 0 &le; f &le; min(f_max, maxAmplitude[end,1]) are below the maximally allowed limit,
+Since all FFT amplitudes between maxAmplitude[1,1] &le; f &le; min(f_max, maxAmplitude[end,1]) are below the maximally allowed limit,
 the block returns Property.Satisfied.
 </p>
 
@@ -188,7 +189,7 @@ Simulating this examples results in
 </table>
 
 <p>
-As can be seen, the first FFT fulfills the check (scaledDistance = 0), whereas the second FFT has amplitudes that are larger as allowed (scaledDistance = -0.1).
+As can be seen, the first FFT fulfills the check (scaledDistance slightly above 0), whereas the second FFT has amplitudes that are larger than allowed (scaledDistance = -0.083).
 </p>
 </html>", revisions="<html>
 <table border=1 cellspacing=0 cellpadding=2>

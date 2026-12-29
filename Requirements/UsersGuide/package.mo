@@ -48,7 +48,7 @@ Requirement families that a single transient run cannot decide are evaluated in 
 A related decision concerned CRML, the language of EDF that carries the extended temporal logic. Five options were weighed, from full adoption of its toolchain to declining it. The semantics, that is the four-valued tables and the decision events, were adopted and implemented in the library's own Modelica, with matching names so that later convergence stays cheap; export to and import from CRML are held open. The toolchain was not adopted because, at the time of the decision, its runtime had no published license, the language was not governed by a standards body, and the semantics are available in open literature and can be implemented independently.
 </p>
 <p>
-For users of the library the redesign is evolutionary. Requirements is a derivative of Modelica_Requirements 0.7.1 under the original BSD 3-Clause license, renamed on 2026-09-14, and the changes meant for upstream are kept on a separate branch. From 0.7.1 to the current version no release requires a model conversion, with one exception: code that reads a stored <a href=\"modelica://Requirements.Types.Property\"><code>Property</code></a> result must accept the value 4 (Undefined) from version 0.8.0 on. The release notes and the summary of 2026 in the User's Guide give the details of each step.
+For users of the library the redesign is evolutionary. Requirements is a derivative of Modelica_Requirements 0.7.1 under the original BSD 3-Clause license, renamed on 2026-09-14, and the changes meant for upstream are kept on a separate branch. One release needs a model conversion: 0.22.0 renames two examples and removes unused classes, and the library converts models of earlier versions with a script. Apart from that, code that reads a stored <a href=\"modelica://Requirements.Types.Property\"><code>Property</code></a> result must accept the value 4 (Undefined) from version 0.8.0 on. The release notes and the summary of 2026 in the User's Guide give the details of each step.
 </p>
 <h4>Tool support</h4>
 <p>
@@ -57,9 +57,17 @@ Every example builds and simulates in <b>Dymola</b>, <b>OpenModelica</b> and <b>
 <table border=1 cellspacing=0 cellpadding=2>
 <tr><th>Tool</th><th>Examples</th></tr>
 <tr><td>Dymola 2027x</td><td>all</td></tr>
-<tr><td>OpenModelica 1.27.1</td><td>all, new and old frontend (since version <a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_13_2\">0.13.2</a>)</td></tr>
+<tr><td>OpenModelica 1.28.0</td><td>all (1.27.1 too, with the new and the old frontend, since version <a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_13_2\">0.13.2</a>)</td></tr>
 <tr><td>Modelon Impact</td><td>all</td></tr>
 </table>
+<h4>Tests and credibility report</h4>
+<p>
+Since version <a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_24_0\">0.24.0</a> the package <code>Testing</code>,
+beside this library in its repository, checks the blocks and functions against their documented definitions: every test has its own
+expected value, worked out without the library. A report in <code>Resources/Notebooks</code> of the repository shows for each
+claim about a class what was compared, with what tolerance, and what is not covered. The tests have run in Dymola and
+OpenModelica, not on Modelon Impact.
+</p>
 <p>
 <b>Origin.</b> Requirements is Model Based Innovation LLC's derivative of
 <a href=\"https://github.com/modelica-3rdparty/Modelica_Requirements\">Modelica_Requirements</a>

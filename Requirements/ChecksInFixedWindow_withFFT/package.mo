@@ -194,6 +194,11 @@ As can be seen, the mean value = 5 of y is present at f = 0 Hz. The amplitudes a
 This FFT was computed with f_resolution = 0.2 Hz.
 </p>
 
+<p>
+Version 4.1.0 of the Modelica Standard Library returns FFT amplitudes that are too low by the factor (ns/2)/(ns/2+1),
+with ns the number of sample points (2 % at ns = 100). Since version 0.24.0 the blocks correct this.
+</p>
+
 <h4>References</h4>
 
 <dl>

@@ -4,7 +4,8 @@ The route for an agent that iterates a design, and for compliance evidence, when
 available. Chaperone, MBI LLC's proprietary tool named in the library README, automates this
 workflow where it is available; there the reported verdicts are taken from the stored
 trajectories in Python. This file describes only what the library README, its User's Guide and
-its examples describe; read from library release 0.23.1 (Modelica sources of 0.23.0, commit `4fb666b`).
+its examples describe; read from library release 0.23.1, and
+unchanged in 0.24.0.
 
 ## Why two runs
 

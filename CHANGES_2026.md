@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.23.1** (2026-12-17) in twenty-seven releases.
+**0.7.0** (Feb. 2025) to **0.24.0** (2026-12-29) in twenty-eight releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -38,6 +38,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.22.0 | 2026-12-04 | Bug fixes from the 0.21.1 review (FFT checks, sliding window, polygon boundary, OpenModelica); two examples renamed, unused classes removed |
 | 0.23.0 | 2026-12-04 | A fraction of a region: `ChecksInFixedWindow.RegionFraction` |
 | 0.23.1 | 2026-12-17 | A Claude skill for the library: `Resources/skills/requirements-library` |
+| 0.24.0 | 2026-12-29 | Tests that check the library against its definitions (package `Testing`), a credibility report, and the fixes of what the tests found |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
@@ -45,7 +46,8 @@ code that reads a stored `Property` result has to accept the value 4. 0.22.0 ren
 examples and removes unused classes: models of every earlier release are converted by
 `Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos`. 0.23.0 only adds a block:
 `conversion(noneFromVersion="0.22.0")`. 0.23.1 changes no Modelica class:
-`conversion(noneFromVersion="0.23.0")`.
+`conversion(noneFromVersion="0.23.0")`. 0.24.0 changes no interface, but its bug fixes can change
+verdicts, margins and counts: `conversion(noneFromVersion="0.23.1")`.
 
 ---
 
@@ -223,6 +225,89 @@ This release changes requirement semantics.
     tools.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
+
+## 0.24.0 — Tests against the definitions, credibility report, bug fixes
+
+**Tests that check the library against its definitions, a credibility report, and the fixes of what the tests found**.
+Interfaces and parameters are unchanged, but verdicts, margins and counts can change in the cases listed under *Bug fixes*.
+
+### New: the package Testing
+
+The Modelica package `Testing`, at the top level of the library's repository beside `Requirements`, tests
+the library. The regression suite compares the examples with stored results, so it shows that something changed; these tests
+show whether a result is right.
+
+- 435 tests in 89 suites, one suite per block or function. Each drives one class with known stimuli and compares its outputs
+  with values worked out from the documented definition, outside of the library: truth tables, counts, lengths of
+  intervals, closed forms. Every test ends with `passed` = true or false; no stored result is needed.
+- A suite has a variant for each option and for each condition of the block's decisions (MC/DC, modified
+  condition/decision coverage). The coverage is argued from the decision table in the suite's documentation; it was not
+  measured on instrumented code.
+- 42 refusal cases: an invalid model must stop with the message of the assert that guards against it.
+- The suite is tested too: it was run on copies of the library without asserts, and with one fault put in at a time. Tests were
+  added for the gaps this showed.
+- **Results.** OpenModelica 1.28.0: 435 of 435 tests and 42 of 42 refusal cases pass. Dymola 2027x: 435 of 435 and
+  40 of 42; it stops the other two, `FFT_MaximumFrequency` and `FFT_Resolution`, with an error of its own
+  before the assert can give its message. The tests have not run on Modelon Impact.
+
+The models are generated from a specification; `Testing/README.md` tells how to run them and how to add a test.
+
+### New: credibility report
+
+- Three notebooks in `Resources/Notebooks` of the repository show, for each of 277 claims about 90 classes, what was
+  compared, with what tolerance, and what is not covered. They read the stored results of a test run.
+- The claims are stored in the classes as vendor annotations (`__CMP_Evidence`), which Modelica tools ignore. The
+  library's owner has not signed the evidence: its families are marked as not evidenced yet.
+
+### Bug fixes
+
+- `ChecksInSlidingWindow.MinRising` and
+  `BandRising` give their verdict at the instant
+  the first window is complete, also when no edge occurs then. Before, y could stay Undecided.
+- In ChecksInSlidingWindow.MinRising, `MaxRising`
+  and BandRising, a check that is already true at the start of the simulation no longer counts as a rising edge, as in
+  the other blocks.
+- `ChecksInFixedWindow.MaxRising` keeps countRising,
+  and the margin that follows from it, after the condition phase instead of resetting it to 0.
+- `BandDuration` keeps Violated until the end of
+  the condition phase, also when check becomes true again after the maximum was exceeded.
+- `MinDuration` and BandDuration stop accumulating
+  duration when check falls at the exact instant at which the minimum is reached.
+- `MaxDuration` and BandDuration report Violated at
+  once when check is true with the maximum duration already used up, including durationMax = 0.
+- `TimeLocators.Every` gives the correct output in the first
+  interval when the simulation does not start at 0.
+- `StepResponse` and
+  `StepResponseCheck`: from the second step
+  on, the peak, undershoot, largest deviation and extrema no longer carry over from the previous step's window.
+- StepResponse and StepResponseCheck: the rise time is 0 until the lower level is reached, so dead time no longer counts
+  as rise time. A rise time whose upper level, or a delay time whose half change, is not reached when
+  the window closes is Violated, and so is a settling time when the signal is outside of the band then.
+- `WithinAbsoluteDomain` and
+  `WithinRelativeDomain` accept
+  limit curves that start above 0 Hz, and the 0.1 % tolerance applies to the amplitudes only.
+- FFT amplitudes are corrected for a scaling error in the Modelica Standard Library 4.1.0 (2 % too low at 100 samples),
+  so margins close to a limit can change. The total harmonic distortion is not affected.
+- `RegionFraction` with all weights zero stops
+  with its own message in OpenModelica too, where a division by zero came first. No result changes.
+
+### Regression suite
+
+- The Modelon Impact references of `Margin.FFT` (`fft.margin`) and `Margin.Rising`
+  (`maxRising.margin`) are stored again: the fixes changed these two margins, and no other signal of the examples
+  that the suite compares.
+- OpenModelica 1.28.0 passes 807 of 809 checks (1.27.1: 798). The two left, in `GreaterEqual` and
+  `CheckHeatExchanger`, are described in `Resources/ModCheck/README.md`.
+- The suite runs on Modelon Impact at every change of the library on the main branch and at every release.
+
+### Library structure and documentation
+
+- The packages of blocks are stored with one class per file. No class path changed.
+- The documentation of the fixed classes describes the behaviour above. That of WithinAbsoluteDomain and WithinRelativeDomain
+  now states that the check starts at the first frequency point of the limit curve, and gives the right scaledDistance of
+  the second examples.
+
+No model conversion is needed: `conversion(noneFromVersion="0.23.1")`.
 
 ## 0.23.1 — A Claude skill for the library
 
@@ -510,3 +595,6 @@ No existing block changed, and no model conversion is needed.
   - The full Impact suite then passed **434/434** with nothing skipped.
 - Every new example from 0.8.0–0.11.1 was added as a case. The margin and step-metric
   outputs are stored as references.
+- Since 2026-12-04 all three tools are compared with one reference set, stored by Modelon
+  Impact. The current case lists (109 cases) and measurements are described in
+  `Requirements/Resources/ModCheck/README.md`.
