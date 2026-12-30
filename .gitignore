@@ -7,6 +7,15 @@ Requirements/Resources/Testing/Export/
 Requirements/Resources/HtmlReports/
 Requirements/Resources/InteractiveReports/
 Requirements/Resources/NotebookReports/
+Testing/Resources/HtmlReports/
+Testing/Resources/InteractiveReports/
+Testing/Resources/NotebookReports/
+Testing/Resources/ModCheck/Impact/Results/
 
 # Python caches
 __pycache__/
+
+# Toolchain of the credibility records, fetched by Resources/Traceability/setup-tooling.sh
+Resources/credible-process-tools/
+Resources/credible-process-schemas/
+Resources/.venv/

@@ -86,7 +86,7 @@ This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.ThresholdComparisons\">ThresholdComparisons</a>.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "cdefd4f203af8ac52f34d1f29fa1eb04762e05dafd3a80737308db0aa6706dab",
       effects = {
         __CMP_Effect(id = "logical-within-band.output", provides = {"y"},

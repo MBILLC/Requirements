@@ -2,7 +2,7 @@ within Testing.TimeLocators;
 package AfterUntil "Tests of Requirements.TimeLocators.AfterUntil"
   extends Modelica.Icons.ExamplesPackage;
   annotation (Documentation(info="<html>
-<p>Tests of <a href=\"modelica://Requirements.TimeLocators.AfterUntil\">Requirements.TimeLocators.AfterUntil</a>. Referent: true when the last rising edge of u1 is later than the last one of u2.</p>
+<p>Tests of <a href=\"modelica://Requirements.TimeLocators.AfterUntil\">Requirements.TimeLocators.AfterUntil</a>. Referent: true when the last rising edge of u1 is later than the last one of u2. Rising edges at the same instant are refused: refusal case <code>AfterUntil_SameInstant</code>.</p>
 <table border=\"1\" cellspacing=\"0\" cellpadding=\"2\">
 <tr><th>Decision</th><th>Condition</th><th>shown true by</th><th>shown false by</th></tr>
 <tr><td>initial y</td><td>u1</td><td><code>InitiallyTrue</code></td><td><code>Base</code></td></tr>

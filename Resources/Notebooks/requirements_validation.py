@@ -300,7 +300,7 @@ def show_numerical_error():
 
 _NEXT = {
     "3.1": ("CL2", "sweep: complete, the tables hold every combination; the folds run with up to a few elements"),
-    "3.2": ("CL2", "sweep: one or two limits per class, times on a grid of 0.1 s; events at the same instant as a change of the condition are only covered where the documentation says what must happen"),
+    "3.2": ("CL2", "sweep: one or two limits per class, times on a grid of 0.1 s; a change of check at the same instant as one of the condition is covered for the counts of rising edges only"),
     "3.3": ("CL2", "sweep: one window of 4 s; the overflow of the ring buffer is tested in the functions, not through the blocks"),
     "3.4": ("CL2", "sweep: one resolution and one number of samples; no line between two frequencies of the grid (leakage)"),
     "3.5": ("CL2", "sweep: one response shape and one sample period (10 ms); the error as a function of the sample period is derived, not swept"),
@@ -319,7 +319,7 @@ def show_claim_summary():
             good = sum(not _status(c)[t] for c in ids)
             rows.append([sec, x["title"], r["tool"], len(ids), good, x["level"] + (", not evidenced yet" if x.get("unevidenced") else ""), _NEXT[sec][0] if good == len(ids) else "none", _NEXT[sec][1]])
     table(pd.DataFrame(rows, columns=["section", "family", "tool", "claims", "hold", "recorded level", "evidence would support", "missing for CL3"]), "Claims and levels per family",
-          note="Recorded level: what the records state. The mark 'not evidenced yet' stays until the tests have also run on Modelon Impact, where the library is used. 'Would support' is an assessment, not a decision: CL2 and higher are the owner's to set and to sign.")
+          note="Recorded level: what the records state. 'Would support' is an assessment, not a decision: CL2 and higher are the owner's to set and to sign.")
 
 
 def show_test_environment():

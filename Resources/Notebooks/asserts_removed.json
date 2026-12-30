@@ -1,5 +1,10 @@
 [
  {
+  "id": "AfterUntil_SameInstant",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
   "id": "Every_NoDuration",
   "result": "runs to the end",
   "detail": "ran to the end: the guard did not stop it"

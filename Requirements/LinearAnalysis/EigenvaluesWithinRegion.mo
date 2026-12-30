@@ -39,7 +39,7 @@ signed distance of any mode (or its conjugate) to it --
 positive inside -- over the requirement's scale. Evaluated once on parameters, constant over the run.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "704fb6cee782f3a751b78f929414f43434a3d8b35527d0f1c725eb1f742fd6f5",
       effects = {
         __CMP_Effect(id = "linear-eigenvalues-within-region.verdict", provides = {"y"},

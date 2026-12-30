@@ -276,10 +276,10 @@ def build():
     limit("ChecksInFixedWindow_withFFT.Internal", "a direct call of fftScaled returns twice the amplitude of a line at half the sampling frequency")
     for c in ("WithinAbsoluteDomain", "WithinRelativeDomain", "MaxTotalHarmonicDistortion"):
         limit("ChecksInFixedWindow_withFFT." + c, "a line between two multiples of f_resolution leaks into its neighbours: exact amplitudes only for multiples of the resolution", "the limit curve is raised by 0.1 percent before it is compared" if "Domain" in c else "harmonics above f_max are not counted")
-    limit("SignalAnalysis.CrossingMonitoring", "the output for a run that starts above the threshold is not documented and not tested")
+    limit("SignalAnalysis.CrossingMonitoring", "follows the crossings during the run, not the state: false for a start above the threshold until the next upward crossing")
     limit("SignalAnalysis.ApproximateDerivativeWithFilter", "an approximation of the derivative, delayed by the filter")
     limit("SignalAnalysis.ApproximateDerivativeWithWindow", "an approximation of the derivative over dt, not at an instant")
-    limit("TimeLocators.AfterUntil", "the case that both inputs rise at the same instant is not documented and not tested")
+    limit("TimeLocators.AfterUntil", "both inputs must not rise at the same instant: the simulation stops with an error (refusal case AfterUntil_SameInstant)")
     limit("Verify.Requirement", "the verdict at the end of the simulation (useEvaluationTime = false) is not tested here, only used in the examples")
     limit("Verify.ViolationStatistics", "sees what the solver resolves: a plant without a state lets the solver step over short violations", "the worst margin is late by about T (Continuous) or known to resolution (Ratchet)")
     limit("Internal.CSV", "one header line and scalar columns; no array fields")

@@ -549,7 +549,7 @@ be correct (as stated in the documentation of the <a href=\"modelica://Requireme
 <a href=\"modelica://Requirements.Internal.TestSlidingWindow\">TestSlidingWindow</a>.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.3", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.3", updated = "2026-12-30T02:22:31Z",
       semanticHash = "46a857caa30efb6682a61597b77f3af5258b0b582d657b27db2230b19df10d58",
       effects = {
         __CMP_Effect(id = "ring-buffer.durations", provides = {"maxDuration",

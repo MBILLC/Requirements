@@ -103,7 +103,7 @@ results in
    </tr>
 </table>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "1caff63c82fd1914c4dfd269c2a0a924be89c5358170cc45ef46cbfa4ebf9879",
       effects = {
         __CMP_Effect(id = "logical-property-and.verdict", provides = {"y"},

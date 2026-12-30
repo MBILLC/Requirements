@@ -12,8 +12,8 @@ initial equation
   y = if condition then Property.Undecided else Property.Undefined;
 equation
   when condition then
-     countRising = 0;
-     y = Property.Undecided;
+     countRising = if edge(check) then 1 else 0;
+     y = if edge(check) then Property.Violated else Property.Undecided;
   elsewhen condition and check then
      countRising = pre(countRising) + 1;
      y = Property.Violated;
@@ -62,6 +62,12 @@ then y = Satisfied.
 </p>
 
 <p>
+A rising edge of <code>check</code> at the instant at which <code>condition</code> becomes true belongs to the phase and counts.
+A <code>check</code> that is already true at that instant has no rising edge there.
+A rising edge at the instant at which <code>condition</code> becomes false does not count: the phase is over.
+</p>
+
+<p>
 Violated, Undecided, and Satisfied are elements of enumeration
 <a href=\"modelica://Requirements.Types.Property\">Property</a>.
 </p>
@@ -100,27 +106,27 @@ is the raw robustness in the quantity's unit. The block computes the instantaneo
 over a run and the instant it occurs are taken from the stored trajectory.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
-      semanticHash = "5b22fc3b1a11f42ad6f3c30ae22544b4db9fdda2f96d0c0f746c9c811044d13d",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+      semanticHash = "08d945bf5b25fc8289259532b8550fd4896e1e2f4df7f958b583ed4a4fb2843d",
       effects = {
         __CMP_Effect(id = "fixed-no-rising.verdict", provides = {"y"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
           __CMP_Claim(id = "fixed-no-rising.verdict/definition",
             referent = "closed-form",
-            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not",
             tolerance = "exact, checked in every establishing test",
             domain = "as run: scale = 1, 0.5; computeMargin = true, false",
-            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.NoRising")}),
+            evidence = "report sec 3.2; 9 tests in Testing.ChecksInFixedWindow.NoRising")}),
         __CMP_Effect(id = "fixed-no-rising.margin", provides = {"margin"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
           __CMP_Claim(id = "fixed-no-rising.margin/definition",
             referent = "closed-form",
-            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not",
             tolerance = "1e-6 absolute, checked in every establishing test",
             domain = "as run: scale = 1, 0.5; computeMargin = true",
-            evidence = "report sec 3.2; 5 tests in Testing.ChecksInFixedWindow.NoRising"),
+            evidence = "report sec 3.2; 8 tests in Testing.ChecksInFixedWindow.NoRising"),
           __CMP_Claim(id = "fixed-no-rising.margin/absent-without-option",
             referent = "closed-form",
             statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
@@ -132,9 +138,9 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
           claims = {
           __CMP_Claim(id = "fixed-no-rising.count-rising/definition",
             referent = "closed-form",
-            statement = "The output countRising equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            statement = "The output countRising equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not",
             tolerance = "exact, checked in every establishing test",
             domain = "as run: scale = 1, 0.5; computeMargin = true, false",
-            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.NoRising")})},
+            evidence = "report sec 3.2; 9 tests in Testing.ChecksInFixedWindow.NoRising")})},
       limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end NoRising;

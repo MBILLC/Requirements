@@ -151,7 +151,7 @@ Before the end of the first window the margin is provisional; a consumer takes t
           extent={{-180,90},{0,65}},
           lineColor={95,95,95},
           textString="#edges >=")}),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "3480646f84d65e4a9e7cf70c08680c55ec9a8499364a14ca934e59de5513dc5d",
       effects = {
         __CMP_Effect(id = "sliding-min-rising.verdict", provides = {"y"},

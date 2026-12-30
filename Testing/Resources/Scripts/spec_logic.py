@@ -56,7 +56,7 @@ block(T, "AfterFor", "Referent: the union of [r, r + duration) over the rising e
       [IR, ("start", "u rises", C("Base") + ", t = 2", C("Base") + ", t = 1"),
        ("end", "startDuration", C("Base") + ", t = 3.5", C("Base") + ", t = 1.5"),
        ("end", "time >= startTime + duration", C("Base") + ", t = 5 (over)", C("Retriggered") + ", t = 5 (running)")])
-block(T, "AfterUntil", "Referent: true when the last rising edge of u1 is later than the last one of u2.", O.after_until, "Boolean",
+s = block(T, "AfterUntil", "Referent: true when the last rising edge of u1 is later than the last one of u2. Rising edges at the same instant are refused: refusal case <code>AfterUntil_SameInstant</code>.", O.after_until, "Boolean",
       dict(desc="Both inputs rise in turn", sig=dict(u1=Bool(0, 2, 3, 6, 7), u2=Bool(0, 1, "1.5", 4, 5, 9, 10)),
            role="an edge of u2 before the first one of u1, and two phases"),
       [dict(name="InitiallyTrue", desc="u1 is true from the start", sig=dict(u1=Bool(1, 3, 6, 7)), role="pairs with <code>Base</code> for <code>u1</code> at initialization"),
@@ -64,6 +64,14 @@ block(T, "AfterUntil", "Referent: true when the last rising edge of u1 is later 
             sig=dict(u1=Bool(1, 3), u2=Bool(1, 2, 5)), role="pairs with <code>InitiallyTrue</code>: u2 must not end the phase without a rising edge")],
       [("initial y", "u1", C("InitiallyTrue"), C("Base")), ("y", "u1 rises", C("Base") + ", t = 2", C("Base") + ", t = 1"),
        ("y", "u2 rises", C("Base") + ", t = 4", C("Base") + ", t = 3")])
+_u = dict(u1=Bool(0, 2, 3, 5, 6), u2=Bool(0, 2, 3, 8, 9))
+for _n, _k, _on in (("SameInstantPreU2", "u2", (5, 8)), ("SameInstantPreU1", "u1", (2, 8))):
+    s.model(_n, f"Both inputs rise at t = 2, and {_k} passes through pre()", f"the documented way out of the refusal: {_k} acts last at that instant",
+            [stim(k + "_", x, f"Stimulus of {k}") for k, x in _u.items()] + [
+                Comp("Modelica.Blocks.Logical.Pre", "last", {"u": Raw(_k + "_.y")}, "Makes this edge the later one, at the same instant", 1),
+                Comp("Requirements.TimeLocators.AfterUntil", "dut", {k: Raw("last.y" if k == _k else k + "_.y") for k in _u}, "Block under test", 1),
+                Comp(U + "CheckBoolean", "yCheck", {"actual": Raw("dut.y"), **check_mods(lambda t, on=_on: on[0] <= t < on[1], "Boolean", 12)},
+                     "The output against its definition", 2)], 12)
 s = block(T, "Every", "Referent: <code>mod(t, interval) &lt; duration</code>: the intervals start at time 0.", O.every, "Boolean",
           dict(desc="1.5 s of every 4 s", params=dict(interval=4, duration=fr("1.5")), role="start and end of three intervals"),
           rows=[("y", "sample", C("Base") + ", t = 4", C("Base") + ", t = 3"),

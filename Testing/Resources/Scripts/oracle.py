@@ -84,9 +84,13 @@ def _duration(condition, check, t):
 
 
 def _count(condition, check, t):
-    """Rising edges of check in the current or last phase; the phase's first instant excluded."""
+    """Rising edges of check in the current or last phase [start, end): one at the start counts, one at the end does not."""
     p = phase(condition, t)
-    return 0 if p is None else len([x for x in check.rises(p[0], p[1]) if p[2] or x < p[1]])
+    return 0 if p is None else len(_edges(check, p[0], p[1], p[2]))
+
+
+def _edges(check, start, end, still_open):
+    return [x for x in check.t if start <= x <= end and check.at(x) and (still_open or x < end)]
 
 
 def _verdict(condition, t, running, final):
@@ -175,7 +179,7 @@ def max_rising_frequency(condition, check, freqHzMax):
     def freq(t):
         if not condition.at(t):
             return F(0)
-        r = check.rises(phase(condition, t)[0], t)
+        r = _edges(check, phase(condition, t)[0], t, True)
         return 1 / (r[-1] - r[-2]) if len(r) > 1 else F(0)
     return dict(y=lambda t: sv(freq(t) <= fmax) if condition.at(t) else UNDEFINED,
                 margin=lambda t: fmax - freq(t), freqHz=freq)

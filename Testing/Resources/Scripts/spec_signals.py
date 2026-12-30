@@ -411,28 +411,46 @@ sig("MovingAverage", "Referent: the exact average of a piecewise constant u over
 
 
 def m_cross(u, threshold):
-    y = lambda t: u.at(t) >= fr(threshold)
+    # The direction of the last crossing; before the first one false, or true for a start exactly at the threshold.
+    th = fr(threshold)
+
+    def first_below():
+        for (t0, y0, k), t1 in zip(u.seg, [x[0] for x in u.seg[1:]] + [math.inf]):
+            if y0 < th or (k < 0 and t0 + (y0 - th) / -k < t1):
+                return t0 if y0 < th else t0 + (y0 - th) / -k
+        return math.inf
+    y = lambda t: u.at(t) >= th and (u.at(F(0)) <= th or t > first_below())
     return [stim("u_", u, "Stimulus of u"), Comp("Requirements.SignalAnalysis.CrossingMonitoring", "dut", dict(u=R("u_.y"), threshold=threshold), "Block under test", 1),
             Comp(CB, "yCheck", {"actual": R("dut.y"), **check_mods(y, "Boolean", 12)}, "The output against its definition", 2)]
 
 
-sig("CrossingMonitoring", "Referent: the side of the threshold after a crossing. The run starts below the threshold: the output for a start above it is not documented, "
-    "so no test expects one.", m_cross,
+sig("CrossingMonitoring", "Referent: the direction of the last crossing during the run. Before the first one the output is false, also for a start above the threshold; "
+    "a start exactly at the threshold counts as a crossing.", m_cross,
     ("The input crosses 0 upwards and downwards", "both crossings", dict(u=PWL((0, -1), (2, -1, 1), (4, 1, -1), (8, -3, 1)), threshold=0)),
-    [("Threshold", "A threshold of -2", P1 + "<code>Base</code> for the threshold", dict(threshold=-2, u=PWL((0, -3), (2, -3, 1), (4, -1, -1), (8, -5, 1))))],
-    [("y", "crossing upwards", C("Base") + ", t = 3", C("Base") + ", t = 1"), ("y", "crossing downwards", C("Base") + ", t = 5", C("Base") + ", t = 3.5")])
+    [("Threshold", "A threshold of -2", P1 + "<code>Base</code> for the threshold", dict(threshold=-2, u=PWL((0, -3), (2, -3, 1), (4, -1, -1), (8, -5, 1)))),
+     ("StartAbove", "The input starts above the threshold, falls below it and rises again", "pairs with <code>Base</code> for the initial value: above the threshold is no crossing",
+      dict(threshold=0, u=PWL((0, 1), (2, 1, -1), (4, -1, 1), (8, 3, 1)))),
+     ("StartAtThreshold", "The input starts exactly at the threshold", "pairs with <code>StartAbove</code> for the band of the initial equation",
+      dict(threshold=0, u=PWL((0, 0), (2, 2, -1), (6, -2, 1))))],
+    [("initial y", "u at the threshold", C("StartAtThreshold"), C("StartAbove")), ("y", "crossing upwards", C("Base") + ", t = 3", C("Base") + ", t = 1"), ("y", "crossing downwards", C("Base") + ", t = 5", C("Base") + ", t = 3.5")])
 
 
 def m_diff(u, dt):
     y = lambda t: (u.at(t) - u.at(t - fr(dt))) / fr(dt)
     return [stim("u_", u, "Stimulus of u"), Comp("Requirements.SignalAnalysis.ApproximateDerivativeWithWindow", "dut", dict(u=R("u_.y"), dt=dt), "Block under test", 1),
-            Comp(CR, "yCheck", {"actual": R("dut.y"), **check_mods(y, "Real", 12), "tol": R("1e-4")}, "The output against its definition", 2)]
+            Comp(CR, "yCheck", {"actual": R("dut.y"), **check_mods(y, "Real", 12), "tol": R("1e-4")}, "The output against its definition", 2),
+            Comp("Modelica.Blocks.Continuous.FirstOrder", "anyState", dict(u=0, T=1, initType=R("Modelica.Blocks.Types.Init.InitialState"), y_start=1),
+                 "Not part of the check: a continuous state, needed for delay() on Modelon Impact", 0)]
 
 
+STATE = ("; <code>anyState</code> takes no part in the check: without a continuous state in the model, Modelon Impact's <code>delay()</code> "
+         "returns its value up to one output interval late")
 ZIG = PWL((0, 0), (1, 0, 1), (4, 3, -2), (6, -1))
-sig("ApproximateDerivativeWithWindow", "Referent: <code>(u(t) - u(t - dt))/dt</code> of a piecewise linear u.", m_diff,
-    ("A zigzag, window 0.5 s", "the derivative is exact where the slope is constant over the window", dict(u=ZIG, dt=fr("0.5"))),
-    [("LongWindow", "The same with a window of 2 s", P1 + "<code>Base</code> for dt", dict(dt=2))])
+sig("ApproximateDerivativeWithWindow", "Referent: <code>(u(t) - u(t - dt))/dt</code> of a piecewise linear u. The block <code>anyState</code> gives the "
+    "tests a continuous state. Without one, Modelon Impact (seen on 2026-12-29) returns the value of <code>delay()</code> late, by up to one output "
+    "interval, and the tests fail; Dymola and OpenModelica are exact either way. A plant model has states and does not need this.", m_diff,
+    ("A zigzag, window 0.5 s", "the derivative is exact where the slope is constant over the window" + STATE, dict(u=ZIG, dt=fr("0.5"))),
+    [("LongWindow", "The same with a window of 2 s", P1 + "<code>Base</code> for dt" + STATE, dict(dt=2))])
 
 
 def m_filt(order, f):

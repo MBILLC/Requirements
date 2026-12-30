@@ -114,7 +114,7 @@ results in
           extent={{-40,15},{40,-15}},
           lineColor={0,0,0},
           textString="or")}),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "df77a67cac9b44cf7802c7ecdeb103965071680e85376265800f5edd6feac30b",
       effects = {
         __CMP_Effect(id = "logical-property-or.verdict", provides = {"y"},

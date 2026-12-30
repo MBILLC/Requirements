@@ -38,7 +38,7 @@ equation
   // (base frequency -> scaled limit curve -> check -> icon curves). Written
   // as several equations in one when-clause, a tool that evaluates a
   // when-body with the pre-event values of the variables assigned in that
-  // same when (Modelon Impact, measured 2026-09-14 with an eleven-line
+  // same when (Modelon Impact, observed 2026-09-14 with an eleven-line
   // model) checks the FFT against the limit curve scaled by the PREVIOUS
   // base amplitude -- zero before the first FFT -- and reports Violated for
   // a satisfied requirement; split over several when-clauses with the same
@@ -275,7 +275,7 @@ As can be seen, the first FFT fulfills the check (scaledDistance slightly above 
     <td valign=\"top\"> The whole evaluation at an FFT instant is one function call (<code>Internal.checkRelativeDomain</code>) instead of eight equations in a when-clause: a tool that evaluates a when-body with the pre-event values of the variables assigned in that same when-clause (Modelon Impact) checked the FFT against a limit curve scaled by the previous base amplitude. Results in Dymola and OpenModelica are unchanged (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "24ff1f4be44056a655df433db7bca0a66c469c7ffc0cc35ea06b884aaf58b056",
       effects = {
         __CMP_Effect(id = "spectrum-within-relative-domain.verdict", provides = {"y"},

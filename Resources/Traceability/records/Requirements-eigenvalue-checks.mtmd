@@ -1,0 +1,787 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="Requirements-eigenvalue-checks" GUID="ee7897fa-87b1-491b-9cf8-3b5bb28749f0">
+  <mtmd:GeneralInformation>
+    <stc:DerivationChain><stc:DerivationChainEntry GUID="37324e1a-8663-4962-9f55-3fbf42db7b96" description="previous version: before DecideModelingObjectiveFulfillment was signed" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-30T16:12:58Z"/><stc:DerivationChainEntry GUID="06316e72-4018-4ef0-93a5-43905dee8e10" description="previous version: before VerifyAnalysis was signed" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-30T16:12:58Z"/></stc:DerivationChain><stc:Resource kind="document" type="text/markdown" id="gi-eigenvalue-checks" description="generated: family eigenvalue-checks: Real part, damping, frequency and time constant of the modes of a state matrix or a mode table, and regions of the complex plane. Referent: closed forms of the eigenvalues of second-order blocks." source="Resources/Traceability/families.yaml"/>
+    <stc:Resource kind="document" type="text/plain" id="assumptions-eigenvalue-checks" description="generated: the validity domains and limitations the stated level assumes">
+      <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- Requirements.LinearAnalysis / mode-functions.tables: valid over the documented parameter ranges; verified at the values named in each claim
+- Requirements.LinearAnalysis / mode-functions.tables/definition: valid over as run: arguments = one table of 2 modes
+- Requirements.LinearAnalysis / mode-functions.eigenvalues: valid over the documented parameter ranges; verified at the values named in each claim
+- Requirements.LinearAnalysis / mode-functions.eigenvalues/definition: valid over as run: arguments = modes of 1 Hz, 0.1 and 3 Hz, 0.3
+- Requirements.LinearAnalysis / mode-functions.state-matrix: valid over the documented parameter ranges; verified at the values named in each claim
+- Requirements.LinearAnalysis / mode-functions.state-matrix/definition: valid over as run: arguments = one file with a 2 x 2 matrix
+- Requirements.LinearAnalysis / mode-functions.predicates: valid over the documented parameter ranges; verified at the values named in each claim
+- Requirements.LinearAnalysis / mode-functions.predicates/definition: valid over as run: arguments = the modes of these tests
+- EigenvalueCheck / linear-eigenvalue-check.real-part: valid over the documented parameter ranges; verified at the values named in each claim
+- EigenvalueCheck / linear-eigenvalue-check.real-part/verdict: valid over as run: nx = 3; bound = -0.4, -0.7; scale = 0.5
+- EigenvalueCheck / linear-eigenvalue-check.real-part/margin: valid over as run: nx = 3; bound = -0.4, -0.7; scale = 0.5
+- EigenvalueCheck / linear-eigenvalue-check.damping: valid over the documented parameter ranges; verified at the values named in each claim
+- EigenvalueCheck / linear-eigenvalue-check.damping/verdict: valid over as run: nx = 3; bound = 0.2, 0.3; tauSlow = 1.5; tauFast = 0.8
+- EigenvalueCheck / linear-eigenvalue-check.damping/margin: valid over as run: nx = 3; bound = 0.2, 0.3; tauSlow = 1.5; tauFast = 0.8
+- EigenvalueCheck / linear-eigenvalue-check.frequency-min: valid over the documented parameter ranges; verified at the values named in each claim
+- EigenvalueCheck / linear-eigenvalue-check.frequency-min/verdict: valid over as run: nx = 3; bound = 0.1, 0.2; fBandLo = 1, 0.2
+- EigenvalueCheck / linear-eigenvalue-check.frequency-min/margin: valid over as run: nx = 3; bound = 0.1, 0.2; fBandLo = 1, 0.2
+- EigenvalueCheck / linear-eigenvalue-check.frequency-max: valid over the documented parameter ranges; verified at the values named in each claim
+- EigenvalueCheck / linear-eigenvalue-check.frequency-max/verdict: valid over as run: nx = 3; bound = 0.3, 0.4; fBandHi = 0.2
+- EigenvalueCheck / linear-eigenvalue-check.frequency-max/margin: valid over as run: nx = 3; bound = 0.3, 0.4; fBandHi = 0.2
+- EigenvalueCheck / linear-eigenvalue-check.time-constant: valid over the documented parameter ranges; verified at the values named in each claim
+- EigenvalueCheck / linear-eigenvalue-check.time-constant/verdict: valid over as run: nx = 3; bound = 3, 1.5
+- EigenvalueCheck / linear-eigenvalue-check.time-constant/margin: valid over as run: nx = 3; bound = 3, 1.5
+- EigenvaluesWithinRegion / linear-eigenvalues-within-region.verdict: valid over the documented parameter ranges; verified at the values named in each claim
+- EigenvaluesWithinRegion / linear-eigenvalues-within-region.verdict/definition: valid over as run: nx = 1, 3; tauFast = 0.8; scale = 0.5
+- EigenvaluesWithinRegion / linear-eigenvalues-within-region.margin: valid over the documented parameter ranges; verified at the values named in each claim
+- EigenvaluesWithinRegion / linear-eigenvalues-within-region.margin/definition: valid over as run: nx = 1, 3; tauFast = 0.8; scale = 0.5
+- ModeTableCheck / linear-mode-table-check.damping: valid over the documented parameter ranges; verified at the values named in each claim
+- ModeTableCheck / linear-mode-table-check.damping/verdict: valid over as run: nModes = 2; bound = 0.1, 0.2, 0.05; fBandLo = 2; damped = false; scale = 0.5
+- ModeTableCheck / linear-mode-table-check.damping/margin: valid over as run: nModes = 2; bound = 0.1, 0.2, 0.05; fBandLo = 2; damped = false; scale = 0.5
+- ModeTableCheck / linear-mode-table-check.real-part: valid over the documented parameter ranges; verified at the values named in each claim
+- ModeTableCheck / linear-mode-table-check.real-part/verdict: valid over as run: nModes = 2; bound = -0.5
+- ModeTableCheck / linear-mode-table-check.real-part/margin: valid over as run: nModes = 2; bound = -0.5
+- ModeTableCheck / linear-mode-table-check.time-constant: valid over the documented parameter ranges; verified at the values named in each claim
+- ModeTableCheck / linear-mode-table-check.time-constant/verdict: valid over as run: nModes = 2; bound = 1
+- ModeTableCheck / linear-mode-table-check.time-constant/margin: valid over as run: nModes = 2; bound = 1
+- ModeTableCheck / linear-mode-table-check.frequency-min: valid over the documented parameter ranges; verified at the values named in each claim
+- ModeTableCheck / linear-mode-table-check.frequency-min/verdict: valid over as run: nModes = 2; bound = 0.5; damped = false
+- ModeTableCheck / linear-mode-table-check.frequency-min/margin: valid over as run: nModes = 2; bound = 0.5; damped = false
+- ModeTableCheck / linear-mode-table-check.frequency-max: valid over the documented parameter ranges; verified at the values named in each claim
+- ModeTableCheck / linear-mode-table-check.frequency-max/verdict: valid over as run: nModes = 2; bound = 2; meffMin = 0.1; damped = false
+- ModeTableCheck / linear-mode-table-check.frequency-max/margin: valid over as run: nModes = 2; bound = 2; meffMin = 0.1; damped = false
+- ModesWithinRegion / linear-modes-within-region.verdict: valid over the documented parameter ranges; verified at the values named in each claim
+- ModesWithinRegion / linear-modes-within-region.verdict/definition: valid over as run: nModes = 1, 2; damped = false; scale = 0.5
+- ModesWithinRegion / linear-modes-within-region.margin: valid over the documented parameter ranges; verified at the values named in each claim
+- ModesWithinRegion / linear-modes-within-region.margin/definition: valid over as run: nModes = 1, 2; damped = false; scale = 0.5</stc:Content>
+    </stc:Resource>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL2</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">Requirements</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.id">eigenvalue-checks</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-eigenvalue-checks</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-gi" xlink:type="simple" xlink:href="#gi-eigenvalue-checks" description="generated: the family's scope"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Requirements.LinearAnalysis" description="generated: the documentation of Requirements.LinearAnalysis" source="modelica://Requirements.LinearAnalysis"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-EigenvalueCheck" description="generated: the documentation of EigenvalueCheck" source="modelica://Requirements.LinearAnalysis.EigenvalueCheck"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-EigenvaluesWithinRegion" description="generated: the documentation of EigenvaluesWithinRegion" source="modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-ModeTableCheck" description="generated: the documentation of ModeTableCheck" source="modelica://Requirements.LinearAnalysis.ModeTableCheck"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-ModesWithinRegion" description="generated: the documentation of ModesWithinRegion" source="modelica://Requirements.LinearAnalysis.ModesWithinRegion"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AnalyzeModelingTaskAndObjectives" description="generated">
+          <stc:Content>The family's analysis is its classes' own documentation: what each models, its assumptions and its references, in the class's Documentation annotation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis id="sig-9cb7cb3e1c48">
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-EigenvalueCheck" xlink:type="simple" xlink:href="#doc-EigenvalueCheck" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-EigenvaluesWithinRegion" xlink:type="simple" xlink:href="#doc-EigenvaluesWithinRegion" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-ModeTableCheck" xlink:type="simple" xlink:href="#doc-ModeTableCheck" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-ModesWithinRegion" xlink:type="simple" xlink:href="#doc-ModesWithinRegion" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Requirements.LinearAnalysis" xlink:type="simple" xlink:href="#doc-Requirements.LinearAnalysis" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/Requirements-eigenvalue-checks.md"/>
+      </stc:Procedure>
+    <stc:Output><stc:Resource kind="document" type="text/plain" id="signoff-VerifyAnalysis-output-validated" description="signoff"><stc:Content>Approved</stc:Content></stc:Resource></stc:Output><stc:Rationale><stc:Resource kind="rationale" type="text/plain" id="signoff-VerifyAnalysis-rationale-validated" description="signoff"><stc:Content>Task, scope and limitations reviewed and correct. Thoroughly tested with evidence</stc:Content></stc:Resource></stc:Rationale><stc:LifeCycleInformation><stc:Validated date="2026-12-30T16:12:58Z"><stc:Responsible organization="Model Based Innovation LLC" role="library owner" name="Hubertus Tummescheit"/><ssc:Signature role="authenticity" type="application/xml"><ssc:Content><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Id="SignXMLSignature3AA9ECF8"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#sig-9cb7cb3e1c48" Id="SignXMLReference4616B9B3"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2006/12/xml-c14n11"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>eUbT8/dSwlzBT5mkne0+9ligViQyQgE+CRFe0NMfrTE=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLSignature3AA9ECF8-SignedProperties6FF58F52" Type="http://uri.etsi.org/01903#SignedProperties"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>puA2cNedm5QDvn1LV9g0jcAXunIDgpSVAFGO+hc0ChI=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLCertificateCBA7E926" Id="SignXMLReference04FBA6E3"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>0IxSlSxWbD5lTJntCp+k9NKBd+JeUcg74Q/sjDvOPxs=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>n3xmL2fsB8uTkGom9Jh591lMuAOzXPKBuquPYwfsZQXVuuOE5CGqRCgBmOf3HNpGK42U2aaPDRcFmsnU3AhhFUdp+/awDYzxTBiFw26koOtImBPzvmPU0NbVIyG/GYERMTw8o1q5RdHkB473sM7Wi2acaDwVSO8O5k3PTAJ8QpWAmzdm+8f+ZSy3dAwr4Qdv7lGMzpJH3hvMVYbKDkJnKpAjN1s6Rjj0RwNf8lfPREj10X6WNV3JjkCrDxfszJSmk69K+nbQLM50eu2vlK/wib7tlHsZziOMbUJx9BNC35R9+IdxlOB+ACh1dbE5TfxnMBJV7Kkd/eYJAxLqp1mnVA==</ds:SignatureValue><ds:KeyInfo Id="SignXMLCertificateCBA7E926"><ds:X509Data><ds:X509Certificate>MIIDVTCCAj2gAwIBAgIUbgl1FvMpTqaQ0RFSFDuhNlSBx+cwDQYJKoZIhvcNAQEL
+BQAwRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNVBAoMGk1v
+ZGVsIEJhc2VkIElubm92YXRpb24gTExDMB4XDTI2MTIzMDE1NDQwMloXDTI3MTIz
+MDE1NDQwMlowRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNV
+BAoMGk1vZGVsIEJhc2VkIElubm92YXRpb24gTExDMIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAtOq+8ZWrtoBSwo+QDCkDSzlvkTwzc2ql6tLVbZGovYiq
+NDThUujK45mt9WiJMlPfhfwUzdU76FznImPk1tdMXrB7Wik8/lVa18fCTKbSQGd4
+Cf/ZWVy984GirVG+MzdLkEi7cUMZrmdHcLvmNNHogjD5yMPTDEtP/87F5HlJrpWX
+luyo/6eKWAnt5V33WR/yAPYIy/56biXy0L2Ig+9IojbrFSUDqEFmrta8xu8JrKHQ
+I/0kfIHNc80pb2FpRX3EK5c/MzRK0MJ6xSyZ1poYqc+8tsz4+RWFMzGVPWR6hM/a
++fwMdslWEWw/wK6WFD+GwzU1QEWm61QYxdc0OQitEwIDAQABoz8wPTAMBgNVHRMB
+Af8EAjAAMA4GA1UdDwEB/wQEAwIGwDAdBgNVHQ4EFgQUkjqsqFtP3kXmcWofs/kU
+et6uzZQwDQYJKoZIhvcNAQELBQADggEBABhfr4vqphG6O9aQf+4HhCmHNk2JZGfw
+7yQnRZF1Pr9lFeEzOpGKSY4/lLJsEJGURVWzjotLY2SB+wEIvsjMlE0EHf1Ch9s7
+Gl/DOkEXgTuLhHZIUyF6cn9rYaQLtvsjlAla9h3cmSN1OyQS37deUlngiRTZrKsR
+Hwf6L/VInnMD9bqV/rSPsRjeLVsUKu7NP/TnmmJWL74SIY6CQhnGRFVlQtEhipwT
+1lCXCuhZa1LO2JHYw5kGzVdRWfnPrrwCnNNOG1LLfO9R0krLWIyf/uiQlC419r9s
+JTmtMenbnBPcgPigEAhtTJ3G3VQmHUWNoZrIpU2xe/HL+c6u+x1MQBM=
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties Target="#SignXMLSignature3AA9ECF8"><xades:SignedProperties Id="SignXMLSignature3AA9ECF8-SignedProperties6FF58F52"><xades:SignedSignatureProperties><xades:SigningTime>2026-12-30T16:12:58+00:00</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>Z4SNzOmjiE71NRG7NiBXFK6bMgQOMTksUyOgYlyQrwc=</ds:DigestValue></xades:CertDigest></xades:Cert></xades:SigningCertificateV2><xades:SignerRoleV2><xades:ClaimedRoles><xades:ClaimedRole>library owner</xades:ClaimedRole></xades:ClaimedRoles></xades:SignerRoleV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#SignXMLReference4616B9B3"><xades:MimeType>text/xml</xades:MimeType></xades:DataObjectFormat><xades:DataObjectFormat ObjectReference="#SignXMLReference04FBA6E3"><xades:MimeType>application/xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></ssc:Content></ssc:Signature></stc:Validated></stc:LifeCycleInformation></mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:RequirementsPhase>
+    <mtmd:DefineModelRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-EigenvalueCheck" xlink:type="simple" xlink:href="#model-EigenvalueCheck" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-EigenvaluesWithinRegion" xlink:type="simple" xlink:href="#model-EigenvaluesWithinRegion" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-ModeTableCheck" xlink:type="simple" xlink:href="#model-ModeTableCheck" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-ModesWithinRegion" xlink:type="simple" xlink:href="#model-ModesWithinRegion" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.columnIndex" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.columnIndex" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.eigenvaluesOfModes" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.eigenvaluesOfModes" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.hasModeColumn" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.hasModeColumn" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.marginPerMode" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.marginPerMode" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.modes" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.modes" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.propertyPerMode" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.propertyPerMode" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.readModeColumn" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.readModeColumn" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.readStateMatrix" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.readStateMatrix" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.regionMargins" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.regionMargins" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.stateMatrixOfModes" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.stateMatrixOfModes" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Requirements.LinearAnalysis.worstMargin" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.worstMargin" description="generated: the classes whose behaviours are the requirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="req-mode-functions.tables" description="generated: behaviour mode-functions.tables on Requirements.LinearAnalysis">
+          <stc:Content>Requirements.LinearAnalysis (readModeColumn, hasModeColumn, columnIndex) shall provide readModeColumn, hasModeColumn, columnIndex over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-mode-functions.eigenvalues" description="generated: behaviour mode-functions.eigenvalues on Requirements.LinearAnalysis">
+          <stc:Content>Requirements.LinearAnalysis (modes, eigenvaluesOfModes, stateMatrixOfModes) shall provide modes, eigenvaluesOfModes, stateMatrixOfModes over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-mode-functions.state-matrix" description="generated: behaviour mode-functions.state-matrix on Requirements.LinearAnalysis">
+          <stc:Content>Requirements.LinearAnalysis (readStateMatrix) shall provide readStateMatrix over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-mode-functions.predicates" description="generated: behaviour mode-functions.predicates on Requirements.LinearAnalysis">
+          <stc:Content>Requirements.LinearAnalysis (marginPerMode, propertyPerMode, worstMargin, regionMargins) shall provide marginPerMode, propertyPerMode, worstMargin, regionMargins over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-eigenvalue-check.real-part" description="generated: behaviour linear-eigenvalue-check.real-part on EigenvalueCheck">
+          <stc:Content>EigenvalueCheck shall provide y, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-eigenvalue-check.damping" description="generated: behaviour linear-eigenvalue-check.damping on EigenvalueCheck">
+          <stc:Content>EigenvalueCheck shall provide y, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-eigenvalue-check.frequency-min" description="generated: behaviour linear-eigenvalue-check.frequency-min on EigenvalueCheck">
+          <stc:Content>EigenvalueCheck shall provide y, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-eigenvalue-check.frequency-max" description="generated: behaviour linear-eigenvalue-check.frequency-max on EigenvalueCheck">
+          <stc:Content>EigenvalueCheck shall provide y, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-eigenvalue-check.time-constant" description="generated: behaviour linear-eigenvalue-check.time-constant on EigenvalueCheck">
+          <stc:Content>EigenvalueCheck shall provide y, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-eigenvalues-within-region.verdict" description="generated: behaviour linear-eigenvalues-within-region.verdict on EigenvaluesWithinRegion">
+          <stc:Content>EigenvaluesWithinRegion shall provide y over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-eigenvalues-within-region.margin" description="generated: behaviour linear-eigenvalues-within-region.margin on EigenvaluesWithinRegion">
+          <stc:Content>EigenvaluesWithinRegion shall provide margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-mode-table-check.damping" description="generated: behaviour linear-mode-table-check.damping on ModeTableCheck">
+          <stc:Content>ModeTableCheck shall provide y, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-mode-table-check.real-part" description="generated: behaviour linear-mode-table-check.real-part on ModeTableCheck">
+          <stc:Content>ModeTableCheck shall provide y, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-mode-table-check.time-constant" description="generated: behaviour linear-mode-table-check.time-constant on ModeTableCheck">
+          <stc:Content>ModeTableCheck shall provide y, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-mode-table-check.frequency-min" description="generated: behaviour linear-mode-table-check.frequency-min on ModeTableCheck">
+          <stc:Content>ModeTableCheck shall provide y, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-mode-table-check.frequency-max" description="generated: behaviour linear-mode-table-check.frequency-max on ModeTableCheck">
+          <stc:Content>ModeTableCheck shall provide y, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-modes-within-region.verdict" description="generated: behaviour linear-modes-within-region.verdict on ModesWithinRegion">
+          <stc:Content>ModesWithinRegion shall provide y over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-linear-modes-within-region.margin" description="generated: behaviour linear-modes-within-region.margin on ModesWithinRegion">
+          <stc:Content>ModesWithinRegion shall provide margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelRequirements>
+    <mtmd:DefineParameterRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-eigenvalue-check.damping" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.damping" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-eigenvalue-check.frequency-max" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.frequency-max" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-eigenvalue-check.frequency-min" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.frequency-min" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-eigenvalue-check.real-part" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.real-part" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-eigenvalue-check.time-constant" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.time-constant" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-eigenvalues-within-region.margin" xlink:type="simple" xlink:href="#req-linear-eigenvalues-within-region.margin" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-eigenvalues-within-region.verdict" xlink:type="simple" xlink:href="#req-linear-eigenvalues-within-region.verdict" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-mode-table-check.damping" xlink:type="simple" xlink:href="#req-linear-mode-table-check.damping" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-mode-table-check.frequency-max" xlink:type="simple" xlink:href="#req-linear-mode-table-check.frequency-max" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-mode-table-check.frequency-min" xlink:type="simple" xlink:href="#req-linear-mode-table-check.frequency-min" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-mode-table-check.real-part" xlink:type="simple" xlink:href="#req-linear-mode-table-check.real-part" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-mode-table-check.time-constant" xlink:type="simple" xlink:href="#req-linear-mode-table-check.time-constant" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-modes-within-region.margin" xlink:type="simple" xlink:href="#req-linear-modes-within-region.margin" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-linear-modes-within-region.verdict" xlink:type="simple" xlink:href="#req-linear-modes-within-region.verdict" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-mode-functions.eigenvalues" xlink:type="simple" xlink:href="#req-mode-functions.eigenvalues" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-mode-functions.predicates" xlink:type="simple" xlink:href="#req-mode-functions.predicates" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-mode-functions.state-matrix" xlink:type="simple" xlink:href="#req-mode-functions.state-matrix" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-mode-functions.tables" xlink:type="simple" xlink:href="#req-mode-functions.tables" description="generated: the requirements the parameters serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-parameter-requirements" description="generated: how parameter requirements are stated">
+          <stc:Content>Every claim's validity domain is written in SI literals on the parameters the class declares (the domain comparator reads it back); a parameter's default, unit and description are its requirement.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-Requirements.LinearAnalysis" description="generated: inputs of the functions of Requirements.LinearAnalysis" source="modelica://Requirements.LinearAnalysis"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-EigenvalueCheck" description="generated: parameter declarations of EigenvalueCheck" source="modelica://Requirements.LinearAnalysis.EigenvalueCheck"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-EigenvaluesWithinRegion" description="generated: parameter declarations of EigenvaluesWithinRegion" source="modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-ModeTableCheck" description="generated: parameter declarations of ModeTableCheck" source="modelica://Requirements.LinearAnalysis.ModeTableCheck"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-ModesWithinRegion" description="generated: parameter declarations of ModesWithinRegion" source="modelica://Requirements.LinearAnalysis.ModesWithinRegion"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineParameterRequirements" description="generated">
+          <stc:Content>A class's parameter declarations, with their defaults and descriptions, are the parameter requirements the checks were run against; the validity domains of the claims are written on those parameters.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineParameterRequirements>
+    <mtmd:DefineTestCaseRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-eigenvalue-check.damping" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.damping" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-eigenvalue-check.frequency-max" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.frequency-max" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-eigenvalue-check.frequency-min" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.frequency-min" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-eigenvalue-check.real-part" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.real-part" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-eigenvalue-check.time-constant" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.time-constant" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-eigenvalues-within-region.margin" xlink:type="simple" xlink:href="#req-linear-eigenvalues-within-region.margin" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-eigenvalues-within-region.verdict" xlink:type="simple" xlink:href="#req-linear-eigenvalues-within-region.verdict" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-mode-table-check.damping" xlink:type="simple" xlink:href="#req-linear-mode-table-check.damping" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-mode-table-check.frequency-max" xlink:type="simple" xlink:href="#req-linear-mode-table-check.frequency-max" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-mode-table-check.frequency-min" xlink:type="simple" xlink:href="#req-linear-mode-table-check.frequency-min" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-mode-table-check.real-part" xlink:type="simple" xlink:href="#req-linear-mode-table-check.real-part" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-mode-table-check.time-constant" xlink:type="simple" xlink:href="#req-linear-mode-table-check.time-constant" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-modes-within-region.margin" xlink:type="simple" xlink:href="#req-linear-modes-within-region.margin" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-linear-modes-within-region.verdict" xlink:type="simple" xlink:href="#req-linear-modes-within-region.verdict" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-mode-functions.eigenvalues" xlink:type="simple" xlink:href="#req-mode-functions.eigenvalues" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-mode-functions.predicates" xlink:type="simple" xlink:href="#req-mode-functions.predicates" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-mode-functions.state-matrix" xlink:type="simple" xlink:href="#req-mode-functions.state-matrix" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-mode-functions.tables" xlink:type="simple" xlink:href="#req-mode-functions.tables" description="generated: the requirements the test cases serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-testcase-requirements" description="generated: how test-case requirements are stated">
+          <stc:Content>Every claim names its referent class (closed-form, conservation, cross-model, published-analytical, published-experiment, measured) and the tolerance it must be accepted at before the check is run.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-mode-functions.tables-definition" description="generated: test-case requirement met by claim mode-functions.tables/definition">
+          <stc:Content>mode-functions.tables/definition: accepted at 1e-6 absolute, logic exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-mode-functions.eigenvalues-definition" description="generated: test-case requirement met by claim mode-functions.eigenvalues/definition">
+          <stc:Content>mode-functions.eigenvalues/definition: accepted at 1e-8 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-mode-functions.state-matrix-definition" description="generated: test-case requirement met by claim mode-functions.state-matrix/definition">
+          <stc:Content>mode-functions.state-matrix/definition: accepted at 1e-6 absolute, logic exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-mode-functions.predicates-definition" description="generated: test-case requirement met by claim mode-functions.predicates/definition">
+          <stc:Content>mode-functions.predicates/definition: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalue-check.real-part-verdict" description="generated: test-case requirement met by claim linear-eigenvalue-check.real-part/verdict">
+          <stc:Content>linear-eigenvalue-check.real-part/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalue-check.real-part-margin" description="generated: test-case requirement met by claim linear-eigenvalue-check.real-part/margin">
+          <stc:Content>linear-eigenvalue-check.real-part/margin: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalue-check.damping-verdict" description="generated: test-case requirement met by claim linear-eigenvalue-check.damping/verdict">
+          <stc:Content>linear-eigenvalue-check.damping/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalue-check.damping-margin" description="generated: test-case requirement met by claim linear-eigenvalue-check.damping/margin">
+          <stc:Content>linear-eigenvalue-check.damping/margin: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalue-check.frequency-min-verdict" description="generated: test-case requirement met by claim linear-eigenvalue-check.frequency-min/verdict">
+          <stc:Content>linear-eigenvalue-check.frequency-min/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalue-check.frequency-min-margin" description="generated: test-case requirement met by claim linear-eigenvalue-check.frequency-min/margin">
+          <stc:Content>linear-eigenvalue-check.frequency-min/margin: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalue-check.frequency-max-verdict" description="generated: test-case requirement met by claim linear-eigenvalue-check.frequency-max/verdict">
+          <stc:Content>linear-eigenvalue-check.frequency-max/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalue-check.frequency-max-margin" description="generated: test-case requirement met by claim linear-eigenvalue-check.frequency-max/margin">
+          <stc:Content>linear-eigenvalue-check.frequency-max/margin: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalue-check.time-constant-verdict" description="generated: test-case requirement met by claim linear-eigenvalue-check.time-constant/verdict">
+          <stc:Content>linear-eigenvalue-check.time-constant/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalue-check.time-constant-margin" description="generated: test-case requirement met by claim linear-eigenvalue-check.time-constant/margin">
+          <stc:Content>linear-eigenvalue-check.time-constant/margin: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalues-within-region.verdict-definition" description="generated: test-case requirement met by claim linear-eigenvalues-within-region.verdict/definition">
+          <stc:Content>linear-eigenvalues-within-region.verdict/definition: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-eigenvalues-within-region.margin-definition" description="generated: test-case requirement met by claim linear-eigenvalues-within-region.margin/definition">
+          <stc:Content>linear-eigenvalues-within-region.margin/definition: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-mode-table-check.damping-verdict" description="generated: test-case requirement met by claim linear-mode-table-check.damping/verdict">
+          <stc:Content>linear-mode-table-check.damping/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-mode-table-check.damping-margin" description="generated: test-case requirement met by claim linear-mode-table-check.damping/margin">
+          <stc:Content>linear-mode-table-check.damping/margin: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-mode-table-check.real-part-verdict" description="generated: test-case requirement met by claim linear-mode-table-check.real-part/verdict">
+          <stc:Content>linear-mode-table-check.real-part/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-mode-table-check.real-part-margin" description="generated: test-case requirement met by claim linear-mode-table-check.real-part/margin">
+          <stc:Content>linear-mode-table-check.real-part/margin: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-mode-table-check.time-constant-verdict" description="generated: test-case requirement met by claim linear-mode-table-check.time-constant/verdict">
+          <stc:Content>linear-mode-table-check.time-constant/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-mode-table-check.time-constant-margin" description="generated: test-case requirement met by claim linear-mode-table-check.time-constant/margin">
+          <stc:Content>linear-mode-table-check.time-constant/margin: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-mode-table-check.frequency-min-verdict" description="generated: test-case requirement met by claim linear-mode-table-check.frequency-min/verdict">
+          <stc:Content>linear-mode-table-check.frequency-min/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-mode-table-check.frequency-min-margin" description="generated: test-case requirement met by claim linear-mode-table-check.frequency-min/margin">
+          <stc:Content>linear-mode-table-check.frequency-min/margin: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-mode-table-check.frequency-max-verdict" description="generated: test-case requirement met by claim linear-mode-table-check.frequency-max/verdict">
+          <stc:Content>linear-mode-table-check.frequency-max/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-mode-table-check.frequency-max-margin" description="generated: test-case requirement met by claim linear-mode-table-check.frequency-max/margin">
+          <stc:Content>linear-mode-table-check.frequency-max/margin: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-modes-within-region.verdict-definition" description="generated: test-case requirement met by claim linear-modes-within-region.verdict/definition">
+          <stc:Content>linear-modes-within-region.verdict/definition: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-linear-modes-within-region.margin-definition" description="generated: test-case requirement met by claim linear-modes-within-region.margin/definition">
+          <stc:Content>linear-modes-within-region.margin/definition: accepted at 1e-9 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+    </mtmd:DefineTestCaseRequirements>
+    <mtmd:VerifyRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-eigenvalue-check.damping" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.damping" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-eigenvalue-check.frequency-max" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.frequency-max" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-eigenvalue-check.frequency-min" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.frequency-min" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-eigenvalue-check.real-part" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.real-part" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-eigenvalue-check.time-constant" xlink:type="simple" xlink:href="#req-linear-eigenvalue-check.time-constant" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-eigenvalues-within-region.margin" xlink:type="simple" xlink:href="#req-linear-eigenvalues-within-region.margin" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-eigenvalues-within-region.verdict" xlink:type="simple" xlink:href="#req-linear-eigenvalues-within-region.verdict" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-mode-table-check.damping" xlink:type="simple" xlink:href="#req-linear-mode-table-check.damping" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-mode-table-check.frequency-max" xlink:type="simple" xlink:href="#req-linear-mode-table-check.frequency-max" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-mode-table-check.frequency-min" xlink:type="simple" xlink:href="#req-linear-mode-table-check.frequency-min" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-mode-table-check.real-part" xlink:type="simple" xlink:href="#req-linear-mode-table-check.real-part" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-mode-table-check.time-constant" xlink:type="simple" xlink:href="#req-linear-mode-table-check.time-constant" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-modes-within-region.margin" xlink:type="simple" xlink:href="#req-linear-modes-within-region.margin" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-linear-modes-within-region.verdict" xlink:type="simple" xlink:href="#req-linear-modes-within-region.verdict" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-mode-functions.eigenvalues" xlink:type="simple" xlink:href="#req-mode-functions.eigenvalues" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-mode-functions.predicates" xlink:type="simple" xlink:href="#req-mode-functions.predicates" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-mode-functions.state-matrix" xlink:type="simple" xlink:href="#req-mode-functions.state-matrix" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-mode-functions.tables" xlink:type="simple" xlink:href="#req-mode-functions.tables" description="generated: read for VerifyRequirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyRequirements" description="generated: the sign-off report: the page a person reviews to decide VerifyRequirements" source="Resources/Traceability/reports/Requirements-eigenvalue-checks.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyRequirements>
+  </mtmd:RequirementsPhase>
+  <mtmd:DesignPhase>
+    <mtmd:DefineModelDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="specification" type="text/plain" id="eff-mode-functions.tables" description="generated: behaviour mode-functions.tables on Requirements.LinearAnalysis">
+          <stc:Content>Requirements.LinearAnalysis (readModeColumn, hasModeColumn, columnIndex) offers readModeColumn, hasModeColumn, columnIndex; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-mode-functions.eigenvalues" description="generated: behaviour mode-functions.eigenvalues on Requirements.LinearAnalysis">
+          <stc:Content>Requirements.LinearAnalysis (modes, eigenvaluesOfModes, stateMatrixOfModes) offers modes, eigenvaluesOfModes, stateMatrixOfModes; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-mode-functions.state-matrix" description="generated: behaviour mode-functions.state-matrix on Requirements.LinearAnalysis">
+          <stc:Content>Requirements.LinearAnalysis (readStateMatrix) offers readStateMatrix; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-mode-functions.predicates" description="generated: behaviour mode-functions.predicates on Requirements.LinearAnalysis">
+          <stc:Content>Requirements.LinearAnalysis (marginPerMode, propertyPerMode, worstMargin, regionMargins) offers marginPerMode, propertyPerMode, worstMargin, regionMargins; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-eigenvalue-check.real-part" description="generated: behaviour linear-eigenvalue-check.real-part on EigenvalueCheck">
+          <stc:Content>EigenvalueCheck offers y, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-eigenvalue-check.damping" description="generated: behaviour linear-eigenvalue-check.damping on EigenvalueCheck">
+          <stc:Content>EigenvalueCheck offers y, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-eigenvalue-check.frequency-min" description="generated: behaviour linear-eigenvalue-check.frequency-min on EigenvalueCheck">
+          <stc:Content>EigenvalueCheck offers y, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-eigenvalue-check.frequency-max" description="generated: behaviour linear-eigenvalue-check.frequency-max on EigenvalueCheck">
+          <stc:Content>EigenvalueCheck offers y, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-eigenvalue-check.time-constant" description="generated: behaviour linear-eigenvalue-check.time-constant on EigenvalueCheck">
+          <stc:Content>EigenvalueCheck offers y, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-eigenvalues-within-region.verdict" description="generated: behaviour linear-eigenvalues-within-region.verdict on EigenvaluesWithinRegion">
+          <stc:Content>EigenvaluesWithinRegion offers y; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-eigenvalues-within-region.margin" description="generated: behaviour linear-eigenvalues-within-region.margin on EigenvaluesWithinRegion">
+          <stc:Content>EigenvaluesWithinRegion offers margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-mode-table-check.damping" description="generated: behaviour linear-mode-table-check.damping on ModeTableCheck">
+          <stc:Content>ModeTableCheck offers y, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-mode-table-check.real-part" description="generated: behaviour linear-mode-table-check.real-part on ModeTableCheck">
+          <stc:Content>ModeTableCheck offers y, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-mode-table-check.time-constant" description="generated: behaviour linear-mode-table-check.time-constant on ModeTableCheck">
+          <stc:Content>ModeTableCheck offers y, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-mode-table-check.frequency-min" description="generated: behaviour linear-mode-table-check.frequency-min on ModeTableCheck">
+          <stc:Content>ModeTableCheck offers y, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-mode-table-check.frequency-max" description="generated: behaviour linear-mode-table-check.frequency-max on ModeTableCheck">
+          <stc:Content>ModeTableCheck offers y, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-modes-within-region.verdict" description="generated: behaviour linear-modes-within-region.verdict on ModesWithinRegion">
+          <stc:Content>ModesWithinRegion offers y; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-linear-modes-within-region.margin" description="generated: behaviour linear-modes-within-region.margin on ModesWithinRegion">
+          <stc:Content>ModesWithinRegion offers margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelDesignSpecification>
+    <mtmd:DefineTestCaseDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-mode-functions.tables-definition" description="generated: claim mode-functions.tables/definition">
+          <stc:Content>The columns of a mode table are found by name and read with the values written in the file -- referent closed-form, accepted at 1e-6 absolute, logic exact, checked in every establishing test; domain as run: arguments = one table of 2 modes; evidence report sec 3.6; Testing.LinearAnalysis.Functions.ModeTable</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-mode-functions.eigenvalues-definition" description="generated: claim mode-functions.eigenvalues/definition">
+          <stc:Content>The eigenvalues of the state matrix of two modes equal -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at 1e-8 absolute, checked in every establishing test; domain as run: arguments = modes of 1 Hz, 0.1 and 3 Hz, 0.3; evidence report sec 3.6; Testing.LinearAnalysis.Functions.Modes</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-mode-functions.state-matrix-definition" description="generated: claim mode-functions.state-matrix/definition">
+          <stc:Content>The matrix A read from a MATLAB v4 file has the elements it was written with -- referent closed-form, accepted at 1e-6 absolute, logic exact, checked in every establishing test; domain as run: arguments = one file with a 2 x 2 matrix; evidence report sec 3.6; Testing.LinearAnalysis.Functions.StateMatrix</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-mode-functions.predicates-definition" description="generated: claim mode-functions.predicates/definition">
+          <stc:Content>Seen through the four check blocks that call them: margin and property per mode, their worst case and the distance to a region give the verdict and the margin of the closed-form eigenvalues -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: arguments = the modes of these tests; evidence report sec 3.6; 41 tests in Testing.LinearAnalysis.EigenvalueCheck, Testing.LinearAnalysis.EigenvaluesWithinRegion, Testing.LinearAnalysis.ModeTableCheck, Testing.LinearAnalysis.ModesWithinRegion</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalue-check.real-part-verdict" description="generated: claim linear-eigenvalue-check.real-part/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric RealPart. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nx = 3; bound = -0.4, -0.7; scale = 0.5; evidence report sec 3.6; 3 tests in Testing.LinearAnalysis.EigenvalueCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalue-check.real-part-margin" description="generated: claim linear-eigenvalue-check.real-part/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric RealPart. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nx = 3; bound = -0.4, -0.7; scale = 0.5; evidence report sec 3.6; 3 tests in Testing.LinearAnalysis.EigenvalueCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalue-check.damping-verdict" description="generated: claim linear-eigenvalue-check.damping/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric Damping. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nx = 3; bound = 0.2, 0.3; tauSlow = 1.5; tauFast = 0.8; evidence report sec 3.6; 4 tests in Testing.LinearAnalysis.EigenvalueCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalue-check.damping-margin" description="generated: claim linear-eigenvalue-check.damping/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric Damping. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nx = 3; bound = 0.2, 0.3; tauSlow = 1.5; tauFast = 0.8; evidence report sec 3.6; 4 tests in Testing.LinearAnalysis.EigenvalueCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalue-check.frequency-min-verdict" description="generated: claim linear-eigenvalue-check.frequency-min/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric FrequencyMin. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nx = 3; bound = 0.1, 0.2; fBandLo = 1, 0.2; evidence report sec 3.6; 4 tests in Testing.LinearAnalysis.EigenvalueCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalue-check.frequency-min-margin" description="generated: claim linear-eigenvalue-check.frequency-min/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric FrequencyMin. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nx = 3; bound = 0.1, 0.2; fBandLo = 1, 0.2; evidence report sec 3.6; 4 tests in Testing.LinearAnalysis.EigenvalueCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalue-check.frequency-max-verdict" description="generated: claim linear-eigenvalue-check.frequency-max/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric FrequencyMax. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nx = 3; bound = 0.3, 0.4; fBandHi = 0.2; evidence report sec 3.6; 3 tests in Testing.LinearAnalysis.EigenvalueCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalue-check.frequency-max-margin" description="generated: claim linear-eigenvalue-check.frequency-max/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric FrequencyMax. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nx = 3; bound = 0.3, 0.4; fBandHi = 0.2; evidence report sec 3.6; 3 tests in Testing.LinearAnalysis.EigenvalueCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalue-check.time-constant-verdict" description="generated: claim linear-eigenvalue-check.time-constant/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric TimeConstant. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nx = 3; bound = 3, 1.5; evidence report sec 3.6; 3 tests in Testing.LinearAnalysis.EigenvalueCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalue-check.time-constant-margin" description="generated: claim linear-eigenvalue-check.time-constant/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric TimeConstant. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nx = 3; bound = 3, 1.5; evidence report sec 3.6; 2 tests in Testing.LinearAnalysis.EigenvalueCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalues-within-region.verdict-definition" description="generated: claim linear-eigenvalues-within-region.verdict/definition">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand. The region is a rectangle, so the distance to its nearest side is read off -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nx = 1, 3; tauFast = 0.8; scale = 0.5; evidence report sec 3.6; 6 tests in Testing.LinearAnalysis.EigenvaluesWithinRegion</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-eigenvalues-within-region.margin-definition" description="generated: claim linear-eigenvalues-within-region.margin/definition">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant. Definition: the state matrix is block diagonal with the eigenvalues -1 and -0.5 +/- 2i, so real part, damping ratio 0.5/sqrt(4.25), frequencies and time constants follow by hand. The region is a rectangle, so the distance to its nearest side is read off -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nx = 1, 3; tauFast = 0.8; scale = 0.5; evidence report sec 3.6; 6 tests in Testing.LinearAnalysis.EigenvaluesWithinRegion</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-mode-table-check.damping-verdict" description="generated: claim linear-mode-table-check.damping/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric Damping. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nModes = 2; bound = 0.1, 0.2, 0.05; fBandLo = 2; damped = false; scale = 0.5; evidence report sec 3.6; 6 tests in Testing.LinearAnalysis.ModeTableCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-mode-table-check.damping-margin" description="generated: claim linear-mode-table-check.damping/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric Damping. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nModes = 2; bound = 0.1, 0.2, 0.05; fBandLo = 2; damped = false; scale = 0.5; evidence report sec 3.6; 6 tests in Testing.LinearAnalysis.ModeTableCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-mode-table-check.real-part-verdict" description="generated: claim linear-mode-table-check.real-part/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric RealPart. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nModes = 2; bound = -0.5; evidence report sec 3.6; Testing.LinearAnalysis.ModeTableCheck.RealPart</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-mode-table-check.real-part-margin" description="generated: claim linear-mode-table-check.real-part/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric RealPart. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nModes = 2; bound = -0.5; evidence report sec 3.6; Testing.LinearAnalysis.ModeTableCheck.RealPart</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-mode-table-check.time-constant-verdict" description="generated: claim linear-mode-table-check.time-constant/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric TimeConstant. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nModes = 2; bound = 1; evidence report sec 3.6; Testing.LinearAnalysis.ModeTableCheck.TimeConstant</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-mode-table-check.time-constant-margin" description="generated: claim linear-mode-table-check.time-constant/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric TimeConstant. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nModes = 2; bound = 1; evidence report sec 3.6; Testing.LinearAnalysis.ModeTableCheck.TimeConstant</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-mode-table-check.frequency-min-verdict" description="generated: claim linear-mode-table-check.frequency-min/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric FrequencyMin. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nModes = 2; bound = 0.5; damped = false; evidence report sec 3.6; 2 tests in Testing.LinearAnalysis.ModeTableCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-mode-table-check.frequency-min-margin" description="generated: claim linear-mode-table-check.frequency-min/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric FrequencyMin. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nModes = 2; bound = 0.5; damped = false; evidence report sec 3.6; 2 tests in Testing.LinearAnalysis.ModeTableCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-mode-table-check.frequency-max-verdict" description="generated: claim linear-mode-table-check.frequency-max/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric FrequencyMax. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nModes = 2; bound = 2; meffMin = 0.1; damped = false; evidence report sec 3.6; 3 tests in Testing.LinearAnalysis.ModeTableCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-mode-table-check.frequency-max-margin" description="generated: claim linear-mode-table-check.frequency-max/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric FrequencyMax. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nModes = 2; bound = 2; meffMin = 0.1; damped = false; evidence report sec 3.6; 3 tests in Testing.LinearAnalysis.ModeTableCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-modes-within-region.verdict-definition" description="generated: claim linear-modes-within-region.verdict/definition">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: nModes = 1, 2; damped = false; scale = 0.5; evidence report sec 3.6; 5 tests in Testing.LinearAnalysis.ModesWithinRegion</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-linear-modes-within-region.margin-definition" description="generated: claim linear-modes-within-region.margin/definition">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant. Definition: two modes of 1 Hz with a damping ratio of 0.1 and 3 Hz with 0.3; the eigenvalues are -zeta w +/- i w sqrt(1 - zeta^2), w = 2 pi f -- referent closed-form, accepted at 1e-9 absolute, checked in every establishing test; domain as run: nModes = 1, 2; damped = false; scale = 0.5; evidence report sec 3.6; 5 tests in Testing.LinearAnalysis.ModesWithinRegion</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineTestCaseDesignSpecification" description="generated">
+          <stc:Content>One test-case design per claim: the check table, its referent class and the tolerance it was accepted at.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineTestCaseDesignSpecification>
+    <mtmd:VerifyDesignSpecification>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-linear-eigenvalue-check.damping" xlink:type="simple" xlink:href="#eff-linear-eigenvalue-check.damping" description="generated: read for VerifyDesignSpecification"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyDesignSpecification" description="generated: the sign-off report: the page a person reviews to decide VerifyDesignSpecification" source="Resources/Traceability/reports/Requirements-eigenvalue-checks.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyDesignSpecification>
+  </mtmd:DesignPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:ImplementModel>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-eigenvalue-check.damping" xlink:type="simple" xlink:href="#eff-linear-eigenvalue-check.damping" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-eigenvalue-check.frequency-max" xlink:type="simple" xlink:href="#eff-linear-eigenvalue-check.frequency-max" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-eigenvalue-check.frequency-min" xlink:type="simple" xlink:href="#eff-linear-eigenvalue-check.frequency-min" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-eigenvalue-check.real-part" xlink:type="simple" xlink:href="#eff-linear-eigenvalue-check.real-part" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-eigenvalue-check.time-constant" xlink:type="simple" xlink:href="#eff-linear-eigenvalue-check.time-constant" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-eigenvalues-within-region.margin" xlink:type="simple" xlink:href="#eff-linear-eigenvalues-within-region.margin" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-eigenvalues-within-region.verdict" xlink:type="simple" xlink:href="#eff-linear-eigenvalues-within-region.verdict" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-mode-table-check.damping" xlink:type="simple" xlink:href="#eff-linear-mode-table-check.damping" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-mode-table-check.frequency-max" xlink:type="simple" xlink:href="#eff-linear-mode-table-check.frequency-max" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-mode-table-check.frequency-min" xlink:type="simple" xlink:href="#eff-linear-mode-table-check.frequency-min" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-mode-table-check.real-part" xlink:type="simple" xlink:href="#eff-linear-mode-table-check.real-part" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-mode-table-check.time-constant" xlink:type="simple" xlink:href="#eff-linear-mode-table-check.time-constant" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-modes-within-region.margin" xlink:type="simple" xlink:href="#eff-linear-modes-within-region.margin" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-linear-modes-within-region.verdict" xlink:type="simple" xlink:href="#eff-linear-modes-within-region.verdict" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-mode-functions.eigenvalues" xlink:type="simple" xlink:href="#eff-mode-functions.eigenvalues" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-mode-functions.predicates" xlink:type="simple" xlink:href="#eff-mode-functions.predicates" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-mode-functions.state-matrix" xlink:type="simple" xlink:href="#eff-mode-functions.state-matrix" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-mode-functions.tables" xlink:type="simple" xlink:href="#eff-mode-functions.tables" description="generated: the behaviours the class implements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/Requirements_Credibility_Part1.ipynb#sec-2.7"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis" description="generated" source="modelica://Requirements.LinearAnalysis"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.columnIndex" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.columnIndex"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.eigenvaluesOfModes" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.eigenvaluesOfModes"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.hasModeColumn" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.hasModeColumn"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.marginPerMode" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.marginPerMode"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.modes" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.modes"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.propertyPerMode" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.propertyPerMode"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.readModeColumn" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.readModeColumn"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.readStateMatrix" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.readStateMatrix"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.regionMargins" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.regionMargins"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.stateMatrixOfModes" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.stateMatrixOfModes"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Requirements.LinearAnalysis.worstMargin" description="generated: a function the record of Requirements.LinearAnalysis covers" source="modelica://Requirements.LinearAnalysis.worstMargin"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-EigenvalueCheck" description="generated" source="modelica://Requirements.LinearAnalysis.EigenvalueCheck"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-EigenvaluesWithinRegion" description="generated" source="modelica://Requirements.LinearAnalysis.EigenvaluesWithinRegion"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-ModeTableCheck" description="generated" source="modelica://Requirements.LinearAnalysis.ModeTableCheck"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-ModesWithinRegion" description="generated" source="modelica://Requirements.LinearAnalysis.ModesWithinRegion"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementModel" description="generated">
+          <stc:Content>The Modelica classes of this family, each carrying its __CMP_Evidence record.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementModel>
+    <mtmd:ImplementTestCase>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalue-check.damping-margin" xlink:type="simple" xlink:href="#claim-linear-eigenvalue-check.damping-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalue-check.damping-verdict" xlink:type="simple" xlink:href="#claim-linear-eigenvalue-check.damping-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalue-check.frequency-max-margin" xlink:type="simple" xlink:href="#claim-linear-eigenvalue-check.frequency-max-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalue-check.frequency-max-verdict" xlink:type="simple" xlink:href="#claim-linear-eigenvalue-check.frequency-max-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalue-check.frequency-min-margin" xlink:type="simple" xlink:href="#claim-linear-eigenvalue-check.frequency-min-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalue-check.frequency-min-verdict" xlink:type="simple" xlink:href="#claim-linear-eigenvalue-check.frequency-min-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalue-check.real-part-margin" xlink:type="simple" xlink:href="#claim-linear-eigenvalue-check.real-part-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalue-check.real-part-verdict" xlink:type="simple" xlink:href="#claim-linear-eigenvalue-check.real-part-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalue-check.time-constant-margin" xlink:type="simple" xlink:href="#claim-linear-eigenvalue-check.time-constant-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalue-check.time-constant-verdict" xlink:type="simple" xlink:href="#claim-linear-eigenvalue-check.time-constant-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalues-within-region.margin-definition" xlink:type="simple" xlink:href="#claim-linear-eigenvalues-within-region.margin-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-eigenvalues-within-region.verdict-definition" xlink:type="simple" xlink:href="#claim-linear-eigenvalues-within-region.verdict-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-mode-table-check.damping-margin" xlink:type="simple" xlink:href="#claim-linear-mode-table-check.damping-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-mode-table-check.damping-verdict" xlink:type="simple" xlink:href="#claim-linear-mode-table-check.damping-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-mode-table-check.frequency-max-margin" xlink:type="simple" xlink:href="#claim-linear-mode-table-check.frequency-max-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-mode-table-check.frequency-max-verdict" xlink:type="simple" xlink:href="#claim-linear-mode-table-check.frequency-max-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-mode-table-check.frequency-min-margin" xlink:type="simple" xlink:href="#claim-linear-mode-table-check.frequency-min-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-mode-table-check.frequency-min-verdict" xlink:type="simple" xlink:href="#claim-linear-mode-table-check.frequency-min-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-mode-table-check.real-part-margin" xlink:type="simple" xlink:href="#claim-linear-mode-table-check.real-part-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-mode-table-check.real-part-verdict" xlink:type="simple" xlink:href="#claim-linear-mode-table-check.real-part-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-mode-table-check.time-constant-margin" xlink:type="simple" xlink:href="#claim-linear-mode-table-check.time-constant-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-mode-table-check.time-constant-verdict" xlink:type="simple" xlink:href="#claim-linear-mode-table-check.time-constant-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-modes-within-region.margin-definition" xlink:type="simple" xlink:href="#claim-linear-modes-within-region.margin-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-linear-modes-within-region.verdict-definition" xlink:type="simple" xlink:href="#claim-linear-modes-within-region.verdict-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-mode-functions.eigenvalues-definition" xlink:type="simple" xlink:href="#claim-mode-functions.eigenvalues-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-mode-functions.predicates-definition" xlink:type="simple" xlink:href="#claim-mode-functions.predicates-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-mode-functions.state-matrix-definition" xlink:type="simple" xlink:href="#claim-mode-functions.state-matrix-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-mode-functions.tables-definition" xlink:type="simple" xlink:href="#claim-mode-functions.tables-definition" description="generated: the claims the test establishes"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/requirements_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-ModeTable" description="generated" source="modelica://Testing.LinearAnalysis.Functions.ModeTable"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Modes" description="generated" source="modelica://Testing.LinearAnalysis.Functions.Modes"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-StateMatrix" description="generated" source="modelica://Testing.LinearAnalysis.Functions.StateMatrix"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-BandHigh" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.BandHigh"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-BandLow" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.BandLow"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Base" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.Base"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Damping" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.Damping"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DampingMissed" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.DampingMissed"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-EmptyBand" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.EmptyBand"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-FrequencyMax" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.FrequencyMax"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-FrequencyMaxExceeded" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.FrequencyMaxExceeded"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-FrequencyMin" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.FrequencyMin"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-FrequencyMinMissed" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.FrequencyMinMissed"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Integrator" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.Integrator"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-NonDecaying" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.NonDecaying"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Parasitic" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.Parasitic"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-RealPartMissed" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.RealPartMissed"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Scale" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.Scale"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TimeConstant" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.TimeConstant"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-TimeConstantExceeded" description="generated" source="modelica://Testing.LinearAnalysis.EigenvalueCheck.TimeConstantExceeded"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-ConjugateOutside" description="generated" source="modelica://Testing.LinearAnalysis.EigenvaluesWithinRegion.ConjugateOutside"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-OnBoundary" description="generated" source="modelica://Testing.LinearAnalysis.EigenvaluesWithinRegion.OnBoundary"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Outside" description="generated" source="modelica://Testing.LinearAnalysis.EigenvaluesWithinRegion.Outside"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-AtBound" description="generated" source="modelica://Testing.LinearAnalysis.ModeTableCheck.AtBound"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Band" description="generated" source="modelica://Testing.LinearAnalysis.ModeTableCheck.Band"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-MassFilter" description="generated" source="modelica://Testing.LinearAnalysis.ModeTableCheck.MassFilter"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-RealPart" description="generated" source="modelica://Testing.LinearAnalysis.ModeTableCheck.RealPart"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Undamped" description="generated" source="modelica://Testing.LinearAnalysis.ModeTableCheck.Undamped"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-UndampedFrequency" description="generated" source="modelica://Testing.LinearAnalysis.ModeTableCheck.UndampedFrequency"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-UndampedFrequencyMax" description="generated" source="modelica://Testing.LinearAnalysis.ModeTableCheck.UndampedFrequencyMax"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementTestCase" description="generated">
+          <stc:Content>The test models whose __CMP_Establishes names this family's claims.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementTestCase>
+    <mtmd:IntegrateSimulation>
+      <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-EigenvalueCheck" xlink:type="simple" xlink:href="#model-EigenvalueCheck" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-EigenvaluesWithinRegion" xlink:type="simple" xlink:href="#model-EigenvaluesWithinRegion" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-ModeTableCheck" xlink:type="simple" xlink:href="#model-ModeTableCheck" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-ModesWithinRegion" xlink:type="simple" xlink:href="#model-ModesWithinRegion" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.columnIndex" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.columnIndex" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.eigenvaluesOfModes" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.eigenvaluesOfModes" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.hasModeColumn" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.hasModeColumn" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.marginPerMode" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.marginPerMode" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.modes" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.modes" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.propertyPerMode" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.propertyPerMode" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.readModeColumn" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.readModeColumn" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.readStateMatrix" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.readStateMatrix" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.regionMargins" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.regionMargins" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.stateMatrixOfModes" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.stateMatrixOfModes" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Requirements.LinearAnalysis.worstMargin" xlink:type="simple" xlink:href="#model-Requirements.LinearAnalysis.worstMargin" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-AtBound" xlink:type="simple" xlink:href="#test-AtBound" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Band" xlink:type="simple" xlink:href="#test-Band" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-BandHigh" xlink:type="simple" xlink:href="#test-BandHigh" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-BandLow" xlink:type="simple" xlink:href="#test-BandLow" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Base" xlink:type="simple" xlink:href="#test-Base" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-ConjugateOutside" xlink:type="simple" xlink:href="#test-ConjugateOutside" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Damping" xlink:type="simple" xlink:href="#test-Damping" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DampingMissed" xlink:type="simple" xlink:href="#test-DampingMissed" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-EmptyBand" xlink:type="simple" xlink:href="#test-EmptyBand" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-FrequencyMax" xlink:type="simple" xlink:href="#test-FrequencyMax" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-FrequencyMaxExceeded" xlink:type="simple" xlink:href="#test-FrequencyMaxExceeded" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-FrequencyMin" xlink:type="simple" xlink:href="#test-FrequencyMin" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-FrequencyMinMissed" xlink:type="simple" xlink:href="#test-FrequencyMinMissed" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Integrator" xlink:type="simple" xlink:href="#test-Integrator" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-MassFilter" xlink:type="simple" xlink:href="#test-MassFilter" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-ModeTable" xlink:type="simple" xlink:href="#test-ModeTable" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Modes" xlink:type="simple" xlink:href="#test-Modes" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-NonDecaying" xlink:type="simple" xlink:href="#test-NonDecaying" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-OnBoundary" xlink:type="simple" xlink:href="#test-OnBoundary" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Outside" xlink:type="simple" xlink:href="#test-Outside" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Parasitic" xlink:type="simple" xlink:href="#test-Parasitic" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-RealPart" xlink:type="simple" xlink:href="#test-RealPart" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-RealPartMissed" xlink:type="simple" xlink:href="#test-RealPartMissed" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Scale" xlink:type="simple" xlink:href="#test-Scale" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-StateMatrix" xlink:type="simple" xlink:href="#test-StateMatrix" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TimeConstant" xlink:type="simple" xlink:href="#test-TimeConstant" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-TimeConstantExceeded" xlink:type="simple" xlink:href="#test-TimeConstantExceeded" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Undamped" xlink:type="simple" xlink:href="#test-Undamped" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-UndampedFrequency" xlink:type="simple" xlink:href="#test-UndampedFrequency" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-UndampedFrequencyMax" xlink:type="simple" xlink:href="#test-UndampedFrequencyMax" description="generated: the tests integrated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/requirements_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report" description="generated: the executed credibility report: every section's tables and verdicts, part 1 of 3" source="Resources/Notebooks/Requirements_Credibility_Part1.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-2" description="generated: the executed credibility report: every section's tables and verdicts, part 2 of 3" source="Resources/Notebooks/Requirements_Credibility_Part2.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-3" description="generated: the executed credibility report: every section's tables and verdicts, part 3 of 3" source="Resources/Notebooks/Requirements_Credibility_Part3.ipynb"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-IntegrateSimulation" description="generated">
+          <stc:Content>Integration is the whole library compiling and every test model running in the tool the report was executed in; the regression suite's reference set is the second witness.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:IntegrateSimulation>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Input>
+        <stc:Resource kind="report" type="application/x-ipynb+json" id="sec-3.6" description="generated: report section 3.6: Eigenvalue checks" source="Resources/Notebooks/Requirements_Credibility_Part1.ipynb#sec-3.6"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Family eigenvalue-checks: 5 class(es) with records of 5, 18 behaviour(s), 28 claim(s) -- referents closed-form 28; function package Requirements.LinearAnalysis covers 11 function(s), 0 explained; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>Report sections cited by this family's claims (a shared section belongs to every family whose claim cites it).</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+    <mtmd:DeriveSimulationSetupQualityVerdict>
+      <stc:Input>
+        <stc:ResourceReference id="input-DeriveSimulationSetupQualityVerdict-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DeriveSimulationSetupQualityVerdict"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DeriveSimulationSetupQualityVerdict" description="generated: the sign-off report: the page a person reviews to decide DeriveSimulationSetupQualityVerdict" source="Resources/Traceability/reports/Requirements-eigenvalue-checks.md"/>
+      </stc:Procedure>
+    </mtmd:DeriveSimulationSetupQualityVerdict>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment id="sig-50705ccfca32">
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/Requirements-eigenvalue-checks.md"/>
+      </stc:Procedure>
+    <stc:Output><stc:Resource kind="document" type="text/plain" id="signoff-DecideModelingObjectiveFulfillment-output-approved" description="signoff"><stc:Content>Approved</stc:Content></stc:Resource></stc:Output><stc:Rationale><stc:Resource kind="rationale" type="text/plain" id="signoff-DecideModelingObjectiveFulfillment-rationale-approved" description="signoff"><stc:Content>Applied to real problems with known solutions</stc:Content></stc:Resource></stc:Rationale><stc:LifeCycleInformation><stc:Approved date="2026-12-30T16:12:56Z"><stc:Responsible organization="Model Based Innovation LLC" role="library owner" name="Hubertus Tummescheit"/><ssc:Signature role="authenticity" type="application/xml"><ssc:Content><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Id="SignXMLSignatureC6E7131B"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#sig-50705ccfca32" Id="SignXMLReferenceBC7C33EC"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2006/12/xml-c14n11"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>z7OCz77wkNTmCg+s2tmLUiVSnN9etSVSeWrVxwalcW4=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLSignatureC6E7131B-SignedProperties41C134C5" Type="http://uri.etsi.org/01903#SignedProperties"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>ZkIIRkxX468MqrV9P7LmfUzMDzQr+AYN1+Xeh+pwDC4=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLCertificateAB6B23FC" Id="SignXMLReference30EFFF8C"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>8NpbATRhbUXkboKWA4cPlCYBb9XSFQbd4sQnDk7KzXY=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>h2q4n9vBWNaqRmFhxcESmUVnsY6KTT+R7NplreU56L3u8gkGZFgIpThuy7OpXzd1FKaaB7onayv2QHessqsCpkt5gPV8xXHKs5yG5uRJI+2zlVJq4HO9gV0k6hoLWp6aA5OunLbamdnYXqptKU9l4neQk4kjg7qclqZFr2/9t59oVbcfgKQ/OetJBq4UnxyF2K/R9jc5DyFWZoif/pPwt3Wm3nY68BCoPnXkx1nqRNvU15Zk3HcXmnbp3sSyzVAN27upSdaImLlL7kXvYRu1Eu0HpCOboLaMAmmEtKJs9c8ogJk+Fphq3uLoLP+YBjuD8iDTAT0SpQRjYUv4e2RTLw==</ds:SignatureValue><ds:KeyInfo Id="SignXMLCertificateAB6B23FC"><ds:X509Data><ds:X509Certificate>MIIDVTCCAj2gAwIBAgIUbgl1FvMpTqaQ0RFSFDuhNlSBx+cwDQYJKoZIhvcNAQEL
+BQAwRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNVBAoMGk1v
+ZGVsIEJhc2VkIElubm92YXRpb24gTExDMB4XDTI2MTIzMDE1NDQwMloXDTI3MTIz
+MDE1NDQwMlowRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNV
+BAoMGk1vZGVsIEJhc2VkIElubm92YXRpb24gTExDMIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAtOq+8ZWrtoBSwo+QDCkDSzlvkTwzc2ql6tLVbZGovYiq
+NDThUujK45mt9WiJMlPfhfwUzdU76FznImPk1tdMXrB7Wik8/lVa18fCTKbSQGd4
+Cf/ZWVy984GirVG+MzdLkEi7cUMZrmdHcLvmNNHogjD5yMPTDEtP/87F5HlJrpWX
+luyo/6eKWAnt5V33WR/yAPYIy/56biXy0L2Ig+9IojbrFSUDqEFmrta8xu8JrKHQ
+I/0kfIHNc80pb2FpRX3EK5c/MzRK0MJ6xSyZ1poYqc+8tsz4+RWFMzGVPWR6hM/a
++fwMdslWEWw/wK6WFD+GwzU1QEWm61QYxdc0OQitEwIDAQABoz8wPTAMBgNVHRMB
+Af8EAjAAMA4GA1UdDwEB/wQEAwIGwDAdBgNVHQ4EFgQUkjqsqFtP3kXmcWofs/kU
+et6uzZQwDQYJKoZIhvcNAQELBQADggEBABhfr4vqphG6O9aQf+4HhCmHNk2JZGfw
+7yQnRZF1Pr9lFeEzOpGKSY4/lLJsEJGURVWzjotLY2SB+wEIvsjMlE0EHf1Ch9s7
+Gl/DOkEXgTuLhHZIUyF6cn9rYaQLtvsjlAla9h3cmSN1OyQS37deUlngiRTZrKsR
+Hwf6L/VInnMD9bqV/rSPsRjeLVsUKu7NP/TnmmJWL74SIY6CQhnGRFVlQtEhipwT
+1lCXCuhZa1LO2JHYw5kGzVdRWfnPrrwCnNNOG1LLfO9R0krLWIyf/uiQlC419r9s
+JTmtMenbnBPcgPigEAhtTJ3G3VQmHUWNoZrIpU2xe/HL+c6u+x1MQBM=
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties Target="#SignXMLSignatureC6E7131B"><xades:SignedProperties Id="SignXMLSignatureC6E7131B-SignedProperties41C134C5"><xades:SignedSignatureProperties><xades:SigningTime>2026-12-30T16:12:58+00:00</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>Z4SNzOmjiE71NRG7NiBXFK6bMgQOMTksUyOgYlyQrwc=</ds:DigestValue></xades:CertDigest></xades:Cert></xades:SigningCertificateV2><xades:SignerRoleV2><xades:ClaimedRoles><xades:ClaimedRole>library owner</xades:ClaimedRole></xades:ClaimedRoles></xades:SignerRoleV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#SignXMLReferenceBC7C33EC"><xades:MimeType>text/xml</xades:MimeType></xades:DataObjectFormat><xades:DataObjectFormat ObjectReference="#SignXMLReference30EFFF8C"><xades:MimeType>application/xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></ssc:Content></ssc:Signature></stc:Approved></stc:LifeCycleInformation></mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>

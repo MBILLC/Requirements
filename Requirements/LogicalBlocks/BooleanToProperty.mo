@@ -60,7 +60,7 @@ This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.Conversions\">Conversions</a>.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "0272a277b28fc193b8d4b56e1fcc05bd0d2729df62c8c8ec89bcff219658aa9a",
       effects = {
         __CMP_Effect(id = "logical-boolean-to-property.verdict", provides = {"y"},

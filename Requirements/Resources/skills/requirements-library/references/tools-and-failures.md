@@ -1,6 +1,6 @@
 # Tool differences and failure signatures
 
-Read from library release 0.24.0: the README ("Tool support" and the change
+Read from library release 0.25.0: the README ("Tool support" and the change
 sections) and the release notes, `Requirements.UsersGuide.ReleaseNotes.Version_x_y_z` (cited
 below as "RN x.y.z"). Several entries are bugs fixed in a release: on an older library, the fix
 is to update.
@@ -87,3 +87,6 @@ Symptom, cause, fix. Upgrade rows name the first release with the fix.
 | Step-response metrics of a second step still show the first step's peak; or a rise, delay or settling time that is never completed is not `Violated` when the window closes | Library before 0.24.0 | 0.24.0 | RN 0.24.0 |
 | An FFT check stops with "u out of range" for a limit curve that starts above 0 Hz | Library before 0.24.0 | 0.24.0; nothing is checked below the curve's first frequency | RN 0.24.0 |
 | FFT amplitudes and margins differ slightly after an update to 0.24.0 | Before, the amplitudes were too low (2 % at 100 samples), an error of the MSL 4.1.0 that the library now corrects | Expected; a signal just below its limit can now be `Violated` | RN 0.24.0 |
+| A count of a fixed-window rising-edge check is one higher after an update to 0.25.0 | A rising edge of `check` at the instant at which `condition` becomes true now counts | Expected | RN 0.25.0 |
+| "AfterUntil: u1 and u2 have a rising edge at the same instant" | The output is not defined then | Pass the signal that shall act last through `Modelica.Blocks.Logical.Pre` | RN 0.25.0 |
+| `CrossingMonitoring` is false although the signal is above the threshold | It follows crossings during the run; the run started above the threshold | Use the expression `u >= threshold` for the state | RN 0.25.0 |

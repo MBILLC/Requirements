@@ -79,7 +79,7 @@ def families():
     out = [head + "schema: 1\nfamilies:"]
     listed = set()
     for sec, x in E.FAMILIES.items():
-        out += [f"  {x['name']}:", "    role: mathematical-algorithmic", "    level: CL1"]
+        out += [f"  {x['name']}:", "    role: mathematical-algorithmic", "    level: CL2"]
         if mark is None or x["name"] in mark:
             out.append("    unevidenced: true")
         out += [f"    title: '{x['title']}'", "    summary: '" + x["summary"].replace("'", "''") + "'", "    classes:"] + [f"    - {m}" for m in x["members"]]

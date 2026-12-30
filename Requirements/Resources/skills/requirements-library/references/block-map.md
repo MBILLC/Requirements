@@ -1,6 +1,6 @@
 # Block map: from the shape of a requirement to the class
 
-Read from the Modelica sources of 0.23.0 (commit `4fb666b`); 0.24.0 changes no class name, parameter or default. One row per class or per group of classes
+Read from the Modelica sources of 0.23.0 (commit `4fb666b`); 0.24.0 and 0.25.0 change no class name, parameter or default. One row per class or per group of classes
 that differ only in the comparison. Class names are relative to `Requirements.`; example names
 are relative to `Requirements.Examples.`.
 

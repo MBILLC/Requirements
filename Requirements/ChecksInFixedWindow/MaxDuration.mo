@@ -153,7 +153,7 @@ is the raw robustness in the quantity's unit. The block computes the instantaneo
 over a run and the instant it occurs are taken from the stored trajectory.
 During a phase in which the property is still Undecided the margin is provisional (the duration is still accumulating); a consumer takes the worst value over the decided points only.</p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "d4a00219cca36a30e993f338b8c3592a31901ac3def85a1624b608b20394199d",
       effects = {
         __CMP_Effect(id = "fixed-max-duration.verdict", provides = {"y"},

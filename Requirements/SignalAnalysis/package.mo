@@ -27,7 +27,7 @@ to formulate the condition of a requirement directly.
 <li> <a href=\"modelica://Requirements.SignalAnalysis.TriggeredIntegrator\">TriggeredIntegrator</a>: integral of the input while a Boolean input is true, reset at its rising edge.</li>
 <li> <a href=\"modelica://Requirements.SignalAnalysis.MovingAverage\">MovingAverage</a>: continuous moving average over a time window while a Boolean input is true.</li>
 <li> <a href=\"modelica://Requirements.SignalAnalysis.TimeMonitoring\">TimeMonitoring</a>: duration since a Boolean input became true.</li>
-<li> <a href=\"modelica://Requirements.SignalAnalysis.CrossingMonitoring\">CrossingMonitoring</a>: Boolean output that follows the crossings of a threshold.</li>
+<li> <a href=\"modelica://Requirements.SignalAnalysis.CrossingMonitoring\">CrossingMonitoring</a>: Boolean output that follows the crossings of a threshold during the simulation; it is not the state above or below the threshold.</li>
 <li> <a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">StepResponse</a>: sampled running metrics of a step response (overshoot, rise, delay and
      settling time, extrema, damping ratio), evaluated by
      <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>.</li>

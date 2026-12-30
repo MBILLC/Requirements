@@ -33,7 +33,7 @@ This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.ThresholdComparisons\">ThresholdComparisons</a>.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "07c74812fce03b020e45692cf6e6b211446c4c799eb2ec4bc258e20854d95d56",
       effects = {
         __CMP_Effect(id = "logical-less-equal-threshold.output", provides = {"y"},

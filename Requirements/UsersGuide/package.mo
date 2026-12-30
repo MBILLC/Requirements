@@ -65,8 +65,8 @@ Every example builds and simulates in <b>Dymola</b>, <b>OpenModelica</b> and <b>
 Since version <a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_24_0\">0.24.0</a> the package <code>Testing</code>,
 beside this library in its repository, checks the blocks and functions against their documented definitions: every test has its own
 expected value, worked out without the library. A report in <code>Resources/Notebooks</code> of the repository shows for each
-claim about a class what was compared, with what tolerance, and what is not covered. The tests have run in Dymola and
-OpenModelica, not on Modelon Impact.
+claim about a class what was compared, with what tolerance, and what is not covered. All tests pass in Dymola,
+OpenModelica and Modelon Impact.
 </p>
 <p>
 <b>Origin.</b> Requirements is Model Based Innovation LLC's derivative of

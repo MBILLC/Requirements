@@ -131,7 +131,7 @@ Before the end of the first window the margin is provisional; a consumer takes t
           textString=">="),
         Line(points={{-192,70},{-184,70},{-184,88},{-174,88},{-174,70},{-164.01,70},{-164,
               87.9297},{-154,88},{-154,70},{-146,70}}, color={255,0,0})}),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "af13a95e053455f4682eb8076ac9fe4c8cc05a3d385f7806df942f5bf2adef35",
       effects = {
         __CMP_Effect(id = "sliding-min-accumulated-duration.verdict", provides = {"y"},

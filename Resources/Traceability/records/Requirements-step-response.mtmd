@@ -1,0 +1,1025 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="Requirements-step-response" GUID="9ab25d48-eb84-42bc-9df6-228f9302446d">
+  <mtmd:GeneralInformation>
+    <stc:DerivationChain><stc:DerivationChainEntry GUID="1fa56ab2-f8ad-4772-95fc-ef21328a8d75" description="previous version: before DecideModelingObjectiveFulfillment was signed" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-30T16:13:02Z"/><stc:DerivationChainEntry GUID="af2836e6-fe63-42a4-9ed2-693eaebc8176" description="previous version: before VerifyAnalysis was signed" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-30T16:13:02Z"/></stc:DerivationChain><stc:Resource kind="document" type="text/markdown" id="gi-step-response" description="generated: family step-response: Overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio of a sampled response, and their bounds. Referent: the corner points of a polygonal response." source="Resources/Traceability/families.yaml"/>
+    <stc:Resource kind="document" type="text/plain" id="assumptions-step-response" description="generated: the validity domains and limitations the stated level assumes">
+      <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- StepResponse / signal-step-response.y0: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.y0/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.y-inf: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.y-inf/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.delta-y: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.delta-y/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.overshoot: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.overshoot/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.undershoot: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.undershoot/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.t-peak: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.t-peak/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.t-level1: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.t-level1/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.t-half: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.t-half/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.t-level2: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.t-level2/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.rise-time: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.rise-time/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.delay-time: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.delay-time/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.settling-time: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.settling-time/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.error: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.error/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.a1: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.a1/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.a2: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.a2/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.a3: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.a3/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.zeta: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.zeta/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.decay-ratio: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.decay-ratio/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.n-steps: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.n-steps/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.n-extrema: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.n-extrema/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse / signal-step-response.active: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponse / signal-step-response.active/definition: valid over as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1
+- StepResponse: samples u: instants are known to samplePeriod and peaks to slope * samplePeriod
+- StepResponse: the final value of the response itself is not offered as a target
+- StepResponseCheck / fixed-step-response-check.overshoot: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponseCheck / fixed-step-response-check.overshoot/verdict: valid over as run: bound = 30, 50, 0.3, 0.5; boundIsPercent = true, false; samplePeriod = 1, 0.01; T_window = 4, 8; band = 0.05; threshold = 0, 1.5; scale = 1, 10; level1 = 0.1; level2 = 0.9; bandIsFraction = true; target = Reference; yRef = 1; computeMargin = false
+- StepResponseCheck / fixed-step-response-check.overshoot/value: valid over as run: bound = 30, 50, 0.3; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1, 10; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.overshoot/margin: valid over as run: bound = 30, 50, 0.3; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1, 10; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.undershoot: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponseCheck / fixed-step-response-check.undershoot/verdict: valid over as run: bound = 10, 25; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.undershoot/value: valid over as run: bound = 10, 25; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.undershoot/margin: valid over as run: bound = 10, 25; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.rise-time: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponseCheck / fixed-step-response-check.rise-time/verdict: valid over as run: bound = 1, 2, 5, 0.3; boundIsPercent = true; samplePeriod = 1, 0.01; T_window = 4, 8; band = 0.05; threshold = 0; scale = 1; level1 = 0.1, 0.25; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.rise-time/value: valid over as run: bound = 1, 5, 0.3; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.rise-time/margin: valid over as run: bound = 1, 5, 0.3; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.delay-time: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponseCheck / fixed-step-response-check.delay-time/verdict: valid over as run: bound = 1, 2, 5, 0.5; boundIsPercent = true; samplePeriod = 1, 0.01; T_window = 4, 8; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.delay-time/value: valid over as run: bound = 1, 5, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.delay-time/margin: valid over as run: bound = 1, 5, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.settling-time: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponseCheck / fixed-step-response-check.settling-time/verdict: valid over as run: bound = 3, 5, 2.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05, 0.15; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true, false
+- StepResponseCheck / fixed-step-response-check.settling-time/value: valid over as run: bound = 3, 5, 2.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05, 0.15; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true, false
+- StepResponseCheck / fixed-step-response-check.settling-time/margin: valid over as run: bound = 3, 5, 2.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05, 0.15; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true, false
+- StepResponseCheck / fixed-step-response-check.steady-state-error: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponseCheck / fixed-step-response-check.steady-state-error/verdict: valid over as run: bound = 5, 0.05; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4, 8; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.steady-state-error/value: valid over as run: bound = 5, 0.05; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.steady-state-error/margin: valid over as run: bound = 5, 0.05; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.damping-ratio: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponseCheck / fixed-step-response-check.damping-ratio/verdict: valid over as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.damping-ratio/value: valid over as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.damping-ratio/margin: valid over as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.decay-ratio: valid over the documented parameter ranges; verified at the values named in each claim
+- StepResponseCheck / fixed-step-response-check.decay-ratio/verdict: valid over as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.decay-ratio/value: valid over as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck / fixed-step-response-check.decay-ratio/margin: valid over as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true
+- StepResponseCheck: says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid
+- StepResponseCheck: samples u: instants are known to samplePeriod and peaks to slope * samplePeriod</stc:Content>
+    </stc:Resource>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL2</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">Requirements</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.id">step-response</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-step-response</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-gi" xlink:type="simple" xlink:href="#gi-step-response" description="generated: the family's scope"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-StepResponse" description="generated: the documentation of StepResponse" source="modelica://Requirements.SignalAnalysis.StepResponse"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-StepResponseCheck" description="generated: the documentation of StepResponseCheck" source="modelica://Requirements.ChecksInFixedWindow.StepResponseCheck"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AnalyzeModelingTaskAndObjectives" description="generated">
+          <stc:Content>The family's analysis is its classes' own documentation: what each models, its assumptions and its references, in the class's Documentation annotation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis id="sig-333e22f5fe9a">
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-StepResponse" xlink:type="simple" xlink:href="#doc-StepResponse" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-StepResponseCheck" xlink:type="simple" xlink:href="#doc-StepResponseCheck" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/Requirements-step-response.md"/>
+      </stc:Procedure>
+    <stc:Output><stc:Resource kind="document" type="text/plain" id="signoff-VerifyAnalysis-output-validated" description="signoff"><stc:Content>Approved</stc:Content></stc:Resource></stc:Output><stc:Rationale><stc:Resource kind="rationale" type="text/plain" id="signoff-VerifyAnalysis-rationale-validated" description="signoff"><stc:Content>Task, scope and limitations reviewed and correct. Fully tested against independent solutions</stc:Content></stc:Resource></stc:Rationale><stc:LifeCycleInformation><stc:Validated date="2026-12-30T16:13:02Z"><stc:Responsible organization="Model Based Innovation LLC" role="library owner" name="Hubertus Tummescheit"/><ssc:Signature role="authenticity" type="application/xml"><ssc:Content><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Id="SignXMLSignature6B4F1D00"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#sig-333e22f5fe9a" Id="SignXMLReference5D1A5916"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2006/12/xml-c14n11"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>dkgScWHTMkG2UUv/ChnfoqOrZXc6BN3KPdrog4GbB/M=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLSignature6B4F1D00-SignedProperties3688129C" Type="http://uri.etsi.org/01903#SignedProperties"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>QDtxFZVSTjem42u35BEgRDYWV2AHxTBb8SXUifER60I=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLCertificate6B58B8F3" Id="SignXMLReference5EAB1DED"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>kc4G56H0ImtjcMMXVH0ML5cf0Jqw4z22Vu2x5woAviw=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>l1y4tyWGwfJK60+4UWIDP+aJ5k3uc9hAVQZlzSZeb7Ur+j2doyC/sziop3EihS03qgmAmqZSsK0mEMDwFzi4YjiHny22JRKWNhurkG4ZjuMKqyRtBbJeTMzQUalrtWOPaf7rqNKKGC0cPqyMaz2R3WDDx3Ci5SpSNhe8yPwC1NTetWF3vp97JJheySSIsrtjUMqCr3suvR1S7YrQw9AnM0Gke6aGyhs0OIhvgUK6Bo0vgqbVnzkG0G59AL76mnhfIm5YU8/Ui+R0DLVJ9N7w/88fgRJwovWYXGw82N7y8l8lJtmU036K+Ne1RhgbbWoxqzZQ/UVsYKfeufKmHNUhLw==</ds:SignatureValue><ds:KeyInfo Id="SignXMLCertificate6B58B8F3"><ds:X509Data><ds:X509Certificate>MIIDVTCCAj2gAwIBAgIUbgl1FvMpTqaQ0RFSFDuhNlSBx+cwDQYJKoZIhvcNAQEL
+BQAwRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNVBAoMGk1v
+ZGVsIEJhc2VkIElubm92YXRpb24gTExDMB4XDTI2MTIzMDE1NDQwMloXDTI3MTIz
+MDE1NDQwMlowRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNV
+BAoMGk1vZGVsIEJhc2VkIElubm92YXRpb24gTExDMIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAtOq+8ZWrtoBSwo+QDCkDSzlvkTwzc2ql6tLVbZGovYiq
+NDThUujK45mt9WiJMlPfhfwUzdU76FznImPk1tdMXrB7Wik8/lVa18fCTKbSQGd4
+Cf/ZWVy984GirVG+MzdLkEi7cUMZrmdHcLvmNNHogjD5yMPTDEtP/87F5HlJrpWX
+luyo/6eKWAnt5V33WR/yAPYIy/56biXy0L2Ig+9IojbrFSUDqEFmrta8xu8JrKHQ
+I/0kfIHNc80pb2FpRX3EK5c/MzRK0MJ6xSyZ1poYqc+8tsz4+RWFMzGVPWR6hM/a
++fwMdslWEWw/wK6WFD+GwzU1QEWm61QYxdc0OQitEwIDAQABoz8wPTAMBgNVHRMB
+Af8EAjAAMA4GA1UdDwEB/wQEAwIGwDAdBgNVHQ4EFgQUkjqsqFtP3kXmcWofs/kU
+et6uzZQwDQYJKoZIhvcNAQELBQADggEBABhfr4vqphG6O9aQf+4HhCmHNk2JZGfw
+7yQnRZF1Pr9lFeEzOpGKSY4/lLJsEJGURVWzjotLY2SB+wEIvsjMlE0EHf1Ch9s7
+Gl/DOkEXgTuLhHZIUyF6cn9rYaQLtvsjlAla9h3cmSN1OyQS37deUlngiRTZrKsR
+Hwf6L/VInnMD9bqV/rSPsRjeLVsUKu7NP/TnmmJWL74SIY6CQhnGRFVlQtEhipwT
+1lCXCuhZa1LO2JHYw5kGzVdRWfnPrrwCnNNOG1LLfO9R0krLWIyf/uiQlC419r9s
+JTmtMenbnBPcgPigEAhtTJ3G3VQmHUWNoZrIpU2xe/HL+c6u+x1MQBM=
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties Target="#SignXMLSignature6B4F1D00"><xades:SignedProperties Id="SignXMLSignature6B4F1D00-SignedProperties3688129C"><xades:SignedSignatureProperties><xades:SigningTime>2026-12-30T16:13:02+00:00</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>Z4SNzOmjiE71NRG7NiBXFK6bMgQOMTksUyOgYlyQrwc=</ds:DigestValue></xades:CertDigest></xades:Cert></xades:SigningCertificateV2><xades:SignerRoleV2><xades:ClaimedRoles><xades:ClaimedRole>library owner</xades:ClaimedRole></xades:ClaimedRoles></xades:SignerRoleV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#SignXMLReference5D1A5916"><xades:MimeType>text/xml</xades:MimeType></xades:DataObjectFormat><xades:DataObjectFormat ObjectReference="#SignXMLReference5EAB1DED"><xades:MimeType>application/xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></ssc:Content></ssc:Signature></stc:Validated></stc:LifeCycleInformation></mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:RequirementsPhase>
+    <mtmd:DefineModelRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-StepResponse" xlink:type="simple" xlink:href="#model-StepResponse" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-StepResponseCheck" xlink:type="simple" xlink:href="#model-StepResponseCheck" description="generated: the classes whose behaviours are the requirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.y0" description="generated: behaviour signal-step-response.y0 on StepResponse">
+          <stc:Content>StepResponse shall provide y0 over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.y-inf" description="generated: behaviour signal-step-response.y-inf on StepResponse">
+          <stc:Content>StepResponse shall provide yInf over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.delta-y" description="generated: behaviour signal-step-response.delta-y on StepResponse">
+          <stc:Content>StepResponse shall provide deltaY over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.overshoot" description="generated: behaviour signal-step-response.overshoot on StepResponse">
+          <stc:Content>StepResponse shall provide overshoot over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.undershoot" description="generated: behaviour signal-step-response.undershoot on StepResponse">
+          <stc:Content>StepResponse shall provide undershoot over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.t-peak" description="generated: behaviour signal-step-response.t-peak on StepResponse">
+          <stc:Content>StepResponse shall provide tPeak over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.t-level1" description="generated: behaviour signal-step-response.t-level1 on StepResponse">
+          <stc:Content>StepResponse shall provide tLevel1 over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.t-half" description="generated: behaviour signal-step-response.t-half on StepResponse">
+          <stc:Content>StepResponse shall provide tHalf over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.t-level2" description="generated: behaviour signal-step-response.t-level2 on StepResponse">
+          <stc:Content>StepResponse shall provide tLevel2 over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.rise-time" description="generated: behaviour signal-step-response.rise-time on StepResponse">
+          <stc:Content>StepResponse shall provide riseTime over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.delay-time" description="generated: behaviour signal-step-response.delay-time on StepResponse">
+          <stc:Content>StepResponse shall provide delayTime over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.settling-time" description="generated: behaviour signal-step-response.settling-time on StepResponse">
+          <stc:Content>StepResponse shall provide settlingTime over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.error" description="generated: behaviour signal-step-response.error on StepResponse">
+          <stc:Content>StepResponse shall provide error over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.a1" description="generated: behaviour signal-step-response.a1 on StepResponse">
+          <stc:Content>StepResponse shall provide a1 over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.a2" description="generated: behaviour signal-step-response.a2 on StepResponse">
+          <stc:Content>StepResponse shall provide a2 over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.a3" description="generated: behaviour signal-step-response.a3 on StepResponse">
+          <stc:Content>StepResponse shall provide a3 over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.zeta" description="generated: behaviour signal-step-response.zeta on StepResponse">
+          <stc:Content>StepResponse shall provide zeta over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.decay-ratio" description="generated: behaviour signal-step-response.decay-ratio on StepResponse">
+          <stc:Content>StepResponse shall provide decayRatio over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.n-steps" description="generated: behaviour signal-step-response.n-steps on StepResponse">
+          <stc:Content>StepResponse shall provide nSteps over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.n-extrema" description="generated: behaviour signal-step-response.n-extrema on StepResponse">
+          <stc:Content>StepResponse shall provide nExtrema over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-signal-step-response.active" description="generated: behaviour signal-step-response.active on StepResponse">
+          <stc:Content>StepResponse shall provide active over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-fixed-step-response-check.overshoot" description="generated: behaviour fixed-step-response-check.overshoot on StepResponseCheck">
+          <stc:Content>StepResponseCheck shall provide y, value, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-fixed-step-response-check.undershoot" description="generated: behaviour fixed-step-response-check.undershoot on StepResponseCheck">
+          <stc:Content>StepResponseCheck shall provide y, value, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-fixed-step-response-check.rise-time" description="generated: behaviour fixed-step-response-check.rise-time on StepResponseCheck">
+          <stc:Content>StepResponseCheck shall provide y, value, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-fixed-step-response-check.delay-time" description="generated: behaviour fixed-step-response-check.delay-time on StepResponseCheck">
+          <stc:Content>StepResponseCheck shall provide y, value, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-fixed-step-response-check.settling-time" description="generated: behaviour fixed-step-response-check.settling-time on StepResponseCheck">
+          <stc:Content>StepResponseCheck shall provide y, value, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-fixed-step-response-check.steady-state-error" description="generated: behaviour fixed-step-response-check.steady-state-error on StepResponseCheck">
+          <stc:Content>StepResponseCheck shall provide y, value, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-fixed-step-response-check.damping-ratio" description="generated: behaviour fixed-step-response-check.damping-ratio on StepResponseCheck">
+          <stc:Content>StepResponseCheck shall provide y, value, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-fixed-step-response-check.decay-ratio" description="generated: behaviour fixed-step-response-check.decay-ratio on StepResponseCheck">
+          <stc:Content>StepResponseCheck shall provide y, value, margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelRequirements>
+    <mtmd:DefineParameterRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-fixed-step-response-check.damping-ratio" xlink:type="simple" xlink:href="#req-fixed-step-response-check.damping-ratio" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-fixed-step-response-check.decay-ratio" xlink:type="simple" xlink:href="#req-fixed-step-response-check.decay-ratio" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-fixed-step-response-check.delay-time" xlink:type="simple" xlink:href="#req-fixed-step-response-check.delay-time" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-fixed-step-response-check.overshoot" xlink:type="simple" xlink:href="#req-fixed-step-response-check.overshoot" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-fixed-step-response-check.rise-time" xlink:type="simple" xlink:href="#req-fixed-step-response-check.rise-time" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-fixed-step-response-check.settling-time" xlink:type="simple" xlink:href="#req-fixed-step-response-check.settling-time" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-fixed-step-response-check.steady-state-error" xlink:type="simple" xlink:href="#req-fixed-step-response-check.steady-state-error" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-fixed-step-response-check.undershoot" xlink:type="simple" xlink:href="#req-fixed-step-response-check.undershoot" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.a1" xlink:type="simple" xlink:href="#req-signal-step-response.a1" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.a2" xlink:type="simple" xlink:href="#req-signal-step-response.a2" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.a3" xlink:type="simple" xlink:href="#req-signal-step-response.a3" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.active" xlink:type="simple" xlink:href="#req-signal-step-response.active" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.decay-ratio" xlink:type="simple" xlink:href="#req-signal-step-response.decay-ratio" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.delay-time" xlink:type="simple" xlink:href="#req-signal-step-response.delay-time" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.delta-y" xlink:type="simple" xlink:href="#req-signal-step-response.delta-y" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.error" xlink:type="simple" xlink:href="#req-signal-step-response.error" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.n-extrema" xlink:type="simple" xlink:href="#req-signal-step-response.n-extrema" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.n-steps" xlink:type="simple" xlink:href="#req-signal-step-response.n-steps" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.overshoot" xlink:type="simple" xlink:href="#req-signal-step-response.overshoot" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.rise-time" xlink:type="simple" xlink:href="#req-signal-step-response.rise-time" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.settling-time" xlink:type="simple" xlink:href="#req-signal-step-response.settling-time" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.t-half" xlink:type="simple" xlink:href="#req-signal-step-response.t-half" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.t-level1" xlink:type="simple" xlink:href="#req-signal-step-response.t-level1" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.t-level2" xlink:type="simple" xlink:href="#req-signal-step-response.t-level2" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.t-peak" xlink:type="simple" xlink:href="#req-signal-step-response.t-peak" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.undershoot" xlink:type="simple" xlink:href="#req-signal-step-response.undershoot" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.y-inf" xlink:type="simple" xlink:href="#req-signal-step-response.y-inf" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.y0" xlink:type="simple" xlink:href="#req-signal-step-response.y0" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-signal-step-response.zeta" xlink:type="simple" xlink:href="#req-signal-step-response.zeta" description="generated: the requirements the parameters serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-parameter-requirements" description="generated: how parameter requirements are stated">
+          <stc:Content>Every claim's validity domain is written in SI literals on the parameters the class declares (the domain comparator reads it back); a parameter's default, unit and description are its requirement.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-StepResponse" description="generated: parameter declarations of StepResponse" source="modelica://Requirements.SignalAnalysis.StepResponse"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-StepResponseCheck" description="generated: parameter declarations of StepResponseCheck" source="modelica://Requirements.ChecksInFixedWindow.StepResponseCheck"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineParameterRequirements" description="generated">
+          <stc:Content>A class's parameter declarations, with their defaults and descriptions, are the parameter requirements the checks were run against; the validity domains of the claims are written on those parameters.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineParameterRequirements>
+    <mtmd:DefineTestCaseRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-fixed-step-response-check.damping-ratio" xlink:type="simple" xlink:href="#req-fixed-step-response-check.damping-ratio" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-fixed-step-response-check.decay-ratio" xlink:type="simple" xlink:href="#req-fixed-step-response-check.decay-ratio" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-fixed-step-response-check.delay-time" xlink:type="simple" xlink:href="#req-fixed-step-response-check.delay-time" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-fixed-step-response-check.overshoot" xlink:type="simple" xlink:href="#req-fixed-step-response-check.overshoot" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-fixed-step-response-check.rise-time" xlink:type="simple" xlink:href="#req-fixed-step-response-check.rise-time" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-fixed-step-response-check.settling-time" xlink:type="simple" xlink:href="#req-fixed-step-response-check.settling-time" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-fixed-step-response-check.steady-state-error" xlink:type="simple" xlink:href="#req-fixed-step-response-check.steady-state-error" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-fixed-step-response-check.undershoot" xlink:type="simple" xlink:href="#req-fixed-step-response-check.undershoot" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.a1" xlink:type="simple" xlink:href="#req-signal-step-response.a1" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.a2" xlink:type="simple" xlink:href="#req-signal-step-response.a2" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.a3" xlink:type="simple" xlink:href="#req-signal-step-response.a3" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.active" xlink:type="simple" xlink:href="#req-signal-step-response.active" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.decay-ratio" xlink:type="simple" xlink:href="#req-signal-step-response.decay-ratio" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.delay-time" xlink:type="simple" xlink:href="#req-signal-step-response.delay-time" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.delta-y" xlink:type="simple" xlink:href="#req-signal-step-response.delta-y" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.error" xlink:type="simple" xlink:href="#req-signal-step-response.error" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.n-extrema" xlink:type="simple" xlink:href="#req-signal-step-response.n-extrema" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.n-steps" xlink:type="simple" xlink:href="#req-signal-step-response.n-steps" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.overshoot" xlink:type="simple" xlink:href="#req-signal-step-response.overshoot" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.rise-time" xlink:type="simple" xlink:href="#req-signal-step-response.rise-time" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.settling-time" xlink:type="simple" xlink:href="#req-signal-step-response.settling-time" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.t-half" xlink:type="simple" xlink:href="#req-signal-step-response.t-half" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.t-level1" xlink:type="simple" xlink:href="#req-signal-step-response.t-level1" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.t-level2" xlink:type="simple" xlink:href="#req-signal-step-response.t-level2" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.t-peak" xlink:type="simple" xlink:href="#req-signal-step-response.t-peak" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.undershoot" xlink:type="simple" xlink:href="#req-signal-step-response.undershoot" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.y-inf" xlink:type="simple" xlink:href="#req-signal-step-response.y-inf" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.y0" xlink:type="simple" xlink:href="#req-signal-step-response.y0" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-signal-step-response.zeta" xlink:type="simple" xlink:href="#req-signal-step-response.zeta" description="generated: the requirements the test cases serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-testcase-requirements" description="generated: how test-case requirements are stated">
+          <stc:Content>Every claim names its referent class (closed-form, conservation, cross-model, published-analytical, published-experiment, measured) and the tolerance it must be accepted at before the check is run.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.y0-definition" description="generated: test-case requirement met by claim signal-step-response.y0/definition">
+          <stc:Content>signal-step-response.y0/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.y-inf-definition" description="generated: test-case requirement met by claim signal-step-response.y-inf/definition">
+          <stc:Content>signal-step-response.y-inf/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.delta-y-definition" description="generated: test-case requirement met by claim signal-step-response.delta-y/definition">
+          <stc:Content>signal-step-response.delta-y/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.overshoot-definition" description="generated: test-case requirement met by claim signal-step-response.overshoot/definition">
+          <stc:Content>signal-step-response.overshoot/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.undershoot-definition" description="generated: test-case requirement met by claim signal-step-response.undershoot/definition">
+          <stc:Content>signal-step-response.undershoot/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.t-peak-definition" description="generated: test-case requirement met by claim signal-step-response.t-peak/definition">
+          <stc:Content>signal-step-response.t-peak/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.t-level1-definition" description="generated: test-case requirement met by claim signal-step-response.t-level1/definition">
+          <stc:Content>signal-step-response.t-level1/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.t-half-definition" description="generated: test-case requirement met by claim signal-step-response.t-half/definition">
+          <stc:Content>signal-step-response.t-half/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.t-level2-definition" description="generated: test-case requirement met by claim signal-step-response.t-level2/definition">
+          <stc:Content>signal-step-response.t-level2/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.rise-time-definition" description="generated: test-case requirement met by claim signal-step-response.rise-time/definition">
+          <stc:Content>signal-step-response.rise-time/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.delay-time-definition" description="generated: test-case requirement met by claim signal-step-response.delay-time/definition">
+          <stc:Content>signal-step-response.delay-time/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.settling-time-definition" description="generated: test-case requirement met by claim signal-step-response.settling-time/definition">
+          <stc:Content>signal-step-response.settling-time/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.error-definition" description="generated: test-case requirement met by claim signal-step-response.error/definition">
+          <stc:Content>signal-step-response.error/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.a1-definition" description="generated: test-case requirement met by claim signal-step-response.a1/definition">
+          <stc:Content>signal-step-response.a1/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.a2-definition" description="generated: test-case requirement met by claim signal-step-response.a2/definition">
+          <stc:Content>signal-step-response.a2/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.a3-definition" description="generated: test-case requirement met by claim signal-step-response.a3/definition">
+          <stc:Content>signal-step-response.a3/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.zeta-definition" description="generated: test-case requirement met by claim signal-step-response.zeta/definition">
+          <stc:Content>signal-step-response.zeta/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.decay-ratio-definition" description="generated: test-case requirement met by claim signal-step-response.decay-ratio/definition">
+          <stc:Content>signal-step-response.decay-ratio/definition: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.n-steps-definition" description="generated: test-case requirement met by claim signal-step-response.n-steps/definition">
+          <stc:Content>signal-step-response.n-steps/definition: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.n-extrema-definition" description="generated: test-case requirement met by claim signal-step-response.n-extrema/definition">
+          <stc:Content>signal-step-response.n-extrema/definition: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-signal-step-response.active-definition" description="generated: test-case requirement met by claim signal-step-response.active/definition">
+          <stc:Content>signal-step-response.active/definition: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.overshoot-verdict" description="generated: test-case requirement met by claim fixed-step-response-check.overshoot/verdict">
+          <stc:Content>fixed-step-response-check.overshoot/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.overshoot-value" description="generated: test-case requirement met by claim fixed-step-response-check.overshoot/value">
+          <stc:Content>fixed-step-response-check.overshoot/value: accepted at 0.02 absolute; 2.1 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.overshoot-margin" description="generated: test-case requirement met by claim fixed-step-response-check.overshoot/margin">
+          <stc:Content>fixed-step-response-check.overshoot/margin: accepted at 0.02 absolute; 2.1 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.undershoot-verdict" description="generated: test-case requirement met by claim fixed-step-response-check.undershoot/verdict">
+          <stc:Content>fixed-step-response-check.undershoot/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.undershoot-value" description="generated: test-case requirement met by claim fixed-step-response-check.undershoot/value">
+          <stc:Content>fixed-step-response-check.undershoot/value: accepted at 2.1 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.undershoot-margin" description="generated: test-case requirement met by claim fixed-step-response-check.undershoot/margin">
+          <stc:Content>fixed-step-response-check.undershoot/margin: accepted at 2.1 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.rise-time-verdict" description="generated: test-case requirement met by claim fixed-step-response-check.rise-time/verdict">
+          <stc:Content>fixed-step-response-check.rise-time/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.rise-time-value" description="generated: test-case requirement met by claim fixed-step-response-check.rise-time/value">
+          <stc:Content>fixed-step-response-check.rise-time/value: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.rise-time-margin" description="generated: test-case requirement met by claim fixed-step-response-check.rise-time/margin">
+          <stc:Content>fixed-step-response-check.rise-time/margin: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.delay-time-verdict" description="generated: test-case requirement met by claim fixed-step-response-check.delay-time/verdict">
+          <stc:Content>fixed-step-response-check.delay-time/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.delay-time-value" description="generated: test-case requirement met by claim fixed-step-response-check.delay-time/value">
+          <stc:Content>fixed-step-response-check.delay-time/value: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.delay-time-margin" description="generated: test-case requirement met by claim fixed-step-response-check.delay-time/margin">
+          <stc:Content>fixed-step-response-check.delay-time/margin: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.settling-time-verdict" description="generated: test-case requirement met by claim fixed-step-response-check.settling-time/verdict">
+          <stc:Content>fixed-step-response-check.settling-time/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.settling-time-value" description="generated: test-case requirement met by claim fixed-step-response-check.settling-time/value">
+          <stc:Content>fixed-step-response-check.settling-time/value: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.settling-time-margin" description="generated: test-case requirement met by claim fixed-step-response-check.settling-time/margin">
+          <stc:Content>fixed-step-response-check.settling-time/margin: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.steady-state-error-verdict" description="generated: test-case requirement met by claim fixed-step-response-check.steady-state-error/verdict">
+          <stc:Content>fixed-step-response-check.steady-state-error/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.steady-state-error-value" description="generated: test-case requirement met by claim fixed-step-response-check.steady-state-error/value">
+          <stc:Content>fixed-step-response-check.steady-state-error/value: accepted at 0.02 absolute; 2.1 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.steady-state-error-margin" description="generated: test-case requirement met by claim fixed-step-response-check.steady-state-error/margin">
+          <stc:Content>fixed-step-response-check.steady-state-error/margin: accepted at 0.02 absolute; 2.1 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.damping-ratio-verdict" description="generated: test-case requirement met by claim fixed-step-response-check.damping-ratio/verdict">
+          <stc:Content>fixed-step-response-check.damping-ratio/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.damping-ratio-value" description="generated: test-case requirement met by claim fixed-step-response-check.damping-ratio/value">
+          <stc:Content>fixed-step-response-check.damping-ratio/value: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.damping-ratio-margin" description="generated: test-case requirement met by claim fixed-step-response-check.damping-ratio/margin">
+          <stc:Content>fixed-step-response-check.damping-ratio/margin: accepted at 0.02 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.decay-ratio-verdict" description="generated: test-case requirement met by claim fixed-step-response-check.decay-ratio/verdict">
+          <stc:Content>fixed-step-response-check.decay-ratio/verdict: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.decay-ratio-value" description="generated: test-case requirement met by claim fixed-step-response-check.decay-ratio/value">
+          <stc:Content>fixed-step-response-check.decay-ratio/value: accepted at 0.03 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-fixed-step-response-check.decay-ratio-margin" description="generated: test-case requirement met by claim fixed-step-response-check.decay-ratio/margin">
+          <stc:Content>fixed-step-response-check.decay-ratio/margin: accepted at 0.03 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+    </mtmd:DefineTestCaseRequirements>
+    <mtmd:VerifyRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyRequirements-req-fixed-step-response-check.damping-ratio" xlink:type="simple" xlink:href="#req-fixed-step-response-check.damping-ratio" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-fixed-step-response-check.decay-ratio" xlink:type="simple" xlink:href="#req-fixed-step-response-check.decay-ratio" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-fixed-step-response-check.delay-time" xlink:type="simple" xlink:href="#req-fixed-step-response-check.delay-time" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-fixed-step-response-check.overshoot" xlink:type="simple" xlink:href="#req-fixed-step-response-check.overshoot" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-fixed-step-response-check.rise-time" xlink:type="simple" xlink:href="#req-fixed-step-response-check.rise-time" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-fixed-step-response-check.settling-time" xlink:type="simple" xlink:href="#req-fixed-step-response-check.settling-time" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-fixed-step-response-check.steady-state-error" xlink:type="simple" xlink:href="#req-fixed-step-response-check.steady-state-error" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-fixed-step-response-check.undershoot" xlink:type="simple" xlink:href="#req-fixed-step-response-check.undershoot" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.a1" xlink:type="simple" xlink:href="#req-signal-step-response.a1" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.a2" xlink:type="simple" xlink:href="#req-signal-step-response.a2" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.a3" xlink:type="simple" xlink:href="#req-signal-step-response.a3" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.active" xlink:type="simple" xlink:href="#req-signal-step-response.active" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.decay-ratio" xlink:type="simple" xlink:href="#req-signal-step-response.decay-ratio" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.delay-time" xlink:type="simple" xlink:href="#req-signal-step-response.delay-time" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.delta-y" xlink:type="simple" xlink:href="#req-signal-step-response.delta-y" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.error" xlink:type="simple" xlink:href="#req-signal-step-response.error" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.n-extrema" xlink:type="simple" xlink:href="#req-signal-step-response.n-extrema" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.n-steps" xlink:type="simple" xlink:href="#req-signal-step-response.n-steps" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.overshoot" xlink:type="simple" xlink:href="#req-signal-step-response.overshoot" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.rise-time" xlink:type="simple" xlink:href="#req-signal-step-response.rise-time" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.settling-time" xlink:type="simple" xlink:href="#req-signal-step-response.settling-time" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.t-half" xlink:type="simple" xlink:href="#req-signal-step-response.t-half" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.t-level1" xlink:type="simple" xlink:href="#req-signal-step-response.t-level1" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.t-level2" xlink:type="simple" xlink:href="#req-signal-step-response.t-level2" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.t-peak" xlink:type="simple" xlink:href="#req-signal-step-response.t-peak" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.undershoot" xlink:type="simple" xlink:href="#req-signal-step-response.undershoot" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.y-inf" xlink:type="simple" xlink:href="#req-signal-step-response.y-inf" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.y0" xlink:type="simple" xlink:href="#req-signal-step-response.y0" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-signal-step-response.zeta" xlink:type="simple" xlink:href="#req-signal-step-response.zeta" description="generated: read for VerifyRequirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyRequirements" description="generated: the sign-off report: the page a person reviews to decide VerifyRequirements" source="Resources/Traceability/reports/Requirements-step-response.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyRequirements>
+  </mtmd:RequirementsPhase>
+  <mtmd:DesignPhase>
+    <mtmd:DefineModelDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.y0" description="generated: behaviour signal-step-response.y0 on StepResponse">
+          <stc:Content>StepResponse offers y0; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.y-inf" description="generated: behaviour signal-step-response.y-inf on StepResponse">
+          <stc:Content>StepResponse offers yInf; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.delta-y" description="generated: behaviour signal-step-response.delta-y on StepResponse">
+          <stc:Content>StepResponse offers deltaY; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.overshoot" description="generated: behaviour signal-step-response.overshoot on StepResponse">
+          <stc:Content>StepResponse offers overshoot; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.undershoot" description="generated: behaviour signal-step-response.undershoot on StepResponse">
+          <stc:Content>StepResponse offers undershoot; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.t-peak" description="generated: behaviour signal-step-response.t-peak on StepResponse">
+          <stc:Content>StepResponse offers tPeak; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.t-level1" description="generated: behaviour signal-step-response.t-level1 on StepResponse">
+          <stc:Content>StepResponse offers tLevel1; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.t-half" description="generated: behaviour signal-step-response.t-half on StepResponse">
+          <stc:Content>StepResponse offers tHalf; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.t-level2" description="generated: behaviour signal-step-response.t-level2 on StepResponse">
+          <stc:Content>StepResponse offers tLevel2; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.rise-time" description="generated: behaviour signal-step-response.rise-time on StepResponse">
+          <stc:Content>StepResponse offers riseTime; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.delay-time" description="generated: behaviour signal-step-response.delay-time on StepResponse">
+          <stc:Content>StepResponse offers delayTime; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.settling-time" description="generated: behaviour signal-step-response.settling-time on StepResponse">
+          <stc:Content>StepResponse offers settlingTime; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.error" description="generated: behaviour signal-step-response.error on StepResponse">
+          <stc:Content>StepResponse offers error; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.a1" description="generated: behaviour signal-step-response.a1 on StepResponse">
+          <stc:Content>StepResponse offers a1; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.a2" description="generated: behaviour signal-step-response.a2 on StepResponse">
+          <stc:Content>StepResponse offers a2; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.a3" description="generated: behaviour signal-step-response.a3 on StepResponse">
+          <stc:Content>StepResponse offers a3; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.zeta" description="generated: behaviour signal-step-response.zeta on StepResponse">
+          <stc:Content>StepResponse offers zeta; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.decay-ratio" description="generated: behaviour signal-step-response.decay-ratio on StepResponse">
+          <stc:Content>StepResponse offers decayRatio; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.n-steps" description="generated: behaviour signal-step-response.n-steps on StepResponse">
+          <stc:Content>StepResponse offers nSteps; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.n-extrema" description="generated: behaviour signal-step-response.n-extrema on StepResponse">
+          <stc:Content>StepResponse offers nExtrema; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-signal-step-response.active" description="generated: behaviour signal-step-response.active on StepResponse">
+          <stc:Content>StepResponse offers active; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-fixed-step-response-check.overshoot" description="generated: behaviour fixed-step-response-check.overshoot on StepResponseCheck">
+          <stc:Content>StepResponseCheck offers y, value, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-fixed-step-response-check.undershoot" description="generated: behaviour fixed-step-response-check.undershoot on StepResponseCheck">
+          <stc:Content>StepResponseCheck offers y, value, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-fixed-step-response-check.rise-time" description="generated: behaviour fixed-step-response-check.rise-time on StepResponseCheck">
+          <stc:Content>StepResponseCheck offers y, value, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-fixed-step-response-check.delay-time" description="generated: behaviour fixed-step-response-check.delay-time on StepResponseCheck">
+          <stc:Content>StepResponseCheck offers y, value, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-fixed-step-response-check.settling-time" description="generated: behaviour fixed-step-response-check.settling-time on StepResponseCheck">
+          <stc:Content>StepResponseCheck offers y, value, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-fixed-step-response-check.steady-state-error" description="generated: behaviour fixed-step-response-check.steady-state-error on StepResponseCheck">
+          <stc:Content>StepResponseCheck offers y, value, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-fixed-step-response-check.damping-ratio" description="generated: behaviour fixed-step-response-check.damping-ratio on StepResponseCheck">
+          <stc:Content>StepResponseCheck offers y, value, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-fixed-step-response-check.decay-ratio" description="generated: behaviour fixed-step-response-check.decay-ratio on StepResponseCheck">
+          <stc:Content>StepResponseCheck offers y, value, margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelDesignSpecification>
+    <mtmd:DefineTestCaseDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.y0-definition" description="generated: claim signal-step-response.y0/definition">
+          <stc:Content>The output y0 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.y-inf-definition" description="generated: claim signal-step-response.y-inf/definition">
+          <stc:Content>The output yInf equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.delta-y-definition" description="generated: claim signal-step-response.delta-y/definition">
+          <stc:Content>The output deltaY equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.overshoot-definition" description="generated: claim signal-step-response.overshoot/definition">
+          <stc:Content>The output overshoot equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.undershoot-definition" description="generated: claim signal-step-response.undershoot/definition">
+          <stc:Content>The output undershoot equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.t-peak-definition" description="generated: claim signal-step-response.t-peak/definition">
+          <stc:Content>The output tPeak equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.t-level1-definition" description="generated: claim signal-step-response.t-level1/definition">
+          <stc:Content>The output tLevel1 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.t-half-definition" description="generated: claim signal-step-response.t-half/definition">
+          <stc:Content>The output tHalf equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.t-level2-definition" description="generated: claim signal-step-response.t-level2/definition">
+          <stc:Content>The output tLevel2 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.rise-time-definition" description="generated: claim signal-step-response.rise-time/definition">
+          <stc:Content>The output riseTime equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.delay-time-definition" description="generated: claim signal-step-response.delay-time/definition">
+          <stc:Content>The output delayTime equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.settling-time-definition" description="generated: claim signal-step-response.settling-time/definition">
+          <stc:Content>The output settlingTime equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.error-definition" description="generated: claim signal-step-response.error/definition">
+          <stc:Content>The output error equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.a1-definition" description="generated: claim signal-step-response.a1/definition">
+          <stc:Content>The output a1 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.a2-definition" description="generated: claim signal-step-response.a2/definition">
+          <stc:Content>The output a2 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.a3-definition" description="generated: claim signal-step-response.a3/definition">
+          <stc:Content>The output a3 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.zeta-definition" description="generated: claim signal-step-response.zeta/definition">
+          <stc:Content>The output zeta equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.decay-ratio-definition" description="generated: claim signal-step-response.decay-ratio/definition">
+          <stc:Content>The output decayRatio equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.n-steps-definition" description="generated: claim signal-step-response.n-steps/definition">
+          <stc:Content>The output nSteps equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.n-extrema-definition" description="generated: claim signal-step-response.n-extrema/definition">
+          <stc:Content>The output nExtrema equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-signal-step-response.active-definition" description="generated: claim signal-step-response.active/definition">
+          <stc:Content>The output active equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent) -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1; evidence report sec 3.5; 9 tests in Testing.SignalAnalysis.StepResponse</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.overshoot-verdict" description="generated: claim fixed-step-response-check.overshoot/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric Overshoot. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: bound = 30, 50, 0.3, 0.5; boundIsPercent = true, false; samplePeriod = 1, 0.01; T_window = 4, 8; band = 0.05; threshold = 0, 1.5; scale = 1, 10; level1 = 0.1; level2 = 0.9; bandIsFraction = true; target = Reference; yRef = 1; computeMargin = false; evidence report sec 3.5; 12 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.overshoot-value" description="generated: claim fixed-step-response-check.overshoot/value">
+          <stc:Content>The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric Overshoot. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute; 2.1 absolute, checked in every establishing test; domain as run: bound = 30, 50, 0.3; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1, 10; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 4 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.overshoot-margin" description="generated: claim fixed-step-response-check.overshoot/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric Overshoot. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute; 2.1 absolute, checked in every establishing test; domain as run: bound = 30, 50, 0.3; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1, 10; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 4 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.undershoot-verdict" description="generated: claim fixed-step-response-check.undershoot/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric Undershoot. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: bound = 10, 25; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 2 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.undershoot-value" description="generated: claim fixed-step-response-check.undershoot/value">
+          <stc:Content>The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric Undershoot. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 2.1 absolute, checked in every establishing test; domain as run: bound = 10, 25; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 2 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.undershoot-margin" description="generated: claim fixed-step-response-check.undershoot/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric Undershoot. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 2.1 absolute, checked in every establishing test; domain as run: bound = 10, 25; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 2 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.rise-time-verdict" description="generated: claim fixed-step-response-check.rise-time/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric RiseTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: bound = 1, 2, 5, 0.3; boundIsPercent = true; samplePeriod = 1, 0.01; T_window = 4, 8; band = 0.05; threshold = 0; scale = 1; level1 = 0.1, 0.25; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 6 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.rise-time-value" description="generated: claim fixed-step-response-check.rise-time/value">
+          <stc:Content>The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric RiseTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: bound = 1, 5, 0.3; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 5 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.rise-time-margin" description="generated: claim fixed-step-response-check.rise-time/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric RiseTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: bound = 1, 5, 0.3; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 5 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.delay-time-verdict" description="generated: claim fixed-step-response-check.delay-time/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric DelayTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: bound = 1, 2, 5, 0.5; boundIsPercent = true; samplePeriod = 1, 0.01; T_window = 4, 8; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 4 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.delay-time-value" description="generated: claim fixed-step-response-check.delay-time/value">
+          <stc:Content>The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric DelayTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: bound = 1, 5, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 3 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.delay-time-margin" description="generated: claim fixed-step-response-check.delay-time/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric DelayTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: bound = 1, 5, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 3 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.settling-time-verdict" description="generated: claim fixed-step-response-check.settling-time/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric SettlingTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: bound = 3, 5, 2.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05, 0.15; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true, false; evidence report sec 3.5; 4 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.settling-time-value" description="generated: claim fixed-step-response-check.settling-time/value">
+          <stc:Content>The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric SettlingTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: bound = 3, 5, 2.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05, 0.15; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true, false; evidence report sec 3.5; 4 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.settling-time-margin" description="generated: claim fixed-step-response-check.settling-time/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric SettlingTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: bound = 3, 5, 2.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05, 0.15; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true, false; evidence report sec 3.5; 4 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.steady-state-error-verdict" description="generated: claim fixed-step-response-check.steady-state-error/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric SteadyStateError. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: bound = 5, 0.05; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4, 8; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 3 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.steady-state-error-value" description="generated: claim fixed-step-response-check.steady-state-error/value">
+          <stc:Content>The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric SteadyStateError. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute; 2.1 absolute, checked in every establishing test; domain as run: bound = 5, 0.05; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 2 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.steady-state-error-margin" description="generated: claim fixed-step-response-check.steady-state-error/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric SteadyStateError. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute; 2.1 absolute, checked in every establishing test; domain as run: bound = 5, 0.05; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 2 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.damping-ratio-verdict" description="generated: claim fixed-step-response-check.damping-ratio/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric DampingRatio. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 2 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.damping-ratio-value" description="generated: claim fixed-step-response-check.damping-ratio/value">
+          <stc:Content>The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric DampingRatio. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 2 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.damping-ratio-margin" description="generated: claim fixed-step-response-check.damping-ratio/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric DampingRatio. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.02 absolute, checked in every establishing test; domain as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 2 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.decay-ratio-verdict" description="generated: claim fixed-step-response-check.decay-ratio/verdict">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant, for the metric DecayRatio. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 3 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.decay-ratio-value" description="generated: claim fixed-step-response-check.decay-ratio/value">
+          <stc:Content>The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric DecayRatio. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.03 absolute, checked in every establishing test; domain as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 3 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-fixed-step-response-check.decay-ratio-margin" description="generated: claim fixed-step-response-check.decay-ratio/margin">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant, for the metric DecayRatio. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response -- referent closed-form, accepted at 0.03 absolute, checked in every establishing test; domain as run: bound = 0.1, 0.5; boundIsPercent = true; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; evidence report sec 3.5; 3 tests in Testing.ChecksInFixedWindow.StepResponseCheck</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineTestCaseDesignSpecification" description="generated">
+          <stc:Content>One test-case design per claim: the check table, its referent class and the tolerance it was accepted at.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineTestCaseDesignSpecification>
+    <mtmd:VerifyDesignSpecification>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-fixed-step-response-check.damping-ratio" xlink:type="simple" xlink:href="#eff-fixed-step-response-check.damping-ratio" description="generated: read for VerifyDesignSpecification"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyDesignSpecification" description="generated: the sign-off report: the page a person reviews to decide VerifyDesignSpecification" source="Resources/Traceability/reports/Requirements-step-response.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyDesignSpecification>
+  </mtmd:DesignPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:ImplementModel>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementModel-eff-fixed-step-response-check.damping-ratio" xlink:type="simple" xlink:href="#eff-fixed-step-response-check.damping-ratio" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-fixed-step-response-check.decay-ratio" xlink:type="simple" xlink:href="#eff-fixed-step-response-check.decay-ratio" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-fixed-step-response-check.delay-time" xlink:type="simple" xlink:href="#eff-fixed-step-response-check.delay-time" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-fixed-step-response-check.overshoot" xlink:type="simple" xlink:href="#eff-fixed-step-response-check.overshoot" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-fixed-step-response-check.rise-time" xlink:type="simple" xlink:href="#eff-fixed-step-response-check.rise-time" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-fixed-step-response-check.settling-time" xlink:type="simple" xlink:href="#eff-fixed-step-response-check.settling-time" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-fixed-step-response-check.steady-state-error" xlink:type="simple" xlink:href="#eff-fixed-step-response-check.steady-state-error" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-fixed-step-response-check.undershoot" xlink:type="simple" xlink:href="#eff-fixed-step-response-check.undershoot" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.a1" xlink:type="simple" xlink:href="#eff-signal-step-response.a1" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.a2" xlink:type="simple" xlink:href="#eff-signal-step-response.a2" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.a3" xlink:type="simple" xlink:href="#eff-signal-step-response.a3" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.active" xlink:type="simple" xlink:href="#eff-signal-step-response.active" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.decay-ratio" xlink:type="simple" xlink:href="#eff-signal-step-response.decay-ratio" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.delay-time" xlink:type="simple" xlink:href="#eff-signal-step-response.delay-time" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.delta-y" xlink:type="simple" xlink:href="#eff-signal-step-response.delta-y" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.error" xlink:type="simple" xlink:href="#eff-signal-step-response.error" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.n-extrema" xlink:type="simple" xlink:href="#eff-signal-step-response.n-extrema" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.n-steps" xlink:type="simple" xlink:href="#eff-signal-step-response.n-steps" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.overshoot" xlink:type="simple" xlink:href="#eff-signal-step-response.overshoot" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.rise-time" xlink:type="simple" xlink:href="#eff-signal-step-response.rise-time" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.settling-time" xlink:type="simple" xlink:href="#eff-signal-step-response.settling-time" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.t-half" xlink:type="simple" xlink:href="#eff-signal-step-response.t-half" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.t-level1" xlink:type="simple" xlink:href="#eff-signal-step-response.t-level1" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.t-level2" xlink:type="simple" xlink:href="#eff-signal-step-response.t-level2" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.t-peak" xlink:type="simple" xlink:href="#eff-signal-step-response.t-peak" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.undershoot" xlink:type="simple" xlink:href="#eff-signal-step-response.undershoot" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.y-inf" xlink:type="simple" xlink:href="#eff-signal-step-response.y-inf" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.y0" xlink:type="simple" xlink:href="#eff-signal-step-response.y0" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-signal-step-response.zeta" xlink:type="simple" xlink:href="#eff-signal-step-response.zeta" description="generated: the behaviours the class implements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/Requirements_Credibility_Part1.ipynb#sec-2.7"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-StepResponse" description="generated" source="modelica://Requirements.SignalAnalysis.StepResponse"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-StepResponseCheck" description="generated" source="modelica://Requirements.ChecksInFixedWindow.StepResponseCheck"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementModel" description="generated">
+          <stc:Content>The Modelica classes of this family, each carrying its __CMP_Evidence record.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementModel>
+    <mtmd:ImplementTestCase>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.damping-ratio-margin" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.damping-ratio-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.damping-ratio-value" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.damping-ratio-value" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.damping-ratio-verdict" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.damping-ratio-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.decay-ratio-margin" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.decay-ratio-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.decay-ratio-value" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.decay-ratio-value" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.decay-ratio-verdict" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.decay-ratio-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.delay-time-margin" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.delay-time-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.delay-time-value" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.delay-time-value" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.delay-time-verdict" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.delay-time-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.overshoot-margin" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.overshoot-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.overshoot-value" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.overshoot-value" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.overshoot-verdict" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.overshoot-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.rise-time-margin" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.rise-time-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.rise-time-value" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.rise-time-value" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.rise-time-verdict" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.rise-time-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.settling-time-margin" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.settling-time-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.settling-time-value" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.settling-time-value" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.settling-time-verdict" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.settling-time-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.steady-state-error-margin" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.steady-state-error-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.steady-state-error-value" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.steady-state-error-value" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.steady-state-error-verdict" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.steady-state-error-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.undershoot-margin" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.undershoot-margin" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.undershoot-value" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.undershoot-value" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-fixed-step-response-check.undershoot-verdict" xlink:type="simple" xlink:href="#claim-fixed-step-response-check.undershoot-verdict" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.a1-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.a1-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.a2-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.a2-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.a3-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.a3-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.active-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.active-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.decay-ratio-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.decay-ratio-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.delay-time-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.delay-time-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.delta-y-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.delta-y-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.error-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.error-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.n-extrema-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.n-extrema-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.n-steps-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.n-steps-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.overshoot-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.overshoot-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.rise-time-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.rise-time-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.settling-time-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.settling-time-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.t-half-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.t-half-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.t-level1-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.t-level1-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.t-level2-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.t-level2-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.t-peak-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.t-peak-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.undershoot-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.undershoot-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.y-inf-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.y-inf-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.y0-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.y0-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-signal-step-response.zeta-definition" xlink:type="simple" xlink:href="#claim-signal-step-response.zeta-definition" description="generated: the claims the test establishes"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/requirements_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Base" description="generated" source="modelica://Testing.SignalAnalysis.StepResponse.Base"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-CoarseSamples" description="generated" source="modelica://Testing.SignalAnalysis.StepResponse.CoarseSamples"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DisturbanceWithRipple" description="generated" source="modelica://Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Levels" description="generated" source="modelica://Testing.SignalAnalysis.StepResponse.Levels"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Monotone" description="generated" source="modelica://Testing.SignalAnalysis.StepResponse.Monotone"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Negative" description="generated" source="modelica://Testing.SignalAnalysis.StepResponse.Negative"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-OneExtremum" description="generated" source="modelica://Testing.SignalAnalysis.StepResponse.OneExtremum"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-RestsOnLevel" description="generated" source="modelica://Testing.SignalAnalysis.StepResponse.RestsOnLevel"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-StronglyDamped" description="generated" source="modelica://Testing.SignalAnalysis.StepResponse.StronglyDamped"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-BelowThreshold" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.BelowThreshold"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-ClosedByNextStep" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.ClosedByNextStep"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DecidedAfterNextStep" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DecidedAfterNextStep"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Disturbance" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.Disturbance"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DisturbanceAbsolute" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DisturbanceAbsolute"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-NoMargin" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.NoMargin"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-OvershootAbsolute" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.OvershootAbsolute"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-OvershootAtBound" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.OvershootAtBound"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-OvershootEqualsBound" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.OvershootEqualsBound"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-OvershootExceeded" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.OvershootExceeded"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Scale" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.Scale"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Undershoot" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.Undershoot"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-UndershootExceeded" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.UndershootExceeded"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-RiseTime" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.RiseTime"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-RiseTimeAfterDeadTime" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAfterDeadTime"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-RiseTimeAtBound" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAtBound"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-RiseTimeExceeded" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeExceeded"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-RiseTimeNeverRises" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeNeverRises"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-RiseTimeUpperLevelMissed" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeUpperLevelMissed"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DelayTime" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DelayTime"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DelayTimeAtBound" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeAtBound"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DelayTimeExceeded" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeExceeded"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DelayTimeNeverReached" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeNeverReached"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SettlingBandAbsolute" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.SettlingBandAbsolute"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SettlingTime" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTime"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SettlingTimeExceeded" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeExceeded"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SettlingTimeNeverSettled" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeNeverSettled"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-NextStepBeforeWindowEnds" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.NextStepBeforeWindowEnds"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SteadyStateError" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateError"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SteadyStateErrorAbsolute" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateErrorAbsolute"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DampingRatio" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatio"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DampingRatioMissed" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatioMissed"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DecayRatio" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatio"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DecayRatioEarly" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioEarly"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-DecayRatioExceeded" description="generated" source="modelica://Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioExceeded"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementTestCase" description="generated">
+          <stc:Content>The test models whose __CMP_Establishes names this family's claims.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementTestCase>
+    <mtmd:IntegrateSimulation>
+      <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-StepResponse" xlink:type="simple" xlink:href="#model-StepResponse" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-StepResponseCheck" xlink:type="simple" xlink:href="#model-StepResponseCheck" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Base" xlink:type="simple" xlink:href="#test-Base" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-BelowThreshold" xlink:type="simple" xlink:href="#test-BelowThreshold" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-ClosedByNextStep" xlink:type="simple" xlink:href="#test-ClosedByNextStep" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-CoarseSamples" xlink:type="simple" xlink:href="#test-CoarseSamples" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DampingRatio" xlink:type="simple" xlink:href="#test-DampingRatio" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DampingRatioMissed" xlink:type="simple" xlink:href="#test-DampingRatioMissed" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DecayRatio" xlink:type="simple" xlink:href="#test-DecayRatio" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DecayRatioEarly" xlink:type="simple" xlink:href="#test-DecayRatioEarly" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DecayRatioExceeded" xlink:type="simple" xlink:href="#test-DecayRatioExceeded" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DecidedAfterNextStep" xlink:type="simple" xlink:href="#test-DecidedAfterNextStep" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DelayTime" xlink:type="simple" xlink:href="#test-DelayTime" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DelayTimeAtBound" xlink:type="simple" xlink:href="#test-DelayTimeAtBound" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DelayTimeExceeded" xlink:type="simple" xlink:href="#test-DelayTimeExceeded" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DelayTimeNeverReached" xlink:type="simple" xlink:href="#test-DelayTimeNeverReached" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Disturbance" xlink:type="simple" xlink:href="#test-Disturbance" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DisturbanceAbsolute" xlink:type="simple" xlink:href="#test-DisturbanceAbsolute" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-DisturbanceWithRipple" xlink:type="simple" xlink:href="#test-DisturbanceWithRipple" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Levels" xlink:type="simple" xlink:href="#test-Levels" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Monotone" xlink:type="simple" xlink:href="#test-Monotone" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Negative" xlink:type="simple" xlink:href="#test-Negative" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-NextStepBeforeWindowEnds" xlink:type="simple" xlink:href="#test-NextStepBeforeWindowEnds" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-NoMargin" xlink:type="simple" xlink:href="#test-NoMargin" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-OneExtremum" xlink:type="simple" xlink:href="#test-OneExtremum" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-OvershootAbsolute" xlink:type="simple" xlink:href="#test-OvershootAbsolute" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-OvershootAtBound" xlink:type="simple" xlink:href="#test-OvershootAtBound" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-OvershootEqualsBound" xlink:type="simple" xlink:href="#test-OvershootEqualsBound" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-OvershootExceeded" xlink:type="simple" xlink:href="#test-OvershootExceeded" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-RestsOnLevel" xlink:type="simple" xlink:href="#test-RestsOnLevel" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-RiseTime" xlink:type="simple" xlink:href="#test-RiseTime" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-RiseTimeAfterDeadTime" xlink:type="simple" xlink:href="#test-RiseTimeAfterDeadTime" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-RiseTimeAtBound" xlink:type="simple" xlink:href="#test-RiseTimeAtBound" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-RiseTimeExceeded" xlink:type="simple" xlink:href="#test-RiseTimeExceeded" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-RiseTimeNeverRises" xlink:type="simple" xlink:href="#test-RiseTimeNeverRises" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-RiseTimeUpperLevelMissed" xlink:type="simple" xlink:href="#test-RiseTimeUpperLevelMissed" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Scale" xlink:type="simple" xlink:href="#test-Scale" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SettlingBandAbsolute" xlink:type="simple" xlink:href="#test-SettlingBandAbsolute" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SettlingTime" xlink:type="simple" xlink:href="#test-SettlingTime" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SettlingTimeExceeded" xlink:type="simple" xlink:href="#test-SettlingTimeExceeded" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SettlingTimeNeverSettled" xlink:type="simple" xlink:href="#test-SettlingTimeNeverSettled" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SteadyStateError" xlink:type="simple" xlink:href="#test-SteadyStateError" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SteadyStateErrorAbsolute" xlink:type="simple" xlink:href="#test-SteadyStateErrorAbsolute" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-StronglyDamped" xlink:type="simple" xlink:href="#test-StronglyDamped" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Undershoot" xlink:type="simple" xlink:href="#test-Undershoot" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-UndershootExceeded" xlink:type="simple" xlink:href="#test-UndershootExceeded" description="generated: the tests integrated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/requirements_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report" description="generated: the executed credibility report: every section's tables and verdicts, part 1 of 3" source="Resources/Notebooks/Requirements_Credibility_Part1.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-2" description="generated: the executed credibility report: every section's tables and verdicts, part 2 of 3" source="Resources/Notebooks/Requirements_Credibility_Part2.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-3" description="generated: the executed credibility report: every section's tables and verdicts, part 3 of 3" source="Resources/Notebooks/Requirements_Credibility_Part3.ipynb"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-IntegrateSimulation" description="generated">
+          <stc:Content>Integration is the whole library compiling and every test model running in the tool the report was executed in; the regression suite's reference set is the second witness.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:IntegrateSimulation>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Input>
+        <stc:Resource kind="report" type="application/x-ipynb+json" id="sec-3.5" description="generated: report section 3.5: Step-response metrics" source="Resources/Notebooks/Requirements_Credibility_Part1.ipynb#sec-3.5"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Family step-response: 2 class(es) with records of 2, 29 behaviour(s), 45 claim(s) -- referents closed-form 45; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>Report sections cited by this family's claims (a shared section belongs to every family whose claim cites it).</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+    <mtmd:DeriveSimulationSetupQualityVerdict>
+      <stc:Input>
+        <stc:ResourceReference id="input-DeriveSimulationSetupQualityVerdict-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DeriveSimulationSetupQualityVerdict"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DeriveSimulationSetupQualityVerdict" description="generated: the sign-off report: the page a person reviews to decide DeriveSimulationSetupQualityVerdict" source="Resources/Traceability/reports/Requirements-step-response.md"/>
+      </stc:Procedure>
+    </mtmd:DeriveSimulationSetupQualityVerdict>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment id="sig-ca0cdcd6211e">
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/Requirements-step-response.md"/>
+      </stc:Procedure>
+    <stc:Output><stc:Resource kind="document" type="text/plain" id="signoff-DecideModelingObjectiveFulfillment-output-approved" description="signoff"><stc:Content>Approved</stc:Content></stc:Resource></stc:Output><stc:Rationale><stc:Resource kind="rationale" type="text/plain" id="signoff-DecideModelingObjectiveFulfillment-rationale-approved" description="signoff"><stc:Content>Covers all needed cases for step response analysis</stc:Content></stc:Resource></stc:Rationale><stc:LifeCycleInformation><stc:Approved date="2026-12-30T16:13:02Z"><stc:Responsible organization="Model Based Innovation LLC" role="library owner" name="Hubertus Tummescheit"/><ssc:Signature role="authenticity" type="application/xml"><ssc:Content><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Id="SignXMLSignatureCF610ADD"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#sig-ca0cdcd6211e" Id="SignXMLReference01AF7A78"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2006/12/xml-c14n11"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>OhivA/4O/fAEVBANO14GePtAn7DYoe1y4/vl2gyLG/Y=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLSignatureCF610ADD-SignedProperties9D9EA93B" Type="http://uri.etsi.org/01903#SignedProperties"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>yQAJqs8dUuVzNxwD/Yz4TL9rH8/uJyhVEO3jMLY0fEg=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLCertificate75C30FE0" Id="SignXMLReference5DFE1EAC"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>qp8Dwl1cSLUM5LLUyku20aiVZjTFLrR2E2sAXlV0VXw=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>UvYFPfz53D51aTi8frVXi7dCwKNYHXZpDAh9FSJbqq2o80+CTa9b+6MxPz03kAg/1KpOp9vA5Mnoo3Dqm+LEn1yZkJZ9bh/LnCt46fLTyYyS175rH9HNJf9Oz+ShSdmh4gNvwdkTvmGzNLIMsChgPaetBXszv6JJs1HyVIgGxmty2hVvvOSkEmwpFctkzZAph6W3hUhI2Mmg8bHvvPRiWKzOx9POx0iCTF80JhjZ03xs1F/lKVDJAFeHsZ08EQOMBQ9Y2Hi3TkaTbFgBl1ExaiZvZJNuZ0ZcJczFWRAtdCYKFtgnJ+ZAkrxnEUpdocxjq9M16vs0uif99oKh9SHL3A==</ds:SignatureValue><ds:KeyInfo Id="SignXMLCertificate75C30FE0"><ds:X509Data><ds:X509Certificate>MIIDVTCCAj2gAwIBAgIUbgl1FvMpTqaQ0RFSFDuhNlSBx+cwDQYJKoZIhvcNAQEL
+BQAwRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNVBAoMGk1v
+ZGVsIEJhc2VkIElubm92YXRpb24gTExDMB4XDTI2MTIzMDE1NDQwMloXDTI3MTIz
+MDE1NDQwMlowRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNV
+BAoMGk1vZGVsIEJhc2VkIElubm92YXRpb24gTExDMIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAtOq+8ZWrtoBSwo+QDCkDSzlvkTwzc2ql6tLVbZGovYiq
+NDThUujK45mt9WiJMlPfhfwUzdU76FznImPk1tdMXrB7Wik8/lVa18fCTKbSQGd4
+Cf/ZWVy984GirVG+MzdLkEi7cUMZrmdHcLvmNNHogjD5yMPTDEtP/87F5HlJrpWX
+luyo/6eKWAnt5V33WR/yAPYIy/56biXy0L2Ig+9IojbrFSUDqEFmrta8xu8JrKHQ
+I/0kfIHNc80pb2FpRX3EK5c/MzRK0MJ6xSyZ1poYqc+8tsz4+RWFMzGVPWR6hM/a
++fwMdslWEWw/wK6WFD+GwzU1QEWm61QYxdc0OQitEwIDAQABoz8wPTAMBgNVHRMB
+Af8EAjAAMA4GA1UdDwEB/wQEAwIGwDAdBgNVHQ4EFgQUkjqsqFtP3kXmcWofs/kU
+et6uzZQwDQYJKoZIhvcNAQELBQADggEBABhfr4vqphG6O9aQf+4HhCmHNk2JZGfw
+7yQnRZF1Pr9lFeEzOpGKSY4/lLJsEJGURVWzjotLY2SB+wEIvsjMlE0EHf1Ch9s7
+Gl/DOkEXgTuLhHZIUyF6cn9rYaQLtvsjlAla9h3cmSN1OyQS37deUlngiRTZrKsR
+Hwf6L/VInnMD9bqV/rSPsRjeLVsUKu7NP/TnmmJWL74SIY6CQhnGRFVlQtEhipwT
+1lCXCuhZa1LO2JHYw5kGzVdRWfnPrrwCnNNOG1LLfO9R0krLWIyf/uiQlC419r9s
+JTmtMenbnBPcgPigEAhtTJ3G3VQmHUWNoZrIpU2xe/HL+c6u+x1MQBM=
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties Target="#SignXMLSignatureCF610ADD"><xades:SignedProperties Id="SignXMLSignatureCF610ADD-SignedProperties9D9EA93B"><xades:SignedSignatureProperties><xades:SigningTime>2026-12-30T16:13:02+00:00</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>Z4SNzOmjiE71NRG7NiBXFK6bMgQOMTksUyOgYlyQrwc=</ds:DigestValue></xades:CertDigest></xades:Cert></xades:SigningCertificateV2><xades:SignerRoleV2><xades:ClaimedRoles><xades:ClaimedRole>library owner</xades:ClaimedRole></xades:ClaimedRoles></xades:SignerRoleV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#SignXMLReference01AF7A78"><xades:MimeType>text/xml</xades:MimeType></xades:DataObjectFormat><xades:DataObjectFormat ObjectReference="#SignXMLReference5DFE1EAC"><xades:MimeType>application/xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></ssc:Content></ssc:Signature></stc:Approved></stc:LifeCycleInformation></mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>

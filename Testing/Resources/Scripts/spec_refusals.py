@@ -3,7 +3,13 @@
 
 Each case is an existing test with one modifier, or a small model text where the guard sits in a function. A case passes only when the
 run fails and the message of that guard is in the log. The pattern lies inside one string literal of the assert and holds no < or >.
+
+run_tests.py loads all cases as a temporary package. ModCheck runs them on Modelon Impact from its case list: a case that only sets
+single values names the test and the values, every other case needs a model, and generate_tests.py writes it to Testing.RefusalCases.
 """
+
+import re
+import shutil
 
 T = "Testing."
 FW, SW, LB, LA, FT = T + "ChecksInFixedWindow.", T + "ChecksInSlidingWindow.", T + "LogicalBlocks.", T + "LinearAnalysis.", T + "ChecksInFixedWindow_withFFT."
@@ -45,6 +51,7 @@ for n, v in (("Below", 0), ("Above", 5)):
          f"  Integer u = if time < 0.5 then 1 else {v} \"Input\";\n  Requirements.Types.Property y = Requirements.LogicalFunctions.IntegerToProperty(u) \"Result\";\n")
 case("Every_NoDuration", "TimeLocators.Every", T + "TimeLocators.Every.Base", "dut(duration=0)", "Relationship 0 .{1,5} duration .{1,5} interval required")
 case("Every_WholeInterval", "TimeLocators.Every", T + "TimeLocators.Every.Base", "dut(duration=4)", "Relationship 0 .{1,5} duration .{1,5} interval required")
+case("AfterUntil_SameInstant", "TimeLocators.AfterUntil", T + "TimeLocators.AfterUntil.Base", "u2_(t={2, 3})", "u1 and u2 have a rising edge at the same instant")
 case("Modes_Frequency", "LinearAnalysis.eigenvaluesOfModes", LA + "ModeTableCheck.Base", "dut(f={0, 3})", "a mode's frequency is not positive")
 case("Modes_DampingNegative", "LinearAnalysis.eigenvaluesOfModes", LA + "ModeTableCheck.Base", "dut(zeta={-0.1, 0.3})", "a mode's damping ratio is not in")
 case("Modes_DampingOne", "LinearAnalysis.eigenvaluesOfModes", LA + "ModeTableCheck.Base", "dut(zeta={1, 0.3})", "a mode's damping ratio is not in")
@@ -77,10 +84,45 @@ OPEN = {
 }
 
 
+def values(c):
+    """The modifiers of a case as {name: value in YAML}, or None when the case needs a model of its own."""
+    m = re.fullmatch(r"(\w+)\((.*)\)", c["mods"])
+    if not (c["base"] and m):
+        return None
+    out = {}
+    for x in m[2].split(", "):
+        kv = re.fullmatch(r"(\w+)=(-?[\d.]+|true|false|\"[^\"]*\")", x)
+        if not kv:
+            return None
+        out[f"{m[1]}.{kv[1]}"] = kv[2]
+    return out
+
+
+def body(c):
+    return f"  extends {c['base']}({c['mods']});\n" if c["base"] else c["decl"]
+
+
+def write_models(gen, name, desc):
+    """Writes the package of the cases that need a model. None has an experiment annotation: run_tests.py takes such models for tests."""
+    d = gen.ROOT / name
+    if d.exists():
+        shutil.rmtree(d)
+    cases = [c for c in CASES if values(c) is None]
+    gen.write_package(d, "Testing", name, desc, "<p>Every model here is invalid on purpose. The library must stop it with the message of the assert "
+                      "that guards against the mistake; a model that runs to its end is a failed test. A tool that checks the whole package can "
+                      "therefore report errors here.</p>\n<p>Only the cases that need a model are here. The others set single values of an existing "
+                      "test: see <code>Resources/Scripts/spec_refusals.py</code>, which lists all of them.</p>", [c["name"] for c in cases])
+    for c in cases:
+        (d / (c["name"] + ".mo")).write_text(
+            f"within Testing.{name};\nmodel {c['name']} \"Must be refused by {c['guard']}\"\n{body(c)}"
+            f"  annotation (Documentation(info=\"<html>\n<p>Invalid on purpose: the run must stop with the message of the assert in "
+            f"<code>{c['guard']}</code>.</p>\n{gen.NOTICE}\n</html>\"));\nend {c['name']};\n")
+    return len(cases)
+
+
 def package():
-    """The Modelica text of all cases, loaded beside the libraries by the runner; not part of the Testing package, because none of them may run."""
+    """The Modelica text of all cases, loaded beside the libraries by run_tests.py."""
     out = ["package RefusalCases \"Models that must be refused\""]
     for c in CASES:
-        head = f"  model {c['name']}\n"
-        out.append(head + (f"    extends {c['base']}({c['mods']});\n" if c["base"] else c["decl"]) + f"  end {c['name']};")
+        out.append(f"  model {c['name']}\n  {body(c)}  end {c['name']};" if c["base"] else f"  model {c['name']}\n{body(c)}  end {c['name']};")
     return "\n".join(out) + "\nend RefusalCases;\n"

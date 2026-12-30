@@ -71,7 +71,7 @@ Dymola and OpenModelica record the values at the edge and need no delay.
     <td valign=\"top\"> Parameter <code>delay</code> added: terminate a fixed time after the edge, for tools that do not record the edge's own values at termination (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "49dbba9e7a138efd473503351b89d6a69e5e2d736405a0c7e7c6a9291a68eae4",
       effects = {
         __CMP_Effect(id = "logical-falling-edge-terminate.behaviour", provides = {"u"},

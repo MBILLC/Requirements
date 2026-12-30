@@ -1334,7 +1334,7 @@ The icon of a function depends on the the type of its output argument
 (whether it is Boolean or <a href=\"modelica://Requirements.Types.Property\">Property</a>).
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.3", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.3", updated = "2026-12-30T02:22:31Z",
       semanticHash = "bbfbad21c0e21857e27e3f436f12227ae6c4c062b714bacf103924536f3ef5a5",
       effects = {
         __CMP_Effect(id = "logic-functions.and4", provides = {"and4"},
