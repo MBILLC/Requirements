@@ -7,7 +7,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.25.0</b> (2026-12-29) in twenty-nine
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.25.0</b> (2026-12-30) in twenty-nine
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -74,7 +74,7 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>A Claude skill for the library: <code>Resources/skills/requirements-library</code></td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_24_0\">0.24.0</a></td><td>2026-12-29</td>
     <td>Tests that check the library against its definitions (package <code>Testing</code>), a credibility report, and the fixes of what the tests found</td></tr>
-<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_25_0\">0.25.0</a></td><td>2026-12-29</td>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_25_0\">0.25.0</a></td><td>2026-12-30</td>
     <td>Rising edges at the start of a phase count; <code>AfterUntil</code> refuses simultaneous edges; tests on Modelon Impact</td></tr>
 </table>
 

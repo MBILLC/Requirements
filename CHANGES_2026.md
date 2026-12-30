@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.25.0** (2026-12-29) in twenty-nine releases.
+**0.7.0** (Feb. 2025) to **0.25.0** (2026-12-30) in twenty-nine releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -39,7 +39,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.23.0 | 2026-12-04 | A fraction of a region: `ChecksInFixedWindow.RegionFraction` |
 | 0.23.1 | 2026-12-17 | A Claude skill for the library: `Resources/skills/requirements-library` |
 | 0.24.0 | 2026-12-29 | Tests that check the library against its definitions (package `Testing`), a credibility report, and the fixes of what the tests found |
-| 0.25.0 | 2026-12-29 | Rising edges at the start of a phase count; `AfterUntil` refuses simultaneous edges; tests on Modelon Impact |
+| 0.25.0 | 2026-12-30 | Rising edges at the start of a phase count; `AfterUntil` refuses simultaneous edges; tests on Modelon Impact |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
