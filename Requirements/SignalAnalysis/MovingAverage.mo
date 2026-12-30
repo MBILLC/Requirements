@@ -83,7 +83,7 @@ results in
    </tr>
 </table>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "22b936ae19bf5054b380ad6910bce4b814e3da67cf872fe85087069c6082d5b9",
       effects = {
         __CMP_Effect(id = "signal-moving-average.output", provides = {"y"},

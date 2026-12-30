@@ -2,8 +2,13 @@ Base
 InitialPhase
 CheckTrueAtStart
 NoEdge
+RiseAtStart
+RiseAtEnd
+BothInitiallyTrue
 Exceeded
 Zero
 ZeroInitialPhase
+ZeroBandInitialPhase
+StartExceeds
 Scale
 NoMargin

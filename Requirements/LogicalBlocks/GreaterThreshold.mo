@@ -29,7 +29,7 @@ This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.ThresholdComparisons\">ThresholdComparisons</a>.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "9bd99388395d767c2e00474c7cd805de49316a13dca3399d3d27d2668538753f",
       effects = {
         __CMP_Effect(id = "logical-greater-threshold.output", provides = {"y"},

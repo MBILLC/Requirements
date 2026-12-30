@@ -19,6 +19,34 @@ reference_dir: ../ReferenceResults
 # Reports go to the library's Resources/{HtmlReports,InteractiveReports,NotebookReports}/<this
 # folder>/ (ModCheck checks this against the Resources/ it finds above the case list).
 report_root: ../..
+# Files that cannot change a result of these cases (ModCheck's --changed-since, .github/workflows/regression.yml): a push
+# runs only the cases that a change can affect. The globs apply inside the library and, for a file outside of it, from the
+# top of the repository; the package Testing uses this library, not the other way round.
+selection_ignore:
+  - "**/*.md"
+  - "**/*.png"
+  - "**/*.svg"
+  - "**/package.order"
+  - "**/Results/**"
+  - "Resources/Images/**"
+  - "Resources/Documentation/**"
+  - "Resources/HtmlReports/**"
+  - "Resources/InteractiveReports/**"
+  - "Resources/NotebookReports/**"
+  - "Resources/ModCheck/**"
+  - "Resources/Scripts/**"
+  - "Resources/Testing/**"
+  - "Resources/skills/**"
+  - "Resources/C-Sources/test/**"
+  - "Resources/Notebooks/**"
+  - "Resources/Traceability/**"
+  - "Resources/credible-process.lock"
+  - "credible-process.yaml"
+  - "pyproject.toml"
+  - "LICENSE"
+  - "**/.gitignore"
+  - ".gitattributes"
+  - "Testing/**"
 
 sources:
   default:

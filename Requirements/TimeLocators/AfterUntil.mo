@@ -11,6 +11,8 @@ initial equation
   y = u1;
 equation
   when u1 then
+    assert(not edge(u2), "AfterUntil: u1 and u2 have a rising edge at the same instant, so the output is not defined.\n"
+      + "Pass the signal that shall act last through pre(), for example with Modelica.Blocks.Logical.Pre.");
     y = true;
   elsewhen u2 then
     y = false;
@@ -81,6 +83,13 @@ At a rising edge of Boolean input u1, output y = true until the Boolean input u2
 If input u1 = true at initialization, y = true.
 </p>
 
+<p>
+The inputs must not have a rising edge at the same instant: the output is not defined then, and the simulation stops with an error.
+If this can occur in a model, pass the signal that shall act last through <code>pre()</code>, for example with
+<a href=\"modelica://Modelica.Blocks.Logical.Pre\">Modelica.Blocks.Logical.Pre</a>. The two edges then come one after the other at the same
+instant, without a delay in time: with <code>u2</code> passed through <code>pre()</code> the output ends as false, with <code>u1</code> as true.
+</p>
+
 <h4>Example</h4>
 
 <p>
@@ -106,17 +115,17 @@ results in
    </tr>
 </table>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
-      semanticHash = "a048da7e250425a300e55faa59fccf9c663f9a02c111d55c65ee0ca558ee2636",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+      semanticHash = "84cb81a0ef60e02b130edcff6111f87be553ed1f236253639cf6e6f4799a42df",
       effects = {
         __CMP_Effect(id = "locator-after-until.output", provides = {"y"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
           __CMP_Claim(id = "locator-after-until.output/definition",
             referent = "closed-form",
-            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: true when the last rising edge of u1 is later than the last one of u2",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: true when the last rising edge of u1 is later than the last one of u2. Rising edges at the same instant are refused: refusal case AfterUntil_SameInstant",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: the stimuli of the establishing tests",
-            evidence = "report sec 3.7; 3 tests in Testing.TimeLocators.AfterUntil")})},
-      limitations = {"the case that both inputs rise at the same instant is not documented and not tested"}));
+            domain = "as run: u2 = last.y; u1 = last.y",
+            evidence = "report sec 3.7; 5 tests in Testing.TimeLocators.AfterUntil")})},
+      limitations = {"both inputs must not rise at the same instant: the simulation stops with an error (refusal case AfterUntil_SameInstant)"}));
 end AfterUntil;

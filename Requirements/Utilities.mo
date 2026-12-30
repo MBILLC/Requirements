@@ -237,7 +237,7 @@ inside a polygon). The signed distance is the margin of the polygonal-region che
 positive while a point stays inside its domain, negative when it leaves it.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.3", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.3", updated = "2026-12-30T02:22:31Z",
       semanticHash = "3048be73a7cf8f11001ac1e0cd97a1960d64d8ccca0f67c947df58dc83e0511e",
       effects = {
         __CMP_Effect(id = "polygon.distance", provides = {"distancePointToPolygon"},

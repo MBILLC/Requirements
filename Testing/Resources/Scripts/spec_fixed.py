@@ -171,6 +171,7 @@ family("BandDuration", O.band_duration, "Referent: the length of the set of inst
 # ---- counts of rising edges -----------------------------------------------------------------------------
 # Rising edges: outside a phase (0.5), three in the first phase, one in the second, one after it.
 RISE = dict(condition=cond2, check=Bool(0, "0.5", "0.7", 2, "2.5", 3, "3.5", 4, "4.5", 7, "7.5", 9, "9.5", "11.5"))
+RS = (1, "1.5", 3, "3.5", 4, "4.5", 8, 9)          # three edges in the first phase, the first of them at its start; one at the start of the second
 CINIT = dict(condition=Bool(1, 5), check=Bool(0, 1, 2, 3, 4))
 COUNT = [dict(name="InitialPhase", desc="The condition is true from the start", sig=CINIT,
               role="pairs with <code>Base</code> for <code>condition</code> at initialization"),
@@ -178,19 +179,34 @@ COUNT = [dict(name="InitialPhase", desc="The condition is true from the start", 
               sig=dict(condition=Bool(0, 2, 6, 8, 11), check=Bool(1, 4, 5, 7)),
               role="pairs with <code>Base</code> for a check that is true at the start of a phase: that is no rising edge"),
          dict(name="NoEdge", desc="No rising edge in any phase", sig=dict(check=Bool(0, "0.5", "0.7", 7, "7.5")),
-              role="pairs with <code>Base</code> for <code>check</code>; the edges between the phases must not count")]
-CROW = [("initial y", "condition", C("InitialPhase"), C("Base")),
+              role="pairs with <code>Base</code> for <code>check</code>; the edges between the phases must not count"),
+         dict(name="RiseAtStart", desc="Check rises at the instant at which each phase begins", sig=dict(check=Bool(0, *RS)),
+              role="pairs with <code>CheckTrueAtStart</code> for <code>edge(check)</code> at the start of a phase: this rising edge counts"),
+         dict(name="RiseAtEnd", desc="Check rises at the instant at which each phase ends", sig=dict(check=Bool(0, 2, 3, 6, 7, 11)),
+              role="pairs with <code>RiseAtStart</code>: a rising edge at the end does not count"),
+         dict(name="BothInitiallyTrue", desc="The condition and check are true from the start: check has no rising edge yet",
+              sig=dict(condition=Bool(1, 5, 7, 10), check=Bool(1, 1, 2, 3)),
+              role="pairs with <code>RiseAtStart</code>: a check that is true at t = 0 has not risen")]
+CROW = [("rising edge at the start", "edge(check)", C("RiseAtStart") + ", t = 1", C("CheckTrueAtStart") + ", t = 2"),
+        ("initial y", "condition", C("InitialPhase"), C("Base")),
         ("rising edge counted", "condition", C("Base") + ", t = 2", C("Base") + ", t = 0.5 and 7"),
         ("rising edge counted", "check", C("Base"), C("NoEdge"))]
 R3 = "three rising edges in the first phase, one in the second"
-FIRST = "InitialPhase"
 
-family("NoRising", O.no_rising, "Referent: the number of rising edges strictly inside the phase.",
+
+def start_exceeds(**params):
+    return dict(name="StartExceeds", desc="A rising edge at the start of a phase already exceeds the limit of 0", params=params, sig=dict(check=Bool(0, *RS)),
+                role="pairs with <code>RiseAtStart</code>: violated from the first instant of the phase")
+
+
+SROW = ("y at the start of a phase", "countRising above its limit", C("StartExceeds") + ", t = 1", C("RiseAtStart") + ", t = 1")
+
+family("NoRising", O.no_rising, "Referent: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not.",
        dict(desc=f"No rising edge allowed; {R3}", sig=RISE, role="violated in both phases"), [*COUNT, *common()],
        ("countRising",), [*CROW, ("y at the end of the phase", "y was Violated", C("Base"), C("NoEdge"))])
 
 ZI = dict(name="ZeroInitialPhase", desc="A limit of 0 in a phase that runs from the start", sig=CINIT)
-family("FixedRising", O.fixed_rising, "Referent: the number of rising edges strictly inside the phase.",
+family("FixedRising", O.fixed_rising, "Referent: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not.",
        dict(desc=f"Exactly 2 rising edges required; {R3}", sig=RISE, params=dict(nRising=2),
             role="reached and then exceeded (first phase), not reached (second phase)"),
        [*COUNT, dict(name="Met", desc="Exactly 3 rising edges required", params=dict(nRising=3),
@@ -198,15 +214,15 @@ family("FixedRising", O.fixed_rising, "Referent: the number of rising edges stri
         dict(name="Zero", desc="No rising edge required", params=dict(nRising=0),
              role="pairs with <code>Base</code> for <code>nRising == 0</code> at the start of a phase"),
         dict(ZI, params=dict(nRising=0),
-             role="pairs with <code>InitialPhase</code> for <code>nRising == 0</code> at initialization"), *common()],
+             role="pairs with <code>InitialPhase</code> for <code>nRising == 0</code> at initialization"), start_exceeds(nRising=0), *common()],
        ("countRising",),
-       [*CROW, ("initial y", "nRising == 0", C("ZeroInitialPhase"), C("InitialPhase")),
+       [*CROW, SROW, ("initial y", "nRising == 0", C("ZeroInitialPhase"), C("InitialPhase")),
         ("y at an edge", "countRising == nRising", C("Base") + ", t = 3", C("Base") + ", t = 2"),
         ("y at an edge", "countRising < nRising", C("Base") + ", t = 2", C("Base") + ", t = 4"),
         ("y at the start of a phase", "countRising == nRising", C("Zero"), C("Base")),
         ("y at the end of the phase", "countRising == nRising", C("Met"), C("Base"))])
 
-family("MinRising", O.min_rising, "Referent: the number of rising edges strictly inside the phase.",
+family("MinRising", O.min_rising, "Referent: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not.",
        dict(desc=f"At least 2 rising edges required; {R3}", sig=RISE, params=dict(nRisingMin=2),
             role="reached (first phase), not reached (second phase)"),
        [*COUNT, dict(name="Zero", desc="No rising edge required", params=dict(nRisingMin=0),
@@ -219,16 +235,17 @@ family("MinRising", O.min_rising, "Referent: the number of rising edges strictly
         ("y at an edge", "countRising >= nRisingMin", C("Base") + ", t = 3", C("Base") + ", t = 2"),
         ("y at the end of the phase", "countRising >= nRisingMin", C("Base") + ", t = 6", C("Base") + ", t = 11")])
 
-family("MaxRising", O.max_rising, "Referent: the number of rising edges strictly inside the phase.",
+family("MaxRising", O.max_rising, "Referent: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not.",
        dict(desc=f"At most 2 rising edges allowed; {R3}", sig=RISE, params=dict(nRisingMax=2),
             role="exceeded (first phase), kept (second phase)"),
        [*COUNT, dict(name="Zero", desc="No rising edge allowed", params=dict(nRisingMax=0),
                      role="pairs with <code>Base</code>: the first edge violates"),
+        start_exceeds(nRisingMax=0),
         *common()],
        ("countRising",),
-       [*CROW, ("y at an edge", "countRising <= nRisingMax", C("Base") + ", t = 3", C("Base") + ", t = 4")])
+       [*CROW, SROW, ("y at an edge", "countRising <= nRisingMax", C("Base") + ", t = 3", C("Base") + ", t = 4")])
 
-family("BandRising", O.band_rising, "Referent: the number of rising edges strictly inside the phase.",
+family("BandRising", O.band_rising, "Referent: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not.",
        dict(desc=f"2 to 3 rising edges required; {R3}", sig=RISE, params=dict(nRisingMin=2, nRisingMax=3),
             role="inside the band (first phase), below it (second phase)"),
        [*COUNT, dict(name="Exceeded", desc="1 to 2 rising edges required", params=dict(nRisingMin=1, nRisingMax=2),
@@ -236,9 +253,11 @@ family("BandRising", O.band_rising, "Referent: the number of rising edges strict
         dict(name="Zero", desc="0 to 3 rising edges required", params=dict(nRisingMin=0),
              role="pairs with <code>Base</code> for <code>nRisingMin == 0</code> at the start of a phase"),
         dict(ZI, params=dict(nRisingMin=0),
-             role="pairs with <code>InitialPhase</code> for <code>nRisingMin == 0</code> at initialization"), *common()],
+             role="pairs with <code>InitialPhase</code> for <code>nRisingMin == 0</code> at initialization"),
+        dict(ZI, name="ZeroBandInitialPhase", desc="Both limits are 0 in a phase that runs from the start", params=dict(nRisingMin=0, nRisingMax=0),
+             role="pairs with <code>ZeroInitialPhase</code>: satisfied up to the first rising edge, then violated"), start_exceeds(nRisingMin=0, nRisingMax=0), *common()],
        ("countRising",),
-       [*CROW, ("initial y", "nRisingMin == 0", C("ZeroInitialPhase"), C("InitialPhase")),
+       [*CROW, SROW, ("initial y", "nRisingMin == 0", C("ZeroInitialPhase"), C("InitialPhase")),
         ("y at the start of a phase", "countRising >= nRisingMin", C("Zero"), C("Base")),
         ("y at an edge", "countRising >= nRisingMin", C("Base") + ", t = 3", C("Base") + ", t = 2"),
         ("y at an edge", "countRising <= nRisingMax", C("Base") + ", t = 4", C("Exceeded") + ", t = 4"),
@@ -246,7 +265,7 @@ family("BandRising", O.band_rising, "Referent: the number of rising edges strict
         ("y at the end of the phase", "countRising <= nRisingMax", C("Base") + ", t = 6", C("Exceeded") + ", t = 6")])
 
 family("MaxRisingFrequency", O.max_rising_frequency,
-       "Referent: 1/(time between the last two rising edges inside the phase), 0 before the second one.",
+       "Referent: 1/(time between the last two rising edges in the phase, one at its first instant included), 0 before the second one.",
        dict(desc="Rising edges 2 s, then 0.5 s, then 1.6 s apart, at most 1 Hz", params=dict(freqHzMax=1),
             sig=dict(condition=Bool(0, 1, 8, 9, 11), check=Bool(0, "0.5", "0.7", "1.5", 2, "3.5", "3.7", 4, 5, "5.6", 6, "8.5", "8.7", "9.5", 10)),
             role="kept, exceeded and kept again inside one phase; the edges outside the phases must not count"),
@@ -256,11 +275,15 @@ family("MaxRisingFrequency", O.max_rising_frequency,
         dict(name="CheckTrueAtStart", desc="Check is already true when each phase begins",
              sig=dict(condition=Bool(0, 2, 6, 8, 11), check=Bool(1, 3, "3.3", 4, "4.5", 5, 7)),
              role="pairs with <code>Base</code> for <code>computeFrequency</code>: a check that is true at the start gives no first edge"),
+        dict(name="RiseAtStart", desc="Check rises at the instant at which each phase begins, and 0.5 s later",
+             sig=dict(condition=Bool(0, 1, 6, 8, 11), check=Bool(0, 1, "1.2", "1.5", 3, 8, 9, 10)),
+             role="pairs with <code>CheckTrueAtStart</code> for <code>computeFrequency</code>: a rising edge at the start is the first edge"),
         dict(name="AtLimit", desc="Two rising edges 2 s apart are exactly the limit of 0.5 Hz", params=dict(freqHzMax=fr("0.5")),
              sig=dict(condition=Bool(0, 1, 8), check=Bool(0, "1.5", 2, "3.5", 4)),
              role="pairs with <code>Base</code> for <code>freqHz &lt;= freqHzMax</code>: the limit itself is allowed"),
         *common()], ("freqHz",),
        [("initial y", "condition", C("InitialPhase"), C("Base")),
+        ("computeFrequency at the start of a phase", "edge(check)", C("RiseAtStart") + ", t = 1.5", C("CheckTrueAtStart") + ", t = 3"),
         ("frequency computed", "computeFrequency", C("Base") + ", t = 3.5", C("Base") + ", t = 1.5"),
         ("y at an edge", "freqHz <= freqHzMax", C("Base") + ", t = 3.5", C("Base") + ", t = 4")])
 

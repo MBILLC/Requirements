@@ -116,7 +116,7 @@ ApproximateDerivativeWithFilter block starts, for example, with steady-state (so
 needs some time until the approximation of the derivative is fine.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "5df5287939bf0ff84d4feecf3b0f220d5fe9da81c4b1638c645328e5371c8321",
       effects = {
         __CMP_Effect(id = "signal-approximate-derivative-with-window.output", provides = {"y"},
@@ -124,7 +124,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
           claims = {
           __CMP_Claim(id = "signal-approximate-derivative-with-window.output/definition",
             referent = "closed-form",
-            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: (u(t) - u(t - dt))/dt of a piecewise linear u",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: (u(t) - u(t - dt))/dt of a piecewise linear u. The block anyState gives the tests a continuous state. Without one, Modelon Impact (seen on 2026-12-29) returns the value of delay() late, by up to one output interval, and the tests fail; Dymola and OpenModelica are exact either way. A plant model has states and does not need this",
             tolerance = "1e-4 absolute, checked in every establishing test",
             domain = "as run: dt = 2, 0.5",
             evidence = "report sec 3.7; 2 tests in Testing.SignalAnalysis.ApproximateDerivativeWithWindow")})},

@@ -127,6 +127,12 @@ y = Violated. While condition is false, y = Undefined (not applicable).
 </p>
 
 <p>
+A rising edge of <code>check</code> at the instant at which <code>condition</code> becomes true belongs to the phase and is the first edge of the phase.
+A <code>check</code> that is already true at that instant has no rising edge there.
+A rising edge at the instant at which <code>condition</code> becomes false does not count: the phase is over.
+</p>
+
+<p>
 Violated, Undecided, and Satisfied are elements of enumeration
 <a href=\"modelica://Requirements.Types.Property\">Property</a>.
 </p>
@@ -166,7 +172,7 @@ is the raw robustness in the quantity's unit. The block computes the instantaneo
 over a run and the instant it occurs are taken from the stored trajectory.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "fcfb1d2f26e548230d5edd27f70ca09d884db8980b7e9037626c868639ff4ac2",
       effects = {
         __CMP_Effect(id = "fixed-max-rising-frequency.verdict", provides = {"y"},
@@ -174,19 +180,19 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
           claims = {
           __CMP_Claim(id = "fixed-max-rising-frequency.verdict/definition",
             referent = "closed-form",
-            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: 1/(time between the last two rising edges inside the phase), 0 before the second one",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: 1/(time between the last two rising edges in the phase, one at its first instant included), 0 before the second one",
             tolerance = "exact, checked in every establishing test",
             domain = "as run: freqHzMax = 1, 0.5; scale = 1, 0.5; computeMargin = true, false",
-            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.MaxRisingFrequency")}),
+            evidence = "report sec 3.2; 7 tests in Testing.ChecksInFixedWindow.MaxRisingFrequency")}),
         __CMP_Effect(id = "fixed-max-rising-frequency.margin", provides = {"margin"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
           __CMP_Claim(id = "fixed-max-rising-frequency.margin/definition",
             referent = "closed-form",
-            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: 1/(time between the last two rising edges inside the phase), 0 before the second one",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: 1/(time between the last two rising edges in the phase, one at its first instant included), 0 before the second one",
             tolerance = "1e-6 absolute, checked in every establishing test",
             domain = "as run: freqHzMax = 1, 0.5; scale = 1, 0.5; computeMargin = true",
-            evidence = "report sec 3.2; 5 tests in Testing.ChecksInFixedWindow.MaxRisingFrequency"),
+            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.MaxRisingFrequency"),
           __CMP_Claim(id = "fixed-max-rising-frequency.margin/absent-without-option",
             referent = "closed-form",
             statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
@@ -198,9 +204,9 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
           claims = {
           __CMP_Claim(id = "fixed-max-rising-frequency.freq-hz/definition",
             referent = "closed-form",
-            statement = "The output freqHz equals the value computed outside the library from the definition, at every check instant. Definition: 1/(time between the last two rising edges inside the phase), 0 before the second one",
+            statement = "The output freqHz equals the value computed outside the library from the definition, at every check instant. Definition: 1/(time between the last two rising edges in the phase, one at its first instant included), 0 before the second one",
             tolerance = "1e-6 absolute, checked in every establishing test",
             domain = "as run: freqHzMax = 1, 0.5; scale = 1, 0.5; computeMargin = true, false",
-            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.MaxRisingFrequency")})},
+            evidence = "report sec 3.2; 7 tests in Testing.ChecksInFixedWindow.MaxRisingFrequency")})},
       limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end MaxRisingFrequency;

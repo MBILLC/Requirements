@@ -397,6 +397,15 @@
    "Testing.ChecksInFixedWindow.NoRising.NoEdge": [
     "yCheck"
    ],
+   "Testing.ChecksInFixedWindow.NoRising.RiseAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.RiseAtEnd": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.BothInitiallyTrue": [
+    "yCheck"
+   ],
    "Testing.ChecksInFixedWindow.NoRising.Scale": [
     "yCheck"
    ],
@@ -420,6 +429,15 @@
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.NoRising.NoEdge": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.RiseAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.RiseAtEnd": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.BothInitiallyTrue": [
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.NoRising.Scale": [
@@ -454,6 +472,15 @@
    "Testing.ChecksInFixedWindow.NoRising.NoEdge": [
     "countRisingCheck"
    ],
+   "Testing.ChecksInFixedWindow.NoRising.RiseAtStart": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.RiseAtEnd": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.NoRising.BothInitiallyTrue": [
+    "countRisingCheck"
+   ],
    "Testing.ChecksInFixedWindow.NoRising.Scale": [
     "countRisingCheck"
    ],
@@ -479,6 +506,15 @@
    "Testing.ChecksInFixedWindow.FixedRising.NoEdge": [
     "yCheck"
    ],
+   "Testing.ChecksInFixedWindow.FixedRising.RiseAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.RiseAtEnd": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.BothInitiallyTrue": [
+    "yCheck"
+   ],
    "Testing.ChecksInFixedWindow.FixedRising.Met": [
     "yCheck"
    ],
@@ -486,6 +522,9 @@
     "yCheck"
    ],
    "Testing.ChecksInFixedWindow.FixedRising.ZeroInitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.StartExceeds": [
     "yCheck"
    ],
    "Testing.ChecksInFixedWindow.FixedRising.Scale": [
@@ -513,6 +552,15 @@
    "Testing.ChecksInFixedWindow.FixedRising.NoEdge": [
     "marginCheck"
    ],
+   "Testing.ChecksInFixedWindow.FixedRising.RiseAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.RiseAtEnd": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.BothInitiallyTrue": [
+    "marginCheck"
+   ],
    "Testing.ChecksInFixedWindow.FixedRising.Met": [
     "marginCheck"
    ],
@@ -520,6 +568,9 @@
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.FixedRising.ZeroInitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.StartExceeds": [
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.FixedRising.Scale": [
@@ -554,6 +605,15 @@
    "Testing.ChecksInFixedWindow.FixedRising.NoEdge": [
     "countRisingCheck"
    ],
+   "Testing.ChecksInFixedWindow.FixedRising.RiseAtStart": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.RiseAtEnd": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.BothInitiallyTrue": [
+    "countRisingCheck"
+   ],
    "Testing.ChecksInFixedWindow.FixedRising.Met": [
     "countRisingCheck"
    ],
@@ -561,6 +621,9 @@
     "countRisingCheck"
    ],
    "Testing.ChecksInFixedWindow.FixedRising.ZeroInitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.FixedRising.StartExceeds": [
     "countRisingCheck"
    ],
    "Testing.ChecksInFixedWindow.FixedRising.Scale": [
@@ -586,6 +649,15 @@
     "yCheck"
    ],
    "Testing.ChecksInFixedWindow.MinRising.NoEdge": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.RiseAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.RiseAtEnd": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.BothInitiallyTrue": [
     "yCheck"
    ],
    "Testing.ChecksInFixedWindow.MinRising.Zero": [
@@ -617,6 +689,15 @@
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.MinRising.NoEdge": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.RiseAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.RiseAtEnd": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.BothInitiallyTrue": [
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.MinRising.Zero": [
@@ -657,6 +738,15 @@
    "Testing.ChecksInFixedWindow.MinRising.NoEdge": [
     "countRisingCheck"
    ],
+   "Testing.ChecksInFixedWindow.MinRising.RiseAtStart": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.RiseAtEnd": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MinRising.BothInitiallyTrue": [
+    "countRisingCheck"
+   ],
    "Testing.ChecksInFixedWindow.MinRising.Zero": [
     "countRisingCheck"
    ],
@@ -688,7 +778,19 @@
    "Testing.ChecksInFixedWindow.MaxRising.NoEdge": [
     "yCheck"
    ],
+   "Testing.ChecksInFixedWindow.MaxRising.RiseAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.RiseAtEnd": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.BothInitiallyTrue": [
+    "yCheck"
+   ],
    "Testing.ChecksInFixedWindow.MaxRising.Zero": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.StartExceeds": [
     "yCheck"
    ],
    "Testing.ChecksInFixedWindow.MaxRising.Scale": [
@@ -716,7 +818,19 @@
    "Testing.ChecksInFixedWindow.MaxRising.NoEdge": [
     "marginCheck"
    ],
+   "Testing.ChecksInFixedWindow.MaxRising.RiseAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.RiseAtEnd": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.BothInitiallyTrue": [
+    "marginCheck"
+   ],
    "Testing.ChecksInFixedWindow.MaxRising.Zero": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.StartExceeds": [
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.MaxRising.Scale": [
@@ -751,7 +865,19 @@
    "Testing.ChecksInFixedWindow.MaxRising.NoEdge": [
     "countRisingCheck"
    ],
+   "Testing.ChecksInFixedWindow.MaxRising.RiseAtStart": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.RiseAtEnd": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.BothInitiallyTrue": [
+    "countRisingCheck"
+   ],
    "Testing.ChecksInFixedWindow.MaxRising.Zero": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRising.StartExceeds": [
     "countRisingCheck"
    ],
    "Testing.ChecksInFixedWindow.MaxRising.Scale": [
@@ -779,6 +905,15 @@
    "Testing.ChecksInFixedWindow.BandRising.NoEdge": [
     "yCheck"
    ],
+   "Testing.ChecksInFixedWindow.BandRising.RiseAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.RiseAtEnd": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.BothInitiallyTrue": [
+    "yCheck"
+   ],
    "Testing.ChecksInFixedWindow.BandRising.Exceeded": [
     "yCheck"
    ],
@@ -786,6 +921,12 @@
     "yCheck"
    ],
    "Testing.ChecksInFixedWindow.BandRising.ZeroInitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.ZeroBandInitialPhase": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.StartExceeds": [
     "yCheck"
    ],
    "Testing.ChecksInFixedWindow.BandRising.Scale": [
@@ -813,6 +954,15 @@
    "Testing.ChecksInFixedWindow.BandRising.NoEdge": [
     "marginCheck"
    ],
+   "Testing.ChecksInFixedWindow.BandRising.RiseAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.RiseAtEnd": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.BothInitiallyTrue": [
+    "marginCheck"
+   ],
    "Testing.ChecksInFixedWindow.BandRising.Exceeded": [
     "marginCheck"
    ],
@@ -820,6 +970,12 @@
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.BandRising.ZeroInitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.ZeroBandInitialPhase": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.StartExceeds": [
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.BandRising.Scale": [
@@ -854,6 +1010,15 @@
    "Testing.ChecksInFixedWindow.BandRising.NoEdge": [
     "countRisingCheck"
    ],
+   "Testing.ChecksInFixedWindow.BandRising.RiseAtStart": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.RiseAtEnd": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.BothInitiallyTrue": [
+    "countRisingCheck"
+   ],
    "Testing.ChecksInFixedWindow.BandRising.Exceeded": [
     "countRisingCheck"
    ],
@@ -861,6 +1026,12 @@
     "countRisingCheck"
    ],
    "Testing.ChecksInFixedWindow.BandRising.ZeroInitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.ZeroBandInitialPhase": [
+    "countRisingCheck"
+   ],
+   "Testing.ChecksInFixedWindow.BandRising.StartExceeds": [
     "countRisingCheck"
    ],
    "Testing.ChecksInFixedWindow.BandRising.Scale": [
@@ -883,6 +1054,9 @@
     "yCheck"
    ],
    "Testing.ChecksInFixedWindow.MaxRisingFrequency.CheckTrueAtStart": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.RiseAtStart": [
     "yCheck"
    ],
    "Testing.ChecksInFixedWindow.MaxRisingFrequency.AtLimit": [
@@ -908,6 +1082,9 @@
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.MaxRisingFrequency.CheckTrueAtStart": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.RiseAtStart": [
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow.MaxRisingFrequency.AtLimit": [
@@ -940,6 +1117,9 @@
     "freqHzCheck"
    ],
    "Testing.ChecksInFixedWindow.MaxRisingFrequency.CheckTrueAtStart": [
+    "freqHzCheck"
+   ],
+   "Testing.ChecksInFixedWindow.MaxRisingFrequency.RiseAtStart": [
     "freqHzCheck"
    ],
    "Testing.ChecksInFixedWindow.MaxRisingFrequency.AtLimit": [
@@ -2806,6 +2986,12 @@
    ],
    "Testing.TimeLocators.AfterUntil.BothInitiallyTrue": [
     "yCheck"
+   ],
+   "Testing.TimeLocators.AfterUntil.SameInstantPreU2": [
+    "yCheck"
+   ],
+   "Testing.TimeLocators.AfterUntil.SameInstantPreU1": [
+    "yCheck"
    ]
   }
  },
@@ -4413,6 +4599,12 @@
     "yCheck"
    ],
    "Testing.SignalAnalysis.CrossingMonitoring.Threshold": [
+    "yCheck"
+   ],
+   "Testing.SignalAnalysis.CrossingMonitoring.StartAbove": [
+    "yCheck"
+   ],
+   "Testing.SignalAnalysis.CrossingMonitoring.StartAtThreshold": [
     "yCheck"
    ]
   }

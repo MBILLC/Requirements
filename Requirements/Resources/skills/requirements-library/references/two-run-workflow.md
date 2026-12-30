@@ -5,7 +5,7 @@ available. Chaperone, MBI LLC's proprietary tool named in the library README, au
 workflow where it is available; there the reported verdicts are taken from the stored
 trajectories in Python. This file describes only what the library README, its User's Guide and
 its examples describe; read from library release 0.23.1, and
-unchanged in 0.24.0.
+unchanged in 0.24.0 and 0.25.0.
 
 ## Why two runs
 

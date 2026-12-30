@@ -14,8 +14,8 @@ initial equation
   y = if condition then Property.Satisfied else Property.Undefined;
 equation
   when condition then
-     countRising = 0;
-     y = Property.Satisfied;
+     countRising = if edge(check) then 1 else 0;
+     y = if countRising <= nRisingMax then Property.Satisfied else Property.Violated;
   elsewhen condition and check then
      countRising = pre(countRising) + 1;
      y = if countRising <= nRisingMax then Property.Satisfied else Property.Violated;
@@ -79,6 +79,12 @@ until condition becomes true again.
 </p>
 
 <p>
+A rising edge of <code>check</code> at the instant at which <code>condition</code> becomes true belongs to the phase and counts.
+A <code>check</code> that is already true at that instant has no rising edge there.
+A rising edge at the instant at which <code>condition</code> becomes false does not count: the phase is over.
+</p>
+
+<p>
 Violated, Undecided, and Satisfied are elements of enumeration
 <a href=\"modelica://Requirements.Types.Property\">Property</a>.
 </p>
@@ -117,27 +123,27 @@ is the raw robustness in the quantity's unit. The block computes the instantaneo
 over a run and the instant it occurs are taken from the stored trajectory.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
-      semanticHash = "c639895b0f0d595db1b10f098f077bb7094f3a6c75b67c9fa2cee263976aac0d",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+      semanticHash = "7d854265e156e8b7586b393d9e352712f3756c349ae872bc832d5376759439a2",
       effects = {
         __CMP_Effect(id = "fixed-max-rising.verdict", provides = {"y"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
           __CMP_Claim(id = "fixed-max-rising.verdict/definition",
             referent = "closed-form",
-            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not",
             tolerance = "exact, checked in every establishing test",
             domain = "as run: nRisingMax = 0, 2; scale = 1, 0.5; computeMargin = true, false",
-            evidence = "report sec 3.2; 7 tests in Testing.ChecksInFixedWindow.MaxRising")}),
+            evidence = "report sec 3.2; 11 tests in Testing.ChecksInFixedWindow.MaxRising")}),
         __CMP_Effect(id = "fixed-max-rising.margin", provides = {"margin"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
           __CMP_Claim(id = "fixed-max-rising.margin/definition",
             referent = "closed-form",
-            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            statement = "The margin equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not",
             tolerance = "1e-6 absolute, checked in every establishing test",
             domain = "as run: nRisingMax = 0, 2; scale = 1, 0.5; computeMargin = true",
-            evidence = "report sec 3.2; 6 tests in Testing.ChecksInFixedWindow.MaxRising"),
+            evidence = "report sec 3.2; 10 tests in Testing.ChecksInFixedWindow.MaxRising"),
           __CMP_Claim(id = "fixed-max-rising.margin/absent-without-option",
             referent = "closed-form",
             statement = "With computeMargin = false the block has no margin output: the test closes the missing equation itself and would be overdetermined otherwise",
@@ -149,9 +155,9 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
           claims = {
           __CMP_Claim(id = "fixed-max-rising.count-rising/definition",
             referent = "closed-form",
-            statement = "The output countRising equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges strictly inside the phase",
+            statement = "The output countRising equals the value computed outside the library from the definition, at every check instant. Definition: the number of rising edges in the phase: one at its first instant counts, one at the instant of its end does not",
             tolerance = "exact, checked in every establishing test",
             domain = "as run: nRisingMax = 0, 2; scale = 1, 0.5; computeMargin = true, false",
-            evidence = "report sec 3.2; 7 tests in Testing.ChecksInFixedWindow.MaxRising")})},
+            evidence = "report sec 3.2; 11 tests in Testing.ChecksInFixedWindow.MaxRising")})},
       limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"}));
 end MaxRising;

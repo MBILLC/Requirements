@@ -94,7 +94,7 @@ phasors are RMS phasors, so their magnitude is an RMS value. A check model, hand
 asserts every function.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
-__CMP_Evidence(schema = "0.3", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.3", updated = "2026-12-30T02:22:31Z",
       semanticHash = "6983fbf1d395ae85ab43c99f548123d75e52bee0e66686464f61585986529a56",
       effects = {
         __CMP_Effect(id = "phasors.polar-form", provides = {"magnitude",

@@ -199,5 +199,11 @@ To store the reference set again after a verified change (Impact only; `--case` 
 
 The library's `upstream-pr` branch is the library on top of `upstream/master`, for a pull request
 upstream; every branch of MBILLC/Requirements is Modelica code, documentation
-and this folder. The Impact suite runs at every push to `main` that changes the library, at every release, and by hand from this repository's Actions tab
-(`regression` -> Run workflow), on the commit it is started on, with ModCheck at the ref it is given.
+and this folder. The Impact suite runs from this repository's workflow `regression`, together with the tests of the package
+`Testing` (`Testing/Resources/ModCheck/`):
+
+- a push to `main` that changes a library, a case list or a reference runs the cases that the changes since the last complete
+  successful run can affect (ModCheck's `--changed-since`); a change of documentation runs none;
+- a release runs every case of both lists;
+- by hand (Actions tab, `regression` -> Run workflow) it runs the affected cases, all cases or named ones, on the commit it is
+  started on, with ModCheck at the ref it is given.

@@ -2,5 +2,8 @@ Base
 InitialPhase
 CheckTrueAtStart
 NoEdge
+RiseAtStart
+RiseAtEnd
+BothInitiallyTrue
 Scale
 NoMargin

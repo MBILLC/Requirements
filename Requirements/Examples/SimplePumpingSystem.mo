@@ -460,7 +460,7 @@ The Modelica Language Specification (section 12.6.1, casting to record) also
 allows the short form <code>PrescribedPump(pumps)</code>, and Dymola accepts it;
 OpenModelica 1.27 and Modelon Impact (OCT) do not, nor do they accept passing
 the instance itself. The explicit constructor is what all three run
-(measured 2026-09-14).</p>
+(observed 2026-09-14).</p>
 <p>The source and sink observations are built directly as
 <code>Checks.Records.Source(p={source.ports[i].p for i in 1:source.nPorts})</code>,
 without a binding function: OpenModelica 1.27 silently returns zeros from a

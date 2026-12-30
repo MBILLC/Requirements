@@ -192,7 +192,7 @@ The Modelica Language Specification (section 12.6.1, casting to record) also
 allows the short form <code>MotorData(dcpm1)</code>, and Dymola accepts it;
 OpenModelica 1.27 and Modelon Impact (OCT) do not, nor do they accept passing
 the instance itself. The explicit constructor is what all three run
-(measured 2026-09-14).</p>
+(observed 2026-09-14).</p>
 </html>"));
     end MotorData;
 

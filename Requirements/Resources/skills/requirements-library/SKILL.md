@@ -27,9 +27,9 @@ wire them next to a plant, run them in a Modelica tool and explain the verdict t
 The library is Model Based Innovation LLC's BSD-3-Clause derivative of Modelica_Requirements
 0.7.1, renamed `Requirements`.
 
-Shipped with library release **0.24.0**. Every class, parameter and default below was read from the
-sources of 0.23.0 (commit `4fb666b` of the library repository, 17 December 2026). 0.24.0 changes no
-interface, parameter or default, but fixes bugs that change some verdicts, margins and counts: see
+Shipped with library release **0.25.0**. Every class, parameter and default below was read from the
+sources of 0.23.0 (commit `4fb666b` of the library repository, 17 December 2026). 0.24.0 and
+0.25.0 change no interface, parameter or default, but some verdicts, margins and counts: see
 [references/tools-and-failures.md](references/tools-and-failures.md), section 5. Where
 the installed library differs from this text, the installed library is right.
 

@@ -289,7 +289,7 @@ The input <code>u</code> of <code>afterFor</code> is the Boolean table <code>tim
       Modelica.Blocks.Sources.BooleanPulse pulse2(          startTime=3, period=1.5) "Stop signal: Boolean pulse with period 1.5 s, starting at 3 s"
         annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
 
-      Requirements.TimeLocators.AfterUntil afterUntil1(u1=pulse1.y,u2=pulse2.y) "True from a rising edge of pulse1 until the next rising edge of pulse2"
+      Requirements.TimeLocators.AfterUntil afterUntil1(u1=pre(pulse1.y),u2=pulse2.y) "True from a rising edge of pulse1 until the next rising edge of pulse2"
         annotation (Placement(transformation(extent={{-40,40},{0,60}})));
       annotation (experiment(StopTime=8), Documentation(info="<html>
 <p>
@@ -319,6 +319,10 @@ edges at 0, 2, 4, 6 s), the input <code>u2</code> is the stop signal <code>pulse
 from 3 s on). The output becomes true at a rising edge of <code>u1</code> and false again at the next rising edge of
 <code>u2</code>. Before 3 s there is no stop edge, so once the output has become true it remains true until the
 first rising edge of <code>pulse2</code> at 3 s.
+</p>
+<p>
+Both signals rise at 6 s. The block refuses rising edges at the same instant, so the model has to say which one acts last:
+<code>u1 = pre(pulse1.y)</code> makes the start signal the later one, at the same instant, and the output is true from 6 s on.
 </p>
 </html>
 "),     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,

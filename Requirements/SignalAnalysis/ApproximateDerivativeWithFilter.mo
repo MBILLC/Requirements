@@ -154,7 +154,7 @@ ApproximateDerivativeWithFilter block starts, for example, with steady-state (so
 needs some time until the approximation of the derivative is fine.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "f761b20bec83121c1e42a41e68e78d12b3b19688efe2a5598a8c19851c9b74cd",
       effects = {
         __CMP_Effect(id = "signal-approximate-derivative-with-filter.output", provides = {"y"},

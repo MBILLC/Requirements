@@ -83,9 +83,17 @@ b = <b>CrossingMonitoring</b>(u=..., threshold = 0).y;
 <h4>Description</h4>
 
 <p>
-Whenever the Real input <b>u</b> crosses parameter <b>threshold</b> from negative to positive values, 
-output <b>y</b> is set to true, and whenever u crosses threshold from positive to negative values,
+Whenever the Real input <b>u</b> crosses parameter <b>threshold</b> upwards,
+output <b>y</b> is set to true, and whenever u crosses threshold downwards,
 y is set to false. The default value for the threshold = 0.
+</p>
+
+<p>
+The block follows the crossings during the simulation. It does not say whether u is above the threshold.
+If u is above the threshold at the start, no crossing has happened yet: y = false until u has fallen below
+the threshold and crosses it upwards again. If u is exactly at the threshold at the start (up to rounding errors),
+this counts as an upward crossing: y = true. To know whether u is above the threshold, use the expression
+<code>u &gt;= threshold</code> instead of this block.
 </p>
 
 <h4>Example</h4>
@@ -113,7 +121,7 @@ results in
    </tr>
 </table>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "fff1fb7cdfc56460e98994f102df98c3b1a3f7e2ef7c6e537eaf7c22f9d53436",
       effects = {
         __CMP_Effect(id = "signal-crossing-monitoring.output", provides = {"y"},
@@ -121,9 +129,9 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
           claims = {
           __CMP_Claim(id = "signal-crossing-monitoring.output/definition",
             referent = "closed-form",
-            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the side of the threshold after a crossing. The run starts below the threshold: the output for a start above it is not documented, so no test expects one",
+            statement = "The output y equals the value computed outside the library from the definition, at every check instant. Definition: the direction of the last crossing during the run. Before the first one the output is false, also for a start above the threshold; a start exactly at the threshold counts as a crossing",
             tolerance = "exact, checked in every establishing test",
             domain = "as run: threshold = 0, -2",
-            evidence = "report sec 3.7; 2 tests in Testing.SignalAnalysis.CrossingMonitoring")})},
-      limitations = {"the output for a run that starts above the threshold is not documented and not tested"}));
+            evidence = "report sec 3.7; 4 tests in Testing.SignalAnalysis.CrossingMonitoring")})},
+      limitations = {"follows the crossings during the run, not the state: false for a start above the threshold until the next upward crossing"}));
 end CrossingMonitoring;

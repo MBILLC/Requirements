@@ -1,6 +1,10 @@
 {
- "finished": "2026-12-29T17:33:32Z",
+ "finished": "2026-12-30T02:22:31Z",
  "refusals": {
+  "AfterUntil_SameInstant": {
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Every_NoDuration": {
    "detail": "",
    "verdict": "PASS"
@@ -170,8 +174,8 @@
    "verdict": "PASS"
   }
  },
- "source": "bcac64a089b9c54c35734a287a902e4b86bd737327f360318b3ae6d64e24a1f4",
- "started": "2026-12-29T16:37:25Z",
+ "source": "f13f19e4636215297f8cac64e5580e11529dac96c94befa5c116be60d302b245",
+ "started": "2026-12-30T01:39:03Z",
  "tests": {
   "Testing.ChecksInFixedWindow.BandDuration.Base": {
    "checks": {
@@ -382,6 +386,20 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.ChecksInFixedWindow.BandRising.BothInitiallyTrue": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.ChecksInFixedWindow.BandRising.CheckTrueAtStart": {
    "checks": {
     "countRisingCheck.nChecked": 120.0,
@@ -452,6 +470,34 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.ChecksInFixedWindow.BandRising.RiseAtEnd": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.BandRising.RiseAtStart": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.ChecksInFixedWindow.BandRising.Scale": {
    "checks": {
     "countRisingCheck.nChecked": 120.0,
@@ -466,7 +512,35 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.ChecksInFixedWindow.BandRising.StartExceeds": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.ChecksInFixedWindow.BandRising.Zero": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.BandRising.ZeroBandInitialPhase": {
    "checks": {
     "countRisingCheck.nChecked": 120.0,
     "countRisingCheck.nFail": 0.0,
@@ -618,6 +692,20 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.ChecksInFixedWindow.FixedRising.BothInitiallyTrue": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.ChecksInFixedWindow.FixedRising.CheckTrueAtStart": {
    "checks": {
     "countRisingCheck.nChecked": 120.0,
@@ -688,7 +776,49 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.ChecksInFixedWindow.FixedRising.RiseAtEnd": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.FixedRising.RiseAtStart": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.ChecksInFixedWindow.FixedRising.Scale": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.FixedRising.StartExceeds": {
    "checks": {
     "countRisingCheck.nChecked": 120.0,
     "countRisingCheck.nFail": 0.0,
@@ -966,6 +1096,20 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.ChecksInFixedWindow.MaxRising.BothInitiallyTrue": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.ChecksInFixedWindow.MaxRising.CheckTrueAtStart": {
    "checks": {
     "countRisingCheck.nChecked": 120.0,
@@ -1022,7 +1166,49 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.ChecksInFixedWindow.MaxRising.RiseAtEnd": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.MaxRising.RiseAtStart": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.ChecksInFixedWindow.MaxRising.Scale": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.MaxRising.StartExceeds": {
    "checks": {
     "countRisingCheck.nChecked": 120.0,
     "countRisingCheck.nFail": 0.0,
@@ -1117,6 +1303,21 @@
     "freqHzCheck.nFail": 0.0,
     "marginCheck.maxErr": 0.0,
     "marginCheck.nChecked": 0.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.MaxRisingFrequency.RiseAtStart": {
+   "checks": {
+    "freqHzCheck.maxErr": 0.0,
+    "freqHzCheck.nChecked": 120.0,
+    "freqHzCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
     "marginCheck.nFail": 0.0,
     "passed": 1.0,
     "yCheck.nChecked": 120.0,
@@ -1304,6 +1505,20 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.ChecksInFixedWindow.MinRising.BothInitiallyTrue": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.ChecksInFixedWindow.MinRising.CheckTrueAtStart": {
    "checks": {
     "countRisingCheck.nChecked": 120.0,
@@ -1352,6 +1567,34 @@
     "countRisingCheck.nFail": 0.0,
     "marginCheck.maxErr": 0.0,
     "marginCheck.nChecked": 0.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.MinRising.RiseAtEnd": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.MinRising.RiseAtStart": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
     "marginCheck.nFail": 0.0,
     "passed": 1.0,
     "yCheck.nChecked": 120.0,
@@ -1416,6 +1659,20 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.ChecksInFixedWindow.NoRising.BothInitiallyTrue": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.ChecksInFixedWindow.NoRising.CheckTrueAtStart": {
    "checks": {
     "countRisingCheck.nChecked": 120.0,
@@ -1464,6 +1721,34 @@
     "countRisingCheck.nFail": 0.0,
     "marginCheck.maxErr": 0.0,
     "marginCheck.nChecked": 0.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.NoRising.RiseAtEnd": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow.NoRising.RiseAtStart": {
+   "checks": {
+    "countRisingCheck.nChecked": 120.0,
+    "countRisingCheck.nFail": 0.0,
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 120.0,
     "marginCheck.nFail": 0.0,
     "passed": 1.0,
     "yCheck.nChecked": 120.0,
@@ -5338,6 +5623,24 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.SignalAnalysis.CrossingMonitoring.StartAbove": {
+   "checks": {
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.SignalAnalysis.CrossingMonitoring.StartAtThreshold": {
+   "checks": {
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.SignalAnalysis.CrossingMonitoring.Threshold": {
    "checks": {
     "passed": 1.0,
@@ -6186,6 +6489,24 @@
    "verdict": "PASS"
   },
   "Testing.TimeLocators.AfterUntil.InitiallyTrue": {
+   "checks": {
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.TimeLocators.AfterUntil.SameInstantPreU1": {
+   "checks": {
+    "passed": 1.0,
+    "yCheck.nChecked": 120.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.TimeLocators.AfterUntil.SameInstantPreU2": {
    "checks": {
     "passed": 1.0,
     "yCheck.nChecked": 120.0,

@@ -3,9 +3,9 @@
 # Drafted by csp modelica families --propose on 2026-12-28 from the package
 # tree: one family per top-level package, plus the structural classes. Split families by
 # referent, write each title and summary, and keep every class in exactly one family
-# (csp modelica families --lint). Each family with claims starts at CL1, the lowest level the
-# schema accepts, marked 'unevidenced: true': remove the marker once the family's
-# establishing tests have run and passed (families --lint reports it until then). The
+# (csp modelica families --lint). The owner set the families with claims to CL2 on 2026-12-29:
+# every class has a claim against an independent referent or a stated reason, and the
+# establishing tests pass in Dymola, OpenModelica and Modelon Impact. CL2 needs the owner's signature. The
 # structural family's CL1 is nominal: structure carries no claims.
 # mathematical-algorithmic: the classes are right when they compute their definition. A
 # class that must match nature belongs in a family with role physics instead. A package
@@ -14,8 +14,7 @@ schema: 1
 families:
   four-valued-logic:
     role: mathematical-algorithmic
-    level: CL1
-    unevidenced: true
+    level: CL2
     title: 'Four-valued logic'
     summary: 'Conjunction, disjunction and negation of the values Violated, Undecided, Satisfied and Undefined, their folds, counts, margins and bands, and the conversions. Referents: the published truth tables (CRML/ETL) and the documented tables.'
     classes:
@@ -31,8 +30,7 @@ families:
     - Requirements.LogicalBlocks.PropertyToInteger
   fixed-window-checks:
     role: mathematical-algorithmic
-    level: CL1
-    unevidenced: true
+    level: CL2
     title: 'Checks in a fixed window'
     summary: 'Verdict, margin and measured quantity of a check while a condition holds: durations, counts of rising edges, bands, regions and conditions. Referents: sets of instants, counts and distances worked out from the stimuli in exact arithmetic.'
     classes:
@@ -57,8 +55,7 @@ families:
     - Requirements.Utilities
   sliding-window-checks:
     role: mathematical-algorithmic
-    level: CL1
-    unevidenced: true
+    level: CL2
     title: 'Checks in a sliding window'
     summary: 'Durations, counts, frequencies and increases over the last window, and the ring buffer behind them. Referents: the same sets and counts over [t - window, t], in exact arithmetic.'
     classes:
@@ -82,8 +79,7 @@ families:
       Requirements.Internal.TestSlidingWindow: 'test functions of the ring buffer: they establish the claims of Internal.SlidingWindow and are not used by any block'
   spectrum-checks:
     role: mathematical-algorithmic
-    level: CL1
-    unevidenced: true
+    level: CL2
     title: 'Checks of a spectrum'
     summary: 'Amplitude limits over the frequency and the total harmonic distortion of a sampled phase of a signal. Referent: the line spectrum of a sum of sines at multiples of the frequency resolution.'
     classes:
@@ -93,8 +89,7 @@ families:
     - Requirements.ChecksInFixedWindow_withFFT.Internal
   step-response:
     role: mathematical-algorithmic
-    level: CL1
-    unevidenced: true
+    level: CL2
     title: 'Step-response metrics'
     summary: 'Overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio of a sampled response, and their bounds. Referent: the corner points of a polygonal response.'
     classes:
@@ -102,8 +97,7 @@ families:
     - Requirements.ChecksInFixedWindow.StepResponseCheck
   eigenvalue-checks:
     role: mathematical-algorithmic
-    level: CL1
-    unevidenced: true
+    level: CL2
     title: 'Eigenvalue checks'
     summary: 'Real part, damping, frequency and time constant of the modes of a state matrix or a mode table, and regions of the complex plane. Referent: closed forms of the eigenvalues of second-order blocks.'
     classes:
@@ -114,8 +108,7 @@ families:
     - Requirements.LinearAnalysis.ModesWithinRegion
   signals-and-locators:
     role: mathematical-algorithmic
-    level: CL1
-    unevidenced: true
+    level: CL2
     title: 'Time locators, signal analysis, sources and units'
     summary: 'Blocks that say when a check applies, that prepare its signals, or that supply constants and data, and the unit conversions. Referents: truth tables, exact integrals and derivatives, unit definitions.'
     classes:
@@ -151,8 +144,7 @@ families:
     - Requirements.Units.Phasors
   verdicts-and-statistics:
     role: mathematical-algorithmic
-    level: CL1
-    unevidenced: true
+    level: CL2
     title: 'Verdicts of a run, log file and violation statistics'
     summary: 'The verdict of a requirement over a run, its line in the log file, and how often, how long and how badly it was violated. Referents: the documented rules and formats, applied by hand to given verdicts.'
     classes:

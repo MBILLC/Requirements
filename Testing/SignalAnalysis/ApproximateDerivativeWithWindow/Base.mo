@@ -17,11 +17,17 @@ model Base "A zigzag, window 0.5 s"
     slope={0, 2, 0, -6, 0, 4, 0},
     tol=1e-4) "The output against its definition"
     annotation (Placement(transformation(extent={{40,60},{60,80}})));
+  Modelica.Blocks.Continuous.FirstOrder anyState(
+    u=0,
+    T=1,
+    initType=Modelica.Blocks.Types.Init.InitialState,
+    y_start=1) "Not part of the check: a continuous state, needed for delay() on Modelon Impact"
+    annotation (Placement(transformation(extent={{-80,30},{-60,50}})));
   Boolean passed = yCheck.passed "= true, if every check of this test passed";
   annotation (experiment(StopTime=12, Tolerance=1e-8),
     Documentation(info="<html>
 <p>A zigzag, window 0.5 s.</p>
-<p>MC/DC role: the derivative is exact where the slope is constant over the window</p>
+<p>MC/DC role: the derivative is exact where the slope is constant over the window; <code>anyState</code> takes no part in the check: without a continuous state in the model, Modelon Impact's <code>delay()</code> returns its value up to one output interval late</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
     __CMP_Establishes(schema="0.1", claims={"signal-approximate-derivative-with-window.output/definition"}));

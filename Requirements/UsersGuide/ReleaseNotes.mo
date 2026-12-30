@@ -7,7 +7,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.24.0</b> (2026-12-29) in twenty-eight
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.25.0</b> (2026-12-30) in twenty-nine
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -74,6 +74,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>A Claude skill for the library: <code>Resources/skills/requirements-library</code></td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_24_0\">0.24.0</a></td><td>2026-12-29</td>
     <td>Tests that check the library against its definitions (package <code>Testing</code>), a credibility report, and the fixes of what the tests found</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_25_0\">0.25.0</a></td><td>2026-12-30</td>
+    <td>Rising edges at the start of a phase count; <code>AfterUntil</code> refuses simultaneous edges; tests on Modelon Impact</td></tr>
 </table>
 
 <p>
@@ -83,7 +85,9 @@ has to accept the value 4. 0.22.0 renames two examples and removes unused classe
 release are converted by <code>Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos</code>.
 0.23.0 only adds a block: <code>conversion(noneFromVersion=\"0.22.0\")</code>. 0.23.1 changes no Modelica class:
 <code>conversion(noneFromVersion=\"0.23.0\")</code>. 0.24.0 changes no interface, but its bug fixes can change verdicts,
-margins and counts: <code>conversion(noneFromVersion=\"0.23.1\")</code>.
+margins and counts: <code>conversion(noneFromVersion=\"0.23.1\")</code>. 0.25.0 changes no interface either, but it counts a
+rising edge at the start of a phase and refuses simultaneous edges in <code>AfterUntil</code>:
+<code>conversion(noneFromVersion=\"0.24.0\")</code>.
 </p>
 
 <h4>Origin and rename (2026-09-14)</h4>
@@ -309,6 +313,16 @@ This release changes requirement semantics.
      </ul></li>
 </ul>
 
+<h4>0.25.0 &mdash; Rising edges at the start of a phase, simultaneous edges, tests on Modelon Impact</h4>
+<ul>
+<li> The five blocks of <code>ChecksInFixedWindow</code> that count rising edges now count one at the instant at which the phase begins.</li>
+<li> <a href=\"modelica://Requirements.TimeLocators.AfterUntil\">TimeLocators.AfterUntil</a> stops with an error when both inputs rise at
+     the same instant.</li>
+<li> <a href=\"modelica://Requirements.SignalAnalysis.CrossingMonitoring\">SignalAnalysis.CrossingMonitoring</a>: clearer documentation,
+     same behavior.</li>
+<li> All 459 tests and 43 refusal cases run on Modelon Impact; see the <a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_25_0\">release note</a>.</li>
+</ul>
+
 <h4>0.24.0 &mdash; Tests against the definitions, credibility report, bug fixes</h4>
 <ul>
 <li> New package <code>Testing</code> beside the library: 435 tests and 42 refusal cases, with expected values worked out from the
@@ -409,6 +423,36 @@ See the release note of each version, linked in the table above.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_25_0 "Version 0.25.0 (Dec. 29, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>The definitions that 0.24.0 had left open are settled, and the tests now also run on Modelon Impact.</b> Interfaces and parameters are unchanged. Verdicts, margins and counts can change in the two cases under <em>Changed behavior</em>.
+</p>
+
+<h4>Changed behavior</h4>
+<ul>
+<li> <b>A rising edge at the start of a phase counts.</b> In <code>ChecksInFixedWindow.NoRising</code>, <code>FixedRising</code>, <code>MinRising</code>, <code>MaxRising</code> and <code>BandRising</code>, a rising edge of <code>check</code> at the instant at which <code>condition</code> becomes true now belongs to the phase. Before, it was not counted, so a limit could be exceeded by one edge without a violation. <code>MaxRisingFrequency</code> already worked this way. A <code>check</code> that is already true at that instant has no rising edge there, and an edge at the instant at which <code>condition</code> becomes false does not count.</li>
+<li> <b><code>TimeLocators.AfterUntil</code> stops with an error when both inputs rise at the same instant.</b> The output is not defined then; before, <code>u1</code> silently won. If this can occur, pass the signal that shall act last through <code>pre()</code>, for example with <code>Modelica.Blocks.Logical.Pre</code>. This orders the two edges without a delay in time. The example <code>Examples.Elementary.TimeLocators.AfterUntil</code> had such a pair of edges at 6 s and now shows this; its result is unchanged.</li>
+</ul>
+
+<h4>Documentation</h4>
+<ul>
+<li> <b><code>SignalAnalysis.CrossingMonitoring</code></b> follows the crossings during the simulation, not the state above or below the threshold. A run that starts above the threshold gives false until the next upward crossing. The behavior is unchanged; it is now documented and tested.</li>
+</ul>
+
+<h4>Tests and credibility report</h4>
+<ul>
+<li> <code>Testing</code> has 459 tests and 43 refusal cases: new are the cases above.</li>
+<li> All tests run on Modelon Impact. A release runs every example and every test; a change on the main branch runs the cases it can affect.</li>
+<li> 21 of the refusal cases are models of their own, in <code>Testing.RefusalCases</code>, so that Impact can run them. They are invalid on purpose.</li>
+<li> <b><code>delay()</code> on Modelon Impact.</b> In a model without any continuous state, Impact's <code>delay()</code> returns the value late, by up to one output interval. A plant model has states and is not affected, but the two tests of <code>SignalAnalysis.ApproximateDerivativeWithWindow</code> had none and failed there. They now contain a state that takes no part in the check.</li>
+<li> The families of the credibility report state level CL2, and the library's owner has signed the evidence.</li>
+</ul>
+</html>"));
+  end Version_0_25_0;
 
   class Version_0_24_0 "Version 0.24.0 (Dec. 29, 2026)"
   extends Modelica.Icons.ReleaseNotes;
@@ -1340,7 +1384,7 @@ steady-state requirements of the MSL heat exchanger in a plain simulation and pr
 <h4>Bug fix: the verdict printed twice</h4>
 <p>
 Modelon Impact evaluates the when-equations that take the verdict twice at the event instant (with
-<code>useEvaluationTime = true</code>, at <code>evaluationTime</code>; measured 2026-10-16, also with
+<code>useEvaluationTime = true</code>, at <code>evaluationTime</code>; observed 2026-10-16, also with
 <code>evaluationTime</code> before the stop time). Every requirement then wrote its line to the log file twice and
 <code>PrintViolations</code> printed the summary twice, the second time with every requirement counted double
 (\"2 of 6\" for three requirements). The satisfaction percentage was not affected. Both writes are now idempotent:
@@ -1785,7 +1829,7 @@ a time event scheduled at every instant a discrete column changes &mdash; throug
 its outputs are stored, and the requirement checks run on the stored signals in a second run.
 Example: <a href=\"modelica://Requirements.Examples.Elementary.Sources.SignalsFromFile\">Examples.Elementary.Sources.SignalsFromFile</a>,
 simulated in OpenModelica 1.27.1 and Modelon Impact with identical results. Dymola 2026x's current license refuses any user-defined
-<code>ExternalObject</code> (\"too complex for the current license\", measured 2026-09-14), so the example is skipped there until the license changes.
+<code>ExternalObject</code> (\"too complex for the current license\", observed 2026-09-14), so the example is skipped there until the license changes.
 </p>
 </html>"));
   end Version_0_7_1;

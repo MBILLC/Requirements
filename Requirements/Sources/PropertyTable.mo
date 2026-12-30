@@ -80,7 +80,7 @@ The block generates property signals for testing logical blocks and requirements
 property is generated with <a href=\"modelica://Requirements.Sources.PropertyConstant\">PropertyConstant</a>.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "609e241276ceb28521f835ee7ddd4f4626d7580ea1250dc4db2b1cf86d704d26",
       effects = {
         __CMP_Effect(id = "source-property-table.output", provides = {"y"},

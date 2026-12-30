@@ -81,7 +81,7 @@ For an example to use the Requirement block in textual form, see
 
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-29T07:02:09Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
       semanticHash = "886d4715ccec832dc2360719e64b8af69968700bbe797be2b1d9526fafcbd733",
       effects = {
         __CMP_Effect(id = "verify-boolean-requirement.verdict", provides = {"u"},
