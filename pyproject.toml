@@ -15,6 +15,9 @@ target-version = "py311"
 select = ["F", "E9", "B015", "CPY001"]
 preview = true                        # CPY001 is a preview rule
 
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["CPY001"]                # a notebook is JSON; the notice is in the module that it calls
+
 [tool.ruff.lint.flake8-copyright]
 # the first sentence only: the export bundle copied from ModCheck (Resources/Testing/) is BSD-3-Clause and
 # carries no "All rights reserved."

@@ -15,6 +15,7 @@ import re
 from credible_process import report as _kit
 _kit.configure(globals())        # credible-process.yaml above this file; binds this module
 from credible_process.report import *   # noqa: E402,F401,F403
+from credible_process.report import check_table, kpis, table   # noqa: E402  (named for the linter)
 
 import pandas as pd              # noqa: E402
 import yaml                      # noqa: E402
