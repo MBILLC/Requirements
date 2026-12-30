@@ -5,7 +5,7 @@ LinearAnalysis, Units, Utilities and Verify."""
 import math
 from fractions import Fraction as F
 
-from gen import NOTICE, U, Comp, Raw, Suite, check_mods, lit, stim
+from gen import U, Comp, Raw, Suite, check_mods, lit, stim
 from oracle import PWL, Bool, Prop, fr
 from spec_fixed import FLAG, TAP, TAP_EQ, C
 

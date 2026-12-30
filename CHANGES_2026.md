@@ -257,7 +257,7 @@ Interfaces and parameters are unchanged. Verdicts, margins and counts can change
 - **`delay()` on Modelon Impact.** In a model without any continuous state, Impact's `delay()` returns the value late, by up to one
   output interval. A plant model has states and is not affected, but the two tests of `SignalAnalysis.ApproximateDerivativeWithWindow`
   had none and failed there. They now contain a state that takes no part in the check.
-- The families of the credibility report state level CL2.
+- The families of the credibility report state level CL2, and the library's owner has signed the evidence.
 
 ---
 ## 0.24.0 — Tests against the definitions, credibility report, bug fixes

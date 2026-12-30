@@ -449,7 +449,7 @@ See the release note of each version, linked in the table above.
 <li> All tests run on Modelon Impact. A release runs every example and every test; a change on the main branch runs the cases it can affect.</li>
 <li> 21 of the refusal cases are models of their own, in <code>Testing.RefusalCases</code>, so that Impact can run them. They are invalid on purpose.</li>
 <li> <b><code>delay()</code> on Modelon Impact.</b> In a model without any continuous state, Impact's <code>delay()</code> returns the value late, by up to one output interval. A plant model has states and is not affected, but the two tests of <code>SignalAnalysis.ApproximateDerivativeWithWindow</code> had none and failed there. They now contain a state that takes no part in the check.</li>
-<li> The families of the credibility report state level CL2.</li>
+<li> The families of the credibility report state level CL2, and the library's owner has signed the evidence.</li>
 </ul>
 </html>"));
   end Version_0_25_0;
