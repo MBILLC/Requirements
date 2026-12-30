@@ -100,7 +100,7 @@ requirement semantics.
 
   | Tool | Simulated | Not simulated |
   |---|---|---|
-  | Dymola 2026x | 60 | 8 refused by the license |
+  | Dymola 2026x | 60 | 8 refused by the license; all run since November 2026 (Dymola 2027x, full license) |
   | OpenModelica 1.27.1 | 48 | 20 don't build (14 sliding-window, 6 FFT); all build since October 2026 |
   | Modelon Impact (Sept. 2026) | 68 | — |
 
