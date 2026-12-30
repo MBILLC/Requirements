@@ -36,7 +36,7 @@ fails in your tool, check the library version first.
 |---|---|---|---|
 | Implements the record cast `R(m)` and accepts a model instance where a record is expected | A model that uses either runs in Dymola only | Explicit record constructors | README, RN 0.7.1 |
 | `delay()` in conditional code recorded only while its branch is active | Before 0.18.1: `ChecksInFixedWindow.StableSignal`'s moving average wrong once the window had filled | Library 0.18.1 or later | RN 0.18.1 |
-| License size | 8 examples refused with "too complex for the current license" (Dymola 2026x license used for 0.7.1); a license limit, not a library error | A larger license, or another tool | README, RN 0.7.1, 0.18.1 |
+| A license with a model-size limit | Dymola refuses a model with "too complex for the current license"; a limit of that license, not a library error. With a full license Dymola 2027x runs every example | A full license, or another tool | README, RN 0.7.1, 0.18.1 |
 | Solver at the regression's rtol 1e-4 | `StepResponse.SecondOrder` and `Margin.StableSignal` trip their own asserts under Cvode | Dassl | RN 0.18.1 |
 
 ## 4. OpenModelica

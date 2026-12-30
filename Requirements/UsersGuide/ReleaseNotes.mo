@@ -149,7 +149,7 @@ The release made the library run in Modelon Impact. None of its changes alter re
 <li> Three tools compared (68 examples, every <code>*.y</code> output):
      <table border=1 cellspacing=0 cellpadding=2>
      <tr><th>Tool</th><th>Simulated</th><th>Not simulated</th></tr>
-     <tr><td>Dymola 2026x</td><td>60</td><td>8 refused by the license</td></tr>
+     <tr><td>Dymola 2026x</td><td>60</td><td>8 refused by the license; all run since November 2026 (Dymola 2027x, full license)</td></tr>
      <tr><td>OpenModelica 1.27.1</td><td>48</td><td>20 don't build (14 sliding-window, 6 FFT); all build since October 2026</td></tr>
      <tr><td>Modelon Impact (Sept. 2026)</td><td>68</td><td>&mdash;</td></tr>
      </table>
@@ -1780,7 +1780,8 @@ regression baselines, not to the library's packages.
     <td valign=\"top\">8 refused by the license used for the comparison (\"the model is too
         complex for the current license\", about 1000 unknowns): <code>MainPowerSupplyRequirements</code>,
         <code>LimitedCabinAltitudeRateOfChange</code>, four of the six FFT examples,
-        <code>CheckMotorWithLosses</code>, <code>CheckPumpingSystem</code>. Not a library problem.</td></tr>
+        <code>CheckMotorWithLosses</code>, <code>CheckPumpingSystem</code>. Not a library problem.
+        Since November 2026 all of them run, in Dymola 2027x with a full license.</td></tr>
 <tr><td valign=\"top\">OpenModelica 1.27.1</td>
     <td valign=\"top\">48</td>
     <td valign=\"top\">20 do not build: the 14 examples using a sliding-window block
@@ -1829,7 +1830,7 @@ a time event scheduled at every instant a discrete column changes &mdash; throug
 its outputs are stored, and the requirement checks run on the stored signals in a second run.
 Example: <a href=\"modelica://Requirements.Examples.Elementary.Sources.SignalsFromFile\">Examples.Elementary.Sources.SignalsFromFile</a>,
 simulated in OpenModelica 1.27.1 and Modelon Impact with identical results. Dymola 2026x's current license refuses any user-defined
-<code>ExternalObject</code> (\"too complex for the current license\", observed 2026-09-14), so the example is skipped there until the license changes.
+<code>ExternalObject</code> (\"too complex for the current license\", observed 2026-09-14), so the example was skipped there. Dymola 2027x with a full license runs it (since November 2026).
 </p>
 </html>"));
   end Version_0_7_1;
