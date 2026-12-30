@@ -170,7 +170,6 @@ def build():
     for s in SPECS:
         importlib.import_module(s)
     by = {s.path: s for s in gen.SUITES}
-    names = lambda p: [k[len("Testing."):] for k in by if k.startswith("Testing." + p)]
 
     fixed = [s.subject[len(LIB):] for s in gen.SUITES if s.pkg == "ChecksInFixedWindow" and s.name != "StepResponseCheck"]
     sliding = [s.subject[len(LIB):] for s in gen.SUITES if s.pkg == "ChecksInSlidingWindow"]
@@ -226,7 +225,6 @@ def build():
           v + "BooleanRequirements", ["passed"], {"u": "always true; false for 1 s"})
 
     # functions
-    L = "LogicalFunctions."
     LF = [("and4", ["and4"], "And4", "and4 equals the published four-valued conjunction for all 16 pairs", "published-analytical"), ("and4-all", ["and4All"], "And4All", "and4All equals the fold of the published conjunction, Undefined for the empty vector", "published-analytical"),
           ("or4", ["or4"], "Or4", "or4 equals the published four-valued disjunction for all 16 pairs", "published-analytical"), ("or4-all", ["or4All"], "Or4All", "or4All equals the fold of the published disjunction, Undefined for the empty vector", "published-analytical"),
           ("not4", ["not4"], "Not4", "not4 equals the published four-valued negation for all 4 values", "published-analytical"), ("forall3", ["forall3"], "Forall3", "forall3 equals the published conjunction, Undecided for the empty vector as documented", "published-analytical"),
