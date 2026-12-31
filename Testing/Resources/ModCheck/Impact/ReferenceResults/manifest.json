@@ -16187,6 +16187,170 @@
     }
   },
   {
+    "name": "ChecksInFixedWindow_withFFT_MaxTotalHarmonicDistortion_EvaluationTime",
+    "model": "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTime",
+    "variables": [
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.06537903100252151,
+      "steps": 476,
+      "rhs_evaluations": 1252,
+      "jacobian_evaluations": 194,
+      "time_events": 193,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ci-requirements-refs026'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 1206,
+    "record": {
+      "schema": 1,
+      "record_id": "bb32ace545b56f30ec795f11c1b8e25be1caddc0b46145d18c7d26771f3b1cea",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-31T09:18:56",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "c49cb0bd2668f6154765c15fdcc953dc",
+        "impact_fmu_id": "_withfft_maxtotalharmonicdistortion_evaluationtime_20261231_091853_55bc514",
+        "model_description_sha256": "bda27f5512ad833a05227a8d93c4919283f5e9fb70ca9a9ef2483a39e5c3f5f2"
+      },
+      "experiment": {
+        "case_entry_sha256": "e4612a89eb732b7e627138907a5b24e5db5cb9567a863a42d0f30afd5fb762a0",
+        "descriptor": "impact workspace 'ci-requirements-refs026'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_withfft_maxtotalharmonicdistortion_evaluationtime_20261231_091853_7e7336a",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ci-requirements-refs026",
+        "definition_sha256": "333a986083d6a529d1731478eab5b5ccb0c26a1af4641a5889e316031e380747"
+      },
+      "model": {
+        "class": "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTime",
+        "libraries": [
+          {
+            "git_commit": "215f6629b3f67fe53d3d89859ad28fc9d97a1802",
+            "git_dirty": true,
+            "name": "Testing",
+            "uses": {
+              "Modelica": "4.1.0",
+              "Requirements": "0.26.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1206,
+        "file": "ChecksInFixedWindow_withFFT_MaxTotalHarmonicDistortion_EvaluationTime.npz",
+        "format": "npz",
+        "sha256": "e0a13833a6eb435ff7053969a8b231e4eb011eb00de4665e00f609b5d7d49f63"
+      },
+      "run": {
+        "utc": "2026-12-31T09:18:59+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "ChecksInFixedWindow_withFFT_MaxTotalHarmonicDistortion_EvaluationTimeNoBuffer",
+    "model": "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTimeNoBuffer",
+    "variables": [
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.06675680499756709,
+      "steps": 474,
+      "rhs_evaluations": 1246,
+      "jacobian_evaluations": 193,
+      "time_events": 192,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ci-requirements-refs026'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 1201,
+    "record": {
+      "schema": 1,
+      "record_id": "404914b7976796c95ec06d5a3f6ba42cab2f4d7b452af6686b2d6a90fff8b364",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-31T09:19:03",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "229e20411e028a442ed79c06e16cceec",
+        "impact_fmu_id": "_maxtotalharmonicdistortion_evaluationtimenobuffer_20261231_091900_7a61637",
+        "model_description_sha256": "5154be1f19ffef85b1b6baf94d73729cf02b3e59897a66096cf56bbbfb6dca27"
+      },
+      "experiment": {
+        "case_entry_sha256": "186e5c541bd688e0e619093ca7ec164946d2c3587b6174ea52196077a6108871",
+        "descriptor": "impact workspace 'ci-requirements-refs026'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_maxtotalharmonicdistortion_evaluationtimenobuffer_20261231_091900_60c83cf",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ci-requirements-refs026",
+        "definition_sha256": "6699c9f5f6d27e12082742ac7bb1f28e9f85abdad375f71eddadee5091aff38c"
+      },
+      "model": {
+        "class": "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTimeNoBuffer",
+        "libraries": [
+          {
+            "git_commit": "215f6629b3f67fe53d3d89859ad28fc9d97a1802",
+            "git_dirty": true,
+            "name": "Testing",
+            "uses": {
+              "Modelica": "4.1.0",
+              "Requirements": "0.26.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1201,
+        "file": "ChecksInFixedWindow_withFFT_MaxTotalHarmonicDistortion_EvaluationTimeNoBuffer.npz",
+        "format": "npz",
+        "sha256": "b9f95e027399a0bbb10c59e2dc67b62839aaa20801b8532904aa61f419204343"
+      },
+      "run": {
+        "utc": "2026-12-31T09:19:06+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "ChecksInFixedWindow_withFFT_MaxTotalHarmonicDistortion_Exceeded",
     "model": "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Exceeded",
     "variables": [
@@ -16510,6 +16674,170 @@
           "api": 1,
           "commit": "93956e0fa4f01e8ee8a8ba521bb00403d91aead5",
           "dirty": true
+        }
+      }
+    }
+  },
+  {
+    "name": "ChecksInFixedWindow_withFFT_WithinAbsoluteDomain_EvaluationTime",
+    "model": "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTime",
+    "variables": [
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.07777878298657015,
+      "steps": 554,
+      "rhs_evaluations": 1486,
+      "jacobian_evaluations": 233,
+      "time_events": 232,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ci-requirements-refs026'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 1505,
+    "record": {
+      "schema": 1,
+      "record_id": "d6ab4a35652f4ab8f0123a9f185d95b08f5b5bfd59c5c6df054c1bd0df649e55",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-31T09:19:10",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "6c1523a8aec4b0e1102d1ba6cb0a7602",
+        "impact_fmu_id": "_indow_withfft_withinabsolutedomain_evaluationtime_20261231_091907_43a8fe5",
+        "model_description_sha256": "989eb85a49d8f942317cf820217decea3a796456afe1911624399da4c2c59454"
+      },
+      "experiment": {
+        "case_entry_sha256": "afbe9de00b3f5c838269a7acf07ee368e1287495d82584e6122f0c5ea907ea6c",
+        "descriptor": "impact workspace 'ci-requirements-refs026'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_indow_withfft_withinabsolutedomain_evaluationtime_20261231_091907_7fc7ed5",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ci-requirements-refs026",
+        "definition_sha256": "3d049aee08235e8ede9e36d1d0b19155cf41dd8868f5e34d7cfb6568908e34a5"
+      },
+      "model": {
+        "class": "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTime",
+        "libraries": [
+          {
+            "git_commit": "215f6629b3f67fe53d3d89859ad28fc9d97a1802",
+            "git_dirty": true,
+            "name": "Testing",
+            "uses": {
+              "Modelica": "4.1.0",
+              "Requirements": "0.26.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1505,
+        "file": "ChecksInFixedWindow_withFFT_WithinAbsoluteDomain_EvaluationTime.npz",
+        "format": "npz",
+        "sha256": "6705ccb04e4d682761ad2c7cb18463b1ebd693075015bcc72994d3104f0520ee"
+      },
+      "run": {
+        "utc": "2026-12-31T09:19:13+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "ChecksInFixedWindow_withFFT_WithinAbsoluteDomain_EvaluationTimeNoBuffer",
+    "model": "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTimeNoBuffer",
+    "variables": [
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.07881868100957945,
+      "steps": 554,
+      "rhs_evaluations": 1486,
+      "jacobian_evaluations": 233,
+      "time_events": 232,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ci-requirements-refs026'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 1505,
+    "record": {
+      "schema": 1,
+      "record_id": "854bc7479b9721fe7f129cf2862ce200857fab96a03eaad0be84be722dcebe1e",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-31T09:19:17",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d37ac216a6f304d1b3c26d65b1fe779",
+        "impact_fmu_id": "_thfft_withinabsolutedomain_evaluationtimenobuffer_20261231_091914_f1a2334",
+        "model_description_sha256": "f19db6e6128339ebcc3622563474a6e401c7aba62f875d9cf31ec0881d413821"
+      },
+      "experiment": {
+        "case_entry_sha256": "4b2b62f8e20cddd108f805700a3d28f00f8b966aa9e41b2eb4f81eca0c2c7d14",
+        "descriptor": "impact workspace 'ci-requirements-refs026'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_thfft_withinabsolutedomain_evaluationtimenobuffer_20261231_091914_0db4da5",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ci-requirements-refs026",
+        "definition_sha256": "b68ddb45af4390cd260bf0aaa050a65955067c7c26b8418af79a773bb4912296"
+      },
+      "model": {
+        "class": "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTimeNoBuffer",
+        "libraries": [
+          {
+            "git_commit": "215f6629b3f67fe53d3d89859ad28fc9d97a1802",
+            "git_dirty": true,
+            "name": "Testing",
+            "uses": {
+              "Modelica": "4.1.0",
+              "Requirements": "0.26.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1505,
+        "file": "ChecksInFixedWindow_withFFT_WithinAbsoluteDomain_EvaluationTimeNoBuffer.npz",
+        "format": "npz",
+        "sha256": "7cc2fdea2b05570cc02ce21de887b870ae662105014320b130ef10d9fc874484"
+      },
+      "run": {
+        "utc": "2026-12-31T09:19:20+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
         }
       }
     }
@@ -17084,6 +17412,170 @@
           "api": 1,
           "commit": "93956e0fa4f01e8ee8a8ba521bb00403d91aead5",
           "dirty": true
+        }
+      }
+    }
+  },
+  {
+    "name": "ChecksInFixedWindow_withFFT_WithinRelativeDomain_EvaluationTime",
+    "model": "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTime",
+    "variables": [
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.10960264899767935,
+      "steps": 554,
+      "rhs_evaluations": 1486,
+      "jacobian_evaluations": 233,
+      "time_events": 232,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ci-requirements-refs026'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 1505,
+    "record": {
+      "schema": 1,
+      "record_id": "bc8c630ac0a4c133085560464aefc93fefec11e6c8e9774024b06b291448d645",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-31T09:19:23",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e21c8596ef45b81390545646a58f5969",
+        "impact_fmu_id": "_indow_withfft_withinrelativedomain_evaluationtime_20261231_091921_fefbf76",
+        "model_description_sha256": "fe92ddb6c6ec97ead7dee5c45acf889cc69883dcbe469b8e18d71be895d3e4b5"
+      },
+      "experiment": {
+        "case_entry_sha256": "db6acdc374372eca6e5c3326696d3e95c052c811d91020f764ecf2e10a478f7f",
+        "descriptor": "impact workspace 'ci-requirements-refs026'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_indow_withfft_withinrelativedomain_evaluationtime_20261231_091921_38d1015",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ci-requirements-refs026",
+        "definition_sha256": "755b683fc342dcc7d5dee5626c9ed1e1d01484249fea490db61e7b6c39345d9c"
+      },
+      "model": {
+        "class": "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTime",
+        "libraries": [
+          {
+            "git_commit": "215f6629b3f67fe53d3d89859ad28fc9d97a1802",
+            "git_dirty": true,
+            "name": "Testing",
+            "uses": {
+              "Modelica": "4.1.0",
+              "Requirements": "0.26.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1505,
+        "file": "ChecksInFixedWindow_withFFT_WithinRelativeDomain_EvaluationTime.npz",
+        "format": "npz",
+        "sha256": "6705ccb04e4d682761ad2c7cb18463b1ebd693075015bcc72994d3104f0520ee"
+      },
+      "run": {
+        "utc": "2026-12-31T09:19:27+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "ChecksInFixedWindow_withFFT_WithinRelativeDomain_EvaluationTimeNoBuffer",
+    "model": "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTimeNoBuffer",
+    "variables": [
+      "passed",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.08204823097912595,
+      "steps": 554,
+      "rhs_evaluations": 1486,
+      "jacobian_evaluations": 233,
+      "time_events": 232,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ci-requirements-refs026'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 1505,
+    "record": {
+      "schema": 1,
+      "record_id": "90bf7a0a98763df9c9a8e51c505be297028fa678f22bf2193532296862cbfa87",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-31T09:19:30",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "7629a3e9f1b638078a54ff9ca0fb4b2e",
+        "impact_fmu_id": "_thfft_withinrelativedomain_evaluationtimenobuffer_20261231_091927_ece5103",
+        "model_description_sha256": "d7912895ba202377a261db3ced53d977709fdefa5b25fdaa7e8e8ba1c08ffd1e"
+      },
+      "experiment": {
+        "case_entry_sha256": "061e3494ef558b587c0b9908d0b27b7db748030604d8a608ca4f0dcd73380f35",
+        "descriptor": "impact workspace 'ci-requirements-refs026'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_thfft_withinrelativedomain_evaluationtimenobuffer_20261231_091927_3875de3",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ci-requirements-refs026",
+        "definition_sha256": "9d83df80bec621f4a08820e6fad15b9c1e5efadc2f3c68065c17824e8210f095"
+      },
+      "model": {
+        "class": "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTimeNoBuffer",
+        "libraries": [
+          {
+            "git_commit": "215f6629b3f67fe53d3d89859ad28fc9d97a1802",
+            "git_dirty": true,
+            "name": "Testing",
+            "uses": {
+              "Modelica": "4.1.0",
+              "Requirements": "0.26.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1505,
+        "file": "ChecksInFixedWindow_withFFT_WithinRelativeDomain_EvaluationTimeNoBuffer.npz",
+        "format": "npz",
+        "sha256": "7cc2fdea2b05570cc02ce21de887b870ae662105014320b130ef10d9fc874484"
+      },
+      "run": {
+        "utc": "2026-12-31T09:19:34+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
         }
       }
     }
