@@ -254,6 +254,23 @@ extra("Disturbance", "A disturbance step against a constant reference has no bas
 extra("DisturbanceAbsolute", "The peak deviation of 1 against an absolute bound of 0.5", P1 + "<code>Disturbance</code> for <code>boundIsPercent</code>",
       dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "Overshoot"), bound=fr("0.5"), boundIsPercent=False, T_window=4), DIST,
       [(0, 4), (1, 2), ("1.5", 1)], stop=6)
+# a P loop (gain 4, plant gain 1) rests at 0.8 for the setpoint 1; a load of 2 takes it to (4 - 2)/5 = 0.4
+REFT = dict(target=R(ST + "Reference"), metric=R(SM + "Overshoot"), T_window=4)
+LOAD = [stim("u_", poly((1, "0.8"), ("1.8", "0.4")), "A P loop with a standing offset of 0.2, pushed further away by a load"), stim("r_", PWL((0, 0), (1, 2)), "The load")]
+peak = lambda v, a=5: [const("valueCheck", "dut.value", repr(float(v)), "0.02", f"time > {a} + 0.02")]
+extra("DisturbanceWithOffset", "A load step on a loop that rests 0.2 from its setpoint: the peak deviation of 0.6 exceeds the bound of 0.25", P1 + "<code>SetpointStepWithReference</code> for the change of <code>yRef</code>: "
+      "the setpoint did not step, so the deviation counts although it is opposite to the change that the target asks for",
+      dict(REFT, yRef=1, bound=fr("0.25"), boundIsPercent=False), LOAD, [(0, 4), (1, 2), ("1.1", 1)], peak("0.6"), stop=6)
+extra("DisturbanceWithOffsetPercent", "The same load step with a bound in percent: a disturbance has no base for a percent", P1 + "<code>DisturbanceWithOffset</code> for <code>boundIsPercent</code>: Undefined",
+      dict(REFT, yRef=1, bound=50), LOAD, [(0, 4)], stop=6)
+extra("DisturbanceMovingReference", "The same load step while the setpoint rises by 0.01 per second: a slow change of the setpoint is no step",
+      P1 + "<code>SetpointStepWithReference</code> for the size of the change of <code>yRef</code>", dict(REFT, yRef=R("1 + 0.01*(time - 1)"), bound=fr("0.25"), boundIsPercent=False), LOAD, [(0, 4), (1, 2), ("1.1", 1)], stop=6)
+extra("DisturbanceTowardsTarget", "A load that moves the response from 0.8 to 0.9: the largest deviation is the one before the load, 0.2", P1 + "<code>DisturbanceWithOffset</code> for the side of the largest deviation: it counts from the step on",
+      dict(REFT, yRef=1, bound=fr("0.15"), boundIsPercent=False), [stim("u_", poly((1, "0.8"), ("1.8", "0.9")), "The response moves towards the target"), stim("r_", PWL((0, 0), (1, 2)), "The load")],
+      [(0, 4), (1, 1)], peak("0.2"), stop=6)
+extra("SetpointStepWithReference", "The setpoint steps and is the reference too: the overshoot of 40 % keeps its bound of 50 %", P1 + "<code>DisturbanceWithOffset</code>: the same metrics as in <code>Base</code>",
+      dict(REFT, yRef=R("r_.y"), bound=50), [stim("u_", RESP, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The setpoint")], [(0, 4), (1, 2), (5, 3)],
+      [const("valueCheck", "dut.value", "40.0", "2.1", "time > 5.02")], stop=6)
 two = [stim("u_", RESP, "The response"), stim("r_", STEP2, "The stepping signal")]
 seen = ("  discrete Integer nSatisfied(start=0, fixed=true) \"Number of times the verdict became Satisfied\";\n"
         "  discrete Integer nViolated(start=0, fixed=true) \"Number of times the verdict became Violated\";\n")
@@ -296,13 +313,13 @@ for d, a, b in (("metric Overshoot: rho < 0", "OvershootExceeded", "Base"), ("me
                 ("boundIsPercent", "SteadyStateError", "SteadyStateErrorAbsolute"), ("no base", "Disturbance", "Base"),
                 ("T_window > 0", "Base", "ClosedByNextStep"), ("closed by a step", "NextStepBeforeWindowEnds", "Base"),
                 ("|change of r| > threshold", "Base", "BelowThreshold"), ("bandIsFraction", "SettlingTime", "SettlingBandAbsolute"),
-                ("target == Reference", "DisturbanceAbsolute", "Base"), ("computeMargin", "Base", "NoMargin")):
+                ("target == Reference", "DisturbanceAbsolute", "Base"), ("yRef stepped with r", "SetpointStepWithReference", "DisturbanceWithOffset"), ("computeMargin", "Base", "NoMargin")):
     s.decide("early decision" if d.startswith("metric") else "window and base", d, C(a), C(b))
 
 s = Suite(CO, "StepResponse", "Requirements.ControlResponse.StepResponse.StepResponse", GEO)
 
 
-def resp(u, r, vals, ints, d=None, on=(1, 5)):
+def resp(u, r, vals, ints, d=None, on=(1, 5), dist=((0, False),)):
     A = "time > 5.02" if on[1] == 5 else f"time > {on[1]} + 0.02"
     m = dict(u=R("u_.y"), r=R("r_.y"), samplePeriod=R("0.01"), T_window=4, band=fr("0.05"))
     m.update(d or {})
@@ -310,7 +327,8 @@ def resp(u, r, vals, ints, d=None, on=(1, 5)):
             Comp("Requirements.ControlResponse.StepResponse.StepResponse", "dut", m, "Block under test", 1),
             *[const(k + "Check", "dut." + k, v, "0.02", A) for k, v in vals.items()],
             *[Comp(CI, k + "Check", {"actual": R("dut." + k), **tl("I", *v)}, f"Output {k}", 2) for k, v in ints.items()],
-            Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (on[0], True), (on[1], False))}, "The window", 2)]
+            Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (on[0], True), (on[1], False))}, "The window", 2),
+            Comp(CB, "disturbanceCheck", {"actual": R("dut.disturbance"), **tl("B", *dist)}, "Only r stepped", 2)]
 
 
 ONE = PWL((0, 0), (1, 1))
@@ -344,7 +362,13 @@ s.variant("StronglyDamped", "The second extremum is a quarter of the first: damp
 s.variant("DisturbanceWithRipple", "A disturbance of 1 against a constant reference, then a ripple of half the smallest peak that counts", P1 + "<code>OneExtremum</code> for <code>e &lt; -peakFraction*base</code>: "
           "the peak stays the only extremum, counted when the window closes; the base is the largest deviation, because the target does not change",
           resp(poly((1, 1), (2, 2), (3, 1), ("3.1", "0.9995"), ("3.2", "1.0005"), ("3.3", 1)), ONE, {**FLAT, "y0": 1, "deltaY": 0, "overshoot": 1, "tPeak": 2, "tLevel1": 1, "tHalf": 1, "tLevel2": 1,
-               "riseTime": 0, "delayTime": 0, "settlingTime": "1.85", "a1": 1}, dict(N, nExtrema=[(0, 0), (5, 1)]), dict(target=R(ST + "Reference"), yRef=1, band=fr("0.15"), bandIsFraction=False)), 6)
+               "riseTime": 0, "delayTime": 0, "settlingTime": "1.85", "a1": 1}, dict(N, nExtrema=[(0, 0), (5, 1)]), dict(target=R(ST + "Reference"), yRef=1, band=fr("0.15"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
+s.variant("DisturbanceWithOffset", "A load moves the response of a P loop from 0.8 to 0.4 while its reference stays at 1", P1 + "<code>DisturbanceWithRipple</code> for the change <code>deltaY</code> of 0.2: the overshoot is the peak deviation of 0.6",
+          resp(poly((1, "0.8"), ("1.8", "0.4")), ONE, {**FLAT, "y0": "0.8", "deltaY": "0.2", "overshoot": "0.6", "undershoot": "0.4", "tPeak": "1.8", "tLevel1": -1, "tHalf": -1, "tLevel2": -1,
+               "riseTime": 0, "delayTime": 4, "settlingTime": 4, "error": "0.6"}, dict(N, nExtrema=[(0, 0)]), dict(target=R(ST + "Reference"), yRef=1), dist=((0, False), (1, True))), 6)
+s.decide("disturbance", "the reference did not step", C("DisturbanceWithOffset"), C("SetpointStep"))
+s.variant("SetpointStep", "The setpoint is the reference and steps with r", P1 + "<code>DisturbanceWithOffset</code> for the change of the reference: the same metrics as in <code>Base</code>",
+          resp(RESP, ONE, V, N, dict(target=R(ST + "Reference"), yRef=R("r_.y"))), 6)
 s.decide("damping ratio", "nExtrema >= 2", C("Base"), C("OneExtremum"))
 s.decide("damping ratio", "nExtrema == 1", C("OneExtremum"), C("Monotone"))
 s.decide("orientation", "deltaY > 0", C("Base"), C("Negative"))

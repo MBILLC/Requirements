@@ -78,6 +78,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Rising edges at the start of a phase count; <code>AfterUntil</code> refuses simultaneous edges; tests on Modelon Impact</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_26_0\">0.26.0</a></td><td>2026-12-31</td>
     <td>The FFT blocks use <code>evaluationTime</code> in a tool without <code>terminal()</code>; the credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_27_0\">0.27.0</a></td><td>not released yet</td>
+    <td>New package <code>ControlResponse</code>; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly</td></tr>
 </table>
 
 <p>
@@ -90,7 +92,8 @@ release are converted by <code>Resources/Scripts/Conversion/ConvertFromRequireme
 margins and counts: <code>conversion(noneFromVersion=\"0.23.1\")</code>. 0.25.0 changes no interface either, but it counts a
 rising edge at the start of a phase and refuses simultaneous edges in <code>AfterUntil</code>:
 <code>conversion(noneFromVersion=\"0.24.0\")</code>. 0.26.0 changes no interface; the FFT blocks now use the inner <code>printViolations</code>:
-<code>conversion(noneFromVersion=\"0.25.0\")</code>.
+<code>conversion(noneFromVersion=\"0.25.0\")</code>. 0.27.0 moves two blocks: models of 0.22.0 to 0.26.0 are converted by
+<code>Resources/Scripts/Conversion/ConvertFromRequirements_0.26.0.mos</code>, older ones by the script for 0.21.1.
 </p>
 
 <h4>Origin and rename (2026-09-14)</h4>
@@ -434,6 +437,27 @@ See the release note of each version, linked in the table above.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_27_0 "Version 0.27.0 (not released yet)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<ul>
+<li> <b>New package <a href=\"modelica://Requirements.ControlResponse\">ControlResponse</a></b> for requirements on the response of a control loop. The step-response blocks move there:
+     <code>SignalAnalysis.StepResponse</code> is now <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">ControlResponse.StepResponse.StepResponse</a>, and
+     <code>ChecksInFixedWindow.StepResponseCheck</code> is now <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">ControlResponse.StepResponse.StepResponseCheck</a>.
+     A conversion script renames them in a model. Parameters and connectors are unchanged.</li>
+<li> <b>Bug fix: a load step on a loop with a standing offset could pass falsely.</b> With <code>target = Reference</code>, a loop without integral action rests away from its setpoint. A load that pushed it further away was
+     measured as if the setpoint had stepped, so its deviation did not count as overshoot. The block now compares the reference before and after the step. If only <code>r</code> stepped, the step is a disturbance: the overshoot is the
+     largest deviation from the reference since the step, and a bound in percent is <code>Undefined</code>.</li>
+<li> <b>Verdicts can change</b> for <code>target = Reference</code> when <code>r</code> steps, <code>yRef</code> does not and the response is away from <code>yRef</code> at the step: overshoot, and the percent bounds of overshoot, undershoot and
+     steady-state error. All other metrics and uses are unchanged. This includes a step of a plant input whose response is compared with a constant final value: the distance at the start now counts as deviation.
+     Use <code>target = Stepping</code>, or a <code>yRef</code> that steps with <code>r</code>, if that is not meant.</li>
+<li> New output <code>disturbance</code> of <code>StepResponse</code>.</li>
+</ul>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end Version_0_27_0;
 
   class Version_0_26_0 "Version 0.26.0 (Dec. 31, 2026)"
   extends Modelica.Icons.ReleaseNotes;

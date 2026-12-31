@@ -7,3 +7,5 @@ RestsOnLevel
 CoarseSamples
 StronglyDamped
 DisturbanceWithRipple
+DisturbanceWithOffset
+SetpointStep

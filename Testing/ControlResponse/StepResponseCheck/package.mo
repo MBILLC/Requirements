@@ -23,6 +23,7 @@ package StepResponseCheck "Tests of Requirements.ControlResponse.StepResponse.St
 <tr><td>window and base</td><td>|change of r| &gt; threshold</td><td><code>Base</code></td><td><code>BelowThreshold</code></td></tr>
 <tr><td>window and base</td><td>bandIsFraction</td><td><code>SettlingTime</code></td><td><code>SettlingBandAbsolute</code></td></tr>
 <tr><td>window and base</td><td>target == Reference</td><td><code>DisturbanceAbsolute</code></td><td><code>Base</code></td></tr>
+<tr><td>window and base</td><td>yRef stepped with r</td><td><code>SetpointStepWithReference</code></td><td><code>DisturbanceWithOffset</code></td></tr>
 <tr><td>window and base</td><td>computeMargin</td><td><code>Base</code></td><td><code>NoMargin</code></td></tr>
 </table>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>

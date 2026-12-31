@@ -25,6 +25,11 @@ DecayRatioEarly
 Scale
 Disturbance
 DisturbanceAbsolute
+DisturbanceWithOffset
+DisturbanceWithOffsetPercent
+DisturbanceMovingReference
+DisturbanceTowardsTarget
+SetpointStepWithReference
 ClosedByNextStep
 NextStepBeforeWindowEnds
 BelowThreshold

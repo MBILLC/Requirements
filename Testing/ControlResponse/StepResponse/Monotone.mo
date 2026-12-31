@@ -33,6 +33,7 @@ model Monotone "No extremum: the damping ratio is 1"
       "signal-step-response.decay-ratio/definition",
       "signal-step-response.delay-time/definition",
       "signal-step-response.delta-y/definition",
+      "signal-step-response.disturbance/definition",
       "signal-step-response.error/definition",
       "signal-step-response.n-extrema/definition",
       "signal-step-response.n-steps/definition",

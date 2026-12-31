@@ -25,7 +25,9 @@ model DisturbanceWithRipple "A disturbance of 1 against a constant reference, th
     zetaCheck(y0={1}),
     decayRatioCheck(y0={0}),
     nExtremaCheck(t={0, 5},
-                   expected={0, 1}));
+                   expected={0, 1}),
+    disturbanceCheck(t={0, 1},
+                      expected={false, true}));
   annotation (experiment(StopTime=6, Tolerance=1e-8),
     Documentation(info="<html>
 <p>A disturbance of 1 against a constant reference, then a ripple of half the smallest peak that counts.</p>
@@ -39,6 +41,7 @@ model DisturbanceWithRipple "A disturbance of 1 against a constant reference, th
       "signal-step-response.decay-ratio/definition",
       "signal-step-response.delay-time/definition",
       "signal-step-response.delta-y/definition",
+      "signal-step-response.disturbance/definition",
       "signal-step-response.error/definition",
       "signal-step-response.n-extrema/definition",
       "signal-step-response.n-steps/definition",

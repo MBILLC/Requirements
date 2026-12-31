@@ -141,7 +141,12 @@ model Base "Every metric of an oscillating response"
     t={0, 1, 5},
     expected={false, true, false}) "The window"
     annotation (Placement(transformation(extent={{40,-540},{60,-520}})));
-  Boolean passed = y0Check.passed and yInfCheck.passed and deltaYCheck.passed and overshootCheck.passed and undershootCheck.passed and tPeakCheck.passed and tLevel1Check.passed and tHalfCheck.passed and tLevel2Check.passed and riseTimeCheck.passed and delayTimeCheck.passed and settlingTimeCheck.passed and errorCheck.passed and a1Check.passed and a2Check.passed and a3Check.passed and zetaCheck.passed and decayRatioCheck.passed and nStepsCheck.passed and nExtremaCheck.passed and activeCheck.passed "= true, if every check of this test passed";
+  Testing.Utilities.CheckBoolean disturbanceCheck(
+    actual=dut.disturbance,
+    t={0},
+    expected={false}) "Only r stepped"
+    annotation (Placement(transformation(extent={{40,-570},{60,-550}})));
+  Boolean passed = y0Check.passed and yInfCheck.passed and deltaYCheck.passed and overshootCheck.passed and undershootCheck.passed and tPeakCheck.passed and tLevel1Check.passed and tHalfCheck.passed and tLevel2Check.passed and riseTimeCheck.passed and delayTimeCheck.passed and settlingTimeCheck.passed and errorCheck.passed and a1Check.passed and a2Check.passed and a3Check.passed and zetaCheck.passed and decayRatioCheck.passed and nStepsCheck.passed and nExtremaCheck.passed and activeCheck.passed and disturbanceCheck.passed "= true, if every check of this test passed";
   annotation (experiment(StopTime=6, Tolerance=1e-8),
     Documentation(info="<html>
 <p>Every metric of an oscillating response.</p>
@@ -155,6 +160,7 @@ model Base "Every metric of an oscillating response"
       "signal-step-response.decay-ratio/definition",
       "signal-step-response.delay-time/definition",
       "signal-step-response.delta-y/definition",
+      "signal-step-response.disturbance/definition",
       "signal-step-response.error/definition",
       "signal-step-response.n-extrema/definition",
       "signal-step-response.n-steps/definition",

@@ -41,6 +41,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.24.0 | 2026-12-29 | Tests that check the library against its definitions (package `Testing`), a credibility report, and the fixes of what the tests found |
 | 0.25.0 | 2026-12-30 | Rising edges at the start of a phase count; `AfterUntil` refuses simultaneous edges; tests on Modelon Impact |
 | 0.26.0 | 2026-12-31 | The FFT blocks use `evaluationTime` in a tool without `terminal()`; the credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's |
+| 0.27.0 | not released yet | New package `ControlResponse`; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
@@ -52,7 +53,9 @@ examples and removes unused classes: models of every earlier release are convert
 verdicts, margins and counts: `conversion(noneFromVersion="0.23.1")`. 0.25.0 changes no interface either, but it counts
 a rising edge at the start of a phase and refuses simultaneous edges in `AfterUntil`: `conversion(noneFromVersion="0.24.0")`.
 0.26.0 changes no interface; the FFT blocks
-now use the inner `printViolations`: `conversion(noneFromVersion="0.25.0")`.
+now use the inner `printViolations`: `conversion(noneFromVersion="0.25.0")`. 0.27.0 moves two
+blocks: models of 0.22.0 to 0.26.0 are converted by
+`Resources/Scripts/Conversion/ConvertFromRequirements_0.26.0.mos`, older ones by the script for 0.21.1.
 
 ---
 
@@ -231,6 +234,28 @@ This release changes requirement semantics.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
 
+## 0.27.0 — Control response (not released yet)
+
+- **New package `ControlResponse`** for requirements on the response of a control loop. The step-response blocks move there:
+
+  | Until 0.26.0 | From 0.27.0 |
+  |---|---|
+  | `SignalAnalysis.StepResponse` | `ControlResponse.StepResponse.StepResponse` |
+  | `ChecksInFixedWindow.StepResponseCheck` | `ControlResponse.StepResponse.StepResponseCheck` |
+
+  A conversion script renames them in a model. Parameters and connectors are unchanged.
+- **Bug fix: a load step on a loop with a standing offset could pass falsely.** With `target = Reference`, a loop without integral
+  action rests away from its setpoint. A load that pushed it further away was measured as if the setpoint had stepped, so its deviation
+  did not count as overshoot. Example: proportional gain 4, setpoint 1, a load of 2: the deviation grows from 0.2 to 0.6, and a
+  bound of 0.25 was reported as satisfied. The block now compares the reference before and after the step. If only `r` stepped, the
+  step is a disturbance: the overshoot is the largest deviation from the reference since the step, and a bound in percent is `Undefined`.
+- **Verdicts can change** for `target = Reference` when `r` steps, `yRef` does not and the response is away from `yRef` at the step:
+  overshoot, and the percent bounds of overshoot, undershoot and steady-state error. All other metrics and all other uses are unchanged.
+  This includes a step of a plant input whose response is compared with a constant final value: the distance at the start
+  now counts as deviation. Use `target = Stepping`, or a `yRef` that steps with `r`, if that is not meant.
+- New output `disturbance` of `StepResponse`.
+
+---
 ## 0.26.0 — FFT blocks at a fixed instant, and Modelon Impact in the credibility report
 
 **The FFT blocks now evaluate a partly filled buffer in Modelon Impact too, and the credibility report shows the results of Modelon Impact, the platform on which the library is mainly developed.**

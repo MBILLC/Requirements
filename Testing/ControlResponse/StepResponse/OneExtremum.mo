@@ -30,6 +30,7 @@ model OneExtremum "One extremum of 0.4 only: the damping ratio follows from the 
       "signal-step-response.decay-ratio/definition",
       "signal-step-response.delay-time/definition",
       "signal-step-response.delta-y/definition",
+      "signal-step-response.disturbance/definition",
       "signal-step-response.error/definition",
       "signal-step-response.n-extrema/definition",
       "signal-step-response.n-steps/definition",
