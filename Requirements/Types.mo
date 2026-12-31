@@ -152,7 +152,7 @@ FrequencyMin and FrequencyMax are also decided without damping data). Example:
     "The classic step-response metrics"
     annotation (Documentation(info="<html>
 <p>The eight classic metrics of a step response, as
-<a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">StepResponseCheck</a> bounds them
+<a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">StepResponseCheck</a> bounds them
 (parameter <code>metric</code>), measured against the target selected with
 <a href=\"modelica://Requirements.Types.StepTarget\">StepTarget</a>:</p>
 <ul>
@@ -167,7 +167,7 @@ FrequencyMin and FrequencyMax are also decided without damping data). Example:
 </ul>
 <p>The bound is an upper bound, except for the damping ratio, where it is a lower bound. The running values
 of the metrics are computed by
-<a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">SignalAnalysis.StepResponse</a>. Example:
+<a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">StepResponse</a>. Example:
 <a href=\"modelica://Requirements.Examples.Elementary.StepResponse.SecondOrder\">Examples.Elementary.StepResponse.SecondOrder</a>.</p>
 </html>"));
 

@@ -1,0 +1,56 @@
+within Testing.ControlResponse.StepResponse;
+model DisturbanceWithRipple "A disturbance of 1 against a constant reference, then a ripple of half the smallest peak that counts"
+  extends Base(
+    u_(t={0, 1, 2, 3, 3.1, 3.2, 3.3},
+        y0={1, 1, 2, 1, 0.9995, 1.0005, 1},
+        slope={0, 1, -1, -0.005, 0.01, -0.005, 0}),
+    dut(band=0.15,
+         target=Requirements.Types.StepTarget.Reference,
+         yRef=1,
+         bandIsFraction=false),
+    y0Check(y0={1}),
+    deltaYCheck(y0={0}),
+    overshootCheck(y0={1}),
+    undershootCheck(y0={0}),
+    tPeakCheck(y0={2}),
+    tLevel1Check(y0={1}),
+    tHalfCheck(y0={1}),
+    tLevel2Check(y0={1}),
+    riseTimeCheck(y0={0}),
+    delayTimeCheck(y0={0}),
+    settlingTimeCheck(y0={1.85}),
+    a1Check(y0={1}),
+    a2Check(y0={0}),
+    a3Check(y0={0}),
+    zetaCheck(y0={1}),
+    decayRatioCheck(y0={0}),
+    nExtremaCheck(t={0, 5},
+                   expected={0, 1}));
+  annotation (experiment(StopTime=6, Tolerance=1e-8),
+    Documentation(info="<html>
+<p>A disturbance of 1 against a constant reference, then a ripple of half the smallest peak that counts.</p>
+<p>MC/DC role: pairs with <code>OneExtremum</code> for <code>e &lt; -peakFraction*base</code>: the peak stays the only extremum, counted when the window closes; the base is the largest deviation, because the target does not change</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"signal-step-response.a1/definition",
+      "signal-step-response.a2/definition",
+      "signal-step-response.a3/definition",
+      "signal-step-response.active/definition",
+      "signal-step-response.decay-ratio/definition",
+      "signal-step-response.delay-time/definition",
+      "signal-step-response.delta-y/definition",
+      "signal-step-response.error/definition",
+      "signal-step-response.n-extrema/definition",
+      "signal-step-response.n-steps/definition",
+      "signal-step-response.overshoot/definition",
+      "signal-step-response.rise-time/definition",
+      "signal-step-response.settling-time/definition",
+      "signal-step-response.t-half/definition",
+      "signal-step-response.t-level1/definition",
+      "signal-step-response.t-level2/definition",
+      "signal-step-response.t-peak/definition",
+      "signal-step-response.undershoot/definition",
+      "signal-step-response.y-inf/definition",
+      "signal-step-response.y0/definition",
+      "signal-step-response.zeta/definition"}));
+end DisturbanceWithRipple;

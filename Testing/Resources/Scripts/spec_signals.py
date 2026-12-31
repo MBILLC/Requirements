@@ -146,7 +146,8 @@ ZETA = repr(z(2.0))
 GEO = ("Referent: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and "
        "has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: "
        "the stated tolerance is 0.02 in the metric's unit (2 in percent).")
-s = Suite(FW, "StepResponseCheck", "Requirements.ChecksInFixedWindow.StepResponseCheck", GEO + " The second step of r gets no response.")
+CO = "ControlResponse"
+s = Suite(CO, "StepResponseCheck", "Requirements.ControlResponse.StepResponse.StepResponseCheck", GEO + " The second step of r gets no response.")
 
 
 def step(metric, bound, ycheck, v1, v2, percent=True, u=RESP, r=STEP2, sign=-1, stop=11, tol="0.02", m2=None, **par):
@@ -158,7 +159,7 @@ def step(metric, bound, ycheck, v1, v2, percent=True, u=RESP, r=STEP2, sign=-1, 
     m = lambda v: repr((b - float(v) if sign < 0 else float(v) - b) / float(d["scale"]))
     A1, A2 = "time > 5.02 and time < 6", "time > 10.02"
     c = [stim("u_", u, "The response"), stim("r_", r, "The stepping signal"),
-         Comp("Requirements.ChecksInFixedWindow.StepResponseCheck", "dut", d, "Block under test", 1),
+         Comp("Requirements.ControlResponse.StepResponse.StepResponseCheck", "dut", d, "Block under test", 1),
          Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *ycheck)}, "The verdict against its definition", 2),
          const("value1", "dut.value", repr(float(v1)), tol, A1), const("value2", "dut.value", repr(float(v2)), tol, A2),
          const("margin1", "dut.margin", m(v1), tol, A1), const("margin2", "dut.margin", m2 or m(v2), tol, A2)]
@@ -241,7 +242,7 @@ sv("Scale", "Margin in units of a scale of 10", P1 + "<code>Base</code>: the mar
 def extra(name, desc, role, d, ystim, checks, more=(), decl="", eq="", stop=11, passed=None):
     base = dict(u=R("u_.y"), r=R("r_.y"), samplePeriod=R("0.01"))
     base.update(d)
-    s.model(name, desc, role, [*ystim, Comp("Requirements.ChecksInFixedWindow.StepResponseCheck", "dut", base, "Block under test", 1),
+    s.model(name, desc, role, [*ystim, Comp("Requirements.ControlResponse.StepResponse.StepResponseCheck", "dut", base, "Block under test", 1),
             Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *checks)}, "The verdict against its definition", 2), *more], stop, decl=decl, eq=eq, passed=passed)
 
 
@@ -298,8 +299,7 @@ for d, a, b in (("metric Overshoot: rho < 0", "OvershootExceeded", "Base"), ("me
                 ("target == Reference", "DisturbanceAbsolute", "Base"), ("computeMargin", "Base", "NoMargin")):
     s.decide("early decision" if d.startswith("metric") else "window and base", d, C(a), C(b))
 
-SA = "SignalAnalysis"
-s = Suite(SA, "StepResponse", "Requirements.SignalAnalysis.StepResponse", GEO)
+s = Suite(CO, "StepResponse", "Requirements.ControlResponse.StepResponse.StepResponse", GEO)
 
 
 def resp(u, r, vals, ints, d=None, on=(1, 5)):
@@ -307,7 +307,7 @@ def resp(u, r, vals, ints, d=None, on=(1, 5)):
     m = dict(u=R("u_.y"), r=R("r_.y"), samplePeriod=R("0.01"), T_window=4, band=fr("0.05"))
     m.update(d or {})
     return [stim("u_", u, "The response"), stim("r_", r, "The stepping signal"),
-            Comp("Requirements.SignalAnalysis.StepResponse", "dut", m, "Block under test", 1),
+            Comp("Requirements.ControlResponse.StepResponse.StepResponse", "dut", m, "Block under test", 1),
             *[const(k + "Check", "dut." + k, v, "0.02", A) for k, v in vals.items()],
             *[Comp(CI, k + "Check", {"actual": R("dut." + k), **tl("I", *v)}, f"Output {k}", 2) for k, v in ints.items()],
             Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (on[0], True), (on[1], False))}, "The window", 2)]
@@ -350,7 +350,8 @@ s.decide("damping ratio", "nExtrema == 1", C("OneExtremum"), C("Monotone"))
 s.decide("orientation", "deltaY > 0", C("Base"), C("Negative"))
 s.decide("band", "bandIsFraction", C("Base"), C("Levels"))
 
-# ---- the other blocks of SignalAnalysis ------------------------------------------------------------------------------
+SA = "SignalAnalysis"
+# ---- the blocks of SignalAnalysis ------------------------------------------------------------------------------
 W = PWL((0, 1), (2, 3), (4, -1), (7, 2))
 
 

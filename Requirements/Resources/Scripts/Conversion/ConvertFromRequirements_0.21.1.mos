@@ -7,3 +7,9 @@ convertClass("Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTo
              "Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion1");
 convertClass("Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion2",
              "Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion2");
+
+// The step-response blocks moved to the package ControlResponse
+convertClass("Requirements.SignalAnalysis.StepResponse",
+             "Requirements.ControlResponse.StepResponse.StepResponse");
+convertClass("Requirements.ChecksInFixedWindow.StepResponseCheck",
+             "Requirements.ControlResponse.StepResponse.StepResponseCheck");

@@ -27,7 +27,7 @@ fails in your tool, check the library version first.
 | `fileName` of `Sources.PartialSignalsFromFile` is resolved when the model is translated | Translation fails when the file does not exist yet, and the path is exported as a constant | `runTimeFileName` (an absolute path, set before initialization; also a parameter of an exported FMU) | RN 0.14.0 |
 | A time event due a few ulps after another event is dropped as already past | Before 0.13.1: every Boolean and Integer column of a read file froze for the rest of the run, without an error or a warning | Library 0.13.1 or later; a hand-written reader reads its Boolean and Integer columns in `when {fileEvent, initial()}` | RN 0.13.1, 0.14.0 |
 | Order of coincident events | Before 0.12.1: `LogicalBlocks.DelayedRising` stayed true after its input fell at the instant the duration ran out | Library 0.12.1 or later | RN 0.12.1 |
-| Many sample events degrade CVode | `SignalAnalysis.StepResponse` (and `StepResponseCheck`): the peak 0.3 % low under CVode (0.9 % at rtol 1e-4) | Radau5ODE when the peak matters | RN 0.10.0 |
+| Many sample events degrade CVode | `ControlResponse.StepResponse.StepResponse` (and `StepResponseCheck`): the peak 0.3 % low under CVode (0.9 % at rtol 1e-4) | Radau5ODE when the peak matters | RN 0.10.0 |
 | FMI 3.0 FMUs keep the importer's resource path without copying it | Replacing the file packaged in the FMU's resources does not work in FMPy | `runTimeFileName`, which works with FMI 2.0 and 3.0 | RN 0.14.0 |
 
 ## 3. Dymola

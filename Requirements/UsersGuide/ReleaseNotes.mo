@@ -254,14 +254,14 @@ This release changes requirement semantics.
 
 <h4>0.10.0 &mdash; Step-response metrics</h4>
 <ul>
-<li> New block <a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">SignalAnalysis.StepResponse</a>
+<li> New block <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">SignalAnalysis.StepResponse</a>
      computes the running step-response metrics: overshoot, undershoot, rise time, delay time, settling
      time, steady-state error, damping ratio and decay ratio.
      <ul>
      <li>It detects steps, windows them, and interpolates level crossings between samples.</li>
      <li>It samples at half-periods. When the sample period equals the result grid, OpenModelica's CVODE stalls.</li>
      </ul></li>
-<li> New block <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>
+<li> New block <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>
      bounds one metric and outputs <code>Property</code> and <code>margin</code>.</li>
 <li> New enumerations <code>Types.StepTarget</code> and <code>Types.StepMetric</code>.</li>
 <li> New examples <a href=\"modelica://Requirements.Examples.Elementary.StepResponse\">Examples.Elementary.StepResponse</a>
@@ -544,8 +544,8 @@ The models are generated from a specification; <code>Testing/README.md</code> te
      once when check is true with the maximum duration already used up, including durationMax = 0.</li>
 <li> <a href=\"modelica://Requirements.TimeLocators.Every\">TimeLocators.Every</a> gives the correct output in the first
      interval when the simulation does not start at 0.</li>
-<li> <a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">StepResponse</a> and
-     <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">StepResponseCheck</a>: from the second step
+<li> <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">StepResponse</a> and
+     <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">StepResponseCheck</a>: from the second step
      on, the peak, undershoot, largest deviation and extrema no longer carry over from the previous step's window.</li>
 <li> StepResponse and StepResponseCheck: the rise time is 0 until the lower level is reached, so dead time no longer counts
      as rise time. A rise time whose upper level, or a delay time whose half change, is not reached when
@@ -1491,7 +1491,7 @@ the blocks on a shipped second-order matrix against its closed forms.
 <p>
 <b>Step-response metrics.</b> The classic control requirements -- overshoot, undershoot, rise time, delay
 time, settling time, steady-state error, damping ratio, decay ratio -- as blocks:
-<a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">SignalAnalysis.StepResponse</a> computes the
+<a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">SignalAnalysis.StepResponse</a> computes the
 running metrics of a response <code>u</code> after a step of a signal <code>r</code>, sampled at
 <code>samplePeriod</code> (at the half-periods, off a result grid of the same period): the step as a change of
 <code>r</code> between two samples (of at least <code>threshold</code>), its window to the next step or
@@ -1499,7 +1499,7 @@ running metrics of a response <code>u</code> after a step of a signal <code>r</c
 (<code>Types.StepTarget</code>), the peak and its instant, the level crossings interpolated between samples,
 the last exit from the settling band, the current deviation, the extrema beyond the target and the damping
 and decay ratios from them;
-<a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>
+<a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>
 bounds one metric (<code>Types.StepMetric</code>) and emits <code>Property</code> and <code>margin</code>:
 Undefined before the first step, Undecided from the step to the earliest sample the bound is provably met or
 broken, decided at the window's close otherwise, the margin following the running metric. Where the same metrics are

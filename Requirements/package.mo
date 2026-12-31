@@ -7,7 +7,7 @@ package Requirements "Requirements (Version 0.26.0) - Defining requirements form
 version="0.26.0",
 versionDate="2026-12-31",
 dateModified = "2026-12-31",
-conversion(noneFromVersion="0.22.0", noneFromVersion="0.23.0", noneFromVersion="0.23.1", noneFromVersion="0.24.0", noneFromVersion="0.25.0", from(version={"0.7.1", "0.8.0", "0.9.0", "0.9.1", "0.10.0", "0.11.0", "0.11.1", "0.12.0", "0.12.1", "0.13.0", "0.13.1", "0.13.2", "0.14.0", "0.15.0", "0.16.0", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.20.0", "0.20.1", "0.20.2", "0.21.0", "0.21.1"}, script="modelica://Requirements/Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos")),
+conversion(from(version={"0.22.0", "0.23.0", "0.23.1", "0.24.0", "0.25.0", "0.26.0"}, script="modelica://Requirements/Resources/Scripts/Conversion/ConvertFromRequirements_0.26.0.mos"), from(version={"0.7.1", "0.8.0", "0.9.0", "0.9.1", "0.10.0", "0.11.0", "0.11.1", "0.12.0", "0.12.1", "0.13.0", "0.13.1", "0.13.2", "0.14.0", "0.15.0", "0.16.0", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.20.0", "0.20.1", "0.20.2", "0.21.0", "0.21.1"}, script="modelica://Requirements/Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos")),
 revisionId="$Id:: package.mo 9390 2016-06-21 06:35:11Z #$",
 Documentation(info="<html>
 <p>

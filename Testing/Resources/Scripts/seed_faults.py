@@ -107,7 +107,7 @@ def faults(pattern, per, seed=0, ids=()):
     out = []
     for f in sorted(LIB.rglob("*.mo")):
         rel = f.relative_to(LIB).as_posix()
-        suite = SHARED.get(rel, "Testing\\." + re.escape(rel[:-3].replace("/", ".")) + r"\.")
+        suite = SHARED.get(rel, "Testing\\." + re.escape(rel.split("/")[0] + "." + f.stem) + r"\.")      # a suite carries the names of the top package and the class
         mine = [n for n in names if re.match(suite, n)]
         if rel.startswith(("Examples", "UsersGuide")) or not mine or not re.search(pattern, rel[:-3].replace("/", ".")):
             continue

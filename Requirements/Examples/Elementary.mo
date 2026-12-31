@@ -5386,33 +5386,33 @@ run a year with hourly output, as an annual building simulation does, and measur
         y(nominal=0.1), yd(nominal=0.5))
         "the response; the states' nominal values scale the solver's absolute tolerance to the 0.1 m step (the owner's call)"
         annotation (Placement(transformation(extent={{-50,10},{-30,30}})));
-      Requirements.SignalAnalysis.StepResponse metrics(T_window=4) "the running metrics, the window closing 4 s after the step"
+      Requirements.ControlResponse.StepResponse.StepResponse metrics(T_window=4) "the running metrics, the window closing 4 s after the step"
         annotation (Placement(transformation(extent={{0,40},{40,80}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck overshoot20(metric=StepMetric.Overshoot, bound=20, T_window=4, scale=1)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck overshoot20(metric=StepMetric.Overshoot, bound=20, T_window=4, scale=1)
         "the overshoot shall be at most 20 %, tolerance 1 %: satisfied at the close by 3.70 tolerances"
         annotation (Placement(transformation(extent={{0,-10},{40,10}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck overshoot10(metric=StepMetric.Overshoot, bound=10, T_window=4, scale=1)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck overshoot10(metric=StepMetric.Overshoot, bound=10, T_window=4, scale=1)
         "at most 10 %: violated at the first sample the excursion exceeds 10 % (1.52 s)"
         annotation (Placement(transformation(extent={{0,-40},{40,-20}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck rise(metric=StepMetric.RiseTime, bound=0.5, T_window=4, scale=0.05)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck rise(metric=StepMetric.RiseTime, bound=0.5, T_window=4, scale=0.05)
         "the 10-90 % rise time shall be at most 0.5 s: satisfied at the 90 % crossing (1.43 s)"
         annotation (Placement(transformation(extent={{0,-70},{40,-50}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck delay(metric=StepMetric.DelayTime, bound=0.3, T_window=4, scale=0.05)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck delay(metric=StepMetric.DelayTime, bound=0.3, T_window=4, scale=0.05)
         "the delay time shall be at most 0.3 s: satisfied at the 50 % crossing (1.26 s)"
         annotation (Placement(transformation(extent={{60,40},{100,60}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck settle(metric=StepMetric.SettlingTime, bound=2, band=0.02, T_window=4, scale=0.1)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck settle(metric=StepMetric.SettlingTime, bound=2, band=0.02, T_window=4, scale=0.1)
         "settled to within 2 % within 2 s: satisfied at the close (the last exit at 1.615 s)"
         annotation (Placement(transformation(extent={{60,10},{100,30}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck settle1(metric=StepMetric.SettlingTime, bound=1, band=0.02, T_window=4, scale=0.1)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck settle1(metric=StepMetric.SettlingTime, bound=1, band=0.02, T_window=4, scale=0.1)
         "within 1 s: violated at the first sample after the deadline outside the band"
         annotation (Placement(transformation(extent={{60,-20},{100,0}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck damping(metric=StepMetric.DampingRatio, bound=0.4, T_window=4, scale=0.05)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck damping(metric=StepMetric.DampingRatio, bound=0.4, T_window=4, scale=0.05)
         "the damping ratio shall be at least 0.4: 0.5 from the log decrement, satisfied at the close"
         annotation (Placement(transformation(extent={{60,-50},{100,-30}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck decay(metric=StepMetric.DecayRatio, bound=0.25, T_window=4, scale=0.05)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck decay(metric=StepMetric.DecayRatio, bound=0.25, T_window=4, scale=0.05)
         "the decay ratio shall be at most 0.25: 0.0266"
         annotation (Placement(transformation(extent={{60,-80},{100,-60}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck error(metric=StepMetric.SteadyStateError, bound=1, T_window=4, scale=0.5)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck error(metric=StepMetric.SteadyStateError, bound=1, T_window=4, scale=0.5)
         "the steady-state error 4 s after the step shall be at most 1 %"
         annotation (Placement(transformation(extent={{-50,-80},{-10,-60}})));
     equation
@@ -5471,8 +5471,8 @@ run a year with hourly output, as an annual building simulation does, and measur
       end when;
       annotation (experiment(StopTime=6, Interval=0.001), Documentation(info="<html>
 <p>The textbook step response, <code>y'' + 2 D w y' + w&sup2; y = w&sup2; r</code> with r stepping 0.1 m at 1 s,
-D = 0.5, w = 5 rad/s, under <a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">StepResponse</a>
-and one <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">StepResponseCheck</a> per
+D = 0.5, w = 5 rad/s, under <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">StepResponse</a>
+and one <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">StepResponseCheck</a> per
 metric, the window closing 4 s after the step. Every metric is asserted against its closed form
 (the overshoot <code>exp(-D pi / sqrt(1 - D&sup2;))</code> = 16.30 %, the peak time
 <code>pi / (w sqrt(1 - D&sup2;))</code>, the rise, delay and settling times by root finding on the analytic
@@ -5497,16 +5497,16 @@ trajectory after the run.</p>
         annotation (Placement(transformation(extent={{-90,-30},{-70,-10}})));
       Modelica.Blocks.Sources.Constant setpoint(k=1) "the speed setpoint"
         annotation (Placement(transformation(extent={{-90,-70},{-70,-50}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck dip(metric=StepMetric.Overshoot, boundIsPercent=false, bound=0.03, target=StepTarget.Reference, scale=0.01)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck dip(metric=StepMetric.Overshoot, boundIsPercent=false, bound=0.03, target=StepTarget.Reference, scale=0.01)
         "the deviation from the setpoint shall be at most 0.03: the dip of 0.040 violates it (the overshoot of a disturbance is the peak deviation)"
         annotation (Placement(transformation(extent={{0,40},{40,60}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck dipPercent(metric=StepMetric.Overshoot, boundIsPercent=true, bound=5, target=StepTarget.Reference, T_window=3)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck dipPercent(metric=StepMetric.Overshoot, boundIsPercent=true, bound=5, target=StepTarget.Reference, T_window=3)
         "the same in percent: no base (the speed starts and ends at the setpoint), Undefined at the close"
         annotation (Placement(transformation(extent={{0,0},{40,20}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck recovery(metric=StepMetric.SettlingTime, bound=1.5, band=0.01, bandIsFraction=false, target=StepTarget.Reference, T_window=3, scale=0.1)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck recovery(metric=StepMetric.SettlingTime, bound=1.5, band=0.01, bandIsFraction=false, target=StepTarget.Reference, T_window=3, scale=0.1)
         "back within 0.01 of the setpoint within 1.5 s: satisfied at the close"
         annotation (Placement(transformation(extent={{0,-40},{40,-20}})));
-      Requirements.ChecksInFixedWindow.StepResponseCheck damping(metric=StepMetric.DampingRatio, bound=0.3, target=StepTarget.Reference, T_window=3, scale=0.1)
+      Requirements.ControlResponse.StepResponse.StepResponseCheck damping(metric=StepMetric.DampingRatio, bound=0.3, target=StepTarget.Reference, T_window=3, scale=0.1)
         "the damping ratio from the dip and its return"
         annotation (Placement(transformation(extent={{0,-80},{40,-60}})));
     equation
@@ -5542,8 +5542,8 @@ setpoint; the damping ratio comes from the dip and the return overshoot.</p>
     end Disturbance;
     annotation (Documentation(info="<html>
 <p>The step-response blocks: the running metrics of
-<a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">SignalAnalysis.StepResponse</a> and the
-Property of <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>,
+<a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">StepResponse</a> and the
+Property of <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">StepResponseCheck</a>,
 asserted against the closed forms of a second-order step response and a disturbance.</p>
 <p>
 <a href=\"modelica://Requirements.Examples.Elementary.StepResponse.SecondOrder\">SecondOrder</a> applies a 0.1 m step to a

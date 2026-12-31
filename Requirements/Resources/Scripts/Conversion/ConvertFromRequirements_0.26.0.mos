@@ -1,0 +1,9 @@
+// Conversion of models that use Requirements 0.22.0 to 0.26.0.
+// The class names follow the conversion-script commands of the Modelica Language
+// Specification (section 18.8.2), as used by the Modelica Standard Library.
+
+// The step-response blocks moved to the package ControlResponse
+convertClass("Requirements.SignalAnalysis.StepResponse",
+             "Requirements.ControlResponse.StepResponse.StepResponse");
+convertClass("Requirements.ChecksInFixedWindow.StepResponseCheck",
+             "Requirements.ControlResponse.StepResponse.StepResponseCheck");

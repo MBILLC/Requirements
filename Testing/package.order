@@ -6,6 +6,7 @@ TimeLocators
 LogicalBlocks
 LogicalFunctions
 SignalAnalysis
+ControlResponse
 LinearAnalysis
 Sources
 Verify
