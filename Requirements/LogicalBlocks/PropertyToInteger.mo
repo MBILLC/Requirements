@@ -65,7 +65,7 @@ This block is demonstrated with example
 <a href=\"modelica://Requirements.Examples.Elementary.LogicalBlocks.Conversions\">Conversions</a>.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
       semanticHash = "8f95beedc6f5bc594e0e80c9560aefff7344ddbd159c025a0577f631bacb9dbf",
       effects = {
         __CMP_Effect(id = "logical-property-to-integer.output", provides = {"y"},

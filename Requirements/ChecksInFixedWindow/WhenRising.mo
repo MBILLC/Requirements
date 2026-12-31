@@ -115,7 +115,7 @@ over a run and the instant it occurs are taken from the stored trajectory.
           points={{-64,96},{-64,22}},
           color={255,0,0},
           smooth=Smooth.None)}),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
       semanticHash = "7e78f897a777d6a1ad5b1af2832117221fa8b52a85693a4fb531148c1732bda3",
       effects = {
         __CMP_Effect(id = "fixed-when-rising.verdict", provides = {"y"},

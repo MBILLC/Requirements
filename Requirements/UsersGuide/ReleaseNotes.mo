@@ -7,7 +7,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.25.0</b> (2026-12-30) in twenty-nine
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.26.0</b> (2026-12-31) in thirty
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -76,6 +76,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Tests that check the library against its definitions (package <code>Testing</code>), a credibility report, and the fixes of what the tests found</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_25_0\">0.25.0</a></td><td>2026-12-30</td>
     <td>Rising edges at the start of a phase count; <code>AfterUntil</code> refuses simultaneous edges; tests on Modelon Impact</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_26_0\">0.26.0</a></td><td>2026-12-31</td>
+    <td>The FFT blocks use <code>evaluationTime</code> in a tool without <code>terminal()</code>; the credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's</td></tr>
 </table>
 
 <p>
@@ -87,7 +89,8 @@ release are converted by <code>Resources/Scripts/Conversion/ConvertFromRequireme
 <code>conversion(noneFromVersion=\"0.23.0\")</code>. 0.24.0 changes no interface, but its bug fixes can change verdicts,
 margins and counts: <code>conversion(noneFromVersion=\"0.23.1\")</code>. 0.25.0 changes no interface either, but it counts a
 rising edge at the start of a phase and refuses simultaneous edges in <code>AfterUntil</code>:
-<code>conversion(noneFromVersion=\"0.24.0\")</code>.
+<code>conversion(noneFromVersion=\"0.24.0\")</code>. 0.26.0 changes no interface; the FFT blocks now use the inner <code>printViolations</code>:
+<code>conversion(noneFromVersion=\"0.25.0\")</code>.
 </p>
 
 <h4>Origin and rename (2026-09-14)</h4>
@@ -313,6 +316,14 @@ This release changes requirement semantics.
      </ul></li>
 </ul>
 
+<h4>0.26.0 &mdash; FFT blocks at a fixed instant, and Modelon Impact in the credibility report</h4>
+<ul>
+<li> The FFT blocks evaluate a partly filled buffer at <code>evaluationTime</code> of the inner <code>printViolations</code>, if its
+     <code>useEvaluationTime</code> is set, for tools without <code>terminal()</code>. A model with an FFT block now needs a <code>printViolations</code> component.</li>
+<li> The credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's; see the
+     <a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_26_0\">release note</a>.</li>
+</ul>
+
 <h4>0.25.0 &mdash; Rising edges at the start of a phase, simultaneous edges, tests on Modelon Impact</h4>
 <ul>
 <li> The five blocks of <code>ChecksInFixedWindow</code> that count rising edges now count one at the instant at which the phase begins.</li>
@@ -423,6 +434,26 @@ See the release note of each version, linked in the table above.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_26_0 "Version 0.26.0 (Dec. 31, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>The FFT blocks now evaluate a partly filled buffer in Modelon Impact too, and the credibility report shows the results of Modelon Impact, the platform on which the library is mainly developed.</b>
+</p>
+<ul>
+<li> <b>FFT blocks</b> (<code>WithinAbsoluteDomain</code>, <code>WithinRelativeDomain</code>, <code>MaxTotalHarmonicDistortion</code>): when a run ends while the buffer is being filled, they evaluate what they have. They waited for <code>terminal()</code>, which Impact evaluates to <code>false</code>. With <code>useEvaluationTime = true</code> in the inner <code>printViolations</code> they now do it at <code>evaluationTime</code>, as the requirement models already did. The default (<code>useEvaluationTime = false</code>) gives the same results as before.</li>
+<li> <b>A model with an FFT block now needs a <code>printViolations</code> component.</b> Without one the tool adds a default one, with a message, and it writes its log files. The seven examples with FFT blocks have one now.</li>
+<li> Documented, not changed: the result of an FFT at the last instant is in the output <code>y</code>, but <code>Verify.Requirement</code> takes its verdict from the values before that instant, with <code>terminal()</code> and with <code>evaluationTime</code>.</li>
+<li> <code>Testing</code> has 465 tests: six new ones for the evaluation at a fixed instant.</li>
+<li> The report of 0.25.0 had tables for Dymola and OpenModelica only, although all tests also ran on Modelon Impact: the runs there kept only whether a test passed. They now also keep how often each check was evaluated, its deviations and the largest one, so the tables cover all three tools.</li>
+<li> Three claims about <code>terminal()</code> itself cannot be checked on Impact, which has no such event. The report lists them; Dymola and OpenModelica show them. Three new claims cover the evaluation at <code>evaluationTime</code>, in all three tools.</li>
+<li> The scripts of <code>Testing</code> run the tests on Modelon Impact too.</li>
+<li> The counter-test of the refusal cases and the inserted faults still ran on Dymola only.</li>
+</ul>
+</html>"));
+  end Version_0_26_0;
 
   class Version_0_25_0 "Version 0.25.0 (Dec. 29, 2026)"
   extends Modelica.Icons.ReleaseNotes;

@@ -4683,6 +4683,19 @@
    ]
   }
  },
+ "spectrum-within-absolute-domain.verdict/evaluation-time": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTime": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTimeNoBuffer": [
+    "yCheck"
+   ]
+  }
+ },
  "spectrum-within-absolute-domain.margin/definition": {
   "section": "3.4",
   "cls": "Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain",
@@ -4707,6 +4720,12 @@
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTime": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTimeNoBuffer": [
     "marginCheck"
    ]
   }
@@ -4737,6 +4756,19 @@
    ]
   }
  },
+ "spectrum-within-relative-domain.verdict/evaluation-time": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTime": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTimeNoBuffer": [
+    "yCheck"
+   ]
+  }
+ },
  "spectrum-within-relative-domain.margin/definition": {
   "section": "3.4",
   "cls": "Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain",
@@ -4749,6 +4781,12 @@
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTime": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTimeNoBuffer": [
     "marginCheck"
    ]
   }
@@ -4782,6 +4820,19 @@
    ]
   }
  },
+ "spectrum-max-total-harmonic-distortion.verdict/evaluation-time": {
+  "section": "3.4",
+  "cls": "Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTime": [
+    "yCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTimeNoBuffer": [
+    "yCheck"
+   ]
+  }
+ },
  "spectrum-max-total-harmonic-distortion.margin/definition": {
   "section": "3.4",
   "cls": "Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion",
@@ -4797,6 +4848,12 @@
     "marginCheck"
    ],
    "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EndsWhileFilling": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTime": [
+    "marginCheck"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTimeNoBuffer": [
     "marginCheck"
    ]
   }
@@ -5982,6 +6039,12 @@
    "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling": [
     "passed"
    ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTime": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTimeNoBuffer": [
+    "passed"
+   ],
    "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Base": [
     "passed"
    ],
@@ -5989,6 +6052,12 @@
     "passed"
    ],
    "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTime": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTimeNoBuffer": [
     "passed"
    ],
    "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Base": [
@@ -6001,6 +6070,12 @@
     "passed"
    ],
    "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EndsWhileFilling": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTime": [
+    "passed"
+   ],
+   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTimeNoBuffer": [
     "passed"
    ]
   }

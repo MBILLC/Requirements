@@ -48,7 +48,7 @@ modal run without a damping matrix computes none -- and zero is never used in it
 column <code>meff</code> holds (the others Undefined), which a state matrix cannot carry.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
       semanticHash = "aa5df3098a4dbf1b9de267f44543ff65f2cb5ffa875dad465ff2043a8441b8a9",
       effects = {
         __CMP_Effect(id = "linear-mode-table-check.damping", provides = {"y",

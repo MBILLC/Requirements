@@ -138,7 +138,7 @@ over a run and the instant it occurs are taken from the stored trajectory.
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{
             200,100}}), graphics),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
       semanticHash = "711526187f771634d696cc44872d1110ac75597e5c41cb8974c552ad34d748c7",
       effects = {
         __CMP_Effect(id = "fixed-band-rising.verdict", provides = {"y"},

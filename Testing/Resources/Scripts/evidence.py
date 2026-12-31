@@ -138,6 +138,11 @@ def block_suite(suite, cls, dut="dut"):
                       "exact", test, ["passed"], dom, kind)
                 continue
             out = str(m["actual"]).split(".")[-1].split("[")[0]
+            if out == "y" and "printViolations" in comps:
+                claim(cls, base + ".verdict", "evaluation-time", ["y"], "With useEvaluationTime = true in the inner printViolations, a buffer that is being filled at evaluationTime is evaluated there, with the "
+                      "verdict that the last event of a run gives; without an open buffer nothing is evaluated, and a buffer that starts later is not evaluated before it is full. This takes the place of the last "
+                      "event in a tool that has none", "exact, checked in every establishing test", test, [n], {**dom, "evaluationTime": shown(comps["printViolations"][1]["evaluationTime"])}, kind)
+                continue
             tol = KIND.get(c.split(".")[-1]) or f"{gen.lit(m.get('tol', gen.Raw('1e-6')))} absolute"
             eid = f"{base}.{kebab(metric)}" if metric else f"{base}.{kebab(out) if out != 'y' else 'verdict' if 'Property' in c else 'output'}"
             slug = kebab(out) if metric else "definition"

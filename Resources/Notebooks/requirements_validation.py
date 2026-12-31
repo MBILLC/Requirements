@@ -26,7 +26,7 @@ _HERE = pathlib.Path(__file__).resolve().parent
 _ROOT = _HERE.parents[1]
 _load = lambda name: json.loads((_HERE / name).read_text(encoding="utf-8")) if (_HERE / name).exists() else None
 _CLAIMS = _load("claims.json")
-_RUNS = {t: r for t in ("dymola", "om") if (r := _load(f"results_{t}.json"))}
+_RUNS = {t: r for t in ("impact", "dymola", "om") if (r := _load(f"results_{t}.json"))}
 _ASSERTS, _FAULTS = _load("asserts_removed.json"), _load("seeded_faults.json")
 _NOTES = _load("fault_notes.json") or {}
 
@@ -79,6 +79,11 @@ def _status(cid):
     return {t: sum((_why_not(r, x, k) for x, k in _CLAIMS[cid]["tests"].items()), []) for t, r in _RUNS.items()}
 
 
+def _not_checkable(cid, t):
+    """The claim is about the last event of a run, and the tool did not evaluate that event: neither shown nor refuted there."""
+    return cid.endswith("/end-of-run") and bool(set(_CLAIMS[cid]["tests"]) & set(_RUNS[t].get("unevaluated", ())))
+
+
 def _verify_section(sec):
     claims = {c: v for c, v in _CLAIMS.items() if v["section"] == sec}
     tests = sorted({t for v in claims.values() for t in v["tests"]})
@@ -94,11 +99,17 @@ def _verify_section(sec):
     for cls, ids in by.items():
         for t, r in _RUNS.items():
             bad = {c: b for c in ids if (b := _status(c)[t])}
-            rows.append((f"{cls.replace('Requirements.', '')} ({len(ids)} claims, {len({x for c in ids for x in claims[c]['tests']})} tests), {r['tool']}", len(bad), 0))
+            cannot = sum(_not_checkable(c, t) for c in ids)
+            rows.append((f"{cls.replace('Requirements.', '')} ({len(ids) - cannot} claims{f' of {len(ids)}, the rest cannot be checked' if cannot else ''}, {len({x for c in ids for x in claims[c]['tests']})} tests), {r['tool']}", len(bad), 0))
             notes += [f"{c}: {b[0]}" for c, b in bad.items()]
     if not _RUNS:
         rows = [("tools with stored results", 0, 1)]
     note = "A claim holds when every establishing test passed and every check behind it was evaluated without a deviation."
+    open_ = [[_RUNS[t]["tool"], c, _CLAIMS[c]["cls"].replace("Requirements.", "")] for t in _RUNS for c in claims if _not_checkable(c, t)]
+    if open_:
+        table(pd.DataFrame(open_, columns=["tool", "claim", "class"]), f"{sec} - claims that a tool cannot check",
+              note="These claims are about the last event of a run, where terminal() is true. Modelon Impact never evaluates it, so the claims are neither shown nor refuted there. "
+                   "They count as not holding for that tool in chapter 6; the other tools show them. In such a tool the blocks use evaluationTime instead: the claims /evaluation-time, checked in every tool.")
     return check_table(rows, f"{sec} - claims that do not hold, per class", 0, absolute=True, cols=("claims that fail", "allowed"),
                        note=html.escape(note + (" Failures: " + " | ".join(notes[:20]) if notes else ""))) and ok
 
@@ -182,7 +193,8 @@ def verify_seeded_faults():
         rows.append([name, len(f), len(hit), len(gap), len(same), len(no), f"{100*len(hit)/(len(hit) + len(gap)):.0f} %"])
     table(pd.DataFrame(rows, columns=["sample", "faults", "noticed", "not noticed", "change no result", "do not translate", "score"]), "Faults put into the library, one at a time (Dymola)",
           note="Noticed: a test that passes on the library fails, stops with an error or never ends on the copy with the fault, under the tolerances stated in the claims. Score: noticed / (noticed + not noticed). "
-               "The samples are random with fixed seeds. The second one is the fairer measure: no test was written for its faults before it was drawn.")
+               "The samples are random with fixed seeds. The second one is the fairer measure: no test was written for its faults before it was drawn."
+               " These runs used the code of version 0.25.0 or earlier, before the FFT blocks got the evaluation at a fixed instant.")
     now = [x for i, (n, f) in enumerate(runs) if n == "first sample, now" or i == len(runs) - 1 for x in f]
     kinds = sorted({x["kind"] for x in now})
     parts = _judge(now)
@@ -317,8 +329,9 @@ def show_claim_summary():
     for (sec, title), (f, x) in zip(SECTION_OF.values(), fam):
         ids = [c for c, v in _CLAIMS.items() if v["section"] == sec]
         for t, r in _RUNS.items():
-            good = sum(not _status(c)[t] for c in ids)
-            rows.append([sec, x["title"], r["tool"], len(ids), good, x["level"] + (", not evidenced yet" if x.get("unevidenced") else ""), _NEXT[sec][0] if good == len(ids) else "none", _NEXT[sec][1]])
+            cannot = sum(_not_checkable(c, t) for c in ids)
+            good = sum(not _status(c)[t] for c in ids) - cannot
+            rows.append([sec, x["title"], r["tool"], len(ids), good, x["level"] + (", not evidenced yet" if x.get("unevidenced") else ""), _NEXT[sec][0] if good == len(ids) else f"{_NEXT[sec][0]}, except {cannot} claims it cannot check (section {sec})" if good + cannot == len(ids) else "none", _NEXT[sec][1]])
     table(pd.DataFrame(rows, columns=["section", "family", "tool", "claims", "hold", "recorded level", "evidence would support", "missing for CL3"]), "Claims and levels per family",
           note="Recorded level: what the records state. 'Would support' is an assessment, not a decision: CL2 and higher are the owner's to set and to sign.")
 
@@ -330,5 +343,5 @@ def show_test_environment():
         v = [x["verdict"] for x in r["tests"].values()]
         rows.append([r["tool"], r["version"], r["started"], r["finished"], f"{v.count('PASS')} of {len(v)}", f"{sum(x['verdict'] == 'PASS' for x in r['refusals'].values())} of {len(r['refusals'])}", r["source"][:12]])
     table(pd.DataFrame(rows, columns=["tool", "version", "started (UTC)", "finished (UTC)", "tests passed", "refusal cases passed", "code"]), "Runs behind this report",
-          note="Library: Requirements with Modelica 4.1.0. Dymola: solver Cvode, tolerance of each test's experiment annotation (1e-8). Code: the first digits of the hash of the code of both libraries. "
+          note="Library: Requirements with Modelica 4.1.0. Modelon Impact and Dymola: solver CVode; every tool: the tolerance of each test's experiment annotation (1e-8). Code: the first digits of the hash of the code of both libraries. "
                "The assert counter-test and the seeded faults ran on Dymola.")

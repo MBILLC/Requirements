@@ -323,7 +323,7 @@ value</em> has no running form and is not offered here.
 the second-order system's closed forms asserted against the block's outputs.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
       semanticHash = "204b79c201268a90c6f551dee60fd8f26c6606f5562b82ff27d6b5ffa7f36a81",
       effects = {
         __CMP_Effect(id = "signal-step-response.y0", provides = {"y0"},

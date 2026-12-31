@@ -5,3 +5,5 @@ LimitEndsBelow
 LimitStartsAbove
 Scale
 EndsWhileFilling
+EvaluationTime
+EvaluationTimeNoBuffer

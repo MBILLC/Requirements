@@ -62,7 +62,7 @@
 name: regression
 run-name: >-
   regression (${{ github.event_name == 'workflow_dispatch' &&
-  (inputs.case != '' || inputs.config != 'both' || inputs.rtol_factor != '100' || inputs.modcheck_ref != 'main')
+  (inputs.case != '' || inputs.config != 'both' || inputs.rtol_factor != '100' || inputs.modcheck_ref != 'main' || inputs.evidence != '')
   && 'partial' || 'complete' }}) ${{ github.ref_name }}
   ${{ github.event_name == 'workflow_dispatch' && format('selection={0}', inputs.selection) || github.event_name }}
 
@@ -113,6 +113,10 @@ on:
         type: choice
         options: [html, html-interactive]
         default: html
+      evidence:
+        description: "Instead of the regression: the tests for the credibility report whose names match (a regular expression; . = all)"
+        type: string
+        default: ""
 
 # Only one regression at a time: the Impact server has one compiler worker.
 concurrency:
@@ -127,6 +131,7 @@ jobs:
   # Which cases run, decided before any server is started. The outputs hold, per list, "all", the
   # names of the cases, or nothing.
   select:
+    if: github.event_name != 'workflow_dispatch' || inputs.evidence == ''
     runs-on: ubuntu-latest
     outputs:
       requirements: ${{ steps.select.outputs.requirements }}
@@ -365,7 +370,107 @@ jobs:
               if others:
                   print(f"::notice::Other CI runs are using the Impact server ({', '.join(others)}); it stays up.")
               else:
-                  impact_session.stop_server(key, url)
+                  # modelon-auto may need a browser for this, which a runner does not have. That says nothing about the tests.
+                  try:
+                      impact_session.stop_server(key, url)
+                  except Exception as e:
+                      print(f"::warning::The Impact server could not be stopped and stays up ({type(e).__name__}: {e}).")
+
+  # The tests and refusal cases of Testing for the credibility report, with the counters of every check, which the
+  # regression does not keep. Resources/Notebooks/run_evidence.py adopt takes the artifact into the report. By hand only:
+  #   gh workflow run regression.yml --repo MBILLC/Requirements --ref <branch> -f evidence=.
+  evidence:
+    if: github.event_name == 'workflow_dispatch' && inputs.evidence != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      MODELON_IMPACT_CLIENT_URL: https://impact.modelon.cloud
+      MODELON_IMPACT_CLIENT_API_KEY: ${{ secrets.IMPACT_API_KEY }}
+      WORKSPACE: ci-requirements-evidence-${{ github.run_number }}-${{ github.run_attempt }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install modelon-impact-client
+
+      - name: Install modelon-auto (starts a stopped Impact server)
+        env:
+          TOKEN: ${{ secrets.MODELON_AUTO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::No MODELON_AUTO_TOKEN secret: the Impact server must already be running."
+            exit 0
+          fi
+          pip install "modelon-auto @ git+https://x-access-token:${TOKEN}@github.com/MBILLC/modelon-auto@v0.1.0"
+
+      - name: Start the Impact server if it is stopped
+        id: server
+        shell: python
+        run: |
+          import os
+          try:
+              import impact_session
+          except ImportError:
+              state = "modelon-auto not installed: not checked"
+          else:
+              state = impact_session.ensure_server(os.environ["MODELON_IMPACT_CLIENT_API_KEY"],
+                                                   os.environ["MODELON_IMPACT_CLIENT_URL"])
+          print(f"Impact server: {state}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"started={'true' if state == 'started' else 'false'}\n")
+
+      - name: Run the tests and the refusal cases
+        env:
+          ONLY: ${{ inputs.evidence }}
+        run: python Resources/Notebooks/run_evidence.py impact --only "$ONLY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-${{ github.run_number }}
+          retention-days: 10
+          if-no-files-found: ignore
+          path: Resources/Notebooks/results_impact*.json
+
+      - name: Delete what a stopped run left on the server
+        if: always()
+        shell: python
+        run: |
+          import os, sys
+          sys.path.insert(0, "Testing/Resources/Scripts")
+          import run_tests
+          for w in run_tests.impact_client().get_workspaces():
+              if w.id.startswith(os.environ["WORKSPACE"] + "-"):
+                  print("deleting", w.id)
+                  run_tests.impact_delete(w)
+
+      # Another repository's CI run may be using the server (its workspace is named ci-...):
+      # then it stays up. Any error in the check keeps it up as well.
+      - name: Stop the Impact server again (only if this run started it and no other CI run uses it)
+        if: always() && steps.server.outputs.started == 'true'
+        shell: python
+        run: |
+          import os
+          import impact_session
+          url = os.environ["MODELON_IMPACT_CLIENT_URL"]
+          key = os.environ["MODELON_IMPACT_CLIENT_API_KEY"]
+          try:
+              from modelon.impact.client import Client
+              others = [w.id for w in Client(url=url, interactive=False).get_workspaces()
+                        if w.id.startswith("ci-")]
+          except Exception as e:
+              print(f"::notice::Could not list the workspaces ({e}); the Impact server stays up.")
+          else:
+              if others:
+                  print(f"::notice::Other CI runs are using the Impact server ({', '.join(others)}); it stays up.")
+              else:
+                  # modelon-auto may need a browser for this, which a runner does not have. That says nothing about the tests.
+                  try:
+                      impact_session.stop_server(key, url)
+                  except Exception as e:
+                      print(f"::warning::The Impact server could not be stopped and stays up ({type(e).__name__}: {e}).")
 
   # Only after a complete release run: every case of both lists ran and passed.
   tell-the-site:

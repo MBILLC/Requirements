@@ -58,7 +58,7 @@ results in
 This block is similar to block <a href=\"modelica://Modelica.Blocks.MathBoolean.Or\">Or</a>, but has a slightly different icon and the internal function call is inlined (so it is a bit more efficient).
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
       semanticHash = "7542affa8d5fe5f9513b9c00ef3f0130e11cbd8b4048b66d43e9fb3fe33823bb",
       effects = {
         __CMP_Effect(id = "logical-any-true.output", provides = {"y"},
