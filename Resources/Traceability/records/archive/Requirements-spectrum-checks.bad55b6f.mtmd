@@ -1,0 +1,480 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mtmd:ModelingTaskMetaData xmlns:mtmd="http://ssp-standard.org/SSPTraceability1/ModelingTaskMetaData" xmlns:stc="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon" xmlns:ssc="http://ssp-standard.org/SSP1/SystemStructureCommon" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" name="Requirements-spectrum-checks" GUID="bad55b6f-1c95-49c5-ab9b-3c80a38bc62c">
+  <mtmd:GeneralInformation>
+    <stc:DerivationChain><stc:DerivationChainEntry GUID="4919e962-8d7c-4602-9627-e97adb7b5aad" description="previous version: before DecideModelingObjectiveFulfillment was signed" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-30T16:13:01Z"/><stc:DerivationChainEntry GUID="b52eaf8f-e796-423f-8d68-1335050c37ba" description="previous version: before VerifyAnalysis was signed" author="Model Based Innovation LLC" fileversion="1.0.0" generationDateAndTime="2026-12-30T16:13:02Z"/></stc:DerivationChain><stc:Resource kind="document" type="text/markdown" id="gi-spectrum-checks" description="generated: family spectrum-checks: Amplitude limits over the frequency and the total harmonic distortion of a sampled phase of a signal. Referent: the line spectrum of a sum of sines at multiples of the frequency resolution." source="Resources/Traceability/families.yaml"/>
+    <stc:Resource kind="document" type="text/plain" id="assumptions-spectrum-checks" description="generated: the validity domains and limitations the stated level assumes">
+      <stc:Content>The credibility level this record states is the level its evidence supports, assuming:
+- WithinAbsoluteDomain / spectrum-within-absolute-domain.verdict: valid over the documented parameter ranges; verified at the values named in each claim
+- WithinAbsoluteDomain / spectrum-within-absolute-domain.verdict/definition: valid over as run: f_resolution = 1; storeFFTonFile = false; scale = 1, 0.5; f_max = 10
+- WithinAbsoluteDomain / spectrum-within-absolute-domain.verdict/end-of-run: valid over as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10
+- WithinAbsoluteDomain / spectrum-within-absolute-domain.margin: valid over the documented parameter ranges; verified at the values named in each claim
+- WithinAbsoluteDomain / spectrum-within-absolute-domain.margin/definition: valid over as run: f_resolution = 1; storeFFTonFile = false; scale = 1, 0.5; f_max = 10
+- WithinAbsoluteDomain: says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid
+- WithinAbsoluteDomain: a line between two multiples of f_resolution leaks into its neighbours: exact amplitudes only for multiples of the resolution
+- WithinAbsoluteDomain: the limit curve is raised by 0.1 percent before it is compared
+- WithinRelativeDomain / spectrum-within-relative-domain.verdict: valid over the documented parameter ranges; verified at the values named in each claim
+- WithinRelativeDomain / spectrum-within-relative-domain.verdict/definition: valid over as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10; f_base = 2
+- WithinRelativeDomain / spectrum-within-relative-domain.verdict/end-of-run: valid over as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10; f_base = 2
+- WithinRelativeDomain / spectrum-within-relative-domain.margin: valid over the documented parameter ranges; verified at the values named in each claim
+- WithinRelativeDomain / spectrum-within-relative-domain.margin/definition: valid over as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10; f_base = 2
+- WithinRelativeDomain: says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid
+- WithinRelativeDomain: a line between two multiples of f_resolution leaks into its neighbours: exact amplitudes only for multiples of the resolution
+- WithinRelativeDomain: the limit curve is raised by 0.1 percent before it is compared
+- MaxTotalHarmonicDistortion / spectrum-max-total-harmonic-distortion.verdict: valid over the documented parameter ranges; verified at the values named in each claim
+- MaxTotalHarmonicDistortion / spectrum-max-total-harmonic-distortion.verdict/definition: valid over as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_base = 2; n_harmonics = 2, 4; THDmax = 0.3, 100, 0.15
+- MaxTotalHarmonicDistortion / spectrum-max-total-harmonic-distortion.verdict/end-of-run: valid over as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_base = 2; n_harmonics = 4; THDmax = 100
+- MaxTotalHarmonicDistortion / spectrum-max-total-harmonic-distortion.margin: valid over the documented parameter ranges; verified at the values named in each claim
+- MaxTotalHarmonicDistortion / spectrum-max-total-harmonic-distortion.margin/definition: valid over as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_base = 2; n_harmonics = 2, 4; THDmax = 0.3, 100, 0.15
+- MaxTotalHarmonicDistortion: says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid
+- MaxTotalHarmonicDistortion: a line between two multiples of f_resolution leaks into its neighbours: exact amplitudes only for multiples of the resolution
+- MaxTotalHarmonicDistortion: harmonics above f_max are not counted
+- Internal / spectrum-functions.through-the-blocks: valid over the documented parameter ranges; verified at the values named in each claim
+- Internal / spectrum-functions.through-the-blocks/definition: valid over as run: arguments = lines at 0, 2 and 6 Hz, resolution 1 Hz, 100 samples
+- Internal: a direct call of fftScaled returns twice the amplitude of a line at half the sampling frequency
+- Internal / amplitudeFrequencyCurveForIcon: no claim covers this function (draws the icon; no result uses it)
+- Internal / baseAmplitudeForIcon: no claim covers this function (draws the icon; no result uses it)
+- Internal / maxAmplitudeCurveForIcon: no claim covers this function (draws the icon; no result uses it)
+- Internal / removeFFTresultFiles: no claim covers this function (removes the files of an earlier run; no verdict uses it)
+- Internal / saveFFTonFile: no claim covers this function (writes the spectrum to a file for plotting; no verdict uses it)</stc:Content>
+    </stc:Resource>
+    <stc:Classification type="org.credible-process.core">
+      <stc:ClassificationEntry keyword="credibility.level">CL2</stc:ClassificationEntry>
+    </stc:Classification>
+    <stc:Classification type="org.credible-process.modelica">
+      <stc:ClassificationEntry keyword="record.role">component-family</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="library.name">Requirements</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.id">spectrum-checks</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="family.role">mathematical-algorithmic</stc:ClassificationEntry>
+      <stc:ClassificationEntry keyword="credibility.assumptions-ref">assumptions-spectrum-checks</stc:ClassificationEntry>
+    </stc:Classification>
+  </mtmd:GeneralInformation>
+  <mtmd:AnalysisPhase>
+    <mtmd:AnalyzeModelingTaskAndObjectives>
+      <stc:Input>
+        <stc:ResourceReference id="input-analysis-gi" xlink:type="simple" xlink:href="#gi-spectrum-checks" description="generated: the family's scope"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-analysis" description="generated: the family partition: what belongs to this record and why" source="Resources/Traceability/families.yaml"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-WithinAbsoluteDomain" description="generated: the documentation of WithinAbsoluteDomain" source="modelica://Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-WithinRelativeDomain" description="generated: the documentation of WithinRelativeDomain" source="modelica://Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-MaxTotalHarmonicDistortion" description="generated: the documentation of MaxTotalHarmonicDistortion" source="modelica://Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion"/>
+        <stc:Resource kind="document" type="text/x-modelica" id="doc-Internal" description="generated: the documentation of Internal" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AnalyzeModelingTaskAndObjectives" description="generated">
+          <stc:Content>The family's analysis is its classes' own documentation: what each models, its assumptions and its references, in the class's Documentation annotation.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AnalyzeModelingTaskAndObjectives>
+    <mtmd:VerifyAnalysis id="sig-0e6853836060">
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-Internal" xlink:type="simple" xlink:href="#doc-Internal" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-MaxTotalHarmonicDistortion" xlink:type="simple" xlink:href="#doc-MaxTotalHarmonicDistortion" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-WithinAbsoluteDomain" xlink:type="simple" xlink:href="#doc-WithinAbsoluteDomain" description="generated: read for VerifyAnalysis"/>
+        <stc:ResourceReference id="input-VerifyAnalysis-doc-WithinRelativeDomain" xlink:type="simple" xlink:href="#doc-WithinRelativeDomain" description="generated: read for VerifyAnalysis"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyAnalysis" description="generated: the sign-off report: the page a person reviews to decide VerifyAnalysis" source="Resources/Traceability/reports/Requirements-spectrum-checks.md"/>
+      </stc:Procedure>
+    <stc:Output><stc:Resource kind="document" type="text/plain" id="signoff-VerifyAnalysis-output-validated" description="signoff"><stc:Content>Approved</stc:Content></stc:Resource></stc:Output><stc:Rationale><stc:Resource kind="rationale" type="text/plain" id="signoff-VerifyAnalysis-rationale-validated" description="signoff"><stc:Content>Task, scope and limitations reviewed and correct. Independent verification of results from all blocks and the functions that affect a verdict</stc:Content></stc:Resource></stc:Rationale><stc:LifeCycleInformation><stc:Validated date="2026-12-30T16:13:01Z"><stc:Responsible organization="Model Based Innovation LLC" role="library owner" name="Hubertus Tummescheit"/><ssc:Signature role="authenticity" type="application/xml"><ssc:Content><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Id="SignXMLSignature5D49750F"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#sig-0e6853836060" Id="SignXMLReference537691BC"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2006/12/xml-c14n11"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>D1lnmAfU6qSHFeBMxmDsorwxmtS6UoelKzeutNIoEvI=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLSignature5D49750F-SignedPropertiesC6F35B18" Type="http://uri.etsi.org/01903#SignedProperties"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>wunJK1XcpTY+OjeWnSLVu286+sPrB6NYC5QfPf+f03g=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLCertificate896BB545" Id="SignXMLReference45152CD1"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>xRlj8jO4QXkBlc9yWzM9kscKFXldZ37BhI2qk4+R5Gk=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>Z131whyrFVvBeh+rfTgUen6i8wRBEwhQvRjsjAzGW07pcR56BDc/xmByedkLe2QUnqa0PJS/biSBvTD+SvYxqIUTCwS1AtHVDcGEk8gAUsh9z/y4gisYCINUAHFlbQxxo1UQzOEtchv1jqi9iFOjzqk+itfKu2N2nZIEoLLJXqRcZyquHeVAd1KYQiZeUlEMtrtb2NGTnMtiZ1i68tbARVK8fySixD4FXW0CKgN1MsuntDeYGeOzdwU9aZi/dLbPqndDErPI0gz+pJpsbjjA6iZIKCGXtbCJR18GgOYyKchutbyCIm574CHlCVwWJUqFC4fBQYXqAjyWHE6P0WtPtg==</ds:SignatureValue><ds:KeyInfo Id="SignXMLCertificate896BB545"><ds:X509Data><ds:X509Certificate>MIIDVTCCAj2gAwIBAgIUbgl1FvMpTqaQ0RFSFDuhNlSBx+cwDQYJKoZIhvcNAQEL
+BQAwRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNVBAoMGk1v
+ZGVsIEJhc2VkIElubm92YXRpb24gTExDMB4XDTI2MTIzMDE1NDQwMloXDTI3MTIz
+MDE1NDQwMlowRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNV
+BAoMGk1vZGVsIEJhc2VkIElubm92YXRpb24gTExDMIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAtOq+8ZWrtoBSwo+QDCkDSzlvkTwzc2ql6tLVbZGovYiq
+NDThUujK45mt9WiJMlPfhfwUzdU76FznImPk1tdMXrB7Wik8/lVa18fCTKbSQGd4
+Cf/ZWVy984GirVG+MzdLkEi7cUMZrmdHcLvmNNHogjD5yMPTDEtP/87F5HlJrpWX
+luyo/6eKWAnt5V33WR/yAPYIy/56biXy0L2Ig+9IojbrFSUDqEFmrta8xu8JrKHQ
+I/0kfIHNc80pb2FpRX3EK5c/MzRK0MJ6xSyZ1poYqc+8tsz4+RWFMzGVPWR6hM/a
++fwMdslWEWw/wK6WFD+GwzU1QEWm61QYxdc0OQitEwIDAQABoz8wPTAMBgNVHRMB
+Af8EAjAAMA4GA1UdDwEB/wQEAwIGwDAdBgNVHQ4EFgQUkjqsqFtP3kXmcWofs/kU
+et6uzZQwDQYJKoZIhvcNAQELBQADggEBABhfr4vqphG6O9aQf+4HhCmHNk2JZGfw
+7yQnRZF1Pr9lFeEzOpGKSY4/lLJsEJGURVWzjotLY2SB+wEIvsjMlE0EHf1Ch9s7
+Gl/DOkEXgTuLhHZIUyF6cn9rYaQLtvsjlAla9h3cmSN1OyQS37deUlngiRTZrKsR
+Hwf6L/VInnMD9bqV/rSPsRjeLVsUKu7NP/TnmmJWL74SIY6CQhnGRFVlQtEhipwT
+1lCXCuhZa1LO2JHYw5kGzVdRWfnPrrwCnNNOG1LLfO9R0krLWIyf/uiQlC419r9s
+JTmtMenbnBPcgPigEAhtTJ3G3VQmHUWNoZrIpU2xe/HL+c6u+x1MQBM=
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties Target="#SignXMLSignature5D49750F"><xades:SignedProperties Id="SignXMLSignature5D49750F-SignedPropertiesC6F35B18"><xades:SignedSignatureProperties><xades:SigningTime>2026-12-30T16:13:02+00:00</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>Z4SNzOmjiE71NRG7NiBXFK6bMgQOMTksUyOgYlyQrwc=</ds:DigestValue></xades:CertDigest></xades:Cert></xades:SigningCertificateV2><xades:SignerRoleV2><xades:ClaimedRoles><xades:ClaimedRole>library owner</xades:ClaimedRole></xades:ClaimedRoles></xades:SignerRoleV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#SignXMLReference537691BC"><xades:MimeType>text/xml</xades:MimeType></xades:DataObjectFormat><xades:DataObjectFormat ObjectReference="#SignXMLReference45152CD1"><xades:MimeType>application/xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></ssc:Content></ssc:Signature></stc:Validated></stc:LifeCycleInformation></mtmd:VerifyAnalysis>
+  </mtmd:AnalysisPhase>
+  <mtmd:RequirementsPhase>
+    <mtmd:DefineModelRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Internal" xlink:type="simple" xlink:href="#model-Internal" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Internal.calculateTHD" xlink:type="simple" xlink:href="#model-Internal.calculateTHD" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Internal.checkDomain" xlink:type="simple" xlink:href="#model-Internal.checkDomain" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Internal.checkRelativeDomain" xlink:type="simple" xlink:href="#model-Internal.checkRelativeDomain" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Internal.checkTHD" xlink:type="simple" xlink:href="#model-Internal.checkTHD" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Internal.fftScaled" xlink:type="simple" xlink:href="#model-Internal.fftScaled" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Internal.findBaseFrequency" xlink:type="simple" xlink:href="#model-Internal.findBaseFrequency" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Internal.get_ns" xlink:type="simple" xlink:href="#model-Internal.get_ns" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-Internal.interpolate" xlink:type="simple" xlink:href="#model-Internal.interpolate" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-MaxTotalHarmonicDistortion" xlink:type="simple" xlink:href="#model-MaxTotalHarmonicDistortion" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-WithinAbsoluteDomain" xlink:type="simple" xlink:href="#model-WithinAbsoluteDomain" description="generated: the classes whose behaviours are the requirements"/>
+        <stc:ResourceReference id="input-DefineModelRequirements-model-WithinRelativeDomain" xlink:type="simple" xlink:href="#model-WithinRelativeDomain" description="generated: the classes whose behaviours are the requirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-model-requirements" description="generated: how requirements are stated: the behaviours">
+          <stc:Content>The model requirements are the behaviours the family's classes state, one __CMP_Effect annotation each: what the class provides and the validity domain it holds over. A requirement's id is its behaviour's id; behaviour ids are never reused. A request from a simulation task adds a requirement of its own.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="req-spectrum-within-absolute-domain.verdict" description="generated: behaviour spectrum-within-absolute-domain.verdict on WithinAbsoluteDomain">
+          <stc:Content>WithinAbsoluteDomain shall provide y over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-spectrum-within-absolute-domain.margin" description="generated: behaviour spectrum-within-absolute-domain.margin on WithinAbsoluteDomain">
+          <stc:Content>WithinAbsoluteDomain shall provide margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-spectrum-within-relative-domain.verdict" description="generated: behaviour spectrum-within-relative-domain.verdict on WithinRelativeDomain">
+          <stc:Content>WithinRelativeDomain shall provide y over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-spectrum-within-relative-domain.margin" description="generated: behaviour spectrum-within-relative-domain.margin on WithinRelativeDomain">
+          <stc:Content>WithinRelativeDomain shall provide margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-spectrum-max-total-harmonic-distortion.verdict" description="generated: behaviour spectrum-max-total-harmonic-distortion.verdict on MaxTotalHarmonicDistortion">
+          <stc:Content>MaxTotalHarmonicDistortion shall provide y over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-spectrum-max-total-harmonic-distortion.margin" description="generated: behaviour spectrum-max-total-harmonic-distortion.margin on MaxTotalHarmonicDistortion">
+          <stc:Content>MaxTotalHarmonicDistortion shall provide margin over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="req-spectrum-functions.through-the-blocks" description="generated: behaviour spectrum-functions.through-the-blocks on Internal">
+          <stc:Content>Internal (get_ns, fftScaled, interpolate, checkDomain, checkRelativeDomain, checkTHD, findBaseFrequency, calculateTHD) shall provide fftScaled, checkDomain, calculateTHD over the domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelRequirements" description="generated">
+          <stc:Content>The model requirements are the behaviours (__CMP_Effect) of the family's classes: each states what a class provides and the domain it holds over, and a requirement's id is its behaviour's id. Each is met through the claims on that behaviour, which are the test-case requirements.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelRequirements>
+    <mtmd:DefineParameterRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-spectrum-functions.through-the-blocks" xlink:type="simple" xlink:href="#req-spectrum-functions.through-the-blocks" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-spectrum-max-total-harmonic-distortion.margin" xlink:type="simple" xlink:href="#req-spectrum-max-total-harmonic-distortion.margin" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-spectrum-max-total-harmonic-distortion.verdict" xlink:type="simple" xlink:href="#req-spectrum-max-total-harmonic-distortion.verdict" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-spectrum-within-absolute-domain.margin" xlink:type="simple" xlink:href="#req-spectrum-within-absolute-domain.margin" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-spectrum-within-absolute-domain.verdict" xlink:type="simple" xlink:href="#req-spectrum-within-absolute-domain.verdict" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-spectrum-within-relative-domain.margin" xlink:type="simple" xlink:href="#req-spectrum-within-relative-domain.margin" description="generated: the requirements the parameters serve"/>
+        <stc:ResourceReference id="input-DefineParameterRequirements-req-spectrum-within-relative-domain.verdict" xlink:type="simple" xlink:href="#req-spectrum-within-relative-domain.verdict" description="generated: the requirements the parameters serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-parameter-requirements" description="generated: how parameter requirements are stated">
+          <stc:Content>Every claim's validity domain is written in SI literals on the parameters the class declares (the domain comparator reads it back); a parameter's default, unit and description are its requirement.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-WithinAbsoluteDomain" description="generated: parameter declarations of WithinAbsoluteDomain" source="modelica://Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-WithinRelativeDomain" description="generated: parameter declarations of WithinRelativeDomain" source="modelica://Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-MaxTotalHarmonicDistortion" description="generated: parameter declarations of MaxTotalHarmonicDistortion" source="modelica://Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion"/>
+        <stc:Resource kind="parameter" type="text/x-modelica" id="params-Internal" description="generated: inputs of the functions of Internal" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineParameterRequirements" description="generated">
+          <stc:Content>A class's parameter declarations, with their defaults and descriptions, are the parameter requirements the checks were run against; the validity domains of the claims are written on those parameters.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineParameterRequirements>
+    <mtmd:DefineTestCaseRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-spectrum-functions.through-the-blocks" xlink:type="simple" xlink:href="#req-spectrum-functions.through-the-blocks" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-spectrum-max-total-harmonic-distortion.margin" xlink:type="simple" xlink:href="#req-spectrum-max-total-harmonic-distortion.margin" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-spectrum-max-total-harmonic-distortion.verdict" xlink:type="simple" xlink:href="#req-spectrum-max-total-harmonic-distortion.verdict" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-spectrum-within-absolute-domain.margin" xlink:type="simple" xlink:href="#req-spectrum-within-absolute-domain.margin" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-spectrum-within-absolute-domain.verdict" xlink:type="simple" xlink:href="#req-spectrum-within-absolute-domain.verdict" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-spectrum-within-relative-domain.margin" xlink:type="simple" xlink:href="#req-spectrum-within-relative-domain.margin" description="generated: the requirements the test cases serve"/>
+        <stc:ResourceReference id="input-DefineTestCaseRequirements-req-spectrum-within-relative-domain.verdict" xlink:type="simple" xlink:href="#req-spectrum-within-relative-domain.verdict" description="generated: the requirements the test cases serve"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/plain" id="proc-testcase-requirements" description="generated: how test-case requirements are stated">
+          <stc:Content>Every claim names its referent class (closed-form, conservation, cross-model, published-analytical, published-experiment, measured) and the tolerance it must be accepted at before the check is run.</stc:Content>
+        </stc:Resource>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-spectrum-within-absolute-domain.verdict-definition" description="generated: test-case requirement met by claim spectrum-within-absolute-domain.verdict/definition">
+          <stc:Content>spectrum-within-absolute-domain.verdict/definition: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-spectrum-within-absolute-domain.verdict-end-of-run" description="generated: test-case requirement met by claim spectrum-within-absolute-domain.verdict/end-of-run">
+          <stc:Content>spectrum-within-absolute-domain.verdict/end-of-run: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-spectrum-within-absolute-domain.margin-definition" description="generated: test-case requirement met by claim spectrum-within-absolute-domain.margin/definition">
+          <stc:Content>spectrum-within-absolute-domain.margin/definition: accepted at 2e-3 absolute; 4e-3 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-spectrum-within-relative-domain.verdict-definition" description="generated: test-case requirement met by claim spectrum-within-relative-domain.verdict/definition">
+          <stc:Content>spectrum-within-relative-domain.verdict/definition: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-spectrum-within-relative-domain.verdict-end-of-run" description="generated: test-case requirement met by claim spectrum-within-relative-domain.verdict/end-of-run">
+          <stc:Content>spectrum-within-relative-domain.verdict/end-of-run: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-spectrum-within-relative-domain.margin-definition" description="generated: test-case requirement met by claim spectrum-within-relative-domain.margin/definition">
+          <stc:Content>spectrum-within-relative-domain.margin/definition: accepted at 2e-3 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-spectrum-max-total-harmonic-distortion.verdict-definition" description="generated: test-case requirement met by claim spectrum-max-total-harmonic-distortion.verdict/definition">
+          <stc:Content>spectrum-max-total-harmonic-distortion.verdict/definition: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-spectrum-max-total-harmonic-distortion.verdict-end-of-run" description="generated: test-case requirement met by claim spectrum-max-total-harmonic-distortion.verdict/end-of-run">
+          <stc:Content>spectrum-max-total-harmonic-distortion.verdict/end-of-run: accepted at exact, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-spectrum-max-total-harmonic-distortion.margin-definition" description="generated: test-case requirement met by claim spectrum-max-total-harmonic-distortion.margin/definition">
+          <stc:Content>spectrum-max-total-harmonic-distortion.margin/definition: accepted at 1e-6 absolute; 2e-3 absolute, checked in every establishing test</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="requirement" type="text/plain" id="tcreq-claim-spectrum-functions.through-the-blocks-definition" description="generated: test-case requirement met by claim spectrum-functions.through-the-blocks/definition">
+          <stc:Content>spectrum-functions.through-the-blocks/definition: accepted at 2e-3 absolute on the margin, checked in every establishing test</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+    </mtmd:DefineTestCaseRequirements>
+    <mtmd:VerifyRequirements>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyRequirements-req-spectrum-functions.through-the-blocks" xlink:type="simple" xlink:href="#req-spectrum-functions.through-the-blocks" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-spectrum-max-total-harmonic-distortion.margin" xlink:type="simple" xlink:href="#req-spectrum-max-total-harmonic-distortion.margin" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-spectrum-max-total-harmonic-distortion.verdict" xlink:type="simple" xlink:href="#req-spectrum-max-total-harmonic-distortion.verdict" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-spectrum-within-absolute-domain.margin" xlink:type="simple" xlink:href="#req-spectrum-within-absolute-domain.margin" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-spectrum-within-absolute-domain.verdict" xlink:type="simple" xlink:href="#req-spectrum-within-absolute-domain.verdict" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-spectrum-within-relative-domain.margin" xlink:type="simple" xlink:href="#req-spectrum-within-relative-domain.margin" description="generated: read for VerifyRequirements"/>
+        <stc:ResourceReference id="input-VerifyRequirements-req-spectrum-within-relative-domain.verdict" xlink:type="simple" xlink:href="#req-spectrum-within-relative-domain.verdict" description="generated: read for VerifyRequirements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyRequirements" description="generated: the sign-off report: the page a person reviews to decide VerifyRequirements" source="Resources/Traceability/reports/Requirements-spectrum-checks.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyRequirements>
+  </mtmd:RequirementsPhase>
+  <mtmd:DesignPhase>
+    <mtmd:DefineModelDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="specification" type="text/plain" id="eff-spectrum-within-absolute-domain.verdict" description="generated: behaviour spectrum-within-absolute-domain.verdict on WithinAbsoluteDomain">
+          <stc:Content>WithinAbsoluteDomain offers y; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-spectrum-within-absolute-domain.margin" description="generated: behaviour spectrum-within-absolute-domain.margin on WithinAbsoluteDomain">
+          <stc:Content>WithinAbsoluteDomain offers margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-spectrum-within-relative-domain.verdict" description="generated: behaviour spectrum-within-relative-domain.verdict on WithinRelativeDomain">
+          <stc:Content>WithinRelativeDomain offers y; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-spectrum-within-relative-domain.margin" description="generated: behaviour spectrum-within-relative-domain.margin on WithinRelativeDomain">
+          <stc:Content>WithinRelativeDomain offers margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-spectrum-max-total-harmonic-distortion.verdict" description="generated: behaviour spectrum-max-total-harmonic-distortion.verdict on MaxTotalHarmonicDistortion">
+          <stc:Content>MaxTotalHarmonicDistortion offers y; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-spectrum-max-total-harmonic-distortion.margin" description="generated: behaviour spectrum-max-total-harmonic-distortion.margin on MaxTotalHarmonicDistortion">
+          <stc:Content>MaxTotalHarmonicDistortion offers margin; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="specification" type="text/plain" id="eff-spectrum-functions.through-the-blocks" description="generated: behaviour spectrum-functions.through-the-blocks on Internal">
+          <stc:Content>Internal (get_ns, fftScaled, interpolate, checkDomain, checkRelativeDomain, checkTHD, findBaseFrequency, calculateTHD) offers fftScaled, checkDomain, calculateTHD; validity domain: the documented parameter ranges; verified at the values named in each claim</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineModelDesignSpecification" description="generated">
+          <stc:Content>One specification per behaviour: what the class offers and the domain it holds over.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineModelDesignSpecification>
+    <mtmd:DefineTestCaseDesignSpecification>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-spectrum-within-absolute-domain.verdict-definition" description="generated: claim spectrum-within-absolute-domain.verdict/definition">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant. Definition: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and 0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, hence the stated tolerance of 0.002 on the margin -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: f_resolution = 1; storeFFTonFile = false; scale = 1, 0.5; f_max = 10; evidence report sec 3.4; 7 tests in Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-spectrum-within-absolute-domain.verdict-end-of-run" description="generated: claim spectrum-within-absolute-domain.verdict/end-of-run">
+          <stc:Content>In the last event of a run that ends while a buffer is being filled, the verdict is Undecided unless the partly filled buffer violates the limit. Shown for the first case -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10; evidence report sec 3.4; Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-spectrum-within-absolute-domain.margin-definition" description="generated: claim spectrum-within-absolute-domain.margin/definition">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant. Definition: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and 0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, hence the stated tolerance of 0.002 on the margin -- referent closed-form, accepted at 2e-3 absolute; 4e-3 absolute, checked in every establishing test; domain as run: f_resolution = 1; storeFFTonFile = false; scale = 1, 0.5; f_max = 10; evidence report sec 3.4; 7 tests in Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-spectrum-within-relative-domain.verdict-definition" description="generated: claim spectrum-within-relative-domain.verdict/definition">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant. Definition: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and 0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, hence the stated tolerance of 0.002 on the margin. The limit is in percent of the line at the base frequency -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10; f_base = 2; evidence report sec 3.4; 3 tests in Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-spectrum-within-relative-domain.verdict-end-of-run" description="generated: claim spectrum-within-relative-domain.verdict/end-of-run">
+          <stc:Content>In the last event of a run that ends while a buffer is being filled, the verdict is Undecided unless the partly filled buffer violates the limit. Shown for the first case -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10; f_base = 2; evidence report sec 3.4; Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-spectrum-within-relative-domain.margin-definition" description="generated: claim spectrum-within-relative-domain.margin/definition">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant. Definition: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and 0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, hence the stated tolerance of 0.002 on the margin. The limit is in percent of the line at the base frequency -- referent closed-form, accepted at 2e-3 absolute, checked in every establishing test; domain as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_max = 10; f_base = 2; evidence report sec 3.4; 3 tests in Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-spectrum-max-total-harmonic-distortion.verdict-definition" description="generated: claim spectrum-max-total-harmonic-distortion.verdict/definition">
+          <stc:Content>The output y equals the value computed outside the library from the definition, at every check instant. Definition: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and 0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, hence the stated tolerance of 0.002 on the margin. With the base frequency 2 Hz the only harmonic is the third: THD = 0.2/1 = 20 %, 10 % after t = 2.5 s -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_base = 2; n_harmonics = 2, 4; THDmax = 0.3, 100, 0.15; evidence report sec 3.4; 4 tests in Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-spectrum-max-total-harmonic-distortion.verdict-end-of-run" description="generated: claim spectrum-max-total-harmonic-distortion.verdict/end-of-run">
+          <stc:Content>In the last event of a run that ends while a buffer is being filled, the verdict is Undecided unless the partly filled buffer violates the limit. Shown for the first case -- referent closed-form, accepted at exact, checked in every establishing test; domain as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_base = 2; n_harmonics = 4; THDmax = 100; evidence report sec 3.4; Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EndsWhileFilling</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-spectrum-max-total-harmonic-distortion.margin-definition" description="generated: claim spectrum-max-total-harmonic-distortion.margin/definition">
+          <stc:Content>The margin equals the value computed outside the library from the definition, at every check instant. Definition: the signal is a sum of sines at multiples of the frequency resolution, so its line spectrum is exact: 0.3 at 0 Hz, 1 at 2 Hz (2 after t = 2.5 s) and 0.2 at 6 Hz. The buffer holds 100 samples in 0.99 s, so the verdict comes 1 s after the condition rises. The block raises the limit curve by 0.1 %, hence the stated tolerance of 0.002 on the margin. With the base frequency 2 Hz the only harmonic is the third: THD = 0.2/1 = 20 %, 10 % after t = 2.5 s -- referent closed-form, accepted at 1e-6 absolute; 2e-3 absolute, checked in every establishing test; domain as run: f_resolution = 1; storeFFTonFile = false; scale = 1; f_base = 2; n_harmonics = 2, 4; THDmax = 0.3, 100, 0.15; evidence report sec 3.4; 4 tests in Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion</stc:Content>
+        </stc:Resource>
+        <stc:Resource kind="testcase" type="text/plain" id="claim-spectrum-functions.through-the-blocks-definition" description="generated: claim spectrum-functions.through-the-blocks/definition">
+          <stc:Content>Seen through the three check blocks that call them: the scaled amplitudes, the limit curve and the distortion give the verdict and the margin of the exact line spectrum -- referent closed-form, accepted at 2e-3 absolute on the margin, checked in every establishing test; domain as run: arguments = lines at 0, 2 and 6 Hz, resolution 1 Hz, 100 samples; evidence report sec 3.4; 14 tests in Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion, Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain, Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-DefineTestCaseDesignSpecification" description="generated">
+          <stc:Content>One test-case design per claim: the check table, its referent class and the tolerance it was accepted at.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:DefineTestCaseDesignSpecification>
+    <mtmd:VerifyDesignSpecification>
+      <stc:Input>
+        <stc:ResourceReference id="input-VerifyDesignSpecification-eff-spectrum-functions.through-the-blocks" xlink:type="simple" xlink:href="#eff-spectrum-functions.through-the-blocks" description="generated: read for VerifyDesignSpecification"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-VerifyDesignSpecification" description="generated: the sign-off report: the page a person reviews to decide VerifyDesignSpecification" source="Resources/Traceability/reports/Requirements-spectrum-checks.md"/>
+      </stc:Procedure>
+    </mtmd:VerifyDesignSpecification>
+  </mtmd:DesignPhase>
+  <mtmd:ImplementationPhase>
+    <mtmd:ImplementModel>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementModel-eff-spectrum-functions.through-the-blocks" xlink:type="simple" xlink:href="#eff-spectrum-functions.through-the-blocks" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-spectrum-max-total-harmonic-distortion.margin" xlink:type="simple" xlink:href="#eff-spectrum-max-total-harmonic-distortion.margin" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-spectrum-max-total-harmonic-distortion.verdict" xlink:type="simple" xlink:href="#eff-spectrum-max-total-harmonic-distortion.verdict" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-spectrum-within-absolute-domain.margin" xlink:type="simple" xlink:href="#eff-spectrum-within-absolute-domain.margin" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-spectrum-within-absolute-domain.verdict" xlink:type="simple" xlink:href="#eff-spectrum-within-absolute-domain.verdict" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-spectrum-within-relative-domain.margin" xlink:type="simple" xlink:href="#eff-spectrum-within-relative-domain.margin" description="generated: the behaviours the class implements"/>
+        <stc:ResourceReference id="input-ImplementModel-eff-spectrum-within-relative-domain.verdict" xlink:type="simple" xlink:href="#eff-spectrum-within-relative-domain.verdict" description="generated: the behaviours the class implements"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-ipynb+json" id="proc-implement-model" description="generated: the modelling environment: the tool and version the classes are built and run in (report section 2.7)" source="Resources/Notebooks/Requirements_Credibility_Part1.ipynb#sec-2.7"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-WithinAbsoluteDomain" description="generated" source="modelica://Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-WithinRelativeDomain" description="generated" source="modelica://Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-MaxTotalHarmonicDistortion" description="generated" source="modelica://Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Internal" description="generated" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Internal.calculateTHD" description="generated: a function the record of Internal covers" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.calculateTHD"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Internal.checkDomain" description="generated: a function the record of Internal covers" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.checkDomain"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Internal.checkRelativeDomain" description="generated: a function the record of Internal covers" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.checkRelativeDomain"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Internal.checkTHD" description="generated: a function the record of Internal covers" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.checkTHD"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Internal.fftScaled" description="generated: a function the record of Internal covers" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.fftScaled"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Internal.findBaseFrequency" description="generated: a function the record of Internal covers" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.findBaseFrequency"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Internal.get_ns" description="generated: a function the record of Internal covers" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.get_ns"/>
+        <stc:Resource kind="model" type="text/x-modelica" id="model-Internal.interpolate" description="generated: a function the record of Internal covers" source="modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.interpolate"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementModel" description="generated">
+          <stc:Content>The Modelica classes of this family, each carrying its __CMP_Evidence record.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementModel>
+    <mtmd:ImplementTestCase>
+      <stc:Input>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-spectrum-functions.through-the-blocks-definition" xlink:type="simple" xlink:href="#claim-spectrum-functions.through-the-blocks-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-spectrum-max-total-harmonic-distortion.margin-definition" xlink:type="simple" xlink:href="#claim-spectrum-max-total-harmonic-distortion.margin-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-spectrum-max-total-harmonic-distortion.verdict-definition" xlink:type="simple" xlink:href="#claim-spectrum-max-total-harmonic-distortion.verdict-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-spectrum-max-total-harmonic-distortion.verdict-end-of-run" xlink:type="simple" xlink:href="#claim-spectrum-max-total-harmonic-distortion.verdict-end-of-run" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-spectrum-within-absolute-domain.margin-definition" xlink:type="simple" xlink:href="#claim-spectrum-within-absolute-domain.margin-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-spectrum-within-absolute-domain.verdict-definition" xlink:type="simple" xlink:href="#claim-spectrum-within-absolute-domain.verdict-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-spectrum-within-absolute-domain.verdict-end-of-run" xlink:type="simple" xlink:href="#claim-spectrum-within-absolute-domain.verdict-end-of-run" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-spectrum-within-relative-domain.margin-definition" xlink:type="simple" xlink:href="#claim-spectrum-within-relative-domain.margin-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-spectrum-within-relative-domain.verdict-definition" xlink:type="simple" xlink:href="#claim-spectrum-within-relative-domain.verdict-definition" description="generated: the claims the test establishes"/>
+        <stc:ResourceReference id="input-ImplementTestCase-claim-spectrum-within-relative-domain.verdict-end-of-run" xlink:type="simple" xlink:href="#claim-spectrum-within-relative-domain.verdict-end-of-run" description="generated: the claims the test establishes"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-implement-testcase" description="generated: the verification functions that run each test model and judge the tables" source="Resources/Notebooks/requirements_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Base" description="generated" source="modelica://Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.Base"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-EndsWhileFilling" description="generated" source="modelica://Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-InitiallyTrue" description="generated" source="modelica://Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.InitiallyTrue"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-LimitEndsBelow" description="generated" source="modelica://Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.LimitEndsBelow"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-LimitStartsAbove" description="generated" source="modelica://Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.LimitStartsAbove"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Scale" description="generated" source="modelica://Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.Scale"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-SlopedLimit" description="generated" source="modelica://Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.SlopedLimit"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-Exceeded" description="generated" source="modelica://Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.Exceeded"/>
+        <stc:Resource kind="testcase" type="text/x-modelica" id="test-FewHarmonics" description="generated" source="modelica://Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.FewHarmonics"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-ImplementTestCase" description="generated">
+          <stc:Content>The test models whose __CMP_Establishes names this family's claims.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:ImplementTestCase>
+    <mtmd:IntegrateSimulation>
+      <stc:Input>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Internal" xlink:type="simple" xlink:href="#model-Internal" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Internal.calculateTHD" xlink:type="simple" xlink:href="#model-Internal.calculateTHD" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Internal.checkDomain" xlink:type="simple" xlink:href="#model-Internal.checkDomain" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Internal.checkRelativeDomain" xlink:type="simple" xlink:href="#model-Internal.checkRelativeDomain" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Internal.checkTHD" xlink:type="simple" xlink:href="#model-Internal.checkTHD" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Internal.fftScaled" xlink:type="simple" xlink:href="#model-Internal.fftScaled" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Internal.findBaseFrequency" xlink:type="simple" xlink:href="#model-Internal.findBaseFrequency" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Internal.get_ns" xlink:type="simple" xlink:href="#model-Internal.get_ns" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-Internal.interpolate" xlink:type="simple" xlink:href="#model-Internal.interpolate" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-MaxTotalHarmonicDistortion" xlink:type="simple" xlink:href="#model-MaxTotalHarmonicDistortion" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-WithinAbsoluteDomain" xlink:type="simple" xlink:href="#model-WithinAbsoluteDomain" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-model-WithinRelativeDomain" xlink:type="simple" xlink:href="#model-WithinRelativeDomain" description="generated: the classes integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Base" xlink:type="simple" xlink:href="#test-Base" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-EndsWhileFilling" xlink:type="simple" xlink:href="#test-EndsWhileFilling" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Exceeded" xlink:type="simple" xlink:href="#test-Exceeded" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-FewHarmonics" xlink:type="simple" xlink:href="#test-FewHarmonics" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-InitiallyTrue" xlink:type="simple" xlink:href="#test-InitiallyTrue" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-LimitEndsBelow" xlink:type="simple" xlink:href="#test-LimitEndsBelow" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-LimitStartsAbove" xlink:type="simple" xlink:href="#test-LimitStartsAbove" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-Scale" xlink:type="simple" xlink:href="#test-Scale" description="generated: the tests integrated"/>
+        <stc:ResourceReference id="input-IntegrateSimulation-test-SlopedLimit" xlink:type="simple" xlink:href="#test-SlopedLimit" description="generated: the tests integrated"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/x-python" id="proc-integrate" description="generated: the report's run(): every test model compiled and simulated from source in the tool" source="Resources/Notebooks/requirements_validation.py"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report" description="generated: the executed credibility report: every section's tables and verdicts, part 1 of 3" source="Resources/Notebooks/Requirements_Credibility_Part1.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-2" description="generated: the executed credibility report: every section's tables and verdicts, part 2 of 3" source="Resources/Notebooks/Requirements_Credibility_Part2.ipynb"/>
+        <stc:Resource kind="result" type="application/x-ipynb+json" id="integ-report-3" description="generated: the executed credibility report: every section's tables and verdicts, part 3 of 3" source="Resources/Notebooks/Requirements_Credibility_Part3.ipynb"/>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-IntegrateSimulation" description="generated">
+          <stc:Content>Integration is the whole library compiling and every test model running in the tool the report was executed in; the regression suite's reference set is the second witness.</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:IntegrateSimulation>
+    <mtmd:AssureSimulationSetupQuality>
+      <stc:Input>
+        <stc:Resource kind="report" type="application/x-ipynb+json" id="sec-3.4" description="generated: report section 3.4: Checks of a spectrum" source="Resources/Notebooks/Requirements_Credibility_Part1.ipynb#sec-3.4"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="application/x-sh" id="gate" description="generated" source="Resources/Traceability/gate.sh"/>
+      </stc:Procedure>
+      <stc:Output>
+        <stc:Resource kind="report" type="text/plain" id="qa-summary" description="generated">
+          <stc:Content>Family spectrum-checks: 4 class(es) with records of 4, 7 behaviour(s), 10 claim(s) -- referents closed-form 10; function package Internal covers 8 function(s), 5 explained; 1 report section(s) owned. Every claim is established by a named test model (csp modelica validate) and every record is fresh against its class (semanticHash). The checks are the release gate. This is gathered evidence; the verdict is the owner's.</stc:Content>
+        </stc:Resource>
+      </stc:Output>
+      <stc:Rationale>
+        <stc:Resource kind="rationale" type="text/plain" id="why-AssureSimulationSetupQuality" description="generated">
+          <stc:Content>Report sections cited by this family's claims (a shared section belongs to every family whose claim cites it).</stc:Content>
+        </stc:Resource>
+      </stc:Rationale>
+    </mtmd:AssureSimulationSetupQuality>
+    <mtmd:DeriveSimulationSetupQualityVerdict>
+      <stc:Input>
+        <stc:ResourceReference id="input-DeriveSimulationSetupQualityVerdict-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DeriveSimulationSetupQualityVerdict"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DeriveSimulationSetupQualityVerdict" description="generated: the sign-off report: the page a person reviews to decide DeriveSimulationSetupQualityVerdict" source="Resources/Traceability/reports/Requirements-spectrum-checks.md"/>
+      </stc:Procedure>
+    </mtmd:DeriveSimulationSetupQualityVerdict>
+  </mtmd:ImplementationPhase>
+  <mtmd:FulfillmentPhase>
+    <mtmd:DecideModelingObjectiveFulfillment id="sig-638849754e4e">
+      <stc:Input>
+        <stc:ResourceReference id="input-DecideModelingObjectiveFulfillment-qa-summary" xlink:type="simple" xlink:href="#qa-summary" description="generated: read for DecideModelingObjectiveFulfillment"/>
+      </stc:Input>
+      <stc:Procedure>
+        <stc:Resource kind="method" type="text/markdown" id="proc-DecideModelingObjectiveFulfillment" description="generated: the sign-off report: the page a person reviews to decide DecideModelingObjectiveFulfillment" source="Resources/Traceability/reports/Requirements-spectrum-checks.md"/>
+      </stc:Procedure>
+    <stc:Output><stc:Resource kind="document" type="text/plain" id="signoff-DecideModelingObjectiveFulfillment-output-approved" description="signoff"><stc:Content>Approved</stc:Content></stc:Resource></stc:Output><stc:Rationale><stc:Resource kind="rationale" type="text/plain" id="signoff-DecideModelingObjectiveFulfillment-rationale-approved" description="signoff"><stc:Content>Thoroughly tested, independent verification of results</stc:Content></stc:Resource></stc:Rationale><stc:LifeCycleInformation><stc:Approved date="2026-12-30T16:13:01Z"><stc:Responsible organization="Model Based Innovation LLC" role="library owner" name="Hubertus Tummescheit"/><ssc:Signature role="authenticity" type="application/xml"><ssc:Content><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Id="SignXMLSignature505833DF"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#sig-638849754e4e" Id="SignXMLReference01401A64"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2006/12/xml-c14n11"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>LhuXCJPXzGv7OWrV1hEJpR3YCKKErNoVE3LsQJ5GJG0=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLSignature505833DF-SignedPropertiesEB605DFD" Type="http://uri.etsi.org/01903#SignedProperties"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>jHx6TXj3pDmoQJ2a9qMaZW75NRSRFIFiHPWNEj068AQ=</ds:DigestValue></ds:Reference><ds:Reference URI="#SignXMLCertificate13CEC062" Id="SignXMLReference8B450728"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>AB+CkNfY2BYW43TYhf19osFGrr2DN5aaknJ9hI/iXJ4=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>ZtIXfti1/o54U9qK4O94UdZUymxM33HqaZgi1O2iHv2rQ2DY1AoUkbT+xO8rdQ0LT7GcZWf5wOrbpsan9JZyH8EJBHJc5oG8Z3ys8OMTVlN9hpf4SkfDCCX+xWJLuYWxKcsRKP3zseOaBz0chF1iRNPt3TxdJPG88jIE2wEPXbxNyFO+FKZQ2S9F8EL6Gstgmj7EkGGhfPXQVev14iJAhrjO9YPlVm+uMeFhfKXT70ref9249u65KKYlWdHE1W5kP/EowK4qNlsItUmIzidzOQoVhNNrhBi6aaW7tqu7Ca93niSzbUBMbnNIxN0ac5CK3Jl9knIE7xoBR6T+Pz68EA==</ds:SignatureValue><ds:KeyInfo Id="SignXMLCertificate13CEC062"><ds:X509Data><ds:X509Certificate>MIIDVTCCAj2gAwIBAgIUbgl1FvMpTqaQ0RFSFDuhNlSBx+cwDQYJKoZIhvcNAQEL
+BQAwRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNVBAoMGk1v
+ZGVsIEJhc2VkIElubm92YXRpb24gTExDMB4XDTI2MTIzMDE1NDQwMloXDTI3MTIz
+MDE1NDQwMlowRDEdMBsGA1UEAwwUSHViZXJ0dXMgVHVtbWVzY2hlaXQxIzAhBgNV
+BAoMGk1vZGVsIEJhc2VkIElubm92YXRpb24gTExDMIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAtOq+8ZWrtoBSwo+QDCkDSzlvkTwzc2ql6tLVbZGovYiq
+NDThUujK45mt9WiJMlPfhfwUzdU76FznImPk1tdMXrB7Wik8/lVa18fCTKbSQGd4
+Cf/ZWVy984GirVG+MzdLkEi7cUMZrmdHcLvmNNHogjD5yMPTDEtP/87F5HlJrpWX
+luyo/6eKWAnt5V33WR/yAPYIy/56biXy0L2Ig+9IojbrFSUDqEFmrta8xu8JrKHQ
+I/0kfIHNc80pb2FpRX3EK5c/MzRK0MJ6xSyZ1poYqc+8tsz4+RWFMzGVPWR6hM/a
++fwMdslWEWw/wK6WFD+GwzU1QEWm61QYxdc0OQitEwIDAQABoz8wPTAMBgNVHRMB
+Af8EAjAAMA4GA1UdDwEB/wQEAwIGwDAdBgNVHQ4EFgQUkjqsqFtP3kXmcWofs/kU
+et6uzZQwDQYJKoZIhvcNAQELBQADggEBABhfr4vqphG6O9aQf+4HhCmHNk2JZGfw
+7yQnRZF1Pr9lFeEzOpGKSY4/lLJsEJGURVWzjotLY2SB+wEIvsjMlE0EHf1Ch9s7
+Gl/DOkEXgTuLhHZIUyF6cn9rYaQLtvsjlAla9h3cmSN1OyQS37deUlngiRTZrKsR
+Hwf6L/VInnMD9bqV/rSPsRjeLVsUKu7NP/TnmmJWL74SIY6CQhnGRFVlQtEhipwT
+1lCXCuhZa1LO2JHYw5kGzVdRWfnPrrwCnNNOG1LLfO9R0krLWIyf/uiQlC419r9s
+JTmtMenbnBPcgPigEAhtTJ3G3VQmHUWNoZrIpU2xe/HL+c6u+x1MQBM=
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties Target="#SignXMLSignature505833DF"><xades:SignedProperties Id="SignXMLSignature505833DF-SignedPropertiesEB605DFD"><xades:SignedSignatureProperties><xades:SigningTime>2026-12-30T16:13:01+00:00</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>Z4SNzOmjiE71NRG7NiBXFK6bMgQOMTksUyOgYlyQrwc=</ds:DigestValue></xades:CertDigest></xades:Cert></xades:SigningCertificateV2><xades:SignerRoleV2><xades:ClaimedRoles><xades:ClaimedRole>library owner</xades:ClaimedRole></xades:ClaimedRoles></xades:SignerRoleV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#SignXMLReference01401A64"><xades:MimeType>text/xml</xades:MimeType></xades:DataObjectFormat><xades:DataObjectFormat ObjectReference="#SignXMLReference8B450728"><xades:MimeType>application/xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></ssc:Content></ssc:Signature></stc:Approved></stc:LifeCycleInformation></mtmd:DecideModelingObjectiveFulfillment>
+  </mtmd:FulfillmentPhase>
+</mtmd:ModelingTaskMetaData>
