@@ -46,7 +46,8 @@ This block is used to verify a requirement. The input signal \"property\" can ha
 four values Violated, Undecided, Satisfied or Undefined
 (= elements of enumeration
 <a href=\"modelica://Requirements.Types.Property\">Property</a>).
-A requirement is violated, if property = Violated at any instant; it is untested, if property was
+A requirement is violated, if property = Violated at any instant up to and including the instant of the
+verdict, after the event iteration at that instant has settled; it is untested, if property was
 Undecided (applicable, not decided) or Undefined (not applicable) all the time; and it is satisfied
 otherwise. The number of <em>attempts</em> (phases in which the property was not Undefined) is
 logged beside the verdict. If a required property is naturally 

@@ -43,8 +43,8 @@ All blocks of this library have the following interfaces:
      is printed. A tool without <code>terminal()</code> (Modelon Impact) does this at
      <code>evaluationTime</code> of the inner
      <a href=\"modelica://Requirements.Verify.PrintViolations\">printViolations</a>, if its <code>useEvaluationTime = true</code>.
-     Output y then shows the result, but a <a href=\"modelica://Requirements.Verify.Requirement\">Requirement</a> takes its
-     verdict from the values before that instant (the same holds for <code>terminal()</code>).
+     Output y then shows the result, and a <a href=\"modelica://Requirements.Verify.Requirement\">Requirement</a> counts it.
+     From a partly filled buffer the result is Violated or Undecided, never Satisfied.
      A model with an FFT block needs a printViolations component; without one the tool adds a default one, which
      writes its log files.
      If condition has a rising edge before the buffer of the previous FFT computation

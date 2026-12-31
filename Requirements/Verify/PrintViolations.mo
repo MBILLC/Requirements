@@ -26,7 +26,11 @@ model PrintViolations
     "Dummy connector to enforce that printing to and reading from log file is performed in the correct order; do not connect to it)";
    final output Real satisfaction = noEvent(if abs(sortingPort.one) < 0.5 then 100.0 else 100*abs(sortingPort.status/(2*sortingPort.one)))
     "Satisfaction of all requirements in % (0% ... 100%)";
+   Boolean verdictInstant = settled[size(settled, 1)]
+    "= true from the instant of the verdict on, after the event iteration there has settled; the requirements write their log lines when it becomes true";
+   Boolean closed(start=false, fixed=true) = pre(verdictInstant) "= true once the verdict is taken: later changes of a property do not count";
 protected
+   Boolean settled[4](each start=false, each fixed=true) "settled[1] = evaluationTime reached; every further element follows one event iteration later";
   constant String rootName = Internal.getFirstName( getInstanceName())
     "Name of the root model (first name of the instance path), printed in the heading of the summary";
   Real ok "Dummy value of the log-file initialization; orders the requirements' writes after it"
@@ -37,7 +41,13 @@ equation
   end when;
 
   // Opt-in for tools without terminal(): evaluate at a fixed instant instead.
-  when (if useEvaluationTime then time >= evaluationTime else terminal()) then
+  // A few event iterations after it is reached, so that the properties that change
+  // at the same instant have their final values.
+  settled[1] = if useEvaluationTime then time >= evaluationTime else terminal();
+  for i in 2:size(settled, 1) loop
+    settled[i] = pre(settled[i - 1]);
+  end for;
+  when verdictInstant then
      Internal.printViolationsToOutput(logFile, htmlFile, rootName, sortingPort.one,
                satisfaction, time, printViolated, printUntested, printSatisfied);
   end when;
@@ -95,6 +105,13 @@ kind of tool once <code>useEvaluationTime</code> is switched on; with the defaul
 <code>useEvaluationTime = false</code> the parameter has no effect. The blocks of
 <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT\">ChecksInFixedWindow_withFFT</a> use the same instant to
 evaluate a buffer that is not yet full.
+</p>
+
+<p>
+The value that a property has at the instant of the verdict counts, so that a check that is decided only
+there is reported. Several properties can change at that instant, one event iteration after the other. The
+verdict is therefore taken three event iterations after the instant is reached (<code>verdictInstant</code>).
+A value that a property has for a few event iterations only, and leaves again within the same event, does not count, at any time of the run.
 </p>
 
 <p>
