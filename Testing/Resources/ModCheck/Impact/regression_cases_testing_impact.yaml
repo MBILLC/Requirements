@@ -2762,6 +2762,416 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_DisturbanceResponse_Base
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_CoarseSamples
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.CoarseSamples
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_CutShort
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.CutShort
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_Event
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Event
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_InBand
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.InBand
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_Negative
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Negative
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_OutsideAtStart
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.OutsideAtStart
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_AtThreshold
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.AtThreshold
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_Base
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.Base
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_BelowThreshold
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.BelowThreshold
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_BoundIsWindow
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.BoundIsWindow
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_CutShort
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.CutShort
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_CutShortPeak
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.CutShortPeak
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_CutShortRecovered
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.CutShortRecovered
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_DisturbanceEverySample
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.DisturbanceEverySample
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_Event
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.Event
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_EventFromStart
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.EventFromStart
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_LeavesBandAtClose
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.LeavesBandAtClose
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_MovingReference
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.MovingReference
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_NoMargin
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.NoMargin
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_OnBandEdge
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.OnBandEdge
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_OutsideAtStart
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.OutsideAtStart
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_PeakAtBound
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.PeakAtBound
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_PeakAtClose
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.PeakAtClose
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_PeakEqualsBound
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.PeakEqualsBound
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_PeakExceeded
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.PeakExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RecoveryAtBound
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RecoveryAtBound
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RecoveryLeavesAgain
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RecoveryLeavesAgain
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RecoveryNever
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RecoveryNever
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RecoveryTime
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RecoveryTime
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RecoveryTimeExceeded
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RecoveryTimeExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ResidualAtClose
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ResidualAtClose
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ResidualDeviation
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ResidualDeviation
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ResidualDeviationExceeded
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ResidualDeviationExceeded
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ReturnAtClose
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ReturnAtClose
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ReturnOvershoot
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ReturnOvershoot
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ReturnOvershootExceeded
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ReturnOvershootExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RunEndsEarly
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RunEndsEarly
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_Scale
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.Scale
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ShortEvent
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ShortEvent
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ViolatedBeforeEnd
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ViolatedBeforeEnd
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_StepResponse_Base
     enabled: true
     model: Testing.ControlResponse.StepResponse.Base
@@ -4855,6 +5265,50 @@ cases:
     rtol: 1.0e-08
     modifiers: {dut.fractionMin: 0.9, dut.fractionMax: 0.5}
     expect_failure: "RegionFraction: fractionMin .{1,5} fractionMax required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceResponse_Window
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.T_window: 0}
+    expect_failure: "DisturbanceResponse: T_window .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceResponse_SamplePeriod
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.samplePeriod: 0}
+    expect_failure: "DisturbanceResponse: samplePeriod .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceResponse_Band
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.band: -0.1}
+    expect_failure: "DisturbanceResponse: band .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceResponse_Threshold
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.threshold: -1}
+    expect_failure: "DisturbanceResponse: threshold .{1,5} 0 required"
     variables: [time]
 
   - name: Refusal_FFT_Resolution

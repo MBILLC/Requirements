@@ -193,8 +193,9 @@ def build():
            [*sliding, "Internal.SlidingWindow", "Internal.TestSlidingWindow"], {"Internal.TestSlidingWindow": "test functions of the ring buffer: they establish the claims of Internal.SlidingWindow and are not used by any block"})
     family("3.4", "spectrum-checks", "Checks of a spectrum", "Amplitude limits over the frequency and the total harmonic distortion of a sampled phase of a signal. Referent: the line spectrum of a sum of sines at multiples of the frequency resolution.",
            ["ChecksInFixedWindow_withFFT." + x for x in ("WithinAbsoluteDomain", "WithinRelativeDomain", "MaxTotalHarmonicDistortion", "Internal")])
-    family("3.5", "control-response", "Control response", "Metrics of a control loop and their bounds. Step response: overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio of a sampled response. Referent: the corner points of a polygonal response.",
-           ["ControlResponse.StepResponse.StepResponse", "ControlResponse.StepResponse.StepResponseCheck"])
+    family("3.5", "control-response", "Control response", "Metrics of a control loop and their bounds. Step response: overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio of a sampled response. "
+           "Disturbance rejection: peak and residual deviation from the reference, recovery time and return overshoot. Referent: the corner points of a polygonal response.",
+           ["ControlResponse.StepResponse.StepResponse", "ControlResponse.StepResponse.StepResponseCheck", "ControlResponse.DisturbanceRejection.DisturbanceResponse", "ControlResponse.DisturbanceRejection.DisturbanceResponseCheck"])
     family("3.6", "eigenvalue-checks", "Eigenvalue checks", "Real part, damping, frequency and time constant of the modes of a state matrix or a mode table, and regions of the complex plane. Referent: closed forms of the eigenvalues of second-order blocks.",
            ["LinearAnalysis", *("LinearAnalysis." + x for x in ("EigenvalueCheck", "EigenvaluesWithinRegion", "ModeTableCheck", "ModesWithinRegion"))])
     family("3.7", "signals-and-locators", "Time locators, signal analysis, sources and units", "Blocks that say when a check applies, that prepare its signals, or that supply constants and data, and the unit conversions. Referents: truth tables, exact integrals and derivatives, unit definitions.",
@@ -286,6 +287,9 @@ def build():
         limit(c, "the ring buffer holds 20 changes: with more changes in one window the result covers only the newest ones" if c.split(".")[-1] not in ("MaxIncrease", "MaxPercentageIncrease") else "before the end of the first window the change counts from the initial value")
     limit("ControlResponse.StepResponse.StepResponseCheck", "samples u: instants are known to samplePeriod and peaks to slope * samplePeriod")
     limit("ControlResponse.StepResponse.StepResponse", "samples u: instants are known to samplePeriod and peaks to slope * samplePeriod", "the final value of the response itself is not offered as a target")
+    for c in ("DisturbanceResponse", "DisturbanceResponseCheck"):
+        limit("ControlResponse.DisturbanceRejection." + c, "samples u, yRef and d: instants are known to samplePeriod and peaks to slope * samplePeriod; a step of d that returns between two samples is not seen",
+              "a disturbance that changes gradually is seen as a step at every sample at which it changes by the threshold")
     limit("ChecksInFixedWindow.StableSignal", "the derivative is filtered with the time constant Td: the rate is approximate, with an error of about 2*Td/window for slopes up to 1")
     limit("ChecksInFixedWindow_withFFT.Internal", "a direct call of fftScaled returns twice the amplitude of a line at half the sampling frequency")
     for c in ("WithinAbsoluteDomain", "WithinRelativeDomain", "MaxTotalHarmonicDistortion"):

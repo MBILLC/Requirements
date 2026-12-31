@@ -31,6 +31,10 @@ case("FixedBandRising_Limits", "ChecksInFixedWindow.BandRising", FW + "BandRisin
 case("FixedWithinBand_Limits", "ChecksInFixedWindow.WithinBand", FW + "WithinBand.Base", "dut(u_max=-100)", "WithinBand: u_min .{1,5} u_max required")
 case("RegionFraction_Weights", "ChecksInFixedWindow.RegionFraction", FW + "RegionFraction.Base", "dut(weight=zeros(dut.n))", "the weights must not all be zero")
 case("RegionFraction_Limits", "ChecksInFixedWindow.RegionFraction", FW + "RegionFraction.Base", "dut(fractionMin=0.9, fractionMax=0.5)", "RegionFraction: fractionMin .{1,5} fractionMax required")
+CO = T + "ControlResponse.DisturbanceResponse.Base"
+for n, m, p in (("Window", "T_window=0", "T_window .{1,5} 0 required"), ("SamplePeriod", "samplePeriod=0", "samplePeriod .{1,5} 0 required"), ("Band", "band=-0.1", "band .{1,5} 0 required"),
+                ("Threshold", "threshold=-1", "threshold .{1,5} 0 required")):
+    case("DisturbanceResponse_" + n, "ControlResponse.DisturbanceRejection.DisturbanceResponse", CO, f"dut({m})", "DisturbanceResponse: " + p)
 case("FFT_Resolution", "ChecksInFixedWindow_withFFT.Internal.get_ns", FT + "WithinAbsoluteDomain.Base", "dut(f_resolution=-1)", "f_resolution .{1,5} 0 required")
 case("FFT_MaximumFrequency", "ChecksInFixedWindow_withFFT.Internal.get_ns", FT + "WithinAbsoluteDomain.Base", "dut(f_max=0.5)", "f_max .{1,5} f_resolution required")
 UP, LO, UL = "upperLimit .{1,5} window required", "lowerLimit .{1,5} window required", "lowerLimit .{1,5} upperLimit required"

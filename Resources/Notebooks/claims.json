@@ -4741,6 +4741,696 @@
    ]
   }
  },
+ "control-disturbance-response-check.peak-deviation/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.Base": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.PeakExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.Scale": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.NoMargin": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.BelowThreshold": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.AtThreshold": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.MovingReference": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.OutsideAtStart": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RunEndsEarly": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ViolatedBeforeEnd": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.Event": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ShortEvent": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.EventFromStart": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.CutShortPeak": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.PeakAtBound": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.PeakEqualsBound": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.PeakAtClose": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.DisturbanceEverySample": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-disturbance-response-check.peak-deviation/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.Base": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.PeakExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.Scale": [
+    "value1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.BelowThreshold": [
+    "value1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.MovingReference": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.OutsideAtStart": [
+    "value1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.Event": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ShortEvent": [
+    "value1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.EventFromStart": [
+    "value1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.PeakAtClose": [
+    "value1"
+   ]
+  }
+ },
+ "control-disturbance-response-check.peak-deviation/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.Base": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.PeakExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.Scale": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.BelowThreshold": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.MovingReference": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.OutsideAtStart": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.Event": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ShortEvent": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.EventFromStart": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.PeakAtClose": [
+    "margin1"
+   ]
+  }
+ },
+ "control-disturbance-response-check.peak-deviation/outside-at-start": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.OutsideAtStart": [
+    "startCheck"
+   ]
+  }
+ },
+ "control-disturbance-response-check.recovery-time/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryTime": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryTimeExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryLeavesAgain": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryNever": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.CutShort": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.CutShortRecovered": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.LeavesBandAtClose": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.OnBandEdge": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryAtBound": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.BoundIsWindow": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-disturbance-response-check.recovery-time/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryTime": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryTimeExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryLeavesAgain": [
+    "value1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryNever": [
+    "value1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.LeavesBandAtClose": [
+    "value1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.BoundIsWindow": [
+    "value1"
+   ]
+  }
+ },
+ "control-disturbance-response-check.recovery-time/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryTime": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryTimeExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryLeavesAgain": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.RecoveryNever": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.LeavesBandAtClose": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.BoundIsWindow": [
+    "margin1"
+   ]
+  }
+ },
+ "control-disturbance-response-check.residual-deviation/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.ResidualDeviation": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ResidualDeviationExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ResidualAtClose": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-disturbance-response-check.residual-deviation/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.ResidualDeviation": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ResidualDeviationExceeded": [
+    "value1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ResidualAtClose": [
+    "value1"
+   ]
+  }
+ },
+ "control-disturbance-response-check.residual-deviation/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.ResidualDeviation": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ResidualDeviationExceeded": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ResidualAtClose": [
+    "margin1"
+   ]
+  }
+ },
+ "control-disturbance-response-check.return-overshoot/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.ReturnOvershoot": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ReturnOvershootExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ReturnAtClose": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-disturbance-response-check.return-overshoot/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.ReturnOvershoot": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ReturnOvershootExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ReturnAtClose": [
+    "value1"
+   ]
+  }
+ },
+ "control-disturbance-response-check.return-overshoot/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponseCheck.ReturnOvershoot": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ReturnOvershootExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.DisturbanceResponseCheck.ReturnAtClose": [
+    "margin1"
+   ]
+  }
+ },
+ "control-disturbance-response.peak-deviation/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "peakDeviationCheck",
+    "duringPeakDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "peakDeviationCheck",
+    "duringPeakDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "peakDeviationCheck",
+    "duringPeakDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "peakDeviationCheck",
+    "duringPeakDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "peakDeviationCheck",
+    "duringPeakDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "peakDeviationCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Event": [
+    "peakDeviationCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.recovery-time/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "recoveryTimeCheck",
+    "duringRecoveryTime"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "recoveryTimeCheck",
+    "duringRecoveryTime"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "recoveryTimeCheck",
+    "duringRecoveryTime"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "recoveryTimeCheck",
+    "duringRecoveryTime"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "recoveryTimeCheck",
+    "duringRecoveryTime"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "recoveryTimeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Event": [
+    "recoveryTimeCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.residual-deviation/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "residualDeviationCheck",
+    "duringResidualDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "residualDeviationCheck",
+    "duringResidualDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "residualDeviationCheck",
+    "duringResidualDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "residualDeviationCheck",
+    "duringResidualDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "residualDeviationCheck",
+    "duringResidualDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "residualDeviationCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Event": [
+    "residualDeviationCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.return-overshoot/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "returnOvershootCheck",
+    "duringReturnOvershoot"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "returnOvershootCheck",
+    "duringReturnOvershoot"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "returnOvershootCheck",
+    "duringReturnOvershoot"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "returnOvershootCheck",
+    "duringReturnOvershoot"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "returnOvershootCheck",
+    "duringReturnOvershoot"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "returnOvershootCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Event": [
+    "returnOvershootCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.peak-per-unit/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "peakPerUnitCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "peakPerUnitCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "peakPerUnitCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "peakPerUnitCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "peakPerUnitCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "peakPerUnitCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Event": [
+    "peakPerUnitCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.step-size/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "stepSizeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "stepSizeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "stepSizeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "stepSizeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "stepSizeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "stepSizeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Event": [
+    "stepSizeCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.deviation/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "deviationCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "deviationCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "deviationCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "deviationCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "deviationCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Event": [
+    "deviationCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.t-event/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "tEventCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "tEventCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "tEventCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "tEventCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "tEventCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "tEventCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Event": [
+    "tEventCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.n-events/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "nEventsCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "nEventsCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "nEventsCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "nEventsCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "nEventsCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "nEventsCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Event": [
+    "nEventsCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.active/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "activeCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.outside-at-start/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "outsideAtStartCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "outsideAtStartCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "outsideAtStartCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "outsideAtStartCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "outsideAtStartCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "outsideAtStartCheck"
+   ]
+  }
+ },
+ "control-disturbance-response.cut-short/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.DisturbanceResponse.Base": [
+    "cutShortCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.Negative": [
+    "cutShortCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.InBand": [
+    "cutShortCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "cutShortCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
+    "cutShortCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.CutShort": [
+    "cutShortCheck"
+   ]
+  }
+ },
  "signal-time-monitoring.output/definition": {
   "section": "3.7",
   "cls": "Requirements.SignalAnalysis.TimeMonitoring",

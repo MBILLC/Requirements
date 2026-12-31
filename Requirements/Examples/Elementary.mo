@@ -5556,6 +5556,210 @@ its expected value, so they also serve as regression tests.
 </html>"));
   end StepResponse;
 
+  package DisturbanceRejection "Library of examples asserting the disturbance-response blocks against the closed forms of two control loops"
+    extends Modelica.Icons.ExamplesPackage;
+
+    model LoadStep "A PI loop that follows its setpoint well and rejects a load badly, because the controller cancels the slow pole of the plant"
+      extends Modelica.Icons.Example;
+      import Requirements.Types.DisturbanceMetric;
+      import Requirements.Types.Property;
+      import Requirements.Types.StepMetric;
+      Modelica.Blocks.Sources.Step setpoint(height=1, startTime=1) "The setpoint"
+        annotation (Placement(transformation(extent={{-200,-10},{-180,10}})));
+      Modelica.Blocks.Math.Feedback error "Setpoint minus controlled variable"
+        annotation (Placement(transformation(extent={{-160,-10},{-140,10}})));
+      Modelica.Blocks.Continuous.PI controller(k=1, T=50, initType=Modelica.Blocks.Types.Init.InitialState)
+        "The integral time equals the slow time constant of the plant"
+        annotation (Placement(transformation(extent={{-130,-10},{-110,10}})));
+      Modelica.Blocks.Sources.Step load(height=1, startTime=30) "The load, acting at the input of the plant"
+        annotation (Placement(transformation(extent={{-130,-50},{-110,-30}})));
+      Modelica.Blocks.Math.Add plantInput "Controller output plus load"
+        annotation (Placement(transformation(extent={{-90,-10},{-70,10}})));
+      Modelica.Blocks.Continuous.FirstOrder slow(k=50, T=50, initType=Modelica.Blocks.Types.Init.InitialState) "The slow part of the plant"
+        annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
+      Modelica.Blocks.Continuous.FirstOrder fast(k=1, T=1, initType=Modelica.Blocks.Types.Init.InitialState) "The fast part of the plant; its output is the controlled variable"
+        annotation (Placement(transformation(extent={{-30,-10},{-10,10}})));
+      Requirements.ControlResponse.StepResponse.StepResponseCheck overshoot(metric=StepMetric.Overshoot, bound=20, T_window=20, samplePeriod=0.01)
+        "The overshoot after a step of the setpoint shall be at most 20 %: 16.3 %, satisfied"
+        annotation (Placement(transformation(extent={{40,70},{80,90}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck peak(metric=DisturbanceMetric.PeakDeviation, bound=1.2, T_window=180, band=0.05, samplePeriod=0.01)
+        "The deviation after a load step shall be at most 1.2: 1.116, satisfied"
+        annotation (Placement(transformation(extent={{40,40},{80,60}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck recovery(metric=DisturbanceMetric.RecoveryTime, bound=40, T_window=180, band=0.05, samplePeriod=0.01)
+        "It shall be back within 0.05 of the setpoint 40 s after the load step: 151 s, violated"
+        annotation (Placement(transformation(extent={{40,10},{80,30}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck residual(metric=DisturbanceMetric.ResidualDeviation, bound=0.05, T_window=180, band=0.05, samplePeriod=0.01)
+        "The deviation 180 s after the load step shall be at most 0.05: 0.028, satisfied"
+        annotation (Placement(transformation(extent={{40,-20},{80,0}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck returnOvershoot(metric=DisturbanceMetric.ReturnOvershoot, bound=0.1, T_window=180, band=0.05, samplePeriod=0.01)
+        "It shall not pass the setpoint by more than 0.1 on its return: it does not pass it, satisfied"
+        annotation (Placement(transformation(extent={{40,-50},{80,-30}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse metrics(T_window=180, band=0.05, samplePeriod=0.01) "The running metrics"
+        annotation (Placement(transformation(extent={{40,-100},{80,-60}})));
+    equation
+      connect(setpoint.y, error.u1) annotation (Line(points={{-179,0},{-158,0}}, color={0,0,127}));
+      connect(error.y, controller.u) annotation (Line(points={{-141,0},{-132,0}}, color={0,0,127}));
+      connect(controller.y, plantInput.u1) annotation (Line(points={{-109,0},{-104,0},{-104,6},{-92,6}}, color={0,0,127}));
+      connect(load.y, plantInput.u2) annotation (Line(points={{-109,-40},{-100,-40},{-100,-6},{-92,-6}}, color={0,0,127}));
+      connect(plantInput.y, slow.u) annotation (Line(points={{-69,0},{-62,0}}, color={0,0,127}));
+      connect(slow.y, fast.u) annotation (Line(points={{-39,0},{-32,0}}, color={0,0,127}));
+      connect(fast.y, error.u2) annotation (Line(points={{-9,0},{14,0},{14,-60},{-150,-60},{-150,-8}}, color={0,0,127}));
+      connect(fast.y, overshoot.u) annotation (Line(points={{-9,0},{14,0},{14,86},{38,86}}, color={0,0,127}));
+      connect(setpoint.y, overshoot.r) annotation (Line(points={{-179,0},{-170,0},{-170,94},{20,94},{20,80},{38,80}}, color={0,0,127}));
+      connect(fast.y, peak.u) annotation (Line(points={{-9,0},{14,0},{14,56},{38,56}}, color={0,0,127}));
+      connect(setpoint.y, peak.yRef) annotation (Line(points={{-179,0},{-170,0},{-170,94},{20,94},{20,51},{38,51}}, color={0,0,127}));
+      connect(load.y, peak.d) annotation (Line(points={{-109,-40},{26,-40},{26,46},{38,46}}, color={0,0,127}));
+      connect(fast.y, recovery.u) annotation (Line(points={{-9,0},{14,0},{14,26},{38,26}}, color={0,0,127}));
+      connect(setpoint.y, recovery.yRef) annotation (Line(points={{-179,0},{-170,0},{-170,94},{20,94},{20,21},{38,21}}, color={0,0,127}));
+      connect(load.y, recovery.d) annotation (Line(points={{-109,-40},{26,-40},{26,16},{38,16}}, color={0,0,127}));
+      connect(fast.y, residual.u) annotation (Line(points={{-9,0},{14,0},{14,-4},{38,-4}}, color={0,0,127}));
+      connect(setpoint.y, residual.yRef) annotation (Line(points={{-179,0},{-170,0},{-170,94},{20,94},{20,-9},{38,-9}}, color={0,0,127}));
+      connect(load.y, residual.d) annotation (Line(points={{-109,-40},{26,-40},{26,-14},{38,-14}}, color={0,0,127}));
+      connect(fast.y, returnOvershoot.u) annotation (Line(points={{-9,0},{14,0},{14,-34},{38,-34}}, color={0,0,127}));
+      connect(setpoint.y, returnOvershoot.yRef) annotation (Line(points={{-179,0},{-170,0},{-170,94},{20,94},{20,-39},{38,-39}}, color={0,0,127}));
+      connect(load.y, returnOvershoot.d) annotation (Line(points={{-109,-40},{26,-40},{26,-44},{38,-44}}, color={0,0,127}));
+      connect(fast.y, metrics.u) annotation (Line(points={{-9,0},{14,0},{14,-68},{36,-68}}, color={0,0,127}));
+      connect(setpoint.y, metrics.yRef) annotation (Line(points={{-179,0},{-170,0},{-170,94},{20,94},{20,-80},{36,-80}}, color={0,0,127}));
+      connect(load.y, metrics.d) annotation (Line(points={{-109,-40},{26,-40},{26,-92},{36,-92}}, color={0,0,127}));
+      when time >= 25 then
+        assert(noEvent(overshoot.y == Property.Satisfied and abs(overshoot.value - 16.303) < 0.1), "overshoot: exp(-pi*D/sqrt(1 - D^2)) = 16.3 % with D = 0.5, satisfied");
+        assert(noEvent(peak.y == Property.Undefined and recovery.y == Property.Undefined), "peak, recovery: not applicable before the load step");
+      end when;
+      when time >= 100 then
+        assert(noEvent(recovery.y == Property.Violated), "recovery: outside of the band 40 s after the load step");
+        assert(noEvent(peak.y == Property.Undecided and residual.y == Property.Undecided), "peak, residual: undecided while the window is open");
+      end when;
+      when time >= 214 then
+        // the closed form of the deviation, see the documentation
+        assert(noEvent(abs(metrics.peakDeviation - 1.11637) < 0.005), "metrics: the peak deviation is not 1.116");
+        assert(noEvent(abs(metrics.recoveryTime - 150.776) < 0.2), "metrics: the recovery time is not 150.8 s");
+        assert(noEvent(abs(metrics.residualDeviation - 0.02787) < 0.001), "metrics: the residual deviation is not 0.0279");
+        assert(noEvent(abs(metrics.returnOvershoot) < 0.001), "metrics: the response passes the setpoint");
+        assert(noEvent(peak.y == Property.Satisfied and abs(peak.margin - 0.08363) < 0.005), "peak: satisfied with a margin of 0.084");
+        assert(noEvent(recovery.y == Property.Violated and abs(recovery.margin + 110.776) < 0.2), "recovery: violated by 110.8 s");
+        assert(noEvent(residual.y == Property.Satisfied and abs(residual.margin - 0.02213) < 0.001), "residual: satisfied with a margin of 0.022");
+        assert(noEvent(returnOvershoot.y == Property.Satisfied and abs(returnOvershoot.margin - 0.1) < 0.001), "returnOvershoot: satisfied with the whole bound as margin");
+      end when;
+      annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-210,-110},{100,110}})),
+        experiment(StopTime=215, Interval=0.05, Tolerance=1e-06), Documentation(info="<html>
+<p>
+Why a requirement on the setpoint response is not enough. The plant has a slow time constant of 50 s and a fast one of 1 s. The PI
+controller has an integral time of 50 s, so its zero cancels the slow pole. The setpoint then sees only a second-order loop,
+<code>1/(s&sup2; + s + 1)</code>: the overshoot is 16.3 % and the response has settled after 10 s.
+</p>
+<p>
+A load at the input of the plant still excites the slow pole. For a unit step the deviation from the setpoint is, with a = 0.02 1/s
+and w = &radic;0.75 rad/s,
+</p>
+<blockquote><p>
+<code>e(t) = (exp(-a t) - exp(-t/2) (cos(w t) + (0.5 - a)/w sin(w t))) / (a&sup2; - a + 1)</code>.
+</p></blockquote>
+<p>
+It peaks at 1.116 after 3.5 s and then decays with the 50 s of the plant: the response is back within 0.05 of the setpoint only after
+151 s. The requirement of 40 s is violated, already at 70 s, while the requirement on the overshoot is satisfied.
+</p>
+<p>
+The window of 180 s is longer than the recovery. With a shorter one the recovery time would be known only as a lower limit. The
+simulation stops with an error if a metric, a verdict or a margin differs from the closed form.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+    end LoadStep;
+
+    model LoadConnected "A load is connected to a drive with a speed controller: the disturbance is an event"
+      extends Modelica.Icons.Example;
+      import Requirements.Types.DisturbanceMetric;
+      import Requirements.Types.Property;
+      constant Real D = 0.6 "Damping ratio of the loop";
+      constant Real w = 2 "Natural frequency of the loop [rad/s]";
+      constant Real peakExact = 2/w*exp(-D*Modelica.Math.acos(D)/sqrt(1 - D^2)) "Peak deviation after a load of 2";
+      constant Real returnExact = peakExact*exp(-Modelica.Constants.pi*D/sqrt(1 - D^2)) "The second extremum, on the other side of the setpoint";
+      Modelica.Blocks.Sources.Constant setpoint(k=1) "The speed setpoint"
+        annotation (Placement(transformation(extent={{-200,-10},{-180,10}})));
+      Modelica.Blocks.Math.Feedback error "Setpoint minus speed"
+        annotation (Placement(transformation(extent={{-160,-10},{-140,10}})));
+      Modelica.Blocks.Continuous.PI controller(k=1.4, T=0.35, initType=Modelica.Blocks.Types.Init.InitialState, x_start=1/1.4) "The speed controller"
+        annotation (Placement(transformation(extent={{-130,-10},{-110,10}})));
+      Modelica.Blocks.Sources.BooleanStep connected(startTime=1) "The load is connected at 1 s"
+        annotation (Placement(transformation(extent={{-160,-50},{-140,-30}})));
+      Modelica.Blocks.Math.BooleanToReal load(realTrue=2) "The load torque"
+        annotation (Placement(transformation(extent={{-130,-50},{-110,-30}})));
+      Modelica.Blocks.Math.Add torque(k2=-1) "Motor torque minus load torque"
+        annotation (Placement(transformation(extent={{-90,-10},{-70,10}})));
+      Modelica.Blocks.Continuous.FirstOrder drive(k=1, T=1, initType=Modelica.Blocks.Types.Init.InitialState, y_start=1) "The drive; its output is the speed"
+        annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck dip(useEvent=true, metric=DisturbanceMetric.PeakDeviation, bound=0.6, T_window=8, band=0.05)
+        "The speed shall not dip by more than 0.6: 0.499, satisfied"
+        annotation (Placement(transformation(extent={{40,40},{80,60}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck recovery(useEvent=true, metric=DisturbanceMetric.RecoveryTime, bound=2, T_window=8, band=0.05)
+        "The speed shall be back within 0.05 of the setpoint after 2 s: 1.75 s, satisfied"
+        annotation (Placement(transformation(extent={{40,10},{80,30}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck returnOvershoot(useEvent=true, metric=DisturbanceMetric.ReturnOvershoot, bound=0.04, T_window=8, band=0.05)
+        "The speed shall not pass the setpoint by more than 0.04 on its return: 0.047, violated"
+        annotation (Placement(transformation(extent={{40,-20},{80,0}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse metrics(useEvent=true, T_window=8, band=0.05) "The running metrics"
+        annotation (Placement(transformation(extent={{40,-80},{80,-40}})));
+    equation
+      connect(setpoint.y, error.u1) annotation (Line(points={{-179,0},{-158,0}}, color={0,0,127}));
+      connect(error.y, controller.u) annotation (Line(points={{-141,0},{-132,0}}, color={0,0,127}));
+      connect(controller.y, torque.u1) annotation (Line(points={{-109,0},{-104,0},{-104,6},{-92,6}}, color={0,0,127}));
+      connect(connected.y, load.u) annotation (Line(points={{-139,-40},{-132,-40}}, color={255,0,255}));
+      connect(load.y, torque.u2) annotation (Line(points={{-109,-40},{-100,-40},{-100,-6},{-92,-6}}, color={0,0,127}));
+      connect(torque.y, drive.u) annotation (Line(points={{-69,0},{-62,0}}, color={0,0,127}));
+      connect(drive.y, error.u2) annotation (Line(points={{-39,0},{-20,0},{-20,-20},{-150,-20},{-150,-8}}, color={0,0,127}));
+      connect(drive.y, dip.u) annotation (Line(points={{-39,0},{14,0},{14,56},{38,56}}, color={0,0,127}));
+      connect(setpoint.y, dip.yRef) annotation (Line(points={{-179,0},{-170,0},{-170,70},{20,70},{20,51},{38,51}}, color={0,0,127}));
+      connect(connected.y, dip.event) annotation (Line(points={{-139,-40},{-136,-40},{-136,-90},{26,-90},{26,41},{38,41}}, color={255,0,255}));
+      connect(drive.y, recovery.u) annotation (Line(points={{-39,0},{14,0},{14,26},{38,26}}, color={0,0,127}));
+      connect(setpoint.y, recovery.yRef) annotation (Line(points={{-179,0},{-170,0},{-170,70},{20,70},{20,21},{38,21}}, color={0,0,127}));
+      connect(connected.y, recovery.event) annotation (Line(points={{-139,-40},{-136,-40},{-136,-90},{26,-90},{26,11},{38,11}}, color={255,0,255}));
+      connect(drive.y, returnOvershoot.u) annotation (Line(points={{-39,0},{14,0},{14,-4},{38,-4}}, color={0,0,127}));
+      connect(setpoint.y, returnOvershoot.yRef) annotation (Line(points={{-179,0},{-170,0},{-170,70},{20,70},{20,-9},{38,-9}}, color={0,0,127}));
+      connect(connected.y, returnOvershoot.event) annotation (Line(points={{-139,-40},{-136,-40},{-136,-90},{26,-90},{26,-19},{38,-19}}, color={255,0,255}));
+      connect(drive.y, metrics.u) annotation (Line(points={{-39,0},{14,0},{14,-48},{36,-48}}, color={0,0,127}));
+      connect(setpoint.y, metrics.yRef) annotation (Line(points={{-179,0},{-170,0},{-170,70},{20,70},{20,-60},{36,-60}}, color={0,0,127}));
+      connect(connected.y, metrics.event) annotation (Line(points={{-139,-40},{-136,-40},{-136,-90},{26,-90},{26,-80},{36,-80}}, color={255,0,255}));
+      when time >= 9.5 then
+        assert(noEvent(abs(metrics.peakDeviation - peakExact) < 0.002), "metrics: the peak deviation differs from the closed form");
+        assert(noEvent(abs(metrics.returnOvershoot - returnExact) < 0.001), "metrics: the return overshoot differs from the closed form");
+        assert(noEvent(abs(metrics.recoveryTime - 1.7544) < 0.005), "metrics: the recovery time is not 1.754 s");
+        assert(noEvent(metrics.nEvents == 1 and not metrics.outsideAtStart), "metrics: one event, from rest");
+        assert(noEvent(dip.y == Property.Satisfied and abs(dip.margin - (0.6 - peakExact)) < 0.002), "dip: satisfied with a margin of 0.101");
+        assert(noEvent(recovery.y == Property.Satisfied and abs(recovery.margin - 0.2456) < 0.005), "recovery: satisfied with a margin of 0.25 s");
+        assert(noEvent(returnOvershoot.y == Property.Violated and abs(returnOvershoot.margin - (0.04 - returnExact)) < 0.001), "returnOvershoot: violated by 0.007");
+      end when;
+      annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-210,-110},{100,110}})),
+        experiment(StopTime=10, Interval=0.005, Tolerance=1e-06), Documentation(info="<html>
+<p>
+A drive runs at its speed setpoint when a load is connected. The disturbance is the switching, a Boolean, and not a signal whose step
+the block could see; <code>useEvent = true</code> takes its rising edge.
+</p>
+<p>
+The speed loop has the natural frequency w = 2 rad/s and the damping ratio D = 0.6. After a load of 2 the speed deviates from its
+setpoint by <code>-2/(w &radic;(1 - D&sup2;)) exp(-D w t) sin(w &radic;(1 - D&sup2;) t)</code>. The dip is
+<code>2/w exp(-D acos(D)/&radic;(1 - D&sup2;))</code> = 0.499. The speed is back within 0.05 of the setpoint after 1.754 s and
+passes it by 0.047, which violates the bound of 0.04. The simulation stops with an error if a metric, a verdict or a margin differs from
+these values.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+    end LoadConnected;
+    annotation (Documentation(info="<html>
+<p>
+The blocks of <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection\">ControlResponse.DisturbanceRejection</a> on two
+control loops with known closed forms:
+</p>
+<ul>
+<li> <a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection.LoadStep\">LoadStep</a>: a loop with a good setpoint response that needs 151 s to recover from a load,</li>
+<li> <a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection.LoadConnected\">LoadConnected</a>: a disturbance given by a Boolean event.</li>
+</ul>
+<p>
+Both stop with an error if a metric, a verdict or a margin differs from its expected value, so they also serve as regression tests.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end DisturbanceRejection;
+
   package LinearAnalysis "Library of examples asserting the eigenvalue blocks on a shipped second-order state matrix"
     extends Modelica.Icons.ExamplesPackage;
 

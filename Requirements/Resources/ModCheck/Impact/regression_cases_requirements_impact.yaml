@@ -1150,6 +1150,36 @@ cases:
     modifiers: {}
     variables: [time, "*.y", "*.margin", "*.value"]
 
+  - name: MR_Examples_Elementary_DisturbanceRejection_LoadStep
+    # Added 2026-12-31 with the disturbance-response blocks (library 0.27.0): metrics, Property and margin are
+    # asserted against the closed forms inside the example. The reference is not stored yet: Modelon Impact has
+    # not run the case.
+    enabled: true
+    model: Requirements.Examples.Elementary.DisturbanceRejection.LoadStep
+    start_time: 0.0
+    final_time: 215.0
+    ncp: 4300
+    rtol: 1.0e-08
+    # as for the step-response cases: the sampled blocks restart the solver at every sample
+    solver: Radau5ODE
+    modifiers: {}
+    variables: [time, "*.y", "*.margin", "*.value"]
+
+  - name: MR_Examples_Elementary_DisturbanceRejection_LoadConnected
+    # Added 2026-12-31 with the disturbance-response blocks (library 0.27.0): metrics, Property and margin are
+    # asserted against the closed forms inside the example. The reference is not stored yet: Modelon Impact has
+    # not run the case.
+    enabled: true
+    model: Requirements.Examples.Elementary.DisturbanceRejection.LoadConnected
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 2000
+    rtol: 1.0e-08
+    # as for the step-response cases: the sampled blocks restart the solver at every sample
+    solver: Radau5ODE
+    modifiers: {}
+    variables: [time, "*.y", "*.margin", "*.value"]
+
   - name: MR_Examples_SteadyState_CheckHeatExchanger
     # Added 2026-10-16 with the example (library 0.11.1): the steady-state requirements of the
     # MSL heat exchanger at its nominal point, checked in a plain simulation. The requirement

@@ -254,6 +254,16 @@ This release changes requirement semantics.
   This includes a step of a plant input whose response is compared with a constant final value: the distance at the start
   now counts as deviation. Use `target = Stepping`, or a `yRef` that steps with `r`, if that is not meant.
 - New output `disturbance` of `StepResponse`.
+- **New package `ControlResponse.DisturbanceRejection`** for the deviation from the reference after a disturbance. `DisturbanceResponse`
+  computes peak deviation, recovery time, residual deviation and return overshoot, and the peak deviation per unit step of the
+  disturbance. `DisturbanceResponseCheck` bounds one of them (`Types.DisturbanceMetric`) and gives a Property and a margin. The
+  disturbance is a step of a signal or a rising edge of a Boolean. The window after it must be stated.
+- If the next disturbance comes before the response is back in its band, the recovery time is `Violated`. If the response was outside
+  of its band before the disturbance, the output `outsideAtStart` says so.
+- New partial block `Interfaces.PartialResponseWindowCheck`: the decision for one metric in the window after an event.
+- New examples `Examples.Elementary.DisturbanceRejection.LoadStep`, a loop that follows its setpoint well and needs 151 s to recover
+  from a load, and `LoadConnected`, a disturbance given by an event.
+- `Testing` has 517 tests and 47 refusal cases.
 
 ---
 ## 0.26.0 — FFT blocks at a fixed instant, and Modelon Impact in the credibility report

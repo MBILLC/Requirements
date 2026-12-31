@@ -13,11 +13,11 @@ Documentation.md §2f). `ReferenceResults/` holds it; every tool's case list poi
 
 | folder | case list | tool | role |
 |---|---|---|---|
-| `Impact/` | `regression_cases_requirements_impact.yaml` | Modelon Impact, CVode (Radau5ODE for the two `StepResponse` cases) | stores the reference set (`--store`); its report is the published test report of a release |
-| `Dymola/` | `regression_cases_requirements_dymola.yaml` | Dymola 2027x, Cvode (Dassl for `StepResponse_SecondOrder` and `Margin_StableSignal`) | cross-check against the Impact set |
+| `Impact/` | `regression_cases_requirements_impact.yaml` | Modelon Impact, CVode (Radau5ODE for the `StepResponse` and `DisturbanceRejection` cases) | stores the reference set (`--store`); its report is the published test report of a release |
+| `Dymola/` | `regression_cases_requirements_dymola.yaml` | Dymola 2027x, Cvode (Dassl for `StepResponse_SecondOrder`, `Margin_StableSignal` and the two `DisturbanceRejection` cases) | cross-check against the Impact set |
 | `OpenModelica/` | `regression_cases_requirements_openmodelica.yaml` | OpenModelica 1.28.0, cvode (dassl where noted) | cross-check against the Impact set |
 
-The three lists have the same 109 cases, generated from the examples' own `experiment()`
+The three lists have the same 111 cases (109 up to 0.26.0; the two `DisturbanceRejection` cases have no stored reference yet), generated from the examples' own `experiment()`
 annotations (`generate_cases_from_experiment.py`, `--variables '*.y'`: every block output, which for
 this library is the requirement `Property` signals), with hand-written additions noted per case. They
 differ only in tool-specific settings: solver names, a few rtols, `CheckPumpingSystem`'s 5000-point

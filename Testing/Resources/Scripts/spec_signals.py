@@ -374,6 +374,169 @@ s.decide("damping ratio", "nExtrema == 1", C("OneExtremum"), C("Monotone"))
 s.decide("orientation", "deltaY > 0", C("Base"), C("Negative"))
 s.decide("band", "bandIsFraction", C("Base"), C("Levels"))
 
+# ---- Disturbance rejection ------------------------------------------------------------------------------------------
+DR = "Requirements.ControlResponse.DisturbanceRejection."
+DM = "Requirements.Types.DisturbanceMetric."
+# reference 1: falls to 0.2 at 1.4 s, passes 1 at 2.2 s, returns past it to 1.3 at 2.5 s, rests at 0.98 from 3.2 s on.
+# |e| <= 0.1 holds from 2.1 s to 2.3 s and from 2.9 s on
+DIP = poly((1, 1), ("1.4", "0.2"), ("2.2", 1), ("2.5", "1.3"), ("3.1", 1), ("3.2", "0.98"))
+LOADS = PWL((0, 0), (1, 2), (6, 3))
+GEOD = ("Referent: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests "
+        "0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025.")
+s = Suite(CO, "DisturbanceResponseCheck", DR + "DisturbanceResponseCheck", GEOD + " The second disturbance at 6 s gets no response.")
+
+
+def rej(metric, bound, u=DIP, d=LOADS, yref=1, **par):
+    m = dict(u=R("u_.y"), yRef=yref if isinstance(yref, R) else R(lit(fr(yref))), d=R("d_.y"), metric=R(DM + metric), bound=bound, T_window=4, band=fr("0.1"), samplePeriod=R("0.01"))
+    m.update(par)
+    return [stim("u_", u, "The response"), stim("d_", d, "The disturbance"), Comp(DR + "DisturbanceResponseCheck", "dut", m, "Block under test", 1)]
+
+
+def rejection(name, desc, role, comps, ycheck, vals=(), stop=11, more=(), scale=1, **kw):
+    """vals: (from, to, value, margin) of the metric after a window."""
+    c = [*comps, Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *ycheck)}, "The verdict against its definition", 2)]
+    for i, (a, b, v, m) in enumerate(vals, 1):
+        on = f"time > {a} + 0.02 and time < {b}"
+        c += [const(f"value{i}", "dut.value", repr(float(v)), "0.025", on), const(f"margin{i}", "dut.margin", repr(float(m)), repr(0.025 / scale), on)]
+    s.model(name, desc, role, [*c, *more], stop, **kw)
+
+
+def W2(*first, second=(10, 3)):
+    """Undefined, Undecided from the first disturbance, the decision; the same after the second disturbance."""
+    return [(0, 4), (1, 2), first, (6, 2), second]
+
+
+rejection("Base", "The peak deviation of 0.8 keeps its bound of 1", "decided when the window closes", rej("PeakDeviation", 1), W2(5, 3), [(5, 6, "0.8", "0.2"), (10, 12, "0.02", "0.98")])
+rejection("PeakExceeded", "The peak deviation of 0.8 exceeds its bound of 0.6", P1 + "<code>Base</code>: Violated as soon as 0.6 is passed; the margin follows the peak after that",
+          rej("PeakDeviation", fr("0.6")), W2("1.3", 1), [(5, 6, "0.8", "-0.2"), (10, 12, "0.02", "0.58")])
+rejection("RecoveryTime", "Recovered to within 0.1 after 1.9 s, bound 2.5 s", P1 + "<code>RecoveryTimeExceeded</code>: decided only at the close, because the response must stay in the band",
+          rej("RecoveryTime", fr("2.5")), W2(5, 3), [(5, 6, "1.9", "0.6"), (10, 12, 0, "2.5")])
+rejection("RecoveryTimeExceeded", "Recovered to within 0.1 after 1.9 s, bound 1.5 s", P1 + "<code>RecoveryTime</code>: Violated when the response is outside of the band after the bound",
+          rej("RecoveryTime", fr("1.5")), W2("2.5", 1), [(5, 6, "1.9", "-0.4"), (10, 12, 0, "1.5")])
+rejection("RecoveryLeavesAgain", "In the band at the bound of 1.2 s, but outside again from 1.3 s on", P1 + "<code>RecoveryTimeExceeded</code> for the state at the bound: a response that passes through the band has not recovered",
+          rej("RecoveryTime", fr("1.2")), W2("2.3", 1), [(5, 6, "1.9", "-0.7")])
+rejection("RecoveryNever", "The response stays 0.5 away, and the window closes before the bound of 5 s has passed", P1 + "<code>RecoveryTime</code> for the band at the close: Violated with margin -bound, although the running value is below the bound",
+          rej("RecoveryTime", 5, poly((1, 1), ("1.5", "0.5")), PWL((0, 0), (1, 2))), [(0, 4), (1, 2), (5, 1)], [(5, 12, 4, -5)], 7)
+rejection("ResidualDeviation", "The residual deviation of 0.02 keeps its bound of 0.05", P1 + "<code>ResidualDeviationExceeded</code>: a larger deviation before the close decides nothing",
+          rej("ResidualDeviation", fr("0.05")), W2(5, 3), [(5, 6, "0.02", "0.03"), (10, 12, "0.02", "0.03")])
+rejection("ResidualDeviationExceeded", "The response rests 0.2 away, bound 0.05", P1 + "<code>ResidualDeviation</code>: Violated at the close",
+          rej("ResidualDeviation", fr("0.05"), poly((1, 1), ("1.4", "0.2"), (2, "0.8")), PWL((0, 0), (1, 2))), [(0, 4), (1, 2), (5, 1)], [(5, 12, "0.2", "-0.15")], 7)
+rejection("ReturnOvershoot", "The response returns past the reference by 0.3, bound 0.4", P1 + "<code>ReturnOvershootExceeded</code>: the first excursion of 0.8 does not count",
+          rej("ReturnOvershoot", fr("0.4")), W2(5, 3), [(5, 6, "0.3", "0.1"), (10, 12, 0, "0.4")])
+rejection("ReturnOvershootExceeded", "The response returns past the reference by 0.3, bound 0.2", P1 + "<code>ReturnOvershoot</code>: Violated as soon as 0.2 is passed",
+          rej("ReturnOvershoot", fr("0.2")), W2("2.4", 1), [(5, 6, "0.3", "-0.1"), (10, 12, 0, "0.2")])
+rejection("Scale", "Margin in units of a scale of 10", P1 + "<code>Base</code>: the margin is a tenth", rej("PeakDeviation", 1, scale=10), W2(5, 3), [(5, 6, "0.8", "0.02")], scale=10)
+rejection("NoMargin", "No margin output", P1 + "<code>Base</code> for <code>computeMargin</code>", rej("PeakDeviation", 1, computeMargin=False), W2(5, 3),
+          decl="  Requirements.Interfaces.MarginOutput margin \"Must have no other equation\";", eq="  connect(dut.margin, margin);\n  margin = 0;\n")
+rejection("BelowThreshold", "Steps of 2 and 1 with a threshold of 1.5: the second is no disturbance", P1 + "<code>Base</code> for <code>threshold</code>: the decision of the first window stays",
+          rej("PeakDeviation", 1, threshold=fr("1.5")), [(0, 4), (1, 2), (5, 3)], [(5, 11, "0.8", "0.2")])
+rejection("AtThreshold", "Steps of 2 and 1 with a threshold of 1: a step of exactly the threshold counts", P1 + "<code>BelowThreshold</code> for the threshold itself", rej("PeakDeviation", 1, threshold=1), W2(5, 3))
+rejection("MovingReference", "The reference rises by 0.1 per second and the response with it", P1 + "<code>Base</code>: the deviation counts from the current reference, so nothing changes",
+          rej("PeakDeviation", 1, u=PWL(*[(a, b + fr("0.1") * a, c + fr("0.1")) for a, b, c in DIP.seg]), yref=R("1 + 0.1*time")), W2(5, 3), [(5, 6, "0.8", "0.2"), (10, 12, "0.02", "0.98")])
+rejection("OutsideAtStart", "A P loop (gain 4) rests at 0.8 for the reference 1; a load of 2 takes it to 0.4", P1 + "<code>Base</code> for the band at the start: judged, and flagged",
+          rej("PeakDeviation", fr("0.25"), poly((1, "0.8"), ("1.8", "0.4")), PWL((0, 0), (1, 2))), [(0, 4), (1, 2), ("1.1", 1)], [(5, 12, "0.6", "-0.35")], 7,
+          [Comp(CB, "startCheck", {"actual": R("dut.outsideAtStart"), **tl("B", (0, False), (1, True))}, "The flag", 2)])
+rejection("RunEndsEarly", "The run ends inside the window", P1 + "<code>Base</code> for the end of the window: Undecided, so the requirement is untested", rej("PeakDeviation", 1), [(0, 4), (1, 2)], stop=4)
+rejection("ViolatedBeforeEnd", "The run ends inside the window after the bound was exceeded", P1 + "<code>RunEndsEarly</code>: a violation already proven stands", rej("PeakDeviation", fr("0.6")), [(0, 4), (1, 2), ("1.3", 1)], stop=4)
+NOD = PWL((0, 0))
+
+
+def rejev(name, desc, role, ev, ycheck, vals=(), **kw):
+    c = rej("PeakDeviation", 1, d=NOD, useEvent=True, event=R("event_.y"))
+    del c[2].mods["d"]
+    rejection(name, desc, role, [c[0], stim("event_", ev, "The event"), c[2]], ycheck, vals, **kw)
+
+
+rejev("Event", "The rising edge of a Boolean starts the window; its falling edge at 2 s does not", P1 + "<code>Base</code> for <code>useEvent</code>: the same verdict without a step", Bool(0, 1, 2, 6), W2(5, 3), [(5, 6, "0.8", "0.2"), (10, 12, "0.02", "0.98")])
+rejev("ShortEvent", "The Boolean is true for 1 ms, between two samples", P1 + "<code>Event</code>: an event shorter than the sampling period is not missed", Bool(0, "1.001", "1.002"), [(0, 4), (1, 2), (5, 3)], [(5, 11, "0.8", "0.2")])
+rejev("EventFromStart", "The Boolean is true from the start and becomes true again at 6 s", P1 + "<code>Event</code> for the edge: a Boolean that is true at the start is no event", Bool(1, 3, 6), [(0, 4), (6, 2), (10, 3)], [(10, 12, "0.02", "0.98")])
+# the next disturbance closes the window: its decision lasts one sample and is counted
+CUT = "yCheck.passed and nSatisfied == %d and nViolated == %d"
+cutd = lambda a, *more: PWL((0, 0), (1, 1), *[(x, i + 2) for i, x in enumerate((a, *more))])
+rejection("CutShort", "The next disturbance comes at 2 s, before the response is back in the band", P1 + "<code>CutShortRecovered</code> for the band at the next disturbance: Violated, although the bound of 3 s has not passed",
+          rej("RecoveryTime", 3, d=cutd(2)), [(0, 4), (1, 2), (6, 3)], stop=7, decl=seen, eq=SEQ, passed=CUT % (1, 1))
+rejection("CutShortRecovered", "The next disturbance comes at 2.2 s, with the response in the band", P1 + "<code>CutShort</code>: Satisfied with what was seen until then", rej("RecoveryTime", 3, d=cutd("2.2")),
+          [(0, 4), (1, 2), ("6.2", 3)], stop=7, decl=seen, eq=SEQ, passed=CUT % (2, 0))
+rejection("CutShortPeak", "As CutShort, with the peak deviation bounded", P1 + "<code>CutShort</code> for the metric: the band matters for the recovery time only", rej("PeakDeviation", 1, d=cutd(2)), [(0, 4), (1, 2), (6, 3)], stop=7,
+          decl=seen, eq=SEQ, passed=CUT % (2, 0))
+# one sample per second, values exactly on the bound; the disturbance is seen at 1.5 s
+SLOWD = dict(samplePeriod=1, T_window=8)
+D1 = PWL((0, 0), (1, 1))
+rejection("PeakAtBound", "The deviation is exactly the bound at 2.5 s and beyond it at 3.5 s", P1 + "<code>PeakExceeded</code> for <code>value &gt; bound</code>: a value on the bound decides nothing yet",
+          rej("PeakDeviation", fr("0.5"), PWL((0, 1), (2, "0.5"), (3, 0)), D1, **SLOWD), [(0, 4), ("1.5", 2), ("3.5", 1)])
+rejection("PeakEqualsBound", "The deviation is exactly the bound to the end of the window", P1 + "<code>PeakAtBound</code> at the close: the bound itself is allowed", rej("PeakDeviation", fr("0.5"), PWL((0, 1), (2, "0.5")), D1, **SLOWD),
+          [(0, 4), ("1.5", 2), ("9.5", 3)])
+rejection("PeakAtClose", "The bound is passed only at the sample that closes the window", P1 + "<code>PeakEqualsBound</code>: the last sample of the window counts", rej("PeakDeviation", fr("0.5"), PWL((0, 1), (2, "0.5"), (9, "0.25")), D1, **SLOWD),
+          [(0, 4), ("1.5", 2), ("9.5", 1)], [("9.5", 12, "0.75", "-0.25")], stop=12)
+rejection("ResidualAtClose", "The deviation grows beyond the bound only at the sample that closes the window", P1 + "<code>PeakAtClose</code> for the metric: the residual deviation is the one at that sample",
+          rej("ResidualDeviation", fr("0.5"), PWL((0, 1), (2, "0.5"), (9, "0.25")), D1, **SLOWD), [(0, 4), ("1.5", 2), ("9.5", 1)], [("9.5", 12, "0.75", "-0.25")], stop=12)
+rejection("ReturnAtClose", "The response passes the reference only at the sample that closes the window", P1 + "<code>PeakAtClose</code> for the metric", rej("ReturnOvershoot", fr("0.125"), PWL((0, 1), (2, "0.5"), (9, "1.25")), D1, **SLOWD),
+          [(0, 4), ("1.5", 2), ("9.5", 1)], [("9.5", 12, "0.25", "-0.125")], stop=12)
+rejection("LeavesBandAtClose", "The response leaves the band only at the sample that closes the window", P1 + "<code>OnBandEdge</code> for the band at the close: Violated, although the bound is longer than the window",
+          rej("RecoveryTime", 9, PWL((0, 1), (9, "0.5")), D1, **SLOWD), [(0, 4), ("1.5", 2), ("9.5", 1)], [("9.5", 12, 8, -9)], stop=12)
+rejection("OnBandEdge", "The response rests exactly on the edge of its band", P1 + "<code>RecoveryNever</code> for <code>|e| &lt;= band</code>: the edge belongs to the band", rej("RecoveryTime", 3, PWL((0, 1), (2, "0.5"), (3, "0.75")), D1, band=fr("0.25"), **SLOWD),
+          [(0, 4), ("1.5", 2), ("9.5", 3)])
+rejection("RecoveryAtBound", "Outside at the sample exactly 2 s after the disturbance, on the reference one sample later", P1 + "<code>OnBandEdge</code>: the crossing lies between the samples, 2.8 s after the disturbance and beyond the bound of 2 s",
+          rej("RecoveryTime", 2, PWL((0, 1), (2, "0.5"), (4, 1)), D1, **SLOWD), [(0, 4), ("1.5", 2), ("4.5", 1)])
+rejection("BoundIsWindow", "The bound is the window itself, and the response is outside of the band to the end", P1 + "<code>RecoveryNever</code> for a running value on the bound: Violated all the same",
+          rej("RecoveryTime", 8, PWL((0, 1), (2, "0.5")), D1, **SLOWD), [(0, 4), ("1.5", 2), ("9.5", 1)], [("9.5", 12, 8, -8)], stop=12)
+rejection("DisturbanceEverySample", "Two disturbances at two samples in a row", P1 + "<code>CutShort</code>: each window gets its own decision, the second at the sample after the one that closed the first", rej("PeakDeviation", fr("0.5"), PWL((0, 1), (2, 0)), PWL((0, 0), (1, 1), (2, 2)), **SLOWD),
+          [(0, 4), ("1.5", 2), ("2.5", 3), ("3.5", 1)], stop=12)
+for d, a, b in (("value > bound, peak", "PeakExceeded", "Base"), ("value > bound, recovery", "RecoveryTimeExceeded", "RecoveryTime"), ("value > bound, return", "ReturnOvershootExceeded", "ReturnOvershoot"),
+                ("decided before the close", "PeakExceeded", "ResidualDeviationExceeded"), ("outside of the band at the close", "RecoveryNever", "RecoveryTime"), ("closed by the next disturbance", "CutShort", "RecoveryTime"),
+                ("metric == RecoveryTime", "CutShort", "CutShortPeak"), ("|change of d| >= threshold", "AtThreshold", "BelowThreshold"), ("useEvent", "Event", "Base"), ("outside at the start", "OutsideAtStart", "Base"),
+                ("computeMargin", "Base", "NoMargin")):
+    s.decide("window and decision", d, C(a), C(b))
+
+s = Suite(CO, "DisturbanceResponse", DR + "DisturbanceResponse", GEOD)
+
+
+def dresp(vals, flags=None, u=DIP, d=PWL((0, 0), (1, 2)), on=(1, 5), run=(), **par):
+    m = dict(u=R("u_.y"), yRef=R("1"), d=R("d_.y"), T_window=4, band=fr("0.1"), samplePeriod=R("0.01"))
+    m.update(par)
+    f = dict(nEvents=[(0, 0), (1, 1)], active=[(0, False), (on[0], True), (on[1], False)], outsideAtStart=[(0, False)], cutShort=[(0, False)])
+    f.update(flags or {})
+    return [stim("u_", u, "The response"), stim("d_", d, "The disturbance"), Comp(DR + "DisturbanceResponse", "dut", m, "Block under test", 1),
+            *[const(k + "Check", "dut." + k, v, "0.025", f"time > {on[1]} + 0.02") for k, v in vals.items()],
+            *[const("during" + k[0].upper() + k[1:], "dut." + k, v, "0.025", f"time > {a} and time < {b}", f"Running value of {k}") for k, a, b, v in run],
+            *[Comp(CI if k == "nEvents" else CB, k + "Check", {"actual": R("dut." + k), **tl("I" if k == "nEvents" else "B", *v)}, f"Output {k}", 2) for k, v in f.items()]]
+
+
+VD = dict(peakDeviation="0.8", recoveryTime="1.9", residualDeviation="0.02", returnOvershoot="0.3", peakPerUnit="0.4", stepSize=2, deviation="-0.02", tEvent=1)
+RUN = [("peakDeviation", "1.42", "5", "0.8"), ("recoveryTime", "2.0", "2.1", "1.05"), ("residualDeviation", "2.62", "2.68", "0.225"), ("returnOvershoot", "2.42", "2.48", "0.25")]
+s.model("Base", "Every metric of a response that dips, returns past its reference and settles", "all metrics in one window; each also at one instant while the window is open", dresp(VD, run=RUN), 6)
+s.variant("Negative", "The mirrored response to a step of -2", P1 + "<code>Base</code> for the side of the first excursion: the same metrics",
+          dresp({**VD, "stepSize": -2, "deviation": "0.02"}, u=PWL(*[(a, 2 - b, -c) for a, b, c in DIP.seg]), d=PWL((0, 0), (1, -2)), run=RUN), 6)
+s.variant("InBand", "The response stays within the band", P1 + "<code>Base</code> for the first excursion: no side is known, so there is no return overshoot, and the recovery time is 0",
+          dresp({**VD, "peakDeviation": "0.05", "recoveryTime": 0, "residualDeviation": 0, "returnOvershoot": 0, "peakPerUnit": "0.025", "deviation": 0}, u=poly((1, 1), ("1.4", "0.95"), ("1.8", 1), ("2.2", "1.05"), ("2.6", 1)),
+                run=[("peakDeviation", "1.42", "5", "0.05"), ("recoveryTime", "2.0", "2.1", 0), ("residualDeviation", "2.22", "2.28", "0.044"), ("returnOvershoot", "2.42", "2.48", 0)]), 6)
+s.variant("OutsideAtStart", "The response rests 0.2 below its reference, falls to 0.4 and passes the reference on its return", P1 + "<code>Base</code> for the band before the disturbance: the side of the first excursion is the one at the start",
+          dresp({**VD, "peakDeviation": "0.6", "recoveryTime": "2.5", "residualDeviation": 0, "returnOvershoot": "0.2", "peakPerUnit": "0.3", "deviation": 0}, dict(outsideAtStart=[(0, False), (1, True)]),
+                u=poly((1, "0.8"), ("1.4", "0.4"), (2, 1), (3, "1.2"), (4, 1)),
+                run=[("peakDeviation", "1.42", "5", "0.6"), ("recoveryTime", "1.8", "1.9", "0.85"), ("residualDeviation", "3.02", "3.08", "0.19"), ("returnOvershoot", "2.42", "2.48", "0.09")]), 6)
+s.variant("CoarseSamples", "A return along a straight line, sampled every 0.4 s: the edge of the band lies between two samples", P1 + "<code>Base</code>: without the interpolation the recovery time would be 0.2 s short",
+          dresp({**VD, "peakDeviation": "0.78", "recoveryTime": "3.4", "residualDeviation": 0, "returnOvershoot": 0, "peakPerUnit": "0.39", "deviation": 0, "tEvent": "1.4"}, dict(nEvents=[(0, 0), ("1.4", 1)]),
+                u=PWL((0, 1), ("1.3", "0.2", "0.2"), ("5.3", 1)), d=PWL((0, 0), ("1.3", 2)), on=("1.4", "5.8"),
+                run=[("peakDeviation", "1.42", "5", "0.78"), ("recoveryTime", "2.7", "2.9", "1.2"), ("residualDeviation", "2.7", "2.9", "0.54"), ("returnOvershoot", "2.42", "2.48", 0)], samplePeriod=fr("0.4"), T_window=fr("4.4")), 8)
+s.model("CutShort", "The next disturbance at 2 s starts a new window: every metric starts again", P1 + "<code>Base</code> for the end of the window",
+        [stim("u_", DIP, "The response"), stim("d_", PWL((0, 0), (1, 2), (2, 1)), "The disturbance"),
+         Comp(DR + "DisturbanceResponse", "dut", dict(u=R("u_.y"), yRef=R("1"), d=R("d_.y"), T_window=4, band=fr("0.1"), samplePeriod=R("0.01")), "Block under test", 1),
+         *[const(k + "Check", "dut." + k, v, "0.025", "time > 6.02") for k, v in dict(peakDeviation="0.3", recoveryTime="0.9", residualDeviation="0.02", returnOvershoot="0.3", stepSize=-1, peakPerUnit="0.3", tEvent=2).items()],
+         Comp(CI, "nEventsCheck", {"actual": R("dut.nEvents"), **tl("I", (0, 0), (1, 1), (2, 2))}, "Output nEvents", 2),
+         Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (1, True), (6, False))}, "Output active", 2),
+         Comp(CB, "cutShortCheck", {"actual": R("dut.cutShort"), **tl("B", (0, False), (2, True), (6, False))}, "Output cutShort: how the last window closed", 2),
+         Comp(CB, "outsideAtStartCheck", {"actual": R("dut.outsideAtStart"), **tl("B", (0, False), (2, True))}, "Output outsideAtStart", 2)], 7)
+s.model("Event", "The rising edge of a Boolean starts the window", P1 + "<code>Base</code> for <code>useEvent</code>: an event has no size, so step size and deviation per unit are 0",
+        [stim("u_", DIP, "The response"), stim("event_", Bool(0, 1, 2), "The event"),
+         Comp(DR + "DisturbanceResponse", "dut", dict(u=R("u_.y"), yRef=R("1"), useEvent=True, event=R("event_.y"), T_window=4, band=fr("0.1"), samplePeriod=R("0.01")), "Block under test", 1),
+         *[const(k + "Check", "dut." + k, v, "0.025", "time > 5.02") for k, v in {**VD, "stepSize": 0, "peakPerUnit": 0}.items()],
+         Comp(CI, "nEventsCheck", {"actual": R("dut.nEvents"), **tl("I", (0, 0), (1, 1))}, "Output nEvents", 2)], 6)
+s.decide("side of the return", "first excursion below the reference", C("Base"), C("Negative"))
+s.decide("side of the return", "an excursion was seen", C("Base"), C("InBand"))
+s.decide("start", "outside of the band before the disturbance", C("OutsideAtStart"), C("Base"))
+s.decide("window", "closed by the next disturbance", C("CutShort"), C("Base"))
+s.decide("trigger", "useEvent", C("Event"), C("Base"))
+
 SA = "SignalAnalysis"
 # ---- the blocks of SignalAnalysis ------------------------------------------------------------------------------
 W = PWL((0, 1), (2, 3), (4, -1), (7, 2))

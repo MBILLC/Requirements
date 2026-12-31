@@ -230,6 +230,7 @@ library".
    the Boolean `check`, the `Property` output `y` and the `margin` output. Others differ:
    `ChecksInFixedWindow.WithinDomain` takes `point[2]` and outputs `distance`;
    `ControlResponse.StepResponse.StepResponseCheck` takes the response `u` and the stepping signal `r`;
+   `ControlResponse.DisturbanceRejection.DisturbanceResponseCheck` takes `u`, the reference `yRef` and the disturbance `d` (or `event`);
    the sliding-window blocks have no `condition`, and some output a Boolean `y` (section 3).
    Read the block before you wire it.
    - **A band on one Real signal** ("shall stay within 20 to 24 degC while ..."):

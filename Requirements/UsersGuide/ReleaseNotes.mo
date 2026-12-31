@@ -454,6 +454,14 @@ See the release note of each version, linked in the table above.
      steady-state error. All other metrics and uses are unchanged. This includes a step of a plant input whose response is compared with a constant final value: the distance at the start now counts as deviation.
      Use <code>target = Stepping</code>, or a <code>yRef</code> that steps with <code>r</code>, if that is not meant.</li>
 <li> New output <code>disturbance</code> of <code>StepResponse</code>.</li>
+<li> <b>New package <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection\">ControlResponse.DisturbanceRejection</a></b> for the deviation from the reference after a disturbance. <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse\">DisturbanceResponse</a> computes
+     peak deviation, recovery time, residual deviation and return overshoot, and the peak deviation per unit step of the disturbance. <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a> bounds one of them
+     (<a href=\"modelica://Requirements.Types.DisturbanceMetric\">Types.DisturbanceMetric</a>) and gives a Property and a margin. The disturbance is a step of a signal or a rising edge of a Boolean. The window after it must be stated.</li>
+<li> If the next disturbance comes before the response is back in its band, the recovery time is <code>Violated</code>. If the response was outside of its band before the disturbance, the output <code>outsideAtStart</code> says so.</li>
+<li> New partial block <a href=\"modelica://Requirements.Interfaces.PartialResponseWindowCheck\">Interfaces.PartialResponseWindowCheck</a>: the decision for one metric in the window after an event.</li>
+<li> New examples <a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection.LoadStep\">DisturbanceRejection.LoadStep</a>, a loop that follows its setpoint well and needs 151 s to recover from a load, and
+     <a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection.LoadConnected\">DisturbanceRejection.LoadConnected</a>, a disturbance given by an event.</li>
+<li> <code>Testing</code> has 517 tests and 47 refusal cases.</li>
 </ul>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));

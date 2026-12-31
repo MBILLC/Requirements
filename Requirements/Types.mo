@@ -171,6 +171,28 @@ of the metrics are computed by
 <a href=\"modelica://Requirements.Examples.Elementary.StepResponse.SecondOrder\">Examples.Elementary.StepResponse.SecondOrder</a>.</p>
 </html>"));
 
+  type DisturbanceMetric = enumeration(
+      PeakDeviation "The largest deviation from the reference",
+      RecoveryTime "From the disturbance to the last return into the band around the reference",
+      ResidualDeviation "The deviation at the window's end",
+      ReturnOvershoot "The largest deviation on the side opposite to the first excursion")
+    "The metrics of the deviation from the reference after a disturbance"
+    annotation (Documentation(info="<html>
+<p>The metrics of the deviation <code>u - yRef</code> after a disturbance, as
+<a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a>
+bounds them (parameter <code>metric</code>):</p>
+<ul>
+<li><b>PeakDeviation</b>: the largest deviation in the window.</li>
+<li><b>RecoveryTime</b>: the time from the disturbance to the last return into the band around the reference.</li>
+<li><b>ResidualDeviation</b>: the deviation when the window closes.</li>
+<li><b>ReturnOvershoot</b>: the largest deviation on the side opposite to the first excursion out of the band.</li>
+</ul>
+<p>The bound is an upper bound for each. The running values are computed by
+<a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse\">DisturbanceResponse</a>. Example:
+<a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection.LoadStep\">Examples.Elementary.DisturbanceRejection.LoadStep</a>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+
   type WorstMarginMethod = enumeration(
       Continuous "Every local extremum of the margin (Modelica.Blocks.Math.ContinuousSignalExtrema): exact, one event per local extremum",
       Ratchet "Every new low by more than resolution: within resolution of the exact value, one event per resolution of descent")

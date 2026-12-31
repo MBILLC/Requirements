@@ -14,9 +14,16 @@ response and a check block that bounds one of them and outputs a
 <ul>
 <li> <a href=\"modelica://Requirements.ControlResponse.StepResponse\">StepResponse</a>: the response to a step of the setpoint or
      of a disturbance: overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio.</li>
+<li> <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection\">DisturbanceRejection</a>: the deviation from the reference after a disturbance:
+     peak and residual deviation, recovery time, return overshoot.</li>
 </ul>
 <p>
-Examples are in <a href=\"modelica://Requirements.Examples.Elementary.StepResponse\">Examples.Elementary.StepResponse</a>.
+For a disturbance, use DisturbanceRejection: its deviation always counts from the reference, its window is stated, and a disturbance can
+be an event. <code>StepResponse</code> with <code>target = Reference</code> also takes a disturbance, for its damping and decay ratio.
+</p>
+<p>
+Examples are in <a href=\"modelica://Requirements.Examples.Elementary.StepResponse\">Examples.Elementary.StepResponse</a> and
+<a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection\">Examples.Elementary.DisturbanceRejection</a>.
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
