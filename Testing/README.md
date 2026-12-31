@@ -9,7 +9,7 @@ Every test checks itself: at its end, the variable `passed` is true. MC/DC is ar
 |---|---|
 | `spec_*.py` | The specification: stimuli, expected values, decision tables |
 | `generate_tests.py` | Writes the models, also those in `RefusalCases` |
-| `run_tests.py dymola\|om [REGEX]` | Runs the tests; with `--refusals`, the refusal cases |
+| `run_tests.py dymola\|om\|impact [REGEX]` | Runs the tests; with `--refusals`, the refusal cases |
 | `seed_faults.py asserts dymola\|om` | Removes the asserts in a copy: every refusal case must stop passing |
 | `seed_faults.py faults dymola\|om [REGEX]` | Puts one fault at a time into a copy of the library and runs its suite. `--seed N` draws another sample |
 | `write_case_list.py` | Writes the ModCheck case list for Modelon Impact |

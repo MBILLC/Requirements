@@ -370,7 +370,11 @@ jobs:
               if others:
                   print(f"::notice::Other CI runs are using the Impact server ({', '.join(others)}); it stays up.")
               else:
-                  impact_session.stop_server(key, url)
+                  # modelon-auto may need a browser for this, which a runner does not have. That says nothing about the tests.
+                  try:
+                      impact_session.stop_server(key, url)
+                  except Exception as e:
+                      print(f"::warning::The Impact server could not be stopped and stays up ({type(e).__name__}: {e}).")
 
   # The tests and refusal cases of Testing for the credibility report, with the counters of every check, which the
   # regression does not keep. Resources/Notebooks/run_evidence.py adopt takes the artifact into the report. By hand only:
@@ -462,7 +466,11 @@ jobs:
               if others:
                   print(f"::notice::Other CI runs are using the Impact server ({', '.join(others)}); it stays up.")
               else:
-                  impact_session.stop_server(key, url)
+                  # modelon-auto may need a browser for this, which a runner does not have. That says nothing about the tests.
+                  try:
+                      impact_session.stop_server(key, url)
+                  except Exception as e:
+                      print(f"::warning::The Impact server could not be stopped and stays up ({type(e).__name__}: {e}).")
 
   # Only after a complete release run: every case of both lists ran and passed.
   tell-the-site:

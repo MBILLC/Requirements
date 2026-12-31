@@ -7,7 +7,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.25.0</b> (2026-12-30) in twenty-nine
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.25.1</b> (2026-12-31) in thirty
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -76,6 +76,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Tests that check the library against its definitions (package <code>Testing</code>), a credibility report, and the fixes of what the tests found</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_25_0\">0.25.0</a></td><td>2026-12-30</td>
     <td>Rising edges at the start of a phase count; <code>AfterUntil</code> refuses simultaneous edges; tests on Modelon Impact</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_25_1\">0.25.1</a></td><td>2026-12-31</td>
+    <td>The credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's</td></tr>
 </table>
 
 <p>
@@ -87,7 +89,8 @@ release are converted by <code>Resources/Scripts/Conversion/ConvertFromRequireme
 <code>conversion(noneFromVersion=\"0.23.0\")</code>. 0.24.0 changes no interface, but its bug fixes can change verdicts,
 margins and counts: <code>conversion(noneFromVersion=\"0.23.1\")</code>. 0.25.0 changes no interface either, but it counts a
 rising edge at the start of a phase and refuses simultaneous edges in <code>AfterUntil</code>:
-<code>conversion(noneFromVersion=\"0.24.0\")</code>.
+<code>conversion(noneFromVersion=\"0.24.0\")</code>. 0.25.1 changes no Modelica class:
+<code>conversion(noneFromVersion=\"0.25.0\")</code>.
 </p>
 
 <h4>Origin and rename (2026-09-14)</h4>
@@ -313,6 +316,12 @@ This release changes requirement semantics.
      </ul></li>
 </ul>
 
+<h4>0.25.1 &mdash; Modelon Impact in the credibility report</h4>
+<ul>
+<li> The credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's. No Modelica class changes; see the
+     <a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_25_1\">release note</a>.</li>
+</ul>
+
 <h4>0.25.0 &mdash; Rising edges at the start of a phase, simultaneous edges, tests on Modelon Impact</h4>
 <ul>
 <li> The five blocks of <code>ChecksInFixedWindow</code> that count rising edges now count one at the instant at which the phase begins.</li>
@@ -423,6 +432,22 @@ See the release note of each version, linked in the table above.
 </ul>
 </html>"));
   end Summary2026;
+
+  class Version_0_25_1 "Version 0.25.1 (Dec. 31, 2026)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<p>
+<b>The credibility report now shows the results of Modelon Impact, the platform on which the library is mainly developed.</b> No Modelica class changes.
+</p>
+<ul>
+<li> The report of 0.25.0 had tables for Dymola and OpenModelica only, although all tests also ran on Modelon Impact: the runs there kept only whether a test passed. They now also keep how often each check was evaluated, its deviations and the largest one, so the tables cover all three tools.</li>
+<li> <b>Three claims cannot be checked on Impact.</b> They are about the verdict of the FFT blocks in the last event of a run (<code>terminal()</code>), which Impact does not evaluate. The report lists them; Dymola and OpenModelica show them.</li>
+<li> The scripts of <code>Testing</code> run the tests on Modelon Impact too.</li>
+<li> The counter-test of the refusal cases and the inserted faults still ran on Dymola only.</li>
+</ul>
+</html>"));
+  end Version_0_25_1;
 
   class Version_0_25_0 "Version 0.25.0 (Dec. 29, 2026)"
   extends Modelica.Icons.ReleaseNotes;

@@ -67,7 +67,7 @@ The regression baselines of all three tools are kept beside the library, in `Req
 
 The top-level package `Testing` checks the library against its definitions: every test has its own expected value, worked out without the library, so no stored result is needed. `Testing/README.md` tells how to run it and how to add a test. All 459 tests pass in Dymola 2027x, OpenModelica 1.28.0 and Modelon Impact.
 
-The credibility report in `Resources/Notebooks` (three notebooks) shows for each claim about a block what was compared, with what tolerance, and what is not covered. The library is mathematics, not physics, so it is verified against definitions; there is no measured data to validate it with. It reads the stored results of a test run; nothing is simulated when the notebooks run.
+The credibility report in `Resources/Notebooks` (three notebooks) shows for each claim about a block what was compared, with what tolerance, and what is not covered. The library is mathematics, not physics, so it is verified against definitions; there is no measured data to validate it with. It reads the stored results of the test runs in Modelon Impact, Dymola and OpenModelica; nothing is simulated when the notebooks run.
 
 ## Using the Claude skill
 
@@ -84,6 +84,10 @@ cp -r Requirements/Resources/skills/requirements-library ~/.claude/skills/
 or, to follow updates of your checkout, `ln -s "$PWD/Requirements/Resources/skills/requirements-library" ~/.claude/skills/requirements-library`.
 
 A copied folder does not know where the library is: give `scripts/find_examples.py` the library root, the folder holding `package.mo` of package `Requirements` (`python3 ~/.claude/skills/requirements-library/scripts/find_examples.py <checkout>/Requirements MaxDuration`). Only a linked folder, or a run from inside the checkout, finds the library by itself.
+
+## Changes in version 0.25.1 (December 2026): Modelon Impact in the credibility report
+
+The credibility report shows the results of Modelon Impact beside those of Dymola and OpenModelica. No Modelica class changes, and no model conversion is needed. Details: [CHANGES_2026.md](CHANGES_2026.md).
 
 ## Changes in version 0.25.0 (December 2026): Rising edges at the start of a phase, and tests on Modelon Impact
 

@@ -2,7 +2,7 @@
 
 This file summarizes what changed in the Modelica **Requirements** library
 (package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.25.0** (2026-12-30) in twenty-nine releases.
+**0.7.0** (Feb. 2025) to **0.25.1** (2026-12-31) in thirty releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -40,6 +40,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.23.1 | 2026-12-17 | A Claude skill for the library: `Resources/skills/requirements-library` |
 | 0.24.0 | 2026-12-29 | Tests that check the library against its definitions (package `Testing`), a credibility report, and the fixes of what the tests found |
 | 0.25.0 | 2026-12-30 | Rising edges at the start of a phase count; `AfterUntil` refuses simultaneous edges; tests on Modelon Impact |
+| 0.25.1 | 2026-12-31 | The credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
@@ -50,6 +51,7 @@ examples and removes unused classes: models of every earlier release are convert
 `conversion(noneFromVersion="0.23.0")`. 0.24.0 changes no interface, but its bug fixes can change
 verdicts, margins and counts: `conversion(noneFromVersion="0.23.1")`. 0.25.0 changes no interface either, but it counts
 a rising edge at the start of a phase and refuses simultaneous edges in `AfterUntil`: `conversion(noneFromVersion="0.24.0")`.
+0.25.1 changes no Modelica class: `conversion(noneFromVersion="0.25.0")`.
 
 ---
 
@@ -228,6 +230,20 @@ This release changes requirement semantics.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
 
+## 0.25.1 — Modelon Impact in the credibility report
+
+**The credibility report now shows the results of Modelon Impact, the platform on which the library is mainly developed.** No Modelica class changes.
+
+- The report of 0.25.0 had tables for Dymola and OpenModelica only, although all tests also ran on Modelon Impact: the runs there kept only
+  whether a test passed. They now also keep how often each check was evaluated, its deviations and the largest one, so every table of
+  chapters 3, 5, 6 and 7 covers all three tools.
+- **Three claims cannot be checked on Impact.** They are about the verdict of the FFT blocks in the last event of a run
+  (`terminal()`), which Impact does not evaluate. The report lists them; Dymola and OpenModelica show them.
+- `Testing/Resources/Scripts/run_tests.py` runs the tests on Modelon Impact too. The workflow `regression.yml` does it for the report
+  (input `evidence`).
+- The counter-test of the refusal cases and the inserted faults (sections 3.9 and 3.10) still ran on Dymola only.
+
+---
 ## 0.25.0 — Rising edges at the start of a phase, simultaneous edges, tests on Modelon Impact
 
 **The definitions that 0.24.0 had left open are settled, and the tests now also run on Modelon Impact.**

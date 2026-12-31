@@ -243,7 +243,7 @@ def impact(cases, d, libs):
                     print(f"{c['name']}: {e}" + ("; again" if attempt < 3 else ""), flush=True)
                     last, log = None, f"the server gave no result three times: {e}"
                     time.sleep(20 * attempt)
-            if c.get("end"):
+            if c.get("end") and "CheckPropertyAtEnd: as expected" not in log:
                 UNEVALUATED.setdefault("impact", []).append(c["name"])
             out.append(verdict(dict(c, end=False), last, log))
             print(f"{i}/{len(cases)}", *out[-1], flush=True)
