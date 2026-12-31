@@ -1543,6 +1543,8 @@ WithinBand, GreaterEqual and StableSignal also report the verdicts with
       model WithinAbsoluteDomain1
         "Example for WithinAbsoluteDomain block with one FFT computation (a rising condition input triggers an FFT calculation. The amplitudes of the FFTs must be below a frequency dependent limit)"
         extends Modelica.Icons.Example;
+        inner Requirements.Verify.PrintViolations printViolations(evaluationTime=6) "Gives the FFT block the end of the run in a tool without terminal() (useEvaluationTime = true)"
+          annotation (Placement(transformation(extent={{40,70},{60,90}})));
 
         Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain
           fft_absoluteDomain1(
@@ -1646,6 +1648,8 @@ A plot of the FFT result file is shown in the next figure:
       model WithinAbsoluteDomain2
         "Example for WithinAbsoluteDomain block with two FFT computations (a rising condition input triggers an FFT calculation. The amplitudes of the FFTs must be below a frequency dependent limit)"
         extends Modelica.Icons.Example;
+        inner Requirements.Verify.PrintViolations printViolations(evaluationTime=16) "Gives the FFT block the end of the run in a tool without terminal() (useEvaluationTime = true)"
+          annotation (Placement(transformation(extent={{40,70},{60,90}})));
 
         Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain
           fft_absoluteDomain1(
@@ -1735,6 +1739,8 @@ As can be seen, the first FFT fulfills the check (scaledDistance = 0), whereas t
       model WithinRelativeDomain1
         "Example for RelativeDomain block with one FFT computation (a rising condition input triggers an FFT calculation. The amplitudes of the FFTs must be below a frequency dependent limit that is defined relative to the amplitude of the base frequency)"
         extends Modelica.Icons.Example;
+        inner Requirements.Verify.PrintViolations printViolations(evaluationTime=6) "Gives the FFT block the end of the run in a tool without terminal() (useEvaluationTime = true)"
+          annotation (Placement(transformation(extent={{40,70},{60,90}})));
 
         Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain
           fft_relativeDomain1(
@@ -1840,6 +1846,8 @@ A plot of the FFT result file is shown in the next figure:
       model WithinRelativeDomain2
         "Example for RelativeDomain block with two FFT computations (a rising condition input triggers an FFT calculation. The amplitudes of the FFTs must be below a frequency dependent limit that is defined relative to the amplitude of the base frequency)"
         extends Modelica.Icons.Example;
+        inner Requirements.Verify.PrintViolations printViolations(evaluationTime=16) "Gives the FFT block the end of the run in a tool without terminal() (useEvaluationTime = true)"
+          annotation (Placement(transformation(extent={{40,70},{60,90}})));
 
         Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain
           fft_relativeDomain1(
@@ -1933,6 +1941,8 @@ As can be seen, the first FFT fulfills the check (scaledDistance = 0), whereas t
         "Example for MaxTotalHarmonicDistortion block with one FFT computation (a rising condition input triggers an FFT calculation. The Total Harmonic Distortion (THD) of the FFTs must be below the given limit)"
 
         extends Modelica.Icons.Example;
+        inner Requirements.Verify.PrintViolations printViolations(evaluationTime=6) "Gives the FFT block the end of the run in a tool without terminal() (useEvaluationTime = true)"
+          annotation (Placement(transformation(extent={{40,70},{60,90}})));
 
         Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion
           maxTHD1(f_resolution=0.2, f_base=2) "FFT of u with base frequency 2 Hz; the total harmonic distortion must stay below THDmax"
@@ -2030,6 +2040,8 @@ A plot of the FFT result file is shown in the next figure:
         "Example for MaxTotalHarmonicDistortion block with two FFT computations (a rising condition input triggers an FFT calculation. The Total Harmonic Distortion (THD) of the FFTs must be below the given limit)"
 
         extends Modelica.Icons.Example;
+        inner Requirements.Verify.PrintViolations printViolations(evaluationTime=16) "Gives the FFT block the end of the run in a tool without terminal() (useEvaluationTime = true)"
+          annotation (Placement(transformation(extent={{40,70},{60,90}})));
 
         Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion
           maxTHD1(f_resolution=0.2, f_base=2,
@@ -4824,6 +4836,8 @@ the family that has no buffer (which was, until October 2026, the one OpenModeli
     model FFT "WithinAbsoluteDomain with a scale: the margin is scaledDistance/scale and agrees in sign with the verdict"
       extends Modelica.Icons.Example;
       import Requirements.Types.Property;
+      inner Requirements.Verify.PrintViolations printViolations(evaluationTime=6) "Gives the FFT block the end of the run in a tool without terminal() (useEvaluationTime = true)"
+        annotation (Placement(transformation(extent={{40,70},{60,90}})));
       Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain fft(
         f_max=4,
         f_resolution=0.2,

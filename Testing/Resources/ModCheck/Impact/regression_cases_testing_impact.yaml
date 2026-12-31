@@ -2012,6 +2012,26 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ChecksInFixedWindow_withFFT_MaxTotalHarmonicDistortion_EvaluationTime
+    enabled: true
+    model: Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTime
+    start_time: 0.0
+    final_time: 5.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ChecksInFixedWindow_withFFT_MaxTotalHarmonicDistortion_EvaluationTimeNoBuffer
+    enabled: true
+    model: Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTimeNoBuffer
+    start_time: 0.0
+    final_time: 5.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ChecksInFixedWindow_withFFT_MaxTotalHarmonicDistortion_Exceeded
     enabled: true
     model: Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Exceeded
@@ -2047,6 +2067,26 @@ cases:
     model: Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EndsWhileFilling
     start_time: 0.0
     final_time: 3.53
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ChecksInFixedWindow_withFFT_WithinAbsoluteDomain_EvaluationTime
+    enabled: true
+    model: Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTime
+    start_time: 0.0
+    final_time: 5.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ChecksInFixedWindow_withFFT_WithinAbsoluteDomain_EvaluationTimeNoBuffer
+    enabled: true
+    model: Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTimeNoBuffer
+    start_time: 0.0
+    final_time: 5.0
     ncp: 200
     rtol: 1.0e-08
     modifiers: {}
@@ -2117,6 +2157,26 @@ cases:
     model: Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EndsWhileFilling
     start_time: 0.0
     final_time: 3.53
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ChecksInFixedWindow_withFFT_WithinRelativeDomain_EvaluationTime
+    enabled: true
+    model: Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTime
+    start_time: 0.0
+    final_time: 5.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ChecksInFixedWindow_withFFT_WithinRelativeDomain_EvaluationTimeNoBuffer
+    enabled: true
+    model: Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTimeNoBuffer
+    start_time: 0.0
+    final_time: 5.0
     ncp: 200
     rtol: 1.0e-08
     modifiers: {}

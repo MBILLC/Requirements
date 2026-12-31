@@ -92,7 +92,9 @@ For such a tool, set <code>useEvaluationTime = true</code> and <code>evaluationT
 the verdict shall be taken at, normally the simulation stop time (both on the Advanced tab). Every
 example of this library sets <code>evaluationTime</code> to its StopTime, so that it prints in either
 kind of tool once <code>useEvaluationTime</code> is switched on; with the default
-<code>useEvaluationTime = false</code> the parameter has no effect.
+<code>useEvaluationTime = false</code> the parameter has no effect. The blocks of
+<a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT\">ChecksInFixedWindow_withFFT</a> use the same instant to
+evaluate a buffer that is not yet full.
 </p>
 
 <p>

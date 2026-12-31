@@ -59,6 +59,10 @@ package Internal
       final Real fA_plot[3*np,2](each start=0, each fixed=true)
       "[frequency, amplitude] matrix used for plotting in icon";
     protected
+      outer Requirements.Verify.PrintViolations printViolations
+      "Gives the instant that takes the place of the end of the run (useEvaluationTime, evaluationTime)";
+      Boolean evaluationTimeReached = printViolations.useEvaluationTime and time >= printViolations.evaluationTime
+      "= true from evaluationTime on, if useEvaluationTime = true";
       constant String instanceName =    getInstanceName()
       "Full instance name of this block";
       constant String resultDirectory = Requirements.Internal.getFirstName(instanceName)
@@ -126,8 +130,12 @@ package Internal
 
       // After the value of u is stored at the last sample point or when
       // the simulation is terminated and one or more u-values already stored,
-      // perform an FFT computation
-      when {iTick == ns, terminal() and time < nextTime} then
+      // perform an FFT computation. A tool without terminal() (Modelon Impact)
+      // does this at evaluationTime of the inner printViolations instead
+      // (useEvaluationTime = true, as for the requirement models). Only the
+      // instant itself counts (edge): a buffer that starts later is evaluated
+      // when it is full.
+      when {iTick == ns, (if printViolations.useEvaluationTime then edge(evaluationTimeReached) else terminal()) and time < nextTime} then
          (A_buf, periods_ok) := Internal.fftScaled(u_buf, np, iTick, Ts, pre(periods_ok), instanceName);
          fileIndex           := pre(fileIndex) + 1;
          if storeFFTonFile and iTick > 1 then
@@ -185,7 +193,8 @@ frequency <code>f_max_FFT &ge; 5*f_max</code>), together with the sample period
 At a rising edge of <code>condition</code> (or if <code>condition</code> is true at initialization),
 <code>u</code> is sampled every <code>Ts</code> and stored in buffer <code>u_buf</code>;
 <code>FFT_computation</code> is true while the buffer is filled. When <code>ns</code> samples are stored, or the
-simulation terminates with a partially filled buffer, <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.fftScaled\">fftScaled</a> computes the
+simulation terminates with a partially filled buffer (<code>terminal()</code>, or <code>evaluationTime</code> of the inner
+<a href=\"modelica://Requirements.Verify.PrintViolations\">printViolations</a> when its <code>useEvaluationTime</code> is set), <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.fftScaled\">fftScaled</a> computes the
 amplitudes <code>A_buf</code> of the first <code>np</code> frequency points (up to <code>f_max_plot</code>);
 if <code>storeFFTonFile = true</code> they are stored with <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.Internal.saveFFTonFile\">saveFFTonFile</a>
 in file <code>&lt;modelName&gt;/FFT.&lt;instanceName&gt;.&lt;index&gt;.mat</code>. Files of previous runs are removed
@@ -212,6 +221,8 @@ is the normalized margin (&ge; 0 exactly when the check holds).
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
 <tr><td valign=\"top\"> Sept. 14, 2026 </td>
     <td valign=\"top\"> A condition that is already true at initialization starts the FFT explicitly (<code>initial() and condition</code>): a tool that initializes <code>pre(condition)</code> to the condition's own value instead of honouring the initial equation <code>pre(condition) = false</code> (Modelon Impact) never saw the edge and the block stayed dead for the whole run (H. Tummescheit, Model Based Innovation LLC)</td></tr>
+<tr><td valign=\"top\"> Dec. 31, 2026 </td>
+    <td valign=\"top\"> A partly filled buffer is also evaluated at <code>evaluationTime</code> of the inner PrintViolations when its <code>useEvaluationTime</code> is set, for tools without <code>terminal()</code> (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"));
     end PartialFFT;
@@ -1103,7 +1114,7 @@ __CMP_Evidence(schema = "0.3", updated = "2026-12-30T02:22:31Z",
             statement = "Seen through the three check blocks that call them: the scaled amplitudes, the limit curve and the distortion give the verdict and the margin of the exact line spectrum",
             tolerance = "2e-3 absolute on the margin, checked in every establishing test",
             domain = "as run: arguments = lines at 0, 2 and 6 Hz, resolution 1 Hz, 100 samples",
-            evidence = "report sec 3.4; 14 tests in Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion, Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain, Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain")})},
+            evidence = "report sec 3.4; 20 tests in Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion, Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain, Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain")})},
       limitations = {"a direct call of fftScaled returns twice the amplitude of a line at half the sampling frequency"},
       explained = {__CMP_Explained(name = "amplitudeFrequencyCurveForIcon", reason = "draws the icon; no result uses it"),
         __CMP_Explained(name = "maxAmplitudeCurveForIcon", reason = "draws the icon; no result uses it"),

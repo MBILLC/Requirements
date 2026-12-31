@@ -85,9 +85,13 @@ or, to follow updates of your checkout, `ln -s "$PWD/Requirements/Resources/skil
 
 A copied folder does not know where the library is: give `scripts/find_examples.py` the library root, the folder holding `package.mo` of package `Requirements` (`python3 ~/.claude/skills/requirements-library/scripts/find_examples.py <checkout>/Requirements MaxDuration`). Only a linked folder, or a run from inside the checkout, finds the library by itself.
 
-## Changes in version 0.25.1 (December 2026): Modelon Impact in the credibility report
+## Changes in version 0.26.0 (December 2026): FFT blocks at a fixed instant, and Modelon Impact in the credibility report
 
-The credibility report shows the results of Modelon Impact beside those of Dymola and OpenModelica. No Modelica class changes, and no model conversion is needed. Details: [CHANGES_2026.md](CHANGES_2026.md).
+- **The FFT blocks evaluate a partly filled buffer at `evaluationTime`** when `useEvaluationTime = true` in the inner `printViolations`, for tools without `terminal()` such as Modelon Impact. The default behaves as before.
+- **A model with an FFT block now needs a `printViolations` component**; without one the tool adds a default one, which writes its log files.
+- **The credibility report shows the results of Modelon Impact** beside those of Dymola and OpenModelica.
+
+No model conversion is needed. Details: [CHANGES_2026.md](CHANGES_2026.md).
 
 ## Changes in version 0.25.0 (December 2026): Rising edges at the start of a phase, and tests on Modelon Impact
 

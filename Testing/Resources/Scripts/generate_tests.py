@@ -51,7 +51,7 @@ gen.write_package(gen.ROOT / "Utilities", "Testing", "Utilities", "Stimuli and c
                   utilities, "UtilitiesPackage")
 (gen.ROOT / "package.mo").write_text(
     'within ;\npackage Testing "Verification tests of the Requirements library"\n  extends Modelica.Icons.Package;\n'
-    '  annotation (\n    version="0.25.1",\n    uses(Requirements(version="0.25.1"), Modelica(version="4.1.0")),\n'
+    '  annotation (\n    version="0.26.0",\n    uses(Requirements(version="0.26.0"), Modelica(version="4.1.0")),\n'
     '    Documentation(info="<html>\n' + gen.esc(DOC) + "\n" + gen.NOTICE + '\n</html>"));\nend Testing;\n')
 (gen.ROOT / "package.order").write_text("\n".join(["Utilities", *GROUPS, refusals]) + "\n")
 print(sum(len(s.models) for s in gen.SUITES), "models in", len(gen.SUITES), "suites,", n_refusals, "refusal models")

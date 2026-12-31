@@ -493,6 +493,20 @@ def partial(cls, par, marg):
     return fft(cls, par, [(0, 4), (1, 2), (2, 3)], marg, CC, extra=(Comp(U + "CheckPropertyAtEnd", "endCheck", {"actual": R("dut.y"), "expected": R("P.Undecided")}, "The verdict in the last event", 2),))
 
 
+def at_time(s, cls, par, marg):
+    """The evaluation at a fixed instant: with a buffer open, and with none."""
+    def comps(at, yexp, cond):
+        return [Comp("inner Requirements.Verify.PrintViolations", "printViolations", dict(useEvaluationTime=True, evaluationTime=fr(at)), "The evaluation instant of the model", 0),
+                *fft(cls, par, yexp, marg, cond)]
+    s.model("EvaluationTime", "The evaluation instant of <code>printViolations</code> comes while the second buffer is being filled, and the run goes on",
+            "<code>evaluationTime</code> takes the place of the last event: the verdict falls from Satisfied to Undecided at 3.53 s, as in <code>EndsWhileFilling</code>, "
+            "and stays there: the documented verdict after an FFT of a partly filled buffer", comps("3.53", [(0, 4), (1, 2), (2, 3), ("3.53", 2)], CC), 5)
+    s.model("EvaluationTimeNoBuffer", "No buffer is being filled at the evaluation instant", "pairs with <code>EvaluationTime</code> for <code>time &lt; nextTime</code>: nothing is computed at 2.5 s, "
+            "and the buffer that starts at 3 s is not evaluated before it is full", comps("2.5", [(0, 4), (1, 2), (2, 3)], CC), 5)
+    s.decide("computation of the FFT", "evaluation instant reached (useEvaluationTime = true)", C("EvaluationTime") + ", t = 3.53", C("EvaluationTime") + ", t = 3.5")
+    s.decide("computation of the FFT", "time < nextTime (useEvaluationTime = true)", C("EvaluationTime") + ", t = 3.53", C("EvaluationTimeNoBuffer") + ", t = 2.5")
+
+
 s = Suite(FT, "WithinAbsoluteDomain", "Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain", FDOC)
 AB = "WithinAbsoluteDomain"
 s.model("Base", "The lines stay below 1.5 in the first phase and exceed it in the second", "both outcomes of the check",
@@ -508,6 +522,7 @@ s.variant("LimitStartsAbove", "The limit starts at 1 Hz: the mean value at 0 Hz 
 s.variant("Scale", "Margin in units of a scale of 0.5", P1 + "<code>Base</code>: the margin doubles",
           fft(AB, dict(f_max=10, maxAmplitude=R("[0, 1.5; 10, 1.5]")), [(0, 4), (1, 2), (2, 3), (4, 1)], "2/3", CC, "4e-3", fr("0.5")), 5)
 s.model("EndsWhileFilling", *PARTIAL, partial(AB, dict(f_max=10, maxAmplitude=R("[0, 100; 10, 100]")), "0.99"), fr("3.53"))
+at_time(s, AB, dict(f_max=10, maxAmplitude=R("[0, 100; 10, 100]")), "0.99")
 s.decide("property", "scaledDistance >= 0", C("Base") + ", t = 2.5", C("Base") + ", t = 4.5")
 s.decide("computation of the FFT", "terminal() and time < nextTime", C("EndsWhileFilling"), C("Base") + ": the run ends with no buffer open")
 s.decide("y", "condition has risen", C("InitiallyTrue") + ", t = 0.5", C("Base") + ", t = 0.5")
@@ -518,6 +533,7 @@ s.model("Base", "The other lines stay below 40 %: 30 % at 0 Hz, 20 % at 6 Hz", "
 s.variant("Exceeded", "The lines may have 25 %: exceeded at 0 Hz, kept after the base amplitude has doubled", P1 + "<code>Base</code> for the limit",
           fft(RL, dict(f_max=10, f_base=2, maxAmplitude=R("[0, 25; 1, 25; 2, 110; 3, 25; 10, 25]")), [(0, 4), (1, 2), (2, 1), (4, 3)], "-0.05/1.1", CC), 5)
 s.model("EndsWhileFilling", *PARTIAL, partial(RL, dict(f_max=10, f_base=2, maxAmplitude=R("[0, 1000; 10, 1000]")), "0.9"), fr("3.53"))
+at_time(s, RL, dict(f_max=10, f_base=2, maxAmplitude=R("[0, 1000; 10, 1000]")), "0.9")
 s.decide("property", "scaledDistance >= 0", C("Base"), C("Exceeded"))
 s.decide("computation of the FFT", "terminal() and time < nextTime", C("EndsWhileFilling"), C("Base") + ": the run ends with no buffer open")
 s = Suite(FT, "MaxTotalHarmonicDistortion", "Requirements.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion",
@@ -529,6 +545,7 @@ s.variant("Exceeded", "A distortion of 20 %, then 10 %, against a limit of 15 %"
 s.variant("FewHarmonics", "Only the second harmonic is taken into account: no distortion", P1 + "<code>Base</code> for <code>n_harmonics</code>",
           fft("MaxTotalHarmonicDistortion", dict(f_base=2, n_harmonics=2, THDmax=fr("0.3")), [(0, 4), (1, 2), (2, 3)], "0.3", CC, "1e-6"), 5)
 s.model("EndsWhileFilling", *PARTIAL, partial("MaxTotalHarmonicDistortion", dict(f_base=2, n_harmonics=4, THDmax=100), "99.8"), fr("3.53"))
+at_time(s, "MaxTotalHarmonicDistortion", dict(f_base=2, n_harmonics=4, THDmax=100), "99.8")
 s.decide("property", "THD <= THDmax", C("Base"), C("Exceeded"))
 s.decide("computation of the FFT", "terminal() and time < nextTime", C("EndsWhileFilling"), C("Base") + ": the run ends with no buffer open")
 

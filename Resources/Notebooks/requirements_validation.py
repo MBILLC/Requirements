@@ -99,7 +99,8 @@ def _verify_section(sec):
     for cls, ids in by.items():
         for t, r in _RUNS.items():
             bad = {c: b for c in ids if (b := _status(c)[t])}
-            rows.append((f"{cls.replace('Requirements.', '')} ({len(ids)} claims, {len({x for c in ids for x in claims[c]['tests']})} tests), {r['tool']}", len(bad), 0))
+            cannot = sum(_not_checkable(c, t) for c in ids)
+            rows.append((f"{cls.replace('Requirements.', '')} ({len(ids) - cannot} claims{f' of {len(ids)}, the rest cannot be checked' if cannot else ''}, {len({x for c in ids for x in claims[c]['tests']})} tests), {r['tool']}", len(bad), 0))
             notes += [f"{c}: {b[0]}" for c, b in bad.items()]
     if not _RUNS:
         rows = [("tools with stored results", 0, 1)]
@@ -108,7 +109,7 @@ def _verify_section(sec):
     if open_:
         table(pd.DataFrame(open_, columns=["tool", "claim", "class"]), f"{sec} - claims that a tool cannot check",
               note="These claims are about the last event of a run, where terminal() is true. Modelon Impact never evaluates it, so the claims are neither shown nor refuted there. "
-                   "They count as not holding for that tool in chapter 6; the other tools show them.")
+                   "They count as not holding for that tool in chapter 6; the other tools show them. In such a tool the blocks use evaluationTime instead: the claims /evaluation-time, checked in every tool.")
     return check_table(rows, f"{sec} - claims that do not hold, per class", 0, absolute=True, cols=("claims that fail", "allowed"),
                        note=html.escape(note + (" Failures: " + " | ".join(notes[:20]) if notes else ""))) and ok
 
