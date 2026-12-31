@@ -58,7 +58,7 @@ results in
 This block is similar to block <a href=\"modelica://Modelica.Blocks.MathBoolean.And\">And</a>, but has a slightly different icon, the internal function call is inlined (so it is a bit more efficient), and y = true instead of false, if there are no connections.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
       semanticHash = "cc135901e2abebef0990d8762a68d834549466578edd5faaf8c13f82072f4b68",
       effects = {
         __CMP_Effect(id = "logical-all-true.output", provides = {"y"},

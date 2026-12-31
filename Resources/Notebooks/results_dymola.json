@@ -1,5 +1,5 @@
 {
- "finished": "2026-12-30T02:22:31Z",
+ "finished": "2026-12-31T06:47:28Z",
  "refusals": {
   "AfterUntil_SameInstant": {
    "detail": "",
@@ -14,11 +14,11 @@
    "verdict": "PASS"
   },
   "FFT_MaximumFrequency": {
-   "detail": "\">RefusalCases.FFT_MaximumFrequency</a>\nError: Failed to expand the variable dut.fA_plot\nErrors or failure to expand vector or matrix expressions.\nTranslation aborted.\nError: ERRORS have been issued.\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"FFT_MaximumFrequency.err\");\n",
+   "detail": "rify.PrintViolations\ninto your model.\n\n\nError: Failed to expand the variable dut.fA_plot\nErrors or failure to expand vector or matrix expressions.\nTranslation aborted.\nError: ERRORS have been issued.\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"FFT_MaximumFrequency.err\");\n",
    "verdict": "FAIL"
   },
   "FFT_Resolution": {
-   "detail": "T_Resolution\">RefusalCases.FFT_Resolution</a>\nError: Failed to expand the variable dut.fA_plot\nErrors or failure to expand vector or matrix expressions.\nTranslation aborted.\nError: ERRORS have been issued.\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"FFT_Resolution.err\");\n",
+   "detail": "nts.Verify.PrintViolations\ninto your model.\n\n\nError: Failed to expand the variable dut.fA_plot\nErrors or failure to expand vector or matrix expressions.\nTranslation aborted.\nError: ERRORS have been issued.\nModelica.Utilities.Streams.print(DymolaCommands.System.getLastError(), \"FFT_Resolution.err\");\n",
    "verdict": "FAIL"
   },
   "FixedBandDuration_Limits": {
@@ -174,8 +174,8 @@
    "verdict": "PASS"
   }
  },
- "source": "f13f19e4636215297f8cac64e5580e11529dac96c94befa5c116be60d302b245",
- "started": "2026-12-30T01:39:03Z",
+ "source": "4a55b871bfbc8e54fb5aa66ad618390e4073ac58e5e7c3217cb2dfb1abb9e814",
+ "started": "2026-12-31T06:10:56Z",
  "tests": {
   "Testing.ChecksInFixedWindow.BandDuration.Base": {
    "checks": {
@@ -3076,6 +3076,30 @@
    "detail": "",
    "verdict": "PASS"
   },
+  "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTime": {
+   "checks": {
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 50.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 50.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.EvaluationTimeNoBuffer": {
+   "checks": {
+    "marginCheck.maxErr": 0.0,
+    "marginCheck.nChecked": 50.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 50.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
   "Testing.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion.Exceeded": {
    "checks": {
     "marginCheck.maxErr": 6.938893903907228e-17,
@@ -3119,6 +3143,30 @@
     "marginCheck.nFail": 0.0,
     "passed": 1.0,
     "yCheck.nChecked": 35.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTime": {
+   "checks": {
+    "marginCheck.maxErr": 0.0010000000474974513,
+    "marginCheck.nChecked": 50.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 50.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain.EvaluationTimeNoBuffer": {
+   "checks": {
+    "marginCheck.maxErr": 0.0010000000474974513,
+    "marginCheck.nChecked": 50.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 50.0,
     "yCheck.nFail": 0.0
    },
    "detail": "",
@@ -3203,6 +3251,30 @@
     "marginCheck.nFail": 0.0,
     "passed": 1.0,
     "yCheck.nChecked": 35.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTime": {
+   "checks": {
+    "marginCheck.maxErr": 0.0010000000474974513,
+    "marginCheck.nChecked": 50.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 50.0,
+    "yCheck.nFail": 0.0
+   },
+   "detail": "",
+   "verdict": "PASS"
+  },
+  "Testing.ChecksInFixedWindow_withFFT.WithinRelativeDomain.EvaluationTimeNoBuffer": {
+   "checks": {
+    "marginCheck.maxErr": 0.0010000000474974513,
+    "marginCheck.nChecked": 50.0,
+    "marginCheck.nFail": 0.0,
+    "passed": 1.0,
+    "yCheck.nChecked": 50.0,
     "yCheck.nFail": 0.0
    },
    "detail": "",

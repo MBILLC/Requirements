@@ -275,8 +275,8 @@ As can be seen, the first FFT fulfills the check (scaledDistance slightly above 
     <td valign=\"top\"> The whole evaluation at an FFT instant is one function call (<code>Internal.checkRelativeDomain</code>) instead of eight equations in a when-clause: a tool that evaluates a when-body with the pre-event values of the variables assigned in that same when-clause (Modelon Impact) checked the FFT against a limit curve scaled by the previous base amplitude. Results in Dymola and OpenModelica are unchanged (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
-      semanticHash = "24ff1f4be44056a655df433db7bca0a66c469c7ffc0cc35ea06b884aaf58b056",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
+      semanticHash = "934784b2107e1ac4a8e8c36080122b4a80ad6494c6123ca5273cf7c625baf05c",
       effects = {
         __CMP_Effect(id = "spectrum-within-relative-domain.verdict", provides = {"y"},
           domain = "the documented parameter ranges; verified at the values named in each claim",

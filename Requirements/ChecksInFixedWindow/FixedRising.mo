@@ -124,7 +124,7 @@ is the raw robustness in the quantity's unit. The block computes the instantaneo
 over a run and the instant it occurs are taken from the stored trajectory.
 The margin of an exact count is 0 when satisfied and negative otherwise: it carries the sign, not headroom.</p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
       semanticHash = "5fe0b6210885492fd6732da6dbe21844aa56374534c4a9adc9fcb11d6177265d",
       effects = {
         __CMP_Effect(id = "fixed-fixed-rising.verdict", provides = {"y"},

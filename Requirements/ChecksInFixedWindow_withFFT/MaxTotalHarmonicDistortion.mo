@@ -283,8 +283,8 @@ As can be seen, the first FFT fulfills the check (THD &lt; THDmax), whereas the 
     <td valign=\"top\"> The whole evaluation at an FFT instant is one function call (<code>Internal.checkTHD</code>), for the reason given at <a href=\"modelica://Requirements.ChecksInFixedWindow_withFFT.WithinRelativeDomain\">WithinRelativeDomain</a>. Results in Dymola and OpenModelica are unchanged (H. Tummescheit, Model Based Innovation LLC)</td></tr>
 </table>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
-      semanticHash = "6ebe0b6c5e220a7e00e1e8766837541bfa9ffe567da13192167d4984bc65ae4d",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
+      semanticHash = "7068bb933f825057f5135385f01403dc16a9921c85d5f3e4a2ae6de02527f2dd",
       effects = {
         __CMP_Effect(id = "spectrum-max-total-harmonic-distortion.verdict", provides = {"y"},
           domain = "the documented parameter ranges; verified at the values named in each claim",

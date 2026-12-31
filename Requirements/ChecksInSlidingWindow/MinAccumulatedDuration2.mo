@@ -118,7 +118,7 @@ Before the end of the first window the margin is provisional; a consumer takes t
           textString=">="),
         Line(points={{-192,70},{-184,70},{-184,88},{-174,88},{-174,70},{-164.01,70},{-164,
               87.9297},{-154,88},{-154,70},{-146,70}}, color={255,0,0})}),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
       semanticHash = "1abd3302846fd56ce192a4af2d46559a02e2df4857b1d544ad28df1367768996",
       effects = {
         __CMP_Effect(id = "sliding-min-accumulated-duration2.output", provides = {"y"},

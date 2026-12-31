@@ -172,7 +172,7 @@ is the raw robustness in the quantity's unit. The block computes the instantaneo
 over a run and the instant it occurs are taken from the stored trajectory.
 </p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
       semanticHash = "fcfb1d2f26e548230d5edd27f70ca09d884db8980b7e9037626c868639ff4ac2",
       effects = {
         __CMP_Effect(id = "fixed-max-rising-frequency.verdict", provides = {"y"},

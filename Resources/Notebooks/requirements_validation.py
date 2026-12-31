@@ -193,7 +193,8 @@ def verify_seeded_faults():
         rows.append([name, len(f), len(hit), len(gap), len(same), len(no), f"{100*len(hit)/(len(hit) + len(gap)):.0f} %"])
     table(pd.DataFrame(rows, columns=["sample", "faults", "noticed", "not noticed", "change no result", "do not translate", "score"]), "Faults put into the library, one at a time (Dymola)",
           note="Noticed: a test that passes on the library fails, stops with an error or never ends on the copy with the fault, under the tolerances stated in the claims. Score: noticed / (noticed + not noticed). "
-               "The samples are random with fixed seeds. The second one is the fairer measure: no test was written for its faults before it was drawn.")
+               "The samples are random with fixed seeds. The second one is the fairer measure: no test was written for its faults before it was drawn."
+               " These runs used the code of version 0.25.0 or earlier, before the FFT blocks got the evaluation at a fixed instant.")
     now = [x for i, (n, f) in enumerate(runs) if n == "first sample, now" or i == len(runs) - 1 for x in f]
     kinds = sorted({x["kind"] for x in now})
     parts = _judge(now)

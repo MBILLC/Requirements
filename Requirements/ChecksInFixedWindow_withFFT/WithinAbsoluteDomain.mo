@@ -205,8 +205,8 @@ As can be seen, the first FFT fulfills the check (scaledDistance slightly above 
      grant agreement no. CSJU-GAM-SGO-2008-001.</td></tr>
 </table>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "2026-12-30T02:22:31Z",
-      semanticHash = "dc18d2779eb57bcbbe561fc65a92291deaae30e4c6e5587ee7c0226068f1f9a0",
+__CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
+      semanticHash = "a3040f5f60b99b103ca80e99750102378ba64c33cc8634dfd106294032fbc41f",
       effects = {
         __CMP_Effect(id = "spectrum-within-absolute-domain.verdict", provides = {"y"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
