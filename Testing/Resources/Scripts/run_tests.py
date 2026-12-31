@@ -1,13 +1,17 @@
 # Copyright © 2026 Model Based Innovation LLC. All rights reserved.
-"""Runs the Testing package in OpenModelica or Dymola, without a stored reference: every test carries its own verdict.
+"""Runs the Testing package in OpenModelica, Dymola or Modelon Impact, without a stored reference: every test carries its own verdict.
 
-    python3 run_tests.py om|dymola [regular expression on the model name] [--jobs N] [--requirements DIR] [--json FILE]
-    python3 run_tests.py om|dymola --refusals [regular expression]
+    python3 run_tests.py om|dymola|impact [regular expression on the model name] [--jobs N] [--requirements DIR] [--json FILE]
+    python3 run_tests.py om|dymola|impact --refusals [regular expression]
 
 A test passes when its variable "passed" is true at the end of the run. A refusal case (spec_refusals.py) passes when the run
 fails and the guard's own message is in the log. The exit code is 1 when anything failed. Works on a copy of the libraries in a temporary
 folder; under WSL it calls the Windows tools (set OMC and DYMOLA to their paths, WORK to a folder that both sides can read).
 Dymola results are read with scipy.
+
+Modelon Impact needs modelon-impact-client, the server in MODELON_IMPACT_CLIENT_URL (default: https://impact.modelon.cloud) and the key in
+MODELON_IMPACT_CLIENT_API_KEY or ~/.impact/api.key. The libraries go into a workspace made for the run and deleted after it. Impact has no
+terminal event: a check in the last event of a run is not evaluated there, and UNEVALUATED names the tests that have one.
 """
 
 import argparse
@@ -22,6 +26,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
+import zipfile
 
 import spec_refusals
 
@@ -37,6 +43,7 @@ def tool_path(p):
 
 DETAILS = {}        # case -> the final value of every counter of its checks
 TOOL = {}           # tool -> its version
+UNEVALUATED = {}    # tool -> tests with a check that the tool cannot evaluate
 LIMIT = None        # seconds for one tool process; None = no limit
 
 
@@ -157,9 +164,110 @@ def dymola(cases, d, libs):
     return out
 
 
+class ServerTrouble(Exception):
+    """The Impact server did not answer or did not finish: says nothing about the test."""
+
+
+def impact_workspace(client, name, libs):
+    """A new workspace that holds the libraries of this run (folders with a package.mo, or one file) and Modelica 4.1.0."""
+    ws = client.create_workspace(name)
+    with tempfile.TemporaryDirectory() as tmp:
+        for p in libs:
+            root = p.parent if p.name == "package.mo" else p
+            lib, z = root.stem, pathlib.Path(tmp) / f"{root.stem}.zip"
+            with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
+                rel = lib if root.is_dir() else root.name
+                f.writestr(".impact/project.json", json.dumps(dict(name=lib, format="1.0.0", dependencies=[dict(name="Modelica", versionSpecifier="4.1.0")], content=[
+                    dict(relpath=rel, contentType="MODELICA", name=lib, defaultDisabled=False, id=uuid.uuid4().hex)])))
+                for x in sorted(root.rglob("*")) if root.is_dir() else [root]:
+                    if x.is_file():
+                        f.write(x, f"{lib}/{x.relative_to(root).as_posix()}" if root.is_dir() else rel)
+            ws.import_project_from_zip(str(z)).wait()
+    if not any(p.name == "Modelica" and p.version == "4.1.0" for p in ws.get_dependencies()):
+        ws.add_dependencies([next(p for p in client.get_projects() if p.name == "Modelica" and p.version == "4.1.0")])
+    return ws
+
+
+def impact_delete(ws):
+    projects = list(ws.get_projects())      # deleting a workspace leaves its projects on the server
+    ws.delete()
+    for p in projects:
+        p.delete()
+
+
+def impact_case(ws, function, c):
+    """One case: (final values or None, log). Raises ServerTrouble when the server, not the model, is the reason."""
+    from modelon.impact.client.exceptions import OperationTimeOutError
+    sim = function.get_simulation_options().with_values(ncp=200).with_result_filter(["passed", "nFail", "*.nChecked", "*.nFail", "*.tFirst", "*.maxErr"])
+    try:
+        op = ws.execute(ws.get_model(c["cls"]).new_experiment_definition(function.with_parameters(start_time=c["start"], final_time=c["stop"]), simulation_options=sim,
+                                                                       solver_options={"rtol": c["tol"]}))
+        try:
+            exp = op.wait(timeout=IMPACT_LIMIT)
+        except OperationTimeOutError as e:
+            try:
+                op.cancel()
+            finally:
+                ws.get_experiment(op.id).delete()       # a cancelled one may keep its place in the queue
+            raise ServerTrouble(f"no result after {IMPACT_LIMIT} s") from e
+        runs = exp.get_cases()
+        log = "\n".join([*map(str, exp.run_info.errors), *(str(x.get_log()) for x in runs)])
+        if not runs or not log.strip():
+            raise ServerTrouble("no case or an empty log")
+        if not runs[0].is_successful():
+            return None, log
+        t = runs[0].get_trajectories()
+        return {k: float(t[k][-1]) for k in t.keys()}, log
+    except ServerTrouble:
+        raise
+    except Exception as e:
+        raise ServerTrouble(f"{type(e).__name__}: {str(e)[:300]}") from e
+
+
+IMPACT_LIMIT = 300      # seconds for one case, with its translation
+
+
+def impact(cases, d, libs):
+    """Like openmodelica() and dymola(), one case after the other: the server translates one at a time."""
+    client = impact_client()
+    ws = impact_workspace(client, os.environ.get("WORKSPACE", "requirements-tests") + "-" + uuid.uuid4().hex[:8], libs)
+    try:
+        function, out = ws.get_custom_function("dynamic"), []
+        TOOL["impact"] = impact_version(client)
+        for i, c in enumerate(cases, 1):
+            for attempt in (1, 2, 3):
+                try:
+                    last, log = impact_case(ws, function, c)
+                    break
+                except ServerTrouble as e:
+                    print(f"{c['name']}: {e}" + ("; again" if attempt < 3 else ""), flush=True)
+                    last, log = None, f"the server gave no result three times: {e}"
+                    time.sleep(20 * attempt)
+            if c.get("end"):
+                UNEVALUATED.setdefault("impact", []).append(c["name"])
+            out.append(verdict(dict(c, end=False), last, log))
+            print(f"{i}/{len(cases)}", *out[-1], flush=True)
+        return out
+    finally:
+        impact_delete(ws)
+
+
+def impact_client():
+    from modelon.impact.client import Client
+    key = pathlib.Path.home() / ".impact/api.key"
+    if "MODELON_IMPACT_CLIENT_API_KEY" not in os.environ and key.exists():
+        os.environ["MODELON_IMPACT_CLIENT_API_KEY"] = key.read_text().strip()
+    return Client(url=os.environ.get("MODELON_IMPACT_CLIENT_URL", "https://impact.modelon.cloud"), interactive=False)
+
+
+def impact_version(client):
+    """The client has no public call for it: the version of the server's REST interface, which its login reads too."""
+    return f"Modelon Impact, REST interface {client._sal.api_get_metadata()['version']}"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("tool", choices=("om", "dymola"))
+    ap.add_argument("tool", choices=("om", "dymola", "impact"))
     ap.add_argument("pattern", nargs="?", default=".")
     ap.add_argument("--refusals", action="store_true", help="run the refusal cases")
     ap.add_argument("--jobs", type=int, default=6, help="tool processes at the same time")
@@ -179,11 +287,11 @@ def main():
     if a.refusals:
         libs.append(work / "lib" / "RefusalCases.mo")
         libs[-1].write_text(spec_refusals.package())
-    t0, jobs = time.time(), min(a.jobs, len(cases))
+    t0, jobs = time.time(), 1 if a.tool == "impact" else min(a.jobs, len(cases))
     parts = [(cases[i::jobs], work / f"w{i}") for i in range(jobs)]
     for _, d in parts:
         d.mkdir()
-    run = openmodelica if a.tool == "om" else dymola
+    run = dict(om=openmodelica, dymola=dymola, impact=impact)[a.tool]
     with cf.ThreadPoolExecutor(jobs) as ex:
         res = sorted(sum(ex.map(lambda p: run(*p, libs), parts), []))
     for n, v, why in res:

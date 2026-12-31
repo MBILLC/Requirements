@@ -2,8 +2,8 @@ within ;
 package Testing "Verification tests of the Requirements library"
   extends Modelica.Icons.Package;
   annotation (
-    version="0.25.0",
-    uses(Requirements(version="0.25.0"), Modelica(version="4.1.0")),
+    version="0.25.1",
+    uses(Requirements(version="0.25.1"), Modelica(version="4.1.0")),
     Documentation(info="<html>
 <p>Verification tests of the library <a href=\"modelica://Requirements\">Requirements</a>. The library is
 mathematics: a check is right when it computes its documented definition. Each test drives one class with known
