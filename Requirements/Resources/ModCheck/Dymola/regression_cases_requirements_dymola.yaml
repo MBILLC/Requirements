@@ -1223,8 +1223,8 @@ cases:
     enabled: true
     model: Requirements.Examples.Elementary.ReferenceTracking.DroneGust
     start_time: 0.0
-    final_time: 20.0
-    ncp: 4000
+    final_time: 22.0
+    ncp: 4400
     rtol: 1.0e-08
     # as for the step-response cases: the sampled blocks restart the solver at every sample
     solver: Dassl

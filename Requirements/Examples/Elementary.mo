@@ -5993,7 +5993,12 @@ lag, and 0.02 s ahead. The simulation stops with an error if a metric or a verdi
       constant Real climb = 0.5 "Climb rate [m/s]";
       constant Real a[3] = {1, 0, 0.4} "Acceleration of the drone by the gust [m/s2]";
       constant Real peakPerUnit = (1 + exp(-Modelica.Constants.pi*D/sqrt(1 - D^2)))/w^2 "Largest deviation for a gust of 1 m/s2 [m]";
-      Modelica.Blocks.Interfaces.RealOutput r[3] = {R*cos(W*time), R*sin(W*time), climb*time} "The reference: a helix"
+      constant Real T_brake = 19 "The reference slows down from this time [s]";
+      constant Real T_stop = 21 "The reference stands still from this time [s]";
+      Real v = if time < T_brake then 1 elseif time < T_stop then (T_stop - time)/(T_stop - T_brake) else 0 "Speed along the helix, relative to that of the flight";
+      Real dv = if time < T_brake then 0 elseif time < T_stop then -1/(T_stop - T_brake) else 0 "Its derivative";
+      Real theta(start=0, fixed=true) "Flight time along the helix [s]; equal to the time until the reference slows down";
+      Modelica.Blocks.Interfaces.RealOutput r[3] = {R*cos(W*theta), R*sin(W*theta), climb*theta} "The reference: a helix"
         annotation (Placement(transformation(extent={{-140,50},{-120,70}})));
       Modelica.Blocks.Interfaces.RealOutput p[3](start={R, 0, 0}, each fixed=true) "The position of the drone, a point mass"
         annotation (Placement(transformation(extent={{-140,-10},{-120,10}})));
@@ -6016,9 +6021,11 @@ lag, and 0.02 s ahead. The simulation stops with an error if a metric or a verdi
         "The deviation in the direction x 8 s after the gust shall be at most 0.2 m: 0.25 m, violated"
         annotation (Placement(transformation(extent={{0,-80},{40,-60}})));
     equation
+      der(theta) = v;
       der(p) = s;
       // position control with the velocity and the acceleration of the reference fed forward
-      der(s) = {-R*W^2*cos(W*time), -R*W^2*sin(W*time), 0} + w^2*(r - p) + 2*D*w*({-R*W*sin(W*time), R*W*cos(W*time), climb} - s) + (if gust.y then a else zeros(3));
+      der(s) = v^2*{-R*W^2*cos(W*theta), -R*W^2*sin(W*theta), 0} + dv*{-R*W*sin(W*theta), R*W*cos(W*theta), climb} + w^2*(r - p)
+        + 2*D*w*(v*{-R*W*sin(W*theta), R*W*cos(W*theta), climb} - s) + (if gust.y then a else zeros(3));
       connect(p[1:2], horizontal.u) annotation (Line(points={{-130,0},{-40,0},{-40,86},{-2,86}}, color={0,0,127}));
       connect(r[1:2], horizontal.r) annotation (Line(points={{-130,60},{-60,60},{-60,81},{-2,81}}, color={0,0,127}));
       connect(p[3], vertical.u[1]) annotation (Line(points={{-130,0},{-40,0},{-40,56},{-2,56}}, color={0,0,127}));
@@ -6045,8 +6052,14 @@ lag, and 0.02 s ahead. The simulation stops with an error if a metric or a verdi
         assert(noEvent(vertical.y == Property.Violated), "vertical: violated although the movement goes on");
         assert(noEvent(peak.y == Property.Satisfied and residual.y == Property.Violated), "peak: satisfied, residual: violated");
       end when;
+      when time >= 21.75 then
+        // the flight has ended: the verdicts, and the largest errors are still those of the gust
+        assert(noEvent(horizontal.y == Property.Satisfied and path.y == Property.Satisfied), "horizontal, path: not satisfied after the end of the flight");
+        assert(noEvent(vertical.y == Property.Violated), "vertical: not violated after the end of the flight");
+        assert(noEvent(abs(horizontal.value - peakPerUnit*a[1]) < 1e-3 and abs(vertical.value - peakPerUnit*a[3]) < 1e-3), "horizontal, vertical: the end of the flight changed the largest error");
+      end when;
       annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-170,-100},{60,100}})),
-        experiment(StopTime=20, Interval=0.005, Tolerance=1e-08), Documentation(info="<html>
+        experiment(StopTime=22, Interval=0.005, Tolerance=1e-08), Documentation(info="<html>
 <p>
 A drone, taken as a point mass with a position controller, flies a helix exactly until a gust accelerates it at 10 s. The gust stays, and
 the controller has no integral action, so the drone settles <code>a/w&sup2;</code> beside its reference: 0.25 m horizontally and 0.1 m
@@ -6061,8 +6074,12 @@ The same gust is a disturbance for <a href=\"modelica://Requirements.ControlResp
 Boolean is its event. The reference of the deviation moves, which that block allows.
 </p>
 <p>
-The helix does not end in this run, so the two requirements that hold are still Undecided at the end: the movement has not been judged to
-its end, and a report must call them untested. The simulation stops with an error if a value or a verdict differs from the closed form.
+The reference slows down from 19 s and stands still from 21 s. With the end of the flight the horizontal limit becomes Satisfied, and 0.5 s
+(<code>lookAhead</code>) later the limit for the distance to the path. If a run ends during a movement, a limit that holds is still
+Undecided at the end, and a report must call it untested.
+</p>
+<p>
+The simulation stops with an error if a value or a verdict differs from the closed form.
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
