@@ -24,6 +24,7 @@ package TrackingResponseCheck "Tests of Requirements.ControlResponse.ReferenceTr
 <tr><td>window and decision</td><td>outside of the band at the close</td><td><code>EndSettlingNever</code></td><td><code>EndSettling</code></td></tr>
 <tr><td>window and decision</td><td>closed by the next movement</td><td><code>EndCutShort</code></td><td><code>EndSettlingNever</code></td></tr>
 <tr><td>window and decision</td><td>within the detection window</td><td><code>Staircase</code></td><td><code>StaircaseNoWindow</code></td></tr>
+<tr><td>window and decision</td><td>another step follows</td><td><code>StaircaseLeavesBetween</code></td><td><code>StaircaseLeavesAfterEnd</code></td></tr>
 <tr><td>window and decision</td><td>useMoving</td><td><code>Moving</code></td><td><code>Base</code></td></tr>
 <tr><td>window and decision</td><td>computeMargin</td><td><code>Base</code></td><td><code>NoMargin</code></td></tr>
 </table>

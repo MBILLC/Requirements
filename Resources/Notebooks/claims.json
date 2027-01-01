@@ -3405,6 +3405,9 @@
    "Testing.ControlResponse.StepResponseCheck.BelowThreshold": [
     "yCheck"
    ],
+   "Testing.ControlResponse.StepResponseCheck.AtThreshold": [
+    "yCheck"
+   ],
    "Testing.ControlResponse.StepResponseCheck.NoMargin": [
     "yCheck"
    ],
@@ -5484,6 +5487,12 @@
    "Testing.ControlResponse.TrackingResponseCheck.StaircaseNoWindow": [
     "yCheck"
    ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesAfterEnd": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesBetween": [
+    "yCheck"
+   ],
    "Testing.ControlResponse.TrackingResponseCheck.ErrorAtBound": [
     "yCheck"
    ],
@@ -5543,6 +5552,12 @@
    "Testing.ControlResponse.TrackingResponseCheck.Staircase": [
     "value1"
    ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesAfterEnd": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesBetween": [
+    "value1"
+   ],
    "Testing.ControlResponse.TrackingResponseCheck.TrackingErrorTwoD": [
     "value1"
    ]
@@ -5582,6 +5597,12 @@
     "margin1"
    ],
    "Testing.ControlResponse.TrackingResponseCheck.Staircase": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesAfterEnd": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesBetween": [
     "margin1"
    ],
    "Testing.ControlResponse.TrackingResponseCheck.TrackingErrorTwoD": [

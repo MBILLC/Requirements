@@ -20,6 +20,7 @@ model LeavesBandAtClose "The response leaves the band only at the sample that cl
     bound=9,
     T_window=8,
     band=0.1,
+    threshold=0.5,
     samplePeriod=1) "Block under test"
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));
   Testing.Utilities.CheckProperty yCheck(

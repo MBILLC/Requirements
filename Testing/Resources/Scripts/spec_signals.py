@@ -389,7 +389,7 @@ s = Suite(CO, "DisturbanceResponseCheck", DR + "DisturbanceResponseCheck", GEOD 
 
 
 def rej(metric, bound, u=DIP, d=LOADS, yref=1, **par):
-    m = dict(u=R("u_.y"), yRef=yref if isinstance(yref, R) else R(lit(fr(yref))), d=R("d_.y"), metric=R(DM + metric), bound=bound, T_window=4, band=fr("0.1"), samplePeriod=R("0.01"))
+    m = dict(u=R("u_.y"), yRef=yref if isinstance(yref, R) else R(lit(fr(yref))), d=R("d_.y"), metric=R(DM + metric), bound=bound, T_window=4, band=fr("0.1"), threshold=fr("0.5"), samplePeriod=R("0.01"))
     m.update(par)
     return [stim("u_", u, "The response"), stim("d_", d, "The disturbance"), Comp(DR + "DisturbanceResponseCheck", "dut", m, "Block under test", 1)]
 
@@ -445,11 +445,11 @@ NOD = PWL((0, 0))
 
 def rejev(name, desc, role, ev, ycheck, vals=(), **kw):
     c = rej("PeakDeviation", 1, d=NOD, useEvent=True, event=R("event_.y"))
-    del c[2].mods["d"]
+    del c[2].mods["d"], c[2].mods["threshold"]
     rejection(name, desc, role, [c[0], stim("event_", ev, "The event"), c[2]], ycheck, vals, **kw)
 
 
-rejev("Event", "The rising edge of a Boolean starts the window; its falling edge at 2 s does not", P1 + "<code>Base</code> for <code>useEvent</code>: the same verdict without a step", Bool(0, 1, 2, 6), W2(5, 3), [(5, 6, "0.8", "0.2"), (10, 12, "0.02", "0.98")])
+rejev("Event", "The rising edge of a Boolean starts the window; its falling edge at 2 s does not", P1 + "<code>Base</code> for <code>useEvent</code>: the same verdict without a step, and no threshold is asked for", Bool(0, 1, 2, 6), W2(5, 3), [(5, 6, "0.8", "0.2"), (10, 12, "0.02", "0.98")])
 rejev("ShortEvent", "The Boolean is true for 1 ms, between two samples", P1 + "<code>Event</code>: an event shorter than the sampling period is not missed", Bool(0, "1.001", "1.002"), [(0, 4), (1, 2), (5, 3)], [(5, 11, "0.8", "0.2")])
 rejev("EventFromStart", "The Boolean is true from the start and becomes true again at 6 s", P1 + "<code>Event</code> for the edge: a Boolean that is true at the start is no event", Bool(1, 3, 6), [(0, 4), (6, 2), (10, 3)], [(10, 12, "0.02", "0.98")])
 # the next disturbance closes the window: its decision lasts one sample and is counted
@@ -494,7 +494,7 @@ s = Suite(CO, "DisturbanceResponse", DR + "DisturbanceResponse", GEOD)
 
 
 def dresp(vals, flags=None, u=DIP, d=PWL((0, 0), (1, 2)), on=(1, 5), run=(), **par):
-    m = dict(u=R("u_.y"), yRef=R("1"), d=R("d_.y"), T_window=4, band=fr("0.1"), samplePeriod=R("0.01"))
+    m = dict(u=R("u_.y"), yRef=R("1"), d=R("d_.y"), T_window=4, band=fr("0.1"), threshold=fr("0.5"), samplePeriod=R("0.01"))
     m.update(par)
     f = dict(nEvents=[(0, 0), (1, 1)], active=[(0, False), (on[0], True), (on[1], False)], outsideAtStart=[(0, False)], cutShort=[(0, False)])
     f.update(flags or {})
@@ -522,7 +522,7 @@ s.variant("CoarseSamples", "A return along a straight line, sampled every 0.4 s:
                 run=[("peakDeviation", "1.42", "5", "0.78"), ("recoveryTime", "2.7", "2.9", "1.2"), ("residualDeviation", "2.7", "2.9", "0.54"), ("returnOvershoot", "2.42", "2.48", 0)], samplePeriod=fr("0.4"), T_window=fr("4.4")), 8)
 s.model("CutShort", "The next disturbance at 2 s starts a new window: every metric starts again", P1 + "<code>Base</code> for the end of the window",
         [stim("u_", DIP, "The response"), stim("d_", PWL((0, 0), (1, 2), (2, 1)), "The disturbance"),
-         Comp(DR + "DisturbanceResponse", "dut", dict(u=R("u_.y"), yRef=R("1"), d=R("d_.y"), T_window=4, band=fr("0.1"), samplePeriod=R("0.01")), "Block under test", 1),
+         Comp(DR + "DisturbanceResponse", "dut", dict(u=R("u_.y"), yRef=R("1"), d=R("d_.y"), T_window=4, band=fr("0.1"), threshold=fr("0.5"), samplePeriod=R("0.01")), "Block under test", 1),
          *[const(k + "Check", "dut." + k, v, "0.025", "time > 6.02") for k, v in dict(peakDeviation="0.3", recoveryTime="0.9", residualDeviation="0.02", returnOvershoot="0.3", stepSize=-1, peakPerUnit="0.3", tEvent=2).items()],
          Comp(CI, "nEventsCheck", {"actual": R("dut.nEvents"), **tl("I", (0, 0), (1, 1), (2, 2))}, "Output nEvents", 2),
          Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (1, True), (6, False))}, "Output active", 2),
@@ -644,6 +644,10 @@ ST_ = dict(detectionWindow=fr("0.1"))
 tracking("Staircase", "A setpoint in steps every 0.1 s, bridged by a detection window of 0.1 s", P1 + "<code>StaircaseNoWindow</code> for <code>detectionWindow</code>: one movement, decided when no step has come for 0.1 s",
          trk("TrackingError", fr("0.9"), SRESP, STAIR, **ST_), [(0, 4), (1, 2), (2, 3)], [("2.0", 4, "0.8", "0.1")], 4)
 tracking("StaircaseNoWindow", "The same setpoint without a detection window", P1 + "<code>Staircase</code>: every step is a movement of its own, decided at the next sample; the last step has the error 0.8", trk("TrackingError", fr("0.9"), SRESP, STAIR), [(0, 4), (1, 3)], stop=4)
+tracking("StaircaseLeavesAfterEnd", "The response leaves the reference 0.05 s after the last step, before the end is noticed", P1 + "<code>Staircase</code> for the samples after a step: they only count when another step follows, so the error of 2 is not in the movement",
+         trk("TrackingError", fr("0.5"), PWL(*[x[:2] for x in STAIR.seg], ("1.95", 0)), STAIR, **ST_), [(0, 4), (1, 2), (2, 3)], [("2.0", 4, 0, "0.5")], 4)
+tracking("StaircaseLeavesBetween", "The response leaves the reference for 0.03 s between two steps", P1 + "<code>StaircaseLeavesAfterEnd</code>: the next step comes, so these samples count",
+         trk("TrackingError", fr("0.5"), PWL(*[x[:2] for x in STAIR.seg[:7]], ("1.55", 0), ("1.58", "1.2"), *[x[:2] for x in STAIR.seg[7:]]), STAIR, **ST_), [(0, 4), (1, 2), ("1.6", 1)], [("2.0", 4, "1.2", "-0.7")], 4)
 tracking("StaircaseLag", "The time lag behind a staircase", P1 + "<code>TimeLag</code>: the speed is the slope over the detection window, 2, not that of a step", trk("TimeLag", fr("0.5"), SRESP, STAIR, **ST_), [(0, 4), ("1.1", 2), (2, 3)], [("2.0", 4, "0.4", "0.1")], 4)
 tracking("StaircaseSettling", "The end point of a staircase is its last step, at 1.9 s", P1 + "<code>EndSettling</code>: the time counts from the last step, not from the instant at which the end is noticed, 0.1 s later",
          trk("EndSettlingTime", fr("0.5"), SRESP, STAIR, **ST_), [(0, 4), (2, 2), ("3.9", 3)], [("3.9", 5, "0.3", "0.2")], 5)
@@ -744,7 +748,7 @@ for d, a, b in (("value > bound, tracking error", "ErrorExceeded", "ErrorAtBound
                 ("value > bound, end settling", "EndSettlingExceeded", "EndSettling"), ("decided before the close", "SettleTimeNone", "RMSRecovers"), ("settleTime has passed", "SettleTimeReached", "SettleTimeNotReached"),
                 ("a judged sample in the movement", "SettleTime", "ShortMovement"), ("speed >= speedMin, movement", "SpeedAtMinimum", "NoMovement"), ("speed >= speedMin, time lag", "TimeLagSlowPartCounts", "TimeLagSlowPart"),
                 ("outside of the band at the close", "EndSettlingNever", "EndSettling"), ("closed by the next movement", "EndCutShort", "EndSettlingNever"), ("within the detection window", "Staircase", "StaircaseNoWindow"),
-                ("useMoving", "Moving", "Base"), ("computeMargin", "Base", "NoMargin")):
+                ("another step follows", "StaircaseLeavesBetween", "StaircaseLeavesAfterEnd"), ("useMoving", "Moving", "Base"), ("computeMargin", "Base", "NoMargin")):
     s.decide("window and decision", d, C(a), C(b))
 
 s = Suite(CO, "TrackingResponse", RT + "TrackingResponse", GEOT)

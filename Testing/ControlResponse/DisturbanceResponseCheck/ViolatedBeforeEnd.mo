@@ -20,6 +20,7 @@ model ViolatedBeforeEnd "The run ends inside the window after the bound was exce
     bound=0.6,
     T_window=4,
     band=0.1,
+    threshold=0.5,
     samplePeriod=0.01) "Block under test"
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));
   Testing.Utilities.CheckProperty yCheck(

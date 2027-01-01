@@ -14,7 +14,7 @@ block DisturbanceResponse
     annotation (Placement(transformation(extent={{-140,-120},{-100,-80}})));
   parameter SI.Time T_window "The window: it closes T_window after the disturbance, or at the next disturbance";
   parameter Real band "Band around the reference, |u - yRef| <= band, in u's unit";
-  parameter Real threshold = 0 "A disturbance is a change of d between two samples of at least this (0: any change)"
+  parameter Real threshold = 0 "A disturbance is a change of d between two samples of at least this, in d's unit; must be given (> 0) unless useEvent = true"
     annotation(Dialog(enable=not useEvent));
   parameter SI.Time samplePeriod = 1e-3
     "The metrics are evaluated at this period (at the half-periods, off a result grid of the same period); the return into the band is interpolated between two samples";
@@ -77,7 +77,7 @@ equation
   assert(T_window > 0, "DisturbanceResponse: T_window > 0 required");
   assert(samplePeriod > 0, "DisturbanceResponse: samplePeriod > 0 required");
   assert(band >= 0, "DisturbanceResponse: band >= 0 required");
-  assert(threshold >= 0, "DisturbanceResponse: threshold >= 0 required");
+  assert(useEvent or threshold > 0, "DisturbanceResponse: threshold > 0 required. State the size of a step of d that counts as a disturbance, or use an event (useEvent = true)");
   connect(d, dInternal)
     annotation (Line(points={{-120,-60},{-70,-60}}, color={0,0,127}));
   connect(event, eventInternal)
@@ -94,7 +94,7 @@ algorithm
   when sample(samplePeriod/2, samplePeriod) then
     // noEvent: Modelon Impact compares with a tolerance otherwise and misses a step of exactly the threshold
     eventNow := if useEvent then nEdges > pre(nEdgesS) else
-      noEvent(abs(dInternal - pre(dS)) > (if threshold > 0 then threshold*(1 - 1e-12) else 0));
+      noEvent(abs(dInternal - pre(dS)) >= threshold*(1 - 1e-12));
     closed := pre(active) and (eventNow or time >= pre(tEvent) + T_window - 1e-9*samplePeriod);
     if closed then
       cutShort := eventNow;
@@ -145,7 +145,7 @@ algorithm
     Documentation(info="<html>
 <h4>Syntax</h4>
 <blockquote><p>
-metrics = <b>DisturbanceResponse</b>(u=..., yRef=..., d=..., T_window=..., band=...);
+metrics = <b>DisturbanceResponse</b>(u=..., yRef=..., d=..., threshold=..., T_window=..., band=...);
 </p></blockquote>
 
 <h4>Description</h4>
@@ -158,7 +158,8 @@ reference, has that offset in every metric.
 A disturbance is a change of <b>d</b> between two samples of at least <b>threshold</b> or, with <b>useEvent</b> = true, a rising
 edge of <b>event</b>, for a disturbance that is not one signal: a load that is connected, a valve that sticks. An event between two
 samples is seen at the next one. A disturbance opens a window. It closes <b>T_window</b> later, or at the next disturbance; output
-<b>cutShort</b> tells which. The window has no default: it is part of the requirement.
+<b>cutShort</b> tells which. The window has no default: it is part of the requirement. So is the size of
+the step: <b>threshold</b> must be given, unless the disturbance is an event.
 </p>
 <ul>
 <li> <b>peakDeviation</b>: the largest |e|. <b>peakPerUnit</b> is the same per unit of the step of d; two linear loops with
@@ -177,7 +178,7 @@ what was left from before.
 <h4>Limitations</h4>
 <p>
 An instant is known to one <b>samplePeriod</b>, a peak to the slope of u times <b>samplePeriod</b>. A disturbance that changes
-gradually is a step at every sample with <b>threshold</b> = 0; give a threshold, or use an event. A pulse of d that starts and ends
+gradually is only seen if it changes by the threshold between two samples; use an event for it. A pulse of d that starts and ends
 between two samples is not seen.
 </p>
 <h4>Example</h4>
@@ -195,7 +196,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output peakDeviation equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "0.025 absolute, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01; useEvent = true",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01; useEvent = true",
             evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.recovery-time", provides = {"recoveryTime"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -204,7 +205,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output recoveryTime equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "0.025 absolute, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01; useEvent = true",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01; useEvent = true",
             evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.residual-deviation", provides = {"residualDeviation"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -213,7 +214,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output residualDeviation equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "0.025 absolute, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01; useEvent = true",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01; useEvent = true",
             evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.return-overshoot", provides = {"returnOvershoot"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -222,7 +223,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output returnOvershoot equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "0.025 absolute, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01; useEvent = true",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01; useEvent = true",
             evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.peak-per-unit", provides = {"peakPerUnit"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -231,7 +232,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output peakPerUnit equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "0.025 absolute, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01; useEvent = true",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01; useEvent = true",
             evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.step-size", provides = {"stepSize"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -240,7 +241,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output stepSize equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "0.025 absolute, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01; useEvent = true",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01; useEvent = true",
             evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.deviation", provides = {"deviation"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -249,7 +250,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output deviation equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "0.025 absolute, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01; useEvent = true",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01; useEvent = true",
             evidence = "report sec 3.5; 6 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.t-event", provides = {"tEvent"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -258,7 +259,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output tEvent equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "0.025 absolute, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01; useEvent = true",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01; useEvent = true",
             evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.n-events", provides = {"nEvents"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -267,7 +268,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output nEvents equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01; useEvent = true",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01; useEvent = true",
             evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.active", provides = {"active"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -276,7 +277,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output active equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01",
             evidence = "report sec 3.5; 6 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.outside-at-start", provides = {"outsideAtStart"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -285,7 +286,7 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output outsideAtStart equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01",
             evidence = "report sec 3.5; 6 tests in Testing.ControlResponse.DisturbanceResponse")}),
         __CMP_Effect(id = "control-disturbance-response.cut-short", provides = {"cutShort"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -294,8 +295,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output cutShort equals the value computed outside the library from the definition, at every check instant. Definition: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests 0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; samplePeriod = 0.4, 0.01",
+            domain = "as run: yRef = 1; T_window = 4, 4.4; band = 0.1; threshold = 0.5; samplePeriod = 0.4, 0.01",
             evidence = "report sec 3.5; 6 tests in Testing.ControlResponse.DisturbanceResponse")})},
       limitations = {"samples u, yRef and d: instants are known to samplePeriod and peaks to slope * samplePeriod; a step of d that returns between two samples is not seen",
-        "a disturbance that changes gradually is seen as a step at every sample at which it changes by the threshold"}));
+        "a disturbance that changes gradually is seen only if it changes by the threshold between two samples"}));
 end DisturbanceResponse;

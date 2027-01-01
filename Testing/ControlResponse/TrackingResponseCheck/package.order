@@ -30,6 +30,8 @@ MovingFromStart
 MovingEnd
 Staircase
 StaircaseNoWindow
+StaircaseLeavesAfterEnd
+StaircaseLeavesBetween
 StaircaseLag
 StaircaseSettling
 StaircaseTight

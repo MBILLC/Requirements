@@ -17,6 +17,7 @@ model CutShort "The next disturbance at 2 s starts a new window: every metric st
     d=d_.y,
     T_window=4,
     band=0.1,
+    threshold=0.5,
     samplePeriod=0.01) "Block under test"
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));
   Testing.Utilities.CheckReal peakDeviationCheck(

@@ -5582,19 +5582,19 @@ its expected value, so they also serve as regression tests.
       Requirements.ControlResponse.StepResponse.StepResponseCheck overshoot(metric=StepMetric.Overshoot, bound=20, T_window=20, samplePeriod=0.01)
         "The overshoot after a step of the setpoint shall be at most 20 %: 16.3 %, satisfied"
         annotation (Placement(transformation(extent={{40,70},{80,90}})));
-      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck peak(metric=DisturbanceMetric.PeakDeviation, bound=1.2, T_window=180, band=0.05, samplePeriod=0.01)
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck peak(metric=DisturbanceMetric.PeakDeviation, bound=1.2, T_window=180, band=0.05, threshold=0.5, samplePeriod=0.01)
         "The deviation after a load step shall be at most 1.2: 1.116, satisfied"
         annotation (Placement(transformation(extent={{40,40},{80,60}})));
-      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck recovery(metric=DisturbanceMetric.RecoveryTime, bound=40, T_window=180, band=0.05, samplePeriod=0.01)
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck recovery(metric=DisturbanceMetric.RecoveryTime, bound=40, T_window=180, band=0.05, threshold=0.5, samplePeriod=0.01)
         "It shall be back within 0.05 of the setpoint 40 s after the load step: 151 s, violated"
         annotation (Placement(transformation(extent={{40,10},{80,30}})));
-      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck residual(metric=DisturbanceMetric.ResidualDeviation, bound=0.05, T_window=180, band=0.05, samplePeriod=0.01)
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck residual(metric=DisturbanceMetric.ResidualDeviation, bound=0.05, T_window=180, band=0.05, threshold=0.5, samplePeriod=0.01)
         "The deviation 180 s after the load step shall be at most 0.05: 0.028, satisfied"
         annotation (Placement(transformation(extent={{40,-20},{80,0}})));
-      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck returnOvershoot(metric=DisturbanceMetric.ReturnOvershoot, bound=0.1, T_window=180, band=0.05, samplePeriod=0.01)
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck returnOvershoot(metric=DisturbanceMetric.ReturnOvershoot, bound=0.1, T_window=180, band=0.05, threshold=0.5, samplePeriod=0.01)
         "It shall not pass the setpoint by more than 0.1 on its return: it does not pass it, satisfied"
         annotation (Placement(transformation(extent={{40,-50},{80,-30}})));
-      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse metrics(T_window=180, band=0.05, samplePeriod=0.01) "The running metrics"
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse metrics(T_window=180, band=0.05, threshold=0.5, samplePeriod=0.01) "The running metrics"
         annotation (Placement(transformation(extent={{40,-100},{80,-60}})));
     equation
       connect(setpoint.y, error.u1) annotation (Line(points={{-179,0},{-158,0}}, color={0,0,127}));

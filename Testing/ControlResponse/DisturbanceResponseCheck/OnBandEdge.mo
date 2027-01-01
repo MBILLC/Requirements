@@ -20,6 +20,7 @@ model OnBandEdge "The response rests exactly on the edge of its band"
     bound=3,
     T_window=8,
     band=0.25,
+    threshold=0.5,
     samplePeriod=1) "Block under test"
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));
   Testing.Utilities.CheckProperty yCheck(

@@ -20,6 +20,7 @@ model OutsideAtStart "A P loop (gain 4) rests at 0.8 for the reference 1; a load
     bound=0.25,
     T_window=4,
     band=0.1,
+    threshold=0.5,
     samplePeriod=0.01) "Block under test"
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));
   Testing.Utilities.CheckProperty yCheck(

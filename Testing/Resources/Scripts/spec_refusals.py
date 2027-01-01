@@ -33,8 +33,10 @@ case("RegionFraction_Weights", "ChecksInFixedWindow.RegionFraction", FW + "Regio
 case("RegionFraction_Limits", "ChecksInFixedWindow.RegionFraction", FW + "RegionFraction.Base", "dut(fractionMin=0.9, fractionMax=0.5)", "RegionFraction: fractionMin .{1,5} fractionMax required")
 CO = T + "ControlResponse.DisturbanceResponse.Base"
 for n, m, p in (("Window", "T_window=0", "T_window .{1,5} 0 required"), ("SamplePeriod", "samplePeriod=0", "samplePeriod .{1,5} 0 required"), ("Band", "band=-0.1", "band .{1,5} 0 required"),
-                ("Threshold", "threshold=-1", "threshold .{1,5} 0 required")):
+                ("Threshold", "threshold=0", "threshold .{1,5} 0 required"), ("NegativeThreshold", "threshold=-1", "threshold .{1,5} 0 required")):
     case("DisturbanceResponse_" + n, "ControlResponse.DisturbanceRejection.DisturbanceResponse", CO, f"dut({m})", "DisturbanceResponse: " + p)
+call("DisturbanceCheck_NoThreshold", "ControlResponse.DisturbanceRejection.DisturbanceResponse", "State the size of a step of d that counts as a disturbance",
+     "  Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck dut(u=0, yRef=0, d=if time < 0.5 then 0 else 1, bound=1, T_window=0.2, band=0.1) \"Block under test\";\n")
 TR, RTR = T + "ControlResponse.TrackingResponse.Base", "ControlResponse.ReferenceTracking."
 for n, m, p in (("SamplePeriod", "samplePeriod=0", "samplePeriod .{1,5} 0 required"), ("Speed", "speedMin=0", "speedMin .{1,5} 0 required to detect"), ("DetectionWindow", "detectionWindow=0.001", "detectionWindow .{1,5} samplePeriod required"),
                 ("SettleTime", "settleTime=-1", "settleTime .{1,5} 0 required"), ("Window", "T_end=0", "T_end .{1,5} 0 and T_end"), ("ShortWindow", "T_end=0.1, detectionWindow=0.2", "T_end .{1,5} 0 and T_end"), ("Band", "band=-0.1", "band .{1,5} 0 required")):

@@ -55,7 +55,7 @@ model Event "The rising edge of a Boolean starts the window; its falling edge at
   annotation (experiment(StopTime=11, Tolerance=1e-8),
     Documentation(info="<html>
 <p>The rising edge of a Boolean starts the window; its falling edge at 2 s does not.</p>
-<p>MC/DC role: pairs with <code>Base</code> for <code>useEvent</code>: the same verdict without a step</p>
+<p>MC/DC role: pairs with <code>Base</code> for <code>useEvent</code>: the same verdict without a step, and no threshold is asked for</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
     __CMP_Establishes(schema="0.1", claims={"control-disturbance-response-check.peak-deviation/margin",

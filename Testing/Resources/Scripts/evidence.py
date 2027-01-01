@@ -299,7 +299,7 @@ def build():
     limit("ControlResponse.ReferenceTracking.OrientationError", "close to pi the angle is known to about 1e-8 rad only")
     for c in ("DisturbanceResponse", "DisturbanceResponseCheck"):
         limit("ControlResponse.DisturbanceRejection." + c, "samples u, yRef and d: instants are known to samplePeriod and peaks to slope * samplePeriod; a step of d that returns between two samples is not seen",
-              "a disturbance that changes gradually is seen as a step at every sample at which it changes by the threshold")
+              "a disturbance that changes gradually is seen only if it changes by the threshold between two samples")
     limit("ChecksInFixedWindow.StableSignal", "the derivative is filtered with the time constant Td: the rate is approximate, with an error of about 2*Td/window for slopes up to 1")
     limit("ChecksInFixedWindow_withFFT.Internal", "a direct call of fftScaled returns twice the amplitude of a line at half the sampling frequency")
     for c in ("WithinAbsoluteDomain", "WithinRelativeDomain", "MaxTotalHarmonicDistortion"):

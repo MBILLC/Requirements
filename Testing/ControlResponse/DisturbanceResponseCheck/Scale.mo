@@ -20,6 +20,7 @@ model Scale "Margin in units of a scale of 10"
     bound=1,
     T_window=4,
     band=0.1,
+    threshold=0.5,
     samplePeriod=0.01,
     scale=10) "Block under test"
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));

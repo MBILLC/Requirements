@@ -20,6 +20,7 @@ model NoMargin "No margin output"
     bound=1,
     T_window=4,
     band=0.1,
+    threshold=0.5,
     samplePeriod=0.01,
     computeMargin=false) "Block under test"
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));

@@ -3392,6 +3392,16 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_StepResponseCheck_AtThreshold
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.AtThreshold
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_StepResponseCheck_Base
     enabled: true
     model: Testing.ControlResponse.StepResponseCheck.Base
@@ -4585,6 +4595,26 @@ cases:
   - name: ControlResponse_TrackingResponseCheck_StaircaseLag
     enabled: true
     model: Testing.ControlResponse.TrackingResponseCheck.StaircaseLag
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_StaircaseLeavesAfterEnd
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesAfterEnd
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_StaircaseLeavesBetween
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesBetween
     start_time: 0.0
     final_time: 4.0
     ncp: 200
@@ -6327,8 +6357,30 @@ cases:
     final_time: 6.0
     ncp: 200
     rtol: 1.0e-08
+    modifiers: {dut.threshold: 0}
+    expect_failure: "DisturbanceResponse: threshold .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceResponse_NegativeThreshold
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
     modifiers: {dut.threshold: -1}
     expect_failure: "DisturbanceResponse: threshold .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceCheck_NoThreshold
+    enabled: true
+    model: Testing.RefusalCases.DisturbanceCheck_NoThreshold
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "State the size of a step of d that counts as a disturbance"
     variables: [time]
 
   - name: Refusal_TrackingResponse_SamplePeriod

@@ -20,8 +20,8 @@ model AtThreshold "Steps of 2 and 1 with a threshold of 1: a step of exactly the
     bound=1,
     T_window=4,
     band=0.1,
-    samplePeriod=0.01,
-    threshold=1) "Block under test"
+    threshold=1,
+    samplePeriod=0.01) "Block under test"
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));
   Testing.Utilities.CheckProperty yCheck(
     actual=dut.y,

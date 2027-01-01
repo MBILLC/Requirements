@@ -20,6 +20,7 @@ model PeakExceeded "The peak deviation of 0.8 exceeds its bound of 0.6"
     bound=0.6,
     T_window=4,
     band=0.1,
+    threshold=0.5,
     samplePeriod=0.01) "Block under test"
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));
   Testing.Utilities.CheckProperty yCheck(
