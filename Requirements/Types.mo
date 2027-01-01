@@ -193,6 +193,29 @@ bounds them (parameter <code>metric</code>):</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
 
+  type TrackingMetric = enumeration(
+      TrackingError "The largest distance from the reference while it moves",
+      RMSTrackingError "The root mean square of that distance while the reference moves",
+      TimeLag "The largest error along the path divided by the reference speed",
+      EndOvershoot "The largest excursion beyond the end point, in the direction of arrival",
+      EndSettlingTime "From the end of the movement to the last return into the band around the end point")
+    "The metrics of a response that follows a moving reference"
+    annotation (Documentation(info="<html>
+<p>The metrics of a response that follows a moving reference, as
+<a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck\">TrackingResponseCheck</a>
+bounds them (parameter <code>metric</code>):</p>
+<ul>
+<li><b>TrackingError</b>: the largest distance |u - r| while the reference moves.</li>
+<li><b>RMSTrackingError</b>: the root mean square of |u - r| while the reference moves.</li>
+<li><b>TimeLag</b>: the largest error along the path, divided by the reference speed; late and early count alike.</li>
+<li><b>EndOvershoot</b>: the largest excursion beyond the end point, in the direction of arrival.</li>
+<li><b>EndSettlingTime</b>: the time from the end of the movement to the last return into the band around the end point.</li>
+</ul>
+<p>The bound is an upper bound for each. The running values are computed by
+<a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.TrackingResponse\">TrackingResponse</a>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+
   type WorstMarginMethod = enumeration(
       Continuous "Every local extremum of the margin (Modelica.Blocks.Math.ContinuousSignalExtrema): exact, one event per local extremum",
       Ratchet "Every new low by more than resolution: within resolution of the exact value, one event per resolution of descent")

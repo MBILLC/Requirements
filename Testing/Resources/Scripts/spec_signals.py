@@ -537,6 +537,190 @@ s.decide("start", "outside of the band before the disturbance", C("OutsideAtStar
 s.decide("window", "closed by the next disturbance", C("CutShort"), C("Base"))
 s.decide("trigger", "useEvent", C("Event"), C("Base"))
 
+# ---- Reference tracking ---------------------------------------------------------------------------------------------
+RT = "Requirements.ControlResponse.ReferenceTracking."
+TM = "Requirements.Types.TrackingMetric."
+# the reference rises at 2 per second from 1 s to 4 s and returns from 7 s to 10 s
+TREF = poly((1, 0), (4, 6), (7, 6), (10, 0))
+# 0.5 s late from 2 s on, past the end point by 0.4, within 0.2 of it from 4.9 s on; 0.2 s late on the way back
+TRESP = poly((1, 0), (2, 1), ("4.7", "6.4"), ("5.2", "5.9"), ("5.3", 6), ("7.2", 6), ("10.2", 0))
+GEOT = ("Referent: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end "
+        "point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03.")
+s = Suite(CO, "TrackingResponseCheck", RT + "TrackingResponseCheck", GEOT + " On the way back, from 7 s to 10 s, the response is 0.2 s late, 0.4 above the reference, and does not pass the end point.")
+ENDS = ("EndOvershoot", "EndSettlingTime")
+
+
+def trk(metric, bound, u=TRESP, r=TREF, moving=None, **par):
+    """u and r: one signal, or a list of n signals."""
+    us, rs = (x if isinstance(x, list) else [x] for x in (u, r))
+    nm = lambda p, i: p + (str(i + 1) if len(us) > 1 else "") + "_"
+    vec = lambda p: R("{" + ", ".join(nm(p, i) + ".y" for i in range(len(us))) + "}")
+    m = dict(u=vec("u"), r=vec("r"), metric=R(TM + metric), bound=bound, speedMin=fr("0.5"), samplePeriod=R("0.01"))
+    if len(us) > 1:
+        m = dict(n=len(us), **m)
+    if metric in ENDS:
+        m.update(T_end=2, band=fr("0.2"))
+    if moving is not None:
+        m.update(useMoving=True, moving=R("moving_.y"))
+        del m["speedMin"]
+    m.update(par)
+    return [*[stim(nm("u", i), x, "The response") for i, x in enumerate(us)], *[stim(nm("r", i), x, "The reference") for i, x in enumerate(rs)],
+            *([stim("moving_", moving, "The phase in which the reference moves")] if moving is not None else []), Comp(RT + "TrackingResponseCheck", "dut", m, "Block under test", 1)]
+
+
+def tracking(name, desc, role, comps, ycheck, vals=(), stop=13, more=(), scale=1, tol="0.03", **kw):
+    """vals: (from, to, value, margin) of the metric after a decision."""
+    c = [*comps, Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *ycheck)}, "The verdict against its definition", 2)]
+    for i, (a, b, v, m) in enumerate(vals, 1):
+        on = f"time > {a} + 0.03 and time < {b}"
+        c += [const(f"value{i}", "dut.value", repr(float(v)), tol, on), const(f"margin{i}", "dut.margin", repr(float(m)), repr(float(tol) / scale), on)]
+    s.model(name, desc, role, [*c, *more], stop, **kw)
+
+
+def M2(*first, second=(10, 3)):
+    """Undefined, Undecided during the first movement, its decision; the same for the second movement."""
+    return [(0, 4), (1, 2), first, (7, 2), second]
+
+
+def E2(*first, second=(12, 3)):
+    """The same for the two end points, with a window of 2 s."""
+    return [(0, 4), (4, 2), first, (10, 2), second]
+
+
+PK = PWL((0, 0), ("1.5", 0, 4), (2, 2, 2), (4, 6))        # 0.5 s late at the start, on the reference from 2 s on
+UP1 = poly((1, 0), (4, 6))
+tracking("Base", "The tracking error of 1 keeps its bound of 1.2", "decided when the movement ends, each movement by itself", trk("TrackingError", fr("1.2")), M2(4, 3), [(4, 7, 1, "0.2"), (10, 13, "0.4", "0.8")])
+tracking("ErrorExceeded", "The tracking error of 1 exceeds its bound of 0.8", P1 + "<code>Base</code>: Violated as soon as 0.8 is passed; the next movement is judged by itself",
+         trk("TrackingError", fr("0.8")), M2("1.8", 1), [(4, 7, 1, "-0.2"), (10, 13, "0.4", "0.4")])
+tracking("SecondExceeds", "Only the second movement exceeds the bound", P1 + "<code>ErrorExceeded</code> for the movement: one violation is enough, whatever came before",
+         trk("TrackingError", fr("0.3"), poly((1, 0), (4, 6), ("7.2", 6), ("10.2", 0))), M2(4, 3, second=("7.2", 1)), [(4, 7, 0, "0.3"), (10, 13, "0.4", "-0.1")])
+tracking("SettleTime", "An error of 1 at the start of the movement, and none after 1 s; the first 1.5 s do not count", P1 + "<code>SettleTimeNone</code> for <code>settleTime</code>: Undefined until 1.5 s of the movement have passed",
+         trk("TrackingError", fr("0.5"), PK, UP1, settleTime=fr("1.5")), [(0, 4), ("2.5", 2), (4, 3)], [(4, 7, 0, "0.5")], 7)
+tracking("SettleTimeNone", "An error of 1 at the start of the movement, and none after 1 s", P1 + "<code>SettleTime</code>: Violated at the start", trk("TrackingError", fr("0.5"), PK, UP1), [(0, 4), (1, 2), ("1.3", 1)],
+         [(4, 7, 1, "-0.5")], 7)
+tracking("ShortMovement", "The movement lasts 3 s, and the first 3.5 s of it do not count", P1 + "<code>SettleTime</code> for the length of the movement: Undefined to the end, never Satisfied",
+         trk("TrackingError", fr("0.5"), PK, UP1, settleTime=fr("3.5")), [(0, 4)], stop=7)
+tracking("ShortAfterLong", "A movement of 3 s, then one of 1 s; the first 1.5 s do not count", P1 + "<code>ShortMovement</code>: the decision of the first movement stays", trk("TrackingError", fr("0.5"), PK, poly((1, 0), (4, 6), (7, 6), (8, 4)), settleTime=fr("1.5")),
+         [(0, 4), ("2.5", 2), (4, 3)], stop=10)
+tracking("RMS", "Root mean square of the error 0.882, bound 1", P1 + "<code>RMSExceeded</code>", trk("RMSTrackingError", 1), M2(4, 3), [(4, 7, math.sqrt(7 / 9), 1 - math.sqrt(7 / 9)), (10, 13, math.sqrt(F(458667, 3000000)), 1 - math.sqrt(F(458667, 3000000)))])
+tracking("RMSExceeded", "Root mean square of the error 0.882, bound 0.8", P1 + "<code>RMS</code>: Violated at the end of the movement", trk("RMSTrackingError", fr("0.8")), M2(4, 1), [(4, 7, math.sqrt(7 / 9), 0.8 - math.sqrt(7 / 9))])
+tracking("RMSRecovers", "The root mean square is above its bound after 0.5 s and below it at the end", P1 + "<code>SettleTimeNone</code> for a metric that can fall: no early decision", trk("RMSTrackingError", fr("0.4"), PK, UP1),
+         [(0, 4), (1, 2), (4, 3)], [(4, 7, 1 / 3, 0.4 - 1 / 3)], 7)
+tracking("TimeLag", "0.5 s late, bound 0.6 s", P1 + "<code>TimeLagExceeded</code>: the error of 1 divided by the speed of 2", trk("TimeLag", fr("0.6")), M2(4, 3), [(4, 7, "0.5", "0.1"), (10, 13, "0.2", "0.4")])
+tracking("TimeLagExceeded", "0.5 s late, bound 0.4 s", P1 + "<code>TimeLag</code>: Violated as soon as the lag passes 0.4 s", trk("TimeLag", fr("0.4")), M2("1.8", 1), [(4, 7, "0.5", "-0.1"), (10, 13, "0.2", "0.2")])
+tracking("TimeLagAhead", "The response is 0.5 s ahead of the reference, bound 0.4 s", P1 + "<code>TimeLagExceeded</code> for the sign: too early counts like too late",
+         trk("TimeLag", fr("0.4"), poly(("0.5", 0), ("3.5", 6)), UP1), [(0, 4), (1, 1)], [(4, 7, "0.5", "-0.1")], 7)
+tracking("TimeLagSlowPart", "A movement with a slow part below speedMin, signalled by a Boolean", P1 + "<code>TimeLagSlowPartCounts</code> for <code>speedMin</code>: the slow part has no time lag",
+         trk("TimeLag", fr("0.6"), poly((1, 0), ("1.5", 0), ("3.5", 4), (5, 4)), poly((1, 0), (3, 4), (5, "4.1")), Bool(0, 1, 5), speedMin=fr("0.5")), [(0, 4), (1, 2), (5, 3)], [(5, 7, "0.5", "0.1")], 7)
+tracking("TimeLagSlowPartCounts", "The same movement with a speedMin below its slow part", P1 + "<code>TimeLagSlowPart</code>: the error of 0.1 is 2 s at the speed of 0.05",
+         trk("TimeLag", fr("0.6"), poly((1, 0), ("1.5", 0), ("3.5", 4), (5, 4)), poly((1, 0), (3, 4), (5, "4.1")), Bool(0, 1, 5), speedMin=fr("0.01")), [(0, 4), (1, 2), (3, 1)], stop=7)
+tracking("EndOvershoot", "Past the end point by 0.4, bound 0.5", P1 + "<code>EndOvershootExceeded</code>: Undecided from the end of the movement to the close of the window", trk("EndOvershoot", fr("0.5")), E2(6, 3), [(6, 10, "0.4", "0.1"), (12, 13, 0, "0.5")])
+tracking("EndOvershootExceeded", "Past the end point by 0.4, bound 0.3", P1 + "<code>EndOvershoot</code>: Violated as soon as 0.3 is passed", trk("EndOvershoot", fr("0.3")), E2("4.7", 1), [(6, 10, "0.4", "-0.1"), (12, 13, 0, "0.3")])
+tracking("EndOvershootDownwards", "On the way back the response passes the end point 0 by 0.4", P1 + "<code>EndOvershoot</code> for the direction of arrival: below the end point counts",
+         trk("EndOvershoot", fr("0.3"), poly((1, 6), (4, 0), ("4.2", "-0.4"), ("4.4", 0)), poly((1, 6), (4, 0))), [(0, 4), (4, 2), ("4.2", 1)], [(6, 8, "0.4", "-0.1")], 8)
+tracking("EndSettling", "Within 0.2 of the end point after 0.9 s, bound 1.5 s", P1 + "<code>EndSettlingExceeded</code>: in the band at 4.4 s and outside again at 4.6 s, so only the last entry counts", trk("EndSettlingTime", fr("1.5")), E2(6, 3),
+         [(6, 10, "0.9", "0.6"), (12, 13, "0.1", "1.4")])
+tracking("EndSettlingExceeded", "Within 0.2 of the end point after 0.9 s, bound 0.8 s", P1 + "<code>EndSettling</code>: Violated when the response is outside of the band after the bound", trk("EndSettlingTime", fr("0.8")), E2("4.8", 1),
+         [(6, 10, "0.9", "-0.1"), (12, 13, "0.1", "0.7")])
+tracking("EndSettlingNever", "The response rests 1 short of the end point; the window closes before the bound of 3 s", P1 + "<code>EndSettling</code> for the band at the close: Violated with margin -bound, although the running value is below the bound",
+         trk("EndSettlingTime", 3, poly((1, 0), (4, 5)), UP1), [(0, 4), (4, 2), (6, 1)], [(6, 8, 2, -3)], 8)
+tracking("Scale", "Margin in units of a scale of 10", P1 + "<code>Base</code>: the margin is a tenth", trk("TrackingError", fr("1.2"), scale=10), M2(4, 3), [(4, 7, 1, "0.02")], scale=10)
+tracking("NoMargin", "No margin output", P1 + "<code>Base</code> for <code>computeMargin</code>", trk("TrackingError", fr("1.2"), computeMargin=False), M2(4, 3),
+         decl="  Requirements.Interfaces.MarginOutput margin \"Must have no other equation\";", eq="  connect(dut.margin, margin);\n  margin = 0;\n")
+tracking("RunEndsEarly", "The run ends during the movement", P1 + "<code>Base</code> for the end of the movement: Undecided, so the requirement is untested", trk("TrackingError", fr("1.2")), [(0, 4), (1, 2)], stop=3)
+tracking("ViolatedBeforeEnd", "The run ends during the movement after the bound was exceeded", P1 + "<code>RunEndsEarly</code>: a violation already proven stands", trk("TrackingError", fr("0.8")), [(0, 4), (1, 2), ("1.8", 1)], stop=3)
+tracking("RunEndsInEndWindow", "The run ends before the window after the end point closes", P1 + "<code>EndOvershoot</code> for the window: untested", trk("EndOvershoot", fr("0.5")), [(0, 4), (4, 2)], stop=5)
+tracking("NoMovement", "The reference creeps at 0.4 per second, below speedMin", P1 + "<code>Base</code> for <code>speedMin</code>: no movement, Undefined to the end", trk("TrackingError", fr("0.1"), PWL((0, 0)), PWL((0, 0, "0.4"))), [(0, 4)], stop=4)
+MV = Bool(0, 1, 4, 7, 10)
+tracking("Moving", "The phase is a Boolean", P1 + "<code>Base</code> for <code>useMoving</code>: the same verdict without detection", trk("TrackingError", fr("1.2"), moving=MV), M2(4, 3), [(4, 7, 1, "0.2"), (10, 13, "0.4", "0.8")])
+tracking("MovingFromStart", "The Boolean is true from the start", P1 + "<code>Moving</code> for the edge: a movement that runs at the start counts", trk("TrackingError", fr("1.2"), moving=Bool(1, 4)), [(0, 2), (4, 3)], [(4, 7, 1, "0.2")], 7)
+tracking("MovingEnd", "The end point with a Boolean phase", P1 + "<code>EndSettling</code> for <code>useMoving</code>", trk("EndSettlingTime", fr("1.5"), moving=MV), E2(6, 3), [(6, 10, "0.9", "0.6"), (12, 13, "0.1", "1.4")])
+# a staircase of ten steps of 0.2 every 0.1 s; the response is the line through its corners, 0.3 s later
+STAIR = PWL((0, 0), *[(1 + F(i, 10), F(i + 1, 5)) for i in range(10)])
+SRESP = poly((1, 0), ("1.3", 0), ("2.3", 2))
+ST_ = dict(detectionWindow=fr("0.1"))
+tracking("Staircase", "A setpoint in steps every 0.1 s, bridged by a detection window of 0.1 s", P1 + "<code>StaircaseNoWindow</code> for <code>detectionWindow</code>: one movement, decided when no step has come for 0.1 s",
+         trk("TrackingError", fr("0.9"), SRESP, STAIR, **ST_), [(0, 4), (1, 2), (2, 3)], [("2.0", 4, "0.8", "0.1")], 4)
+tracking("StaircaseNoWindow", "The same setpoint without a detection window", P1 + "<code>Staircase</code>: every step is a movement of its own, decided at the next sample; the last step has the error 0.8", trk("TrackingError", fr("0.9"), SRESP, STAIR), [(0, 4), (1, 3)], stop=4)
+tracking("StaircaseLag", "The time lag behind a staircase", P1 + "<code>TimeLag</code>: the speed is the slope over the detection window, 2, not that of a step", trk("TimeLag", fr("0.5"), SRESP, STAIR, **ST_), [(0, 4), ("1.1", 2), (2, 3)], [("2.0", 4, "0.4", "0.1")], 4)
+tracking("StaircaseSettling", "The end point of a staircase is its last step, at 1.9 s", P1 + "<code>EndSettling</code>: the time counts from the last step, not from the instant at which the end is noticed, 0.1 s later",
+         trk("EndSettlingTime", fr("0.5"), SRESP, STAIR, **ST_), [(0, 4), (2, 2), ("3.9", 3)], [("3.9", 5, "0.3", "0.2")], 5)
+tracking("StaircaseTight", "The same with a bound of 0.25 s", P1 + "<code>StaircaseSettling</code>: 0.3 s from the last step is too long", trk("EndSettlingTime", fr("0.25"), SRESP, STAIR, **ST_), [(0, 4), (2, 2), ("2.2", 1)], [("3.9", 5, "0.3", "-0.05")], 5)
+# one sample per second: the reference rises by 1 per second from 1 s to 5 s, samples 1.5 to 5.5 s see it move, 6.5 s sees it at rest
+CREF = PWL((0, 0), (1, 0, 1), (5, 4))
+CLATE = (("1.5", 0, 1),)
+SL = dict(samplePeriod=1, speedMin=fr("0.25"))
+SLE = dict(**SL, T_end=4, band=fr("0.25"))
+CY = lambda *d: [(0, 4), ("1.5", 2), *d]
+CE = lambda *d: [(0, 4), ("6.5", 2), *d]
+tracking("ErrorAtBound", "The error is exactly the bound to the end", P1 + "<code>ErrorExceeded</code> for <code>value &gt; bound</code>: the bound itself is allowed", trk("TrackingError", fr("0.5"), PWL((0, 0), *CLATE, ("5.5", 4)), CREF, **SL), CY(("6.5", 3)))
+tracking("ErrorAtLastSample", "The bound is passed only at the last sample that sees the reference move", P1 + "<code>ErrorAtBound</code>: that sample counts", trk("TrackingError", fr("0.5"), PWL((0, 0), *CLATE, ("4.5", 3)), CREF, **SL), CY(("5.5", 1)))
+tracking("ErrorAfterEnd", "The bound is passed only after the movement", P1 + "<code>ErrorAtLastSample</code>: the sample that sees the reference at rest does not count", trk("TrackingError", fr("0.5"), PWL((0, 0), *CLATE, ("5.5", 4), ("5.9", 3)), CREF, **SL), CY(("6.5", 3)))
+tracking("SettleTimeReached", "The bound is passed only at the sample exactly settleTime after the start", P1 + "<code>SettleTimeNotReached</code> for <code>time &gt;= tStart + settleTime</code>: that sample counts",
+         trk("TrackingError", fr("0.5"), PWL((0, 0), (1, 0, 1), (3, "1.5"), (4, 3, 1), (5, 4)), CREF, settleTime=2, **SL), [(0, 4), ("3.5", 2), ("4.5", 1)])
+tracking("SettleTimeNotReached", "The bound is passed only at the sample before", P1 + "<code>SettleTimeReached</code>", trk("TrackingError", fr("0.5"), PWL((0, 0), (1, 0, 1), (2, "0.5"), (3, 2, 1), (5, 4)), CREF, settleTime=2, **SL), [(0, 4), ("3.5", 2), ("6.5", 3)])
+tracking("SpeedAtMinimum", "The reference moves at exactly speedMin", P1 + "<code>NoMovement</code> for <code>speed &gt;= speedMin</code>", trk("TrackingError", fr("0.5"), PWL((0, 0)), PWL((0, 0, 1)), samplePeriod=1, speedMin=1), [(0, 4), ("1.5", 2), ("2.5", 1)], stop=6)
+COV = lambda *p: PWL((0, 0), (1, 0, 1), (5, 4), *p)
+tracking("EndOvershootAtBound", "The excursion is exactly the bound", P1 + "<code>EndOvershootExceeded</code>: the bound itself is allowed", trk("EndOvershoot", fr("0.5"), COV((7, "4.5")), CREF, **SLE), CE(("9.5", 3)))
+tracking("EndOvershootAtClose", "The bound is passed only at the sample that closes the window", P1 + "<code>EndOvershootAtBound</code>: that sample counts", trk("EndOvershoot", fr("0.5"), COV((7, "4.5"), (9, "4.75")), CREF, **SLE), CE(("9.5", 1)), [("9.5", 13, "0.75", "-0.25")])
+tracking("EndOvershootAfterClose", "The bound is passed only after the window", P1 + "<code>EndOvershootAtClose</code>", trk("EndOvershoot", fr("0.5"), COV((7, "4.5"), (10, "4.75")), CREF, **SLE), CE(("9.5", 3)), [("9.5", 13, "0.5", 0)])
+tracking("EndOnBandEdge", "The response rests exactly on the edge of its band", P1 + "<code>EndSettlingNever</code> for <code>|u - r| &lt;= band</code>: the edge belongs to the band", trk("EndSettlingTime", 2, COV((7, "4.25")), CREF, **SLE), CE(("9.5", 3)), [("9.5", 13, 0, 2)])
+tracking("EndLeavesAtClose", "The response leaves the band only at the sample that closes the window", P1 + "<code>EndOnBandEdge</code> for the band at the close: Violated, although the bound is longer than the window",
+         trk("EndSettlingTime", 5, COV((9, 5)), CREF, **SLE), CE(("9.5", 1)), [("9.5", 13, 4, -5)])
+NEXT = PWL((0, 0), (1, 0, 1), (5, 4), (8, 4, 1))
+tracking("EndCutShort", "The next movement starts before the response is in the band", P1 + "<code>EndCutShortSettled</code> for the band at the next movement: Violated, although the bound of 4 s has not passed",
+         trk("EndSettlingTime", 4, PWL((0, 0), (1, 0, 1), (4, 3), ("8.2", 4)), NEXT, **SLE), CE(("8.5", 1)), stop=11)
+tracking("EndCutShortSettled", "The next movement starts after the response is in the band", P1 + "<code>EndCutShort</code>: Satisfied with what was seen until the sample before", trk("EndSettlingTime", 4, PWL((0, 0), (1, 0, 1), (4, 3), (7, 4), ("8.2", 3)), NEXT, **SLE),
+         CE(("8.5", 3)), stop=11)
+tracking("MovingPause", "The Boolean is false for one sample between two movements", P1 + "<code>Moving</code>: two movements, the window after the first is cut short after one sample", trk("EndOvershoot", fr("0.5"), COV(), CREF, Bool(0, 1, 3, 4, 6), samplePeriod=1, T_end=4),
+         [(0, 4), ("3.5", 2), ("4.5", 3), ("6.5", 2), ("10.5", 3)])
+for d, a, b in (("value > bound, tracking error", "ErrorExceeded", "Base"), ("value > bound, RMS", "RMSExceeded", "RMS"), ("value > bound, time lag", "TimeLagExceeded", "TimeLag"), ("value > bound, end overshoot", "EndOvershootExceeded", "EndOvershoot"),
+                ("value > bound, end settling", "EndSettlingExceeded", "EndSettling"), ("decided before the close", "SettleTimeNone", "RMSRecovers"), ("settleTime has passed", "SettleTimeReached", "SettleTimeNotReached"),
+                ("a judged sample in the movement", "SettleTime", "ShortMovement"), ("speed >= speedMin, movement", "SpeedAtMinimum", "NoMovement"), ("speed >= speedMin, time lag", "TimeLagSlowPartCounts", "TimeLagSlowPart"),
+                ("outside of the band at the close", "EndSettlingNever", "EndSettling"), ("closed by the next movement", "EndCutShort", "EndSettlingNever"), ("within the detection window", "Staircase", "StaircaseNoWindow"),
+                ("useMoving", "Moving", "Base"), ("computeMargin", "Base", "NoMargin")):
+    s.decide("window and decision", d, C(a), C(b))
+
+s = Suite(CO, "TrackingResponse", RT + "TrackingResponse", GEOT)
+
+
+def tresp(vals, flags=None, u=TRESP, r=UP1, moving=None, run=(), after=6, tol="0.03", **par):
+    c = trk("TrackingError", 1, u, r, moving, T_end=2, band=fr("0.2"), **par)
+    c[-1].cls = RT + "TrackingResponse"
+    for k in ("metric", "bound"):
+        del c[-1].mods[k]
+    f = dict(nMovements=[(0, 0), (1, 1)], isMoving=[(0, False), (1, True), (4, False)], endActive=[(0, False), (4, True), (6, False)])
+    f.update(flags or {})
+    return [*c, *[const(k + "Check", "dut." + k, v, tol, f"time > {after} + 0.03") for k, v in vals.items()],
+            *[const("during" + k[0].upper() + k[1:], "dut." + k, v, tol, f"time > {a} and time < {b}", f"Running value of {k}") for k, a, b, v in run],
+            *[Comp(CI if k == "nMovements" else CB, k + "Check", {"actual": R("dut." + k), **tl("I" if k == "nMovements" else "B", *v)}, f"Output {k}", 2) for k, v in f.items()]]
+
+
+VT = dict(trackingError=1, rmsTrackingError=math.sqrt(7 / 9), timeLag="0.5", endOvershoot="0.4", endSettlingTime="0.9", tStart=1, tEnd=4)
+TRUN = [("trackingError", "1.52", "1.58", "0.55"), ("error", "4.42", "4.48", "0.1"), ("lag", "2.1", "3.9", "0.5"), ("endOvershoot", "4.62", "4.68", "0.3"), ("endSettlingTime", "4.5", "4.6", "0.4")]
+s.model("Base", "Every metric of a ramp that is followed late and passed at its end", "all metrics for one movement; each also at one instant before its final value", tresp(VT, run=TRUN), 8)
+neg = lambda x: PWL(*[(a, -b, -c) for a, b, c in x.seg])
+s.variant("Negative", "The mirrored ramp and response", P1 + "<code>Base</code> for the direction: the same metrics", tresp(VT, u=neg(TRESP), r=neg(UP1), run=TRUN), 8)
+s.variant("Ahead", "The response is 0.5 s ahead of the reference", P1 + "<code>Base</code> for the sign of the lag: the running lag is negative, the metric is its absolute value",
+          tresp({**VT, "rmsTrackingError": math.sqrt(8 / 9), "endOvershoot": 0, "endSettlingTime": 0}, u=poly(("0.5", 0), ("3.5", 6)),
+                run=[("trackingError", "1.52", "1.58", 1), ("error", "4.42", "4.48", 0), ("lag", "2.1", "3.4", "-0.5"), ("endOvershoot", "4.62", "4.68", 0), ("endSettlingTime", "4.5", "4.6", 0)]), 8)
+s.model("Moving", "The phase is a Boolean that stays true for 0.5 s after the reference has stopped", P1 + "<code>Base</code> for <code>useMoving</code>: the end is the falling edge, and the direction of arrival is the last one in which the reference moved",
+        tresp(dict(trackingError=1, timeLag="0.5", endOvershoot="0.4", endSettlingTime="0.4", tEnd="4.5"), dict(isMoving=[(0, False), (1, True), ("4.5", False)], endActive=[(0, False), ("4.5", True), ("6.5", False)]), moving=Bool(0, 1, "4.5"), after="6.5"), 8)
+s.model("NoDirection", "The Boolean is true for a second without a movement of the reference, and the response leaves it downwards", P1 + "<code>Moving</code> for the direction of arrival: there is none, so the excursion counts to every side",
+        tresp(dict(trackingError=0, timeLag=0, endOvershoot="0.5", endSettlingTime=2), dict(isMoving=[(0, False), (1, True), (2, False)], endActive=[(0, False), (2, True), (4, False)]), u=poly(("2.5", 0), (3, "-0.5")), r=PWL((0, 0)), moving=Bool(0, 1, 2), after=4), 6)
+s.model("Staircase", "Ten steps of 0.2 every 0.1 s with a detection window of 0.1 s", P1 + "<code>StaircaseNoWindow</code>: one movement, from the first to the last step",
+        tresp(dict(trackingError="0.8", timeLag="0.4", endOvershoot=0, endSettlingTime="0.3", tStart=1, tEnd="1.9"), dict(isMoving=[(0, False), (1, True), (2, False)], endActive=[(0, False), (2, True), ("3.9", False)]), u=SRESP, r=STAIR, after="3.9", **ST_), 6)
+s.model("StaircaseNoWindow", "The same steps without a detection window", P1 + "<code>Staircase</code>: ten movements", tresp(dict(tStart="1.9", tEnd="1.9"), dict(nMovements=[(0, 0), *[(1 + F(i, 10), i + 1) for i in range(10)]], isMoving=[(0, False)],
+        endActive=[(0, False), (1, True), ("3.9", False)]), u=SRESP, r=STAIR, after="3.9"), 6)
+s.model("CutShort", "The next movement starts 1 s after the first has ended", P1 + "<code>Base</code> for the end of the window: the metrics of the movement start again, those of the end point hold until the next end",
+        tresp(dict(trackingError=0, timeLag=0, endOvershoot="0.4", endSettlingTime="0.9"), dict(nMovements=[(0, 0), (1, 1), (5, 2)], isMoving=[(0, False), (1, True), (4, False), (5, True)], endActive=[(0, False), (4, True), (5, False)],
+              cutShort=[(0, False), (5, True)]), u=poly((1, 0), (2, 1), ("4.7", "6.4"), ("4.9", "6.2"), (5, 6), (8, 12)), r=poly((1, 0), (4, 6), (5, 6), (8, 12)), after="5.1"), 7)
+s.decide("direction", "the reference rises", C("Base"), C("Negative"))
+s.decide("direction", "the reference has moved", C("Moving"), C("NoDirection"))
+s.decide("phase", "useMoving", C("Moving"), C("Base"))
+s.decide("phase", "within the detection window", C("Staircase"), C("StaircaseNoWindow"))
+s.decide("window", "closed by the next movement", C("CutShort"), C("Base"))
+
 SA = "SignalAnalysis"
 # ---- the blocks of SignalAnalysis ------------------------------------------------------------------------------
 W = PWL((0, 1), (2, 3), (4, -1), (7, 2))
