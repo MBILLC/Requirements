@@ -13,6 +13,18 @@ block TrackingResponse
     annotation(Evaluate=true, choices(checkBox=true));
   Modelica.Blocks.Interfaces.BooleanInput moving if useMoving "= true while the reference moves (useMoving = true)"
     annotation (Placement(transformation(extent={{-140,-60},{-100,-20}})));
+  parameter Boolean computeOrientationError = false "= true: the inputs T and TRef are the rotation matrices of the two frames"
+    annotation(Evaluate=true, choices(checkBox=true));
+  Modelica.Blocks.Interfaces.RealInput T[3, 3] if computeOrientationError "Rotation matrix of the frame (computeOrientationError = true)"
+    annotation (Placement(transformation(extent={{-140,-100},{-100,-60}})));
+  Modelica.Blocks.Interfaces.RealInput TRef[3, 3] if computeOrientationError "Rotation matrix of the reference frame, in the same convention"
+    annotation (Placement(transformation(extent={{-140,-140},{-100,-100}})));
+  parameter Boolean computePathError = n > 1 "= true: compute the distance to the path of r (n = 2, 3)"
+    annotation(Evaluate=true, choices(checkBox=true), Dialog(group="Path"));
+  parameter SI.Time lookBack = 0 "The path starts this long before the judged instant: how late u may be and still be on the path"
+    annotation(Dialog(group="Path", enable=computePathError));
+  parameter SI.Time lookAhead = 0 "The path ends this long after the judged instant: how early u may be; the path error is known this much later"
+    annotation(Dialog(group="Path", enable=computePathError));
   parameter Real speedMin = 0 "Speed from which r moves, in r's unit per second; the time lag only counts at this speed or above"
     annotation(Dialog(group="Movement"));
   parameter SI.Time detectionWindow = samplePeriod "For a reference in steps: the time between two steps. The speed is the slope over this time"
@@ -48,6 +60,11 @@ block TrackingResponse
   Modelica.Blocks.Interfaces.BooleanOutput endInBand "= true if |u - r| <= band at the last sample of the window after the end"
     annotation (Placement(transformation(extent={{100,-100},{120,-80}})));
   Modelica.Blocks.Interfaces.RealOutput lag(unit="s") "The error along the path divided by the reference speed, at the last sample at which it counts (> 0: late, < 0: early)";
+  Modelica.Blocks.Interfaces.RealOutput pathError = value[Integer(TrackingMetric.PathError)] "The largest distance to the path of r, of the samples of the movement (0 if not computed)";
+  Modelica.Blocks.Interfaces.RealOutput speedError = value[Integer(TrackingMetric.SpeedError)] "The largest difference between the speeds of u and r during the movement";
+  Modelica.Blocks.Interfaces.RealOutput orientationError(unit="rad", displayUnit="deg") = value[Integer(TrackingMetric.OrientationError)] "The largest angle between the two frames during the movement (0 if not computed)";
+  Modelica.Blocks.Interfaces.RealOutput pathDistance "Distance of u to the path of r, lookAhead ago (0 if not computed)"
+    annotation (Placement(transformation(extent={{-38,-80},{-18,-60}})));
   Modelica.Blocks.Interfaces.BooleanOutput cutShort "= true if the last window after an end was closed by the next movement";
   Modelica.Blocks.Interfaces.RealOutput tStart(unit="s") "Sample at which the last movement was seen to start (-1 before the first)";
   Modelica.Blocks.Interfaces.RealOutput tEnd(unit="s") "Sample at which the last movement ended (-1 before the first end)";
@@ -55,25 +72,39 @@ block TrackingResponse
   Modelica.Blocks.Interfaces.BooleanOutput opens[nMetrics] "= true at the sample from which a metric counts";
   Modelica.Blocks.Interfaces.BooleanOutput closes[nMetrics] "= true at the sample at which a metric is complete";
 protected
-  constant Integer nMetrics = 5 "Number of values of Types.TrackingMetric";
-  constant Integer nPeak = 2 "The metrics that are the largest value during the movement: 1 tracking error, 2 time lag";
+  constant Integer nMetrics = 8 "Number of values of Types.TrackingMetric";
+  constant Integer nPeak = 4 "The metrics that are the largest value during the movement: 1 tracking error, 2 time lag, 3 speed error, 4 orientation error";
   constant Integer kError = Integer(TrackingMetric.TrackingError) "Places in value, opens and closes";
   constant Integer kRMS = Integer(TrackingMetric.RMSTrackingError);
   constant Integer kLag = Integer(TrackingMetric.TimeLag);
+  constant Integer kPath = Integer(TrackingMetric.PathError);
+  constant Integer kSpeed = Integer(TrackingMetric.SpeedError);
+  constant Integer kOrientation = Integer(TrackingMetric.OrientationError);
   constant Integer kOver = Integer(TrackingMetric.EndOvershoot);
   constant Integer kSettle = Integer(TrackingMetric.EndSettlingTime);
   constant Real small = 1e-6 "Share of samplePeriod by which two instants may differ";
-  final parameter Integer nD(min=1) = max(1, integer(ceil(detectionWindow/samplePeriod - small))) "The detection window in samples";
+  final parameter Integer nD(min=1) = if samplePeriod > 0 then max(1, integer(ceil(detectionWindow/samplePeriod - small))) else 1 "The detection window in samples";
+  final parameter Integer nAhead(min=0) = if computePathError and samplePeriod > 0 then max(0, integer(ceil(lookAhead/samplePeriod - small))) else 0
+    "Samples by which the path error is known later";
+  Requirements.ControlResponse.ReferenceTracking.PathDistance path(n=n, lookBack=lookBack, lookAhead=lookAhead, samplePeriod=samplePeriod) if computePathError
+    "Distance of u to the path of r"
+    annotation (Placement(transformation(extent={{-70,-80},{-50,-60}})));
+  Requirements.ControlResponse.ReferenceTracking.OrientationError orientation if computeOrientationError "Angle between the two frames"
+    annotation (Placement(transformation(extent={{-70,-110},{-50,-90}})));
+  Modelica.Blocks.Interfaces.RealOutput angle "Angle between the two frames, or 0"
+    annotation (Placement(transformation(extent={{-38,-110},{-18,-90}})));
   Modelica.Blocks.Interfaces.BooleanInput movingInternal "moving, or false without it"
     annotation (Placement(transformation(extent={{-80,-50},{-60,-30}})));
   discrete Real uS[n] "u at the last sample";
   discrete Real rS[n] "r at the last sample";
   discrete Real rH[nD + 1, n] "r at the last nD + 1 samples";
-  discrete Integer iH "Place of the last sample in rH";
-  Integer iOld "Place of the oldest sample in rH";
+  discrete Real uH[nD + 1, n] "u at the last nD + 1 samples";
+  discrete Integer iH "Place of the last sample in rH and uH";
+  discrete Integer iOld "Place of the oldest sample in rH and uH";
   discrete Real tChange "Last sample at which r changed";
   discrete Real step "Change of r since the sample before";
   discrete Real speed "Speed of r over the detection window";
+  discrete Real speedU "Speed of u over the detection window";
   discrete Real speedMax "The highest speed in this movement";
   discrete Real lagSpeed "The higher speed of the last two samples: an end between two samples does not count as a slow movement";
   discrete Real direction[n] "Direction in which r moves";
@@ -92,6 +123,17 @@ protected
   discrete Integer nLater[nPeak] "Number of samples that count, since then";
   discrete Real sumSquares "Sum of error^2, up to the last sample at which r moved";
   discrete Real sumSquaresLater "Sum of error^2, since then";
+  // the path error is known nAhead samples later: what the samples since then were
+  discrete Boolean wasStart[nAhead + 1] "A movement started at the sample";
+  discrete Boolean wasMover[nAhead + 1] "r moved at the sample";
+  discrete Boolean wasEnd[nAhead + 1] "A movement was seen to have ended at the sample";
+  discrete Boolean didCount[nAhead + 1] "The sample counts";
+  discrete Integer iw "Place of the last sample in these";
+  discrete Integer ij "Place of the sample whose path error is known now";
+  discrete Real peakPath "Largest distance to the path up to the last judged sample at which r moved";
+  discrete Real peakPathLater "Largest distance since then";
+  discrete Integer nPath "Number of samples that count, up to the last judged sample at which r moved";
+  discrete Integer nPathLater "Number of samples that count, since then";
   // the end point is the last sample at which r moved, as far as known now
   discrete Real tLast "Instant from which the time at the end point counts";
   discrete Real overshoot "Largest excursion since tLast";
@@ -103,12 +145,14 @@ initial equation
   rS = r;
   for i in 1:nD + 1 loop
     rH[i, :] = r;
+    uH[i, :] = u;
   end for;
   iH = 1;
   iOld = 1;
   tChange = time - detectionWindow;
   step = 0;
   speed = 0;
+  speedU = 0;
   speedMax = 0;
   lagSpeed = 0;
   direction = zeros(n);
@@ -126,6 +170,16 @@ initial equation
   nLater = zeros(nPeak);
   sumSquares = 0;
   sumSquaresLater = 0;
+  wasStart = fill(false, nAhead + 1);
+  wasMover = fill(false, nAhead + 1);
+  wasEnd = fill(false, nAhead + 1);
+  didCount = fill(false, nAhead + 1);
+  iw = 1;
+  ij = 1;
+  peakPath = 0;
+  peakPathLater = 0;
+  nPath = 0;
+  nPathLater = 0;
   tLast = time;
   overshoot = 0;
   settling = 0;
@@ -154,6 +208,24 @@ equation
   assert(band >= 0, "TrackingResponse: band >= 0 required");
   connect(moving, movingInternal)
     annotation (Line(points={{-120,-40},{-70,-40}}, color={255,0,255}));
+  connect(u, path.u)
+    annotation (Line(points={{-120,60},{-90,60},{-90,-64},{-72,-64}}, color={0,0,127}));
+  connect(r, path.r)
+    annotation (Line(points={{-120,10},{-94,10},{-94,-76},{-72,-76}}, color={0,0,127}));
+  connect(path.distance, pathDistance)
+    annotation (Line(points={{-49,-70},{-28,-70}}, color={0,0,127}));
+  connect(T, orientation.T)
+    annotation (Line(points={{-120,-80},{-96,-80},{-96,-94},{-72,-94}}, color={0,0,127}));
+  connect(TRef, orientation.TRef)
+    annotation (Line(points={{-120,-120},{-96,-120},{-96,-106},{-72,-106}}, color={0,0,127}));
+  connect(orientation.angle, angle)
+    annotation (Line(points={{-49,-100},{-28,-100}}, color={0,0,127}));
+  if not computePathError then
+    pathDistance = 0;
+  end if;
+  if not computeOrientationError then
+    angle = 0;
+  end if;
   if not useMoving then
     movingInternal = false;
   end if;
@@ -165,20 +237,24 @@ algorithm
     step := sqrt((rS - pre(rS))*(rS - pre(rS)));
     iH := mod(pre(iH), nD + 1) + 1;
     iOld := mod(iH, nD + 1) + 1;
-    rH[iH, :] := rS;
+    for k in 1:n loop
+      rH[iH, k] := rS[k];
+      uH[iH, k] := uS[k];
+    end for;
     speed := sqrt((rS - rH[iOld, :])*(rS - rH[iOld, :]));
     direction := (rS - rH[iOld, :])/max(speed, Modelica.Constants.small);
     speed := speed/(nD*samplePeriod);
+    speedU := sqrt((uS - uH[iOld, :])*(uS - uH[iOld, :]))/(nD*samplePeriod);
     lagSpeed := max(speed, pre(speed));
 
-    // the movement
+    // the movement (noEvent here and below: Modelon Impact compares with a tolerance otherwise, and a value on its limit is misjudged)
     mover := if useMoving then movingInternal else
-      step > 0 and step >= speedMin*min(time - pre(tChange), detectionWindow)*(1 - 1e-9);
-    if step > 0 then
+      noEvent(step > 0 and step >= speedMin*min(time - pre(tChange), detectionWindow)*(1 - 1e-9));
+    if noEvent(step > 0) then
       tChange := time;
     end if;
     started := mover and not pre(isMoving);
-    ended := pre(isMoving) and not mover and (useMoving or time - pre(tMover) >= detectionWindow - small*samplePeriod);
+    ended := pre(isMoving) and not mover and (useMoving or noEvent(time - pre(tMover) >= detectionWindow - small*samplePeriod));
     if mover then
       tMover := time;
     end if;
@@ -202,13 +278,18 @@ algorithm
     end if;
     if isMoving then
       x[1] := error;
-      counts[1] := time >= tStart + settleTime - small*samplePeriod;
+      counts[1] := noEvent(time >= tStart + settleTime - small*samplePeriod);
       // the slope of the sample in which r starts is too small, and the one before is 0
-      counts[2] := counts[1] and speed > 0 and pre(speed) > 0 and speed >= speedMin*(1 - 1e-9);
+      counts[2] := counts[1] and noEvent(speed > 0 and pre(speed) > 0 and speed >= speedMin*(1 - 1e-9));
       if counts[2] then
         lag := ((rS - uS)*direction)/lagSpeed;
       end if;
       x[2] := abs(lag);
+      // the speed of r at the last two samples: r may have stopped between them
+      counts[3] := counts[1] and not noEvent(speed > 0 and pre(speed) <= 0);
+      x[3] := max(0, max(speedU - lagSpeed, min(speed, pre(speed)) - speedU));
+      counts[4] := counts[1];
+      x[4] := angle;
       for i in 1:nPeak loop
         if counts[i] then
           peakLater[i] := max(peakLater[i], x[i]);
@@ -227,6 +308,8 @@ algorithm
         opens[kError] := first[1];
         opens[kRMS] := first[1];
         opens[kLag] := first[2];
+        opens[kSpeed] := first[3];
+        opens[kOrientation] := first[4];
         sumSquares := sumSquares + sumSquaresLater;
         value[kRMS] := sqrt(sumSquares/max(1, nCounted[1]));
         sumSquaresLater := 0;
@@ -236,11 +319,42 @@ algorithm
     end if;
     value[kError] := peak[1];
     value[kLag] := peak[2];
+    value[kSpeed] := peak[3];
+    value[kOrientation] := peak[4];
     if ended then
       closes[kError] := nCounted[1] > 0;
       closes[kRMS] := nCounted[1] > 0;
       closes[kLag] := nCounted[2] > 0;
+      closes[kSpeed] := nCounted[3] > 0;
+      closes[kOrientation] := nCounted[4] > 0;
     end if;
+
+    // the path error, in the same way for the sample nAhead ago
+    iw := mod(pre(iw), nAhead + 1) + 1;
+    ij := mod(iw, nAhead + 1) + 1;
+    wasStart[iw] := started;
+    wasMover[iw] := mover;
+    wasEnd[iw] := ended;
+    didCount[iw] := isMoving and counts[1];
+    if wasStart[ij] then
+      peakPath := 0;
+      peakPathLater := 0;
+      nPath := 0;
+      nPathLater := 0;
+    end if;
+    if didCount[ij] then
+      peakPathLater := max(peakPathLater, pathDistance);
+      nPathLater := nPathLater + 1;
+    end if;
+    if wasMover[ij] then
+      opens[kPath] := nPath == 0 and nPathLater > 0;
+      peakPath := max(peakPath, peakPathLater);
+      nPath := nPath + nPathLater;
+      peakPathLater := 0;
+      nPathLater := 0;
+    end if;
+    value[kPath] := peakPath;
+    closes[kPath] := wasEnd[ij] and nPath > 0;
 
     // the end point: counted anew from every sample that can be the end of the movement
     if isMoving or ended then
@@ -248,7 +362,7 @@ algorithm
       if started then
         arrival := zeros(n);
       end if;
-      if speed > 1e-3*speedMax then
+      if noEvent(speed > 1e-3*speedMax) then
         arrival := direction;
       end if;
     end if;
@@ -258,9 +372,9 @@ algorithm
       settling := 0;
       inBand := true;
     end if;
-    beyond := if arrival*arrival > 0 then (uS - rS)*arrival else error;
+    beyond := if noEvent(arrival*arrival > 0) then (uS - rS)*arrival else error;
     overshoot := max(overshoot, beyond);
-    if error > band then
+    if noEvent(error > band) then
       settling := time - tLast;
       inBand := false;
     else
@@ -275,7 +389,7 @@ algorithm
       opens[kOver] := true;
       opens[kSettle] := true;
     elseif pre(endActive) then
-      closes[kOver] := started or time >= tEnd + T_end - small*samplePeriod;
+      closes[kOver] := started or noEvent(time >= tEnd + T_end - small*samplePeriod);
       closes[kSettle] := closes[kOver];
     end if;
     if closes[kOver] then
@@ -288,5 +402,75 @@ algorithm
     end if;
     endActive := ended or (pre(endActive) and not closes[kOver]);
   end when;
-  annotation (defaultComponentName="trackingResponse1");
+  annotation (defaultComponentName="trackingResponse1",
+    Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}), graphics={
+        Rectangle(extent={{-100,100},{100,-100}}, lineColor={0,0,0}, lineThickness=5.0, fillColor={210,210,210},
+          fillPattern=FillPattern.Solid, borderPattern=BorderPattern.Raised),
+        Line(points={{-80,-40},{-46,-40},{30,50},{80,50}}, color={0,140,72}, pattern=LinePattern.Dash),
+        Line(points={{-80,-40},{-40,-40},{-24,-30},{46,56},{60,58},{70,50},{80,50}}, color={0,0,255}, thickness=0.5),
+        Text(extent={{-100,-70},{100,-100}}, textColor={0,0,0}, textString="tracking response")}),
+    Documentation(info="<html>
+<h4>Syntax</h4>
+<blockquote><p>
+metrics = <b>TrackingResponse</b>(u=..., r=..., speedMin=..., T_end=..., band=...);
+</p></blockquote>
+
+<h4>Description</h4>
+<p>
+The running metrics of a response <b>u</b> that follows a moving reference <b>r</b>, evaluated at every <b>samplePeriod</b>. With
+<b>n</b> = 1 it is a ramp or a servo, whose signal may also be a speed; with n = 2 or 3 it is a path in the plane or in space. All
+components have the same unit. Limits that differ between two directions need two blocks.
+</p>
+<h4>Movement</h4>
+<p>
+A run can hold several movements, each with its own metrics. With <b>useMoving</b> = true the Boolean <b>moving</b> says when the
+reference moves. Otherwise it moves while its speed is at least <b>speedMin</b>. A reference in steps, such as the output of a digital
+path planner, rests between two steps: set <b>detectionWindow</b> to the time between them, as a whole number of sample periods. The
+speed is then the slope over this time, and the movement has ended when no step came for this long. Its end is the last step.
+</p>
+<p>
+During the movement, from <b>settleTime</b> after its start:
+</p>
+<ul>
+<li> <b>trackingError</b>: the largest |u - r|; <b>rmsTrackingError</b>: its root mean square.</li>
+<li> <b>timeLag</b>: the largest error along the direction of r, divided by the speed of r. Late and early count alike; the output
+     <b>lag</b> has the sign. It only counts while the speed is at least speedMin: near rest the quotient has no meaning.</li>
+<li> <b>pathError</b>: the largest distance to the path of r, see
+     <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.PathDistance\">PathDistance</a>, for the samples of the movement. It
+     is known <b>lookAhead</b> later. With lookBack = lookAhead = 0 it is the tracking error.</li>
+<li> <b>speedError</b>: the largest difference between the speeds |du/dt| and |dr/dt|, in milling the feed rate. The directions do not
+     count.</li>
+<li> <b>orientationError</b>: the largest angle between the frames with the rotation matrices <b>T</b> and <b>TRef</b>, see
+     <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.OrientationError\">OrientationError</a>.</li>
+</ul>
+<h4>End point</h4>
+<p>
+The end of a movement opens a window. It closes <b>T_end</b> later, or when the next movement starts; <b>cutShort</b> tells which.
+</p>
+<ul>
+<li> <b>endOvershoot</b>: the largest excursion beyond r in the direction in which r arrived, 0 if there is none. If r did not move at
+     all during the phase, an excursion to any side counts.</li>
+<li> <b>endSettlingTime</b>: the time from the end of the movement to the last return into the band |u - r| &le; <b>band</b>; while u is
+     outside it is the time since the end.</li>
+</ul>
+<p>
+The metrics hold their values until the next movement starts, those of the end point until the next one ends. The vectors <b>value</b>,
+<b>opens</b> and <b>closes</b> serve the check block.
+</p>
+<h4>Limitations</h4>
+<ul>
+<li> An instant is known to one samplePeriod, a value to its slope times samplePeriod. A pause shorter than samplePeriod is not seen.</li>
+<li> If r starts or stops between two samples, its slope there is too small. The lag and the speed error therefore use the higher speed of
+     the last two samples and do not count the sample in which r starts.</li>
+<li> What u does after the end of the movement is not in the path error: a late tool still has the last piece of its path to go. Let the
+     Boolean moving stay true for the time of the lag, or bound the end settling time as well.</li>
+<li> An excursion beyond the end point before r has reached it is not in the end overshoot, but in the tracking error.</li>
+<li> If u runs away along the path, only the tracking error and the time lag show it, and the path error when u leaves the window.</li>
+</ul>
+<h4>Example</h4>
+<p>
+<a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking\">Examples.Elementary.ReferenceTracking</a>.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
 end TrackingResponse;

@@ -104,7 +104,7 @@ algorithm
       nEvents := pre(nEvents) + 1;
       tEvent := time;
       stepSize := dInternal - pre(dS);
-      outsideAtStart := abs(pre(deviation)) > band;
+      outsideAtStart := noEvent(abs(pre(deviation)) > band);
       side := if not outsideAtStart then 0 elseif pre(deviation) > 0 then 1 else -1;
       peakDeviation := 0;
       recoveryTime := 0;
@@ -115,7 +115,7 @@ algorithm
       residualDeviation := abs(deviation);
       peakDeviation := max(peakDeviation, residualDeviation);
       peakPerUnit := if useEvent then 0 else peakDeviation/abs(stepSize);
-      if residualDeviation > band then
+      if noEvent(residualDeviation > band) then
         recoveryTime := time - tEvent;
         inBand := false;
         if side == 0 then

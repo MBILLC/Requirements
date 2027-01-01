@@ -761,13 +761,14 @@ checks in a sliding time window are <a href=\"modelica://Requirements.Interfaces
         y := Requirements.Types.Property.Undecided;
         pendingStart := false;
       end if;
+      // noEvent: Modelon Impact compares with a tolerance otherwise, and a value on its bound can be misjudged
       if open or opened then
         value := judged;
-        robustness := if closed and unreached and judged <= bound then -max(bound, samplePeriod) else bound - judged;
+        robustness := if closed and unreached and noEvent(judged <= bound) then -max(bound, samplePeriod) else bound - judged;
       end if;
       if closed then
         if not decided then
-          y := if robustness >= 0 then Requirements.Types.Property.Satisfied else Requirements.Types.Property.Violated;
+          y := if noEvent(robustness >= 0) then Requirements.Types.Property.Satisfied else Requirements.Types.Property.Violated;
         end if;
         pendingStart := opened;
         open := opened;
@@ -776,7 +777,7 @@ checks in a sliding time window are <a href=\"modelica://Requirements.Interfaces
         y := Requirements.Types.Property.Undecided;
         open := true;
         decided := false;
-      elseif open and not decided and growing and robustness < 0 then
+      elseif open and not decided and growing and noEvent(robustness < 0) then
         y := Requirements.Types.Property.Violated;
         decided := true;
       end if;

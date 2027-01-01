@@ -197,6 +197,9 @@ bounds them (parameter <code>metric</code>):</p>
       TrackingError "The largest distance from the reference while it moves",
       RMSTrackingError "The root mean square of that distance while the reference moves",
       TimeLag "The largest error along the path divided by the reference speed",
+      PathError "The largest distance from the path of the reference, whatever the timing (n = 2, 3)",
+      SpeedError "The largest difference between the speeds along the two paths (n = 2, 3)",
+      OrientationError "The largest angle between the frame and its reference (n = 3)",
       EndOvershoot "The largest excursion beyond the end point, in the direction of arrival",
       EndSettlingTime "From the end of the movement to the last return into the band around the end point")
     "The metrics of a response that follows a moving reference"
@@ -208,6 +211,9 @@ bounds them (parameter <code>metric</code>):</p>
 <li><b>TrackingError</b>: the largest distance |u - r| while the reference moves.</li>
 <li><b>RMSTrackingError</b>: the root mean square of |u - r| while the reference moves.</li>
 <li><b>TimeLag</b>: the largest error along the path, divided by the reference speed; late and early count alike.</li>
+<li><b>PathError</b>: the largest distance from the path of the reference, whatever the timing; a path in two or three dimensions.</li>
+<li><b>SpeedError</b>: the largest difference between the speeds of u and r along their paths; two or three dimensions.</li>
+<li><b>OrientationError</b>: the largest angle between a frame and its reference frame; three dimensions.</li>
 <li><b>EndOvershoot</b>: the largest excursion beyond the end point, in the direction of arrival.</li>
 <li><b>EndSettlingTime</b>: the time from the end of the movement to the last return into the band around the end point.</li>
 </ul>

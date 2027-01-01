@@ -660,7 +660,10 @@ tracking("SettleTimeReached", "The bound is passed only at the sample exactly se
          trk("TrackingError", fr("0.5"), PWL((0, 0), (1, 0, 1), (3, "1.5"), (4, 3, 1), (5, 4)), CREF, settleTime=2, **SL), [(0, 4), ("3.5", 2), ("4.5", 1)])
 tracking("SettleTimeNotReached", "The bound is passed only at the sample before", P1 + "<code>SettleTimeReached</code>", trk("TrackingError", fr("0.5"), PWL((0, 0), (1, 0, 1), (2, "0.5"), (3, 2, 1), (5, 4)), CREF, settleTime=2, **SL), [(0, 4), ("3.5", 2), ("6.5", 3)])
 tracking("SpeedAtMinimum", "The reference moves at exactly speedMin", P1 + "<code>NoMovement</code> for <code>speed &gt;= speedMin</code>", trk("TrackingError", fr("0.5"), PWL((0, 0)), PWL((0, 0, 1)), samplePeriod=1, speedMin=1), [(0, 4), ("1.5", 2), ("2.5", 1)], stop=6)
+tracking("TimeLagAtMinimum", "The reference moves at exactly speedMin, and the lag is exactly the bound", P1 + "<code>TimeLagSlowPart</code> for <code>speed &gt;= speedMin</code> and <code>TimeLagExceeded</code> for the bound: the lag counts, and the bound itself is allowed",
+         trk("TimeLag", fr("0.5"), PWL((0, 0), *CLATE, ("5.5", 4)), CREF, samplePeriod=1, speedMin=1), [(0, 4), ("2.5", 2), ("5.5", 3)], [("5.5", 13, "0.5", 0)])
 COV = lambda *p: PWL((0, 0), (1, 0, 1), (5, 4), *p)
+tracking("EndSettlingAtBound", "Back in the band after exactly the bound, 1.5 s", P1 + "<code>EndSettlingExceeded</code>: the bound itself is allowed", trk("EndSettlingTime", fr("1.5"), PWL((0, 0), (1, 0, 1), (4, 3), (6, "3.5"), (7, 4)), CREF, **SLE), CE(("9.5", 3)), [("9.5", 13, "1.5", 0)])
 tracking("EndOvershootAtBound", "The excursion is exactly the bound", P1 + "<code>EndOvershootExceeded</code>: the bound itself is allowed", trk("EndOvershoot", fr("0.5"), COV((7, "4.5")), CREF, **SLE), CE(("9.5", 3)))
 tracking("EndOvershootAtClose", "The bound is passed only at the sample that closes the window", P1 + "<code>EndOvershootAtBound</code>: that sample counts", trk("EndOvershoot", fr("0.5"), COV((7, "4.5"), (9, "4.75")), CREF, **SLE), CE(("9.5", 1)), [("9.5", 13, "0.75", "-0.25")])
 tracking("EndOvershootAfterClose", "The bound is passed only after the window", P1 + "<code>EndOvershootAtClose</code>", trk("EndOvershoot", fr("0.5"), COV((7, "4.5"), (10, "4.75")), CREF, **SLE), CE(("9.5", 3)), [("9.5", 13, "0.5", 0)])
@@ -674,7 +677,68 @@ tracking("EndCutShortSettled", "The next movement starts after the response is i
          CE(("8.5", 3)), stop=11)
 tracking("MovingPause", "The Boolean is false for one sample between two movements", P1 + "<code>Moving</code>: two movements, the window after the first is cut short after one sample", trk("EndOvershoot", fr("0.5"), COV(), CREF, Bool(0, 1, 3, 4, 6), samplePeriod=1, T_end=4),
          [(0, 4), ("3.5", 2), ("4.5", 3), ("6.5", 2), ("10.5", 3)])
-for d, a, b in (("value > bound, tracking error", "ErrorExceeded", "Base"), ("value > bound, RMS", "RMSExceeded", "RMS"), ("value > bound, time lag", "TimeLagExceeded", "TimeLag"), ("value > bound, end overshoot", "EndOvershootExceeded", "EndOvershoot"),
+# paths in two and three dimensions: along x from 0 to 6 at 2 per second, from 1 s to 4 s
+ON, LATE, EARLY, FLAT = UP1, poly(("1.5", 0), ("4.5", 6)), poly(("0.5", 0), ("3.5", 6)), PWL((0, 0))
+AT = lambda v: PWL((0, v))
+PW = dict(lookBack=1, lookAhead=fr("0.2"))
+PE = lambda *d: [(0, 4), ("1.2", 2), *d]
+tracking("PathError", "0.5 s late and 0.3 beside the path, bound 0.5", P1 + "<code>PathErrorExceeded</code>: the lag does not count; every verdict comes lookAhead = 0.2 s later", trk("PathError", fr("0.5"), [LATE, AT("0.3")], [ON, FLAT], **PW), PE(("4.2", 3)),
+         [("4.2", 7, "0.3", "0.2")], 7)
+tracking("PathErrorExceeded", "0.5 s late and 0.3 beside the path, bound 0.2", P1 + "<code>PathError</code>: Violated at the first sample that counts", trk("PathError", fr("0.2"), [LATE, AT("0.3")], [ON, FLAT], **PW), [(0, 4), ("1.2", 1)], [("4.2", 7, "0.3", "-0.1")], 7)
+tracking("PathLate", "0.5 s late but on the path", P1 + "<code>PathLateTooShort</code> for <code>lookBack</code>: no path error", trk("PathError", fr("0.2"), [LATE, FLAT], [ON, FLAT], **PW), PE(("4.2", 3)), [("4.2", 7, 0, "0.2")], 7)
+tracking("PathLateTooShort", "0.5 s late, and the path is searched only 0.3 s back", P1 + "<code>PathLate</code>: a window that is too short makes the error larger, never smaller", trk("PathError", fr("0.2"), [LATE, FLAT], [ON, FLAT], lookBack=fr("0.3"), lookAhead=fr("0.2")),
+         PE(("1.6", 1)), [("4.2", 7, "0.4", "-0.2")], 7)
+tracking("PathEarly", "0.5 s ahead of the reference but on the path", P1 + "<code>PathEarlyTooShort</code> for <code>lookAhead</code>: no path error", trk("PathError", fr("0.5"), [EARLY, FLAT], [ON, FLAT], lookBack=fr("0.2"), lookAhead=fr("0.6")),
+         [(0, 4), ("1.6", 2), ("4.6", 3)], [("4.6", 7, 0, "0.5")], 7)
+tracking("PathEarlyTooShort", "0.5 s ahead of the reference, and the path is searched only 0.2 s ahead", P1 + "<code>PathEarly</code>: the error becomes larger", trk("PathError", fr("0.5"), [EARLY, FLAT], [ON, FLAT], lookBack=fr("0.2"), lookAhead=fr("0.2")),
+         [(0, 4), ("1.2", 1)], [("4.2", 7, "0.6", "-0.1")], 7)
+tracking("PathRepeatedPoints", "The reference waits on its path for 1 s", P1 + "<code>PathError</code> for a piece of the path of length 0", trk("PathError", fr("0.5"), [poly(("1.5", 0), ("2.5", 2), ("3.5", 2), ("4.5", 4)), AT("0.3")], [poly((1, 0), (2, 2), (3, 2), (4, 4)), FLAT], Bool(0, 1, 4), **PW),
+         PE(("4.2", 3)), [("4.2", 7, "0.3", "0.2")], 7)
+tracking("PathBeyondEnd", "The response passes the end of the path by 0.4 while the phase lasts", P1 + "<code>PathLate</code> for the end of the path: the distance to its last point counts", trk("PathError", fr("0.3"), [poly((1, 0), (4, 6), ("4.2", "6.4")), FLAT], [ON, FLAT], Bool(0, 1, 6), **PW),
+         PE(("4.4", 1)), [("6.2", 7, "0.4", "-0.1")], 7)
+CROSS = [poly((1, 0), (3, 4), (4, 4), (5, 2), (7, 2)), poly((3, 0), (4, 2), (5, 2), (7, -2))]
+WRONG = [poly((1, 0), (2, 2)), poly((2, 0), (3, 2))]
+tracking("PathCrossing", "Where the path crosses itself the response takes the branch that belongs to a later time", P1 + "<code>PathCrossingLongWindow</code> for the window: a short one sees it", trk("PathError", fr("0.5"), WRONG, CROSS, lookBack=fr("0.5"), lookAhead=fr("0.5")),
+         [(0, 4), ("1.5", 2), ("2.8", 1)], stop=8)
+tracking("PathCrossingLongWindow", "The same with a window that holds both branches", P1 + "<code>PathCrossing</code>: the response is on the path of another time; documented limit of a long window", trk("PathError", fr("0.5"), WRONG, CROSS, lookBack=4, lookAhead=4),
+         [(0, 4), (5, 2), (11, 3)], [(11, 12, 0, "0.5")], 12)
+tracking("PathThreeD", "Beside the path by 0.3 and above it by 0.4", P1 + "<code>PathError</code> for <code>n = 3</code>: the distance is 0.5", trk("PathError", fr("0.6"), [LATE, AT("0.3"), AT("0.4")], [ON, FLAT, FLAT], **PW), PE(("4.2", 3)), [("4.2", 7, "0.5", "0.1")], 7)
+tracking("PathNextMovement", "The next movement starts 0.2 s after the first, before lookAhead = 0.5 s has passed", P1 + "<code>PathErrorExceeded</code>: each movement keeps its own verdict",
+         trk("PathError", fr("0.2"), [poly((1, 0), (2, 2), ("2.2", 2), ("3.2", 4)), poly((2, "0.3"), ("2.1", 0))], [poly((1, 0), (2, 2), ("2.2", 2), ("3.2", 4)), FLAT], lookBack=fr("0.5"), lookAhead=fr("0.5")),
+         [(0, 4), ("1.5", 1), ("2.7", 2), ("3.7", 3)], stop=6)
+tracking("PathSettleTime", "Beside the path in the first 0.6 s of the movement only; the first 1.5 s do not count", P1 + "<code>PathErrorExceeded</code> for <code>settleTime</code>", trk("PathError", fr("0.2"), [ON, poly(("1.5", "0.3"), ("1.6", 0))], [ON, FLAT], settleTime=fr("1.5"), **PW),
+         [(0, 4), ("2.7", 2), ("4.2", 3)], [("4.2", 7, 0, "0.2")], 7)
+tracking("PathLateByWindow", "One sample per second: late by exactly lookBack", P1 + "<code>PathLateBeyondWindow</code>: the sample lookBack ago belongs to the path", trk("PathError", fr("0.5"), [PWL((0, 0), (2, 0, 1), (6, 4)), FLAT], [CREF, FLAT], lookBack=1, lookAhead=0, **SL), CY(("6.5", 3)),
+         [("6.5", 13, 0, "0.5")])
+tracking("PathLateBeyondWindow", "One sample per second: late by one sample more than lookBack", P1 + "<code>PathLateByWindow</code>", trk("PathError", fr("0.5"), [PWL((0, 0), (3, 0, 1), (7, 4)), FLAT], [CREF, FLAT], lookBack=1, lookAhead=0, **SL), CY(("3.5", 1)), [("6.5", 13, 1, "-0.5")])
+tracking("PathEarlyByWindow", "One sample per second: early by exactly lookAhead", P1 + "<code>PathEarlyBeyondWindow</code>: the sample lookAhead later belongs to the path", trk("PathError", fr("0.5"), [PWL((0, 0, 1), (4, 4)), FLAT], [CREF, FLAT], lookBack=0, lookAhead=1, **SL),
+         [(0, 4), ("2.5", 2), ("7.5", 3)], [("7.5", 13, 0, "0.5")])
+tracking("PathEarlyBeyondWindow", "One sample per second: early by one sample more than lookAhead", P1 + "<code>PathEarlyByWindow</code>", trk("PathError", fr("0.5"), [PWL((0, 1, 1), (3, 4)), FLAT], [CREF, FLAT], lookBack=0, lookAhead=1, **SL),
+         [(0, 4), ("2.5", 2), ("3.5", 1)], [("7.5", 13, 1, "-0.5")])
+tracking("PathAtLastSample", "Beside the path only from the last sample that sees the reference move", P1 + "<code>PathAfterEnd</code>: that sample counts", trk("PathError", fr("0.5"), [CREF, PWL((0, 0), (5, 1))], [CREF, FLAT], lookBack=0, lookAhead=1, **SL), [(0, 4), ("2.5", 2), ("6.5", 1)])
+tracking("PathAfterEnd", "Beside the path only after the movement", P1 + "<code>PathAtLastSample</code>", trk("PathError", fr("0.5"), [CREF, PWL((0, 0), (6, 1))], [CREF, FLAT], lookBack=0, lookAhead=1, **SL), [(0, 4), ("2.5", 2), ("7.5", 3)])
+tracking("PathAtBound", "Beside the path by exactly the bound", P1 + "<code>PathErrorExceeded</code>: the bound itself is allowed", trk("PathError", fr("0.5"), [CREF, AT("0.5")], [CREF, FLAT], lookBack=1, lookAhead=1, **SL), [(0, 4), ("2.5", 2), ("7.5", 3)])
+tracking("TrackingErrorTwoD", "1 behind the reference and 0.75 beside the path", P1 + "<code>Base</code> for <code>n = 2</code>: the error is the distance to the reference, 1.25", trk("TrackingError", fr("1.3"), [LATE, AT("0.75")], [ON, FLAT]), [(0, 4), (1, 2), (4, 3)], [(4, 7, "1.25", "0.05")], 7)
+tracking("TimeLagTwoD", "1 behind the reference and 0.75 beside the path", P1 + "<code>TrackingErrorTwoD</code>: only the part along the path counts for the lag of 0.5 s", trk("TimeLag", fr("0.55"), [LATE, AT("0.75")], [ON, FLAT]), [(0, 4), (1, 2), (4, 3)], [(4, 7, "0.5", "0.05")], 7)
+TO = [poly((1, 0), (4, "3.6")), poly((1, 0), (4, "4.8"))]
+tracking("EndOvershootTwoD", "Past the end point by 0.4 and sideways by 0.4", P1 + "<code>EndOvershoot</code> for <code>n = 2</code>: only the part in the direction of arrival counts",
+         trk("EndOvershoot", fr("0.5"), [poly((1, 0), (4, "3.6"), ("4.2", "3.52")), poly((1, 0), (4, "4.8"), ("4.2", "5.36"))], TO), [(0, 4), (4, 2), (6, 3)], [(6, 8, "0.4", "0.1")], 8)
+tracking("EndSettlingTwoD", "The response rests 0.15 away from the end point in both components", P1 + "<code>EndSettling</code> for <code>n = 2</code>: the distance of 0.212 is outside of the band of 0.2",
+         trk("EndSettlingTime", 1, [poly((1, 0), (4, "3.75")), poly((1, 0), (4, "4.95"))], TO), [(0, 4), (4, 2), (5, 1)], [(6, 8, 2, -1)], 8)
+VEL = lambda f: [PWL((0, 0), (1, 0, fr("1.2") * f), (4, fr("3.6") * f)), PWL((0, 0), (1, 0, fr("1.6") * f), (4, fr("4.8") * f))]
+tracking("SpeedError", "The response moves at 1.5 along the path, the reference at 2; bound 0.6", P1 + "<code>SpeedErrorExceeded</code>", trk("SpeedError", fr("0.6"), VEL(fr("0.75")), TO), [(0, 4), (1, 2), (4, 3)], [(4, 7, "0.5", "0.1")], 7, tol="1e-6")
+tracking("SpeedErrorExceeded", "The same with a bound of 0.4", P1 + "<code>SpeedError</code>", trk("SpeedError", fr("0.4"), VEL(fr("0.75")), TO), [(0, 4), (1, 1)], [(4, 7, "0.5", "-0.1")], 7, tol="1e-6")
+tracking("SpeedErrorFaster", "The response moves at 2.5", P1 + "<code>SpeedErrorExceeded</code> for the sign: too fast counts like too slow", trk("SpeedError", fr("0.4"), VEL(fr("1.25")), TO), [(0, 4), (1, 1)], [(4, 7, "0.5", "-0.1")], 7, tol="1e-6")
+tracking("SpeedErrorAcross", "The response moves at the same speed in another direction", P1 + "<code>SpeedErrorExceeded</code>: only the speeds are compared, not the directions", trk("SpeedError", fr("0.4"), [FLAT, ON], [ON, FLAT]), [(0, 4), (1, 2), (4, 3)], [(4, 7, 0, "0.4")], 7, tol="1e-6")
+# rotation by the angle a about the axis {1, 2, 2}/3: the matrix written out with Rodrigues' formula
+ROT = lambda a: R("outerProduct({1, 2, 2}/3, {1, 2, 2}/3) + (identity(3) - outerProduct({1, 2, 2}/3, {1, 2, 2}/3))*cos(%s) - skew({1, 2, 2}/3)*sin(%s)" % (a, a))
+ori = lambda bound, a, b: trk("OrientationError", bound, [ON, FLAT, FLAT], [ON, FLAT, FLAT], T=ROT(a), TRef=ROT(b))
+tracking("OrientationError", "The tool is turned by 0.1 rad against its reference, bound 0.15", P1 + "<code>OrientationErrorExceeded</code>", ori(fr("0.15"), "0.3*time + 0.1", "0.3*time"), [(0, 4), (1, 2), (4, 3)], [(4, 7, "0.1", "0.05")], 7, tol="1e-6")
+tracking("OrientationErrorExceeded", "The tool is turned by 0.1 rad against its reference, bound 0.05", P1 + "<code>OrientationError</code>", ori(fr("0.05"), "0.3*time + 0.1", "0.3*time"), [(0, 4), (1, 1)], [(4, 7, "0.1", "-0.05")], 7, tol="1e-6")
+for d, a, b in (("value > bound, path error", "PathErrorExceeded", "PathError"), ("value > bound, speed error", "SpeedErrorExceeded", "SpeedError"), ("value > bound, orientation error", "OrientationErrorExceeded", "OrientationError"),
+                ("late by more than lookBack", "PathLateBeyondWindow", "PathLateByWindow"), ("early by more than lookAhead", "PathEarlyBeyondWindow", "PathEarlyByWindow"), ("the reference moved at the judged sample", "PathAtLastSample", "PathAfterEnd")):
+    s.decide("path and orientation", d, C(a), C(b))
+for d, a, b in (("value > bound, tracking error", "ErrorExceeded", "ErrorAtBound"), ("value > bound, RMS", "RMSExceeded", "RMS"), ("value > bound, time lag", "TimeLagExceeded", "TimeLag"), ("value > bound, end overshoot", "EndOvershootExceeded", "EndOvershoot"),
                 ("value > bound, end settling", "EndSettlingExceeded", "EndSettling"), ("decided before the close", "SettleTimeNone", "RMSRecovers"), ("settleTime has passed", "SettleTimeReached", "SettleTimeNotReached"),
                 ("a judged sample in the movement", "SettleTime", "ShortMovement"), ("speed >= speedMin, movement", "SpeedAtMinimum", "NoMovement"), ("speed >= speedMin, time lag", "TimeLagSlowPartCounts", "TimeLagSlowPart"),
                 ("outside of the band at the close", "EndSettlingNever", "EndSettling"), ("closed by the next movement", "EndCutShort", "EndSettlingNever"), ("within the detection window", "Staircase", "StaircaseNoWindow"),
@@ -719,7 +783,52 @@ s.decide("direction", "the reference rises", C("Base"), C("Negative"))
 s.decide("direction", "the reference has moved", C("Moving"), C("NoDirection"))
 s.decide("phase", "useMoving", C("Moving"), C("Base"))
 s.decide("phase", "within the detection window", C("Staircase"), C("StaircaseNoWindow"))
+s.model("Paths", "All metrics at once: a path in space with its orientation, 0.5 s late, 0.3 and 0.4 beside it", P1 + "<code>Base</code> for <code>n = 3</code> and both options",
+        tresp(dict(pathError="0.5", trackingError=math.sqrt(1.25), timeLag="0.5", speedError=2, orientationError="0.1", endOvershoot=0, endSettlingTime=2), dict(endActive=[(0, False), (4, True), (6, False)]), u=[LATE, AT("0.3"), AT("0.4")], r=[ON, FLAT, FLAT],
+              run=[("pathDistance", "1.3", 6, "0.5")], computeOrientationError=True, T=ROT("0.3*time + 0.1"), TRef=ROT("0.3*time"), **PW), 8)
+s.model("Corner", "A corner of 90 degrees at the speed 2, both axes with a lag of 0.5 s", P1 + "<code>Paths</code>: a dynamic response; it cuts the corner by 2*0.5/e, its speed falls to 2/sqrt(2) there, and the lag does not show in the path error",
+        [*[stim(n, x, "The reference") for n, x in (("r1_", UP1), ("r2_", poly((4, 0), (7, 6))))],
+         *[Comp("Modelica.Blocks.Continuous.FirstOrder", f"u{i}_", dict(T=fr("0.5"), initType=R("Modelica.Blocks.Types.Init.InitialState"), u=R(f"r{i}_.y")), "An axis with a lag of 0.5 s", 0) for i in (1, 2)],
+         Comp(RT + "TrackingResponse", "dut", dict(n=2, u=R("{u1_.y, u2_.y}"), r=R("{r1_.y, r2_.y}"), speedMin=fr("0.5"), settleTime=fr("2.5"), T_end=2, band=fr("0.2"), samplePeriod=R("0.01"), **PW), "Block under test", 1),
+         *[const(k + "Check", "dut." + k, v, "0.01", "time > 9.1") for k, v in dict(pathError="exp(-1)", trackingError="1", speedError="2 - sqrt(2)", endOvershoot="0").items()], const("settleCheck", "dut.endSettlingTime", "0.5*log(5)", "0.02", "time > 9.1")], 10)
 s.decide("window", "closed by the next movement", C("CutShort"), C("Base"))
+
+s = Suite(CO, "PathDistance", RT + "PathDistance", "Referent: closed forms of the distance of a point to a circle, a line and a corner. The distance belongs to the instant <code>lookAhead</code> before the output.")
+
+
+def pdist(name, desc, role, u, r, want, on, stop, extra=(), tol="1e-4", **par):
+    m = dict(n=len(u), u=R("{" + ", ".join(u) + "}"), r=R("{" + ", ".join(r) + "}"), lookBack=fr("0.5"), lookAhead=fr("0.5"), samplePeriod=R("0.01"))
+    m.update(par)
+    s.model(name, desc, role, [*extra, Comp(RT + "PathDistance", "dut", m, "Block under test", 1), *[const(f"distance{i or ''}", "dut.distance", w, tol, a) for i, (w, a) in enumerate(zip(want, on))],
+                               Comp(CB, "validCheck", {"actual": R("dut.valid"), **tl("B", *([(0, False), (m["lookAhead"], True)] if m["lookAhead"] else [(0, True)]))}, "Output valid", 2)], stop)
+
+
+LAGS = "0.1*{k}*{f}(time - {p})"
+cir = lambda k, p, f: LAGS.format(k=k, p=p, f=f)
+pdist("Base", "A point on a circle of 101 mm, 8.07 degrees behind a reference on a circle of 100 mm", "the distance is 1 mm, although the error has no component across the path: 101 mm * cos(8.07 degrees) = 100 mm",
+      [cir("1.01", "acos(1/1.01)", "cos"), cir("1.01", "acos(1/1.01)", "sin")], [cir(1, 0, "cos"), cir(1, 0, "sin")], ["0.001"], ["time > 1.1"], 4, tol="2e-6")
+pdist("CircleWithLag", "Both axes follow a unit circle at 1 rad/s with a lag of 0.5 s", P1 + "<code>Base</code> for a smaller circle: the distance is 1 - 1/sqrt(1 + 0.25)", ["lx_.y", "ly_.y"], ["cos(time)", "sin(time)"], ["1 - 1/sqrt(1.25)"], ["time > 9"], 12,
+      [Comp("Modelica.Blocks.Continuous.FirstOrder", "lx_", dict(T=fr("0.5"), initType=R("Modelica.Blocks.Types.Init.InitialState"), u=R("cos(time)")), "The x axis", 0),
+       Comp("Modelica.Blocks.Continuous.FirstOrder", "ly_", dict(T=fr("0.5"), initType=R("Modelica.Blocks.Types.Init.InitialState"), u=R("sin(time)")), "The y axis", 0)], lookBack=1, tol="2e-5")
+pdist("LineUnequalLags", "A line at 45 degrees at the speed 2, the axes late by 0.5 s and 0.2 s", P1 + "<code>Base</code> for a straight path: the distance is 2*(0.5 - 0.2)/2", ["sqrt(2)*(time - 0.5)", "sqrt(2)*(time - 0.2)"], ["sqrt(2)*time", "sqrt(2)*time"], ["0.3"], ["time > 1.2"], 4, lookBack=1,
+      tol="1e-6")
+pdist("ThreeD", "A line in space, the point 0.3 and 0.4 beside it", P1 + "<code>LineUnequalLags</code> for <code>n = 3</code>", ["time - 0.2", "0.3", "-0.4"], ["time", "0", "0"], ["0.5"], ["time > 1.1"], 3, tol="1e-9")
+pdist("NoWindow", "A window of 0 before and after", P1 + "<code>LineUnequalLags</code> for the window: the distance to the reference itself", ["time - 0.3", "0.4"], ["time", "0"], ["0.5"], ["time > 0.1"], 3, lookBack=0, lookAhead=0, tol="1e-9")
+pdist("AtRest", "The reference rests", P1 + "<code>ThreeD</code> for pieces of length 0", ["0.3", "0.4"], ["0", "0"], ["0.5"], ["time > 0.6"], 2, tol="1e-9")
+pdist("Delay", "The reference rests and the point moves away: the output is the distance 0.5 s ago", P1 + "<code>AtRest</code> for the delay, rounded up to whole samples", ["time", "0"], ["0", "0"], [0], ["time > 0.6"], 3, tol="0.011")
+s.models[-1]["comps"][-2].mods.update(y0=R("{-0.5}"), slope=R("{1}"))
+
+s = Suite(CO, "OrientationError", RT + "OrientationError", "Referent: a rotation matrix written out with Rodrigues' formula for the axis {1, 2, 2}/3; the error is the angle that was put in.")
+
+
+def orient(name, desc, role, T, Tr, want, tol, stop=2):
+    s.model(name, desc, role, [Comp(RT + "OrientationError", "dut", dict(T=T, TRef=Tr), "Block under test", 1), const("angleCheck", "dut.angle", 0, tol, expected=R(want))], stop)
+
+
+orient("Base", "The angle grows from 0 to pi", "every angle, against a reference that turns as well", ROT("0.7*time + Modelica.Constants.pi*time/2"), ROT("0.7*time"), "Modelica.Constants.pi*time/2", "1e-7")
+orient("SmallAngle", "Angles of 1e-7 rad", P1 + "<code>Base</code> for the accuracy: the arc cosine of the trace would give 0 or 1.5e-8 steps", ROT("0.7*time + 1e-7"), ROT("0.7*time"), "1e-7", "1e-14")
+orient("Transposed", "Both matrices take vectors from the frame to the world", P1 + "<code>Base</code> for the convention: the same angle", R("transpose(" + ROT("1.2*time") + ")"), R("transpose(" + ROT("0.7*time") + ")"), "0.5*time", "1e-7")
+orient("TwoAxes", "Turned about x by 90 degrees and about y by 90 degrees", P1 + "<code>Base</code> for two different axes: one rotation by 120 degrees takes one to the other", R("[1, 0, 0; 0, 0, 1; 0, -1, 0]"), R("[0, 0, -1; 0, 1, 0; 1, 0, 0]"), "2*Modelica.Constants.pi/3", "1e-12")
 
 SA = "SignalAnalysis"
 # ---- the blocks of SignalAnalysis ------------------------------------------------------------------------------

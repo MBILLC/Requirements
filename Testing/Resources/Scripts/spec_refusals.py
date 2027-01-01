@@ -35,6 +35,28 @@ CO = T + "ControlResponse.DisturbanceResponse.Base"
 for n, m, p in (("Window", "T_window=0", "T_window .{1,5} 0 required"), ("SamplePeriod", "samplePeriod=0", "samplePeriod .{1,5} 0 required"), ("Band", "band=-0.1", "band .{1,5} 0 required"),
                 ("Threshold", "threshold=-1", "threshold .{1,5} 0 required")):
     case("DisturbanceResponse_" + n, "ControlResponse.DisturbanceRejection.DisturbanceResponse", CO, f"dut({m})", "DisturbanceResponse: " + p)
+TR, RTR = T + "ControlResponse.TrackingResponse.Base", "ControlResponse.ReferenceTracking."
+for n, m, p in (("SamplePeriod", "samplePeriod=0", "samplePeriod .{1,5} 0 required"), ("Speed", "speedMin=0", "speedMin .{1,5} 0 required to detect"), ("DetectionWindow", "detectionWindow=0.001", "detectionWindow .{1,5} samplePeriod required"),
+                ("SettleTime", "settleTime=-1", "settleTime .{1,5} 0 required"), ("Window", "T_end=0", "T_end .{1,5} 0 and T_end"), ("ShortWindow", "T_end=0.1, detectionWindow=0.2", "T_end .{1,5} 0 and T_end"), ("Band", "band=-0.1", "band .{1,5} 0 required")):
+    case("TrackingResponse_" + n, RTR + "TrackingResponse", TR, f"dut({m})", "TrackingResponse: " + p)
+case("TrackingResponse_NegativeSpeed", RTR + "TrackingResponse", T + "ControlResponse.TrackingResponse.Moving", "dut(speedMin=-1)", "TrackingResponse: speedMin .{1,5} 0 required")
+call("TrackingResponse_Components", RTR + "TrackingResponse", "TrackingResponse: n = 1, 2 or 3 required",
+     "  Requirements.ControlResponse.ReferenceTracking.TrackingResponse dut(n=4, computePathError=false, u=fill(time, 4), r=fill(time, 4), speedMin=0.1, T_end=1) \"Block under test\";\n")
+CHK = "  Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck dut(%sspeedMin=%s, bound=1, metric=Requirements.Types.TrackingMetric.%s) \"Block under test\";\n"
+call("TrackingCheck_PathError", RTR + "TrackingResponseCheck", "n = 2 or 3 required for the path error", CHK % ("u={time}, r={time}, ", "0.1", "PathError"))
+call("TrackingCheck_SpeedError", RTR + "TrackingResponseCheck", "n = 2 or 3 required for the path error and the speed error", CHK % ("u={time}, r={time}, ", "0.1", "SpeedError"))
+call("TrackingCheck_OrientationError", RTR + "TrackingResponseCheck", "n = 3 required for the orientation error", CHK % ("n=2, u={time, 0}, r={time, 0}, T=identity(3), TRef=identity(3), ", "0.1", "OrientationError"))
+call("TrackingCheck_TimeLag", RTR + "TrackingResponseCheck", "speedMin .{1,5} 0 required for the time lag", CHK % ("u={time}, r={time}, useMoving=true, moving=true, ", "0", "TimeLag"))
+case("TrackingCheck_Window", RTR + "TrackingResponse", T + "ControlResponse.TrackingResponseCheck.EndOvershoot", "dut(T_end=0)", "T_end .{1,5} 0 and T_end")
+call("PathDistance_Components", RTR + "PathDistance", "PathDistance: n = 2 or 3 required",
+     "  Requirements.ControlResponse.ReferenceTracking.PathDistance dut(n=4, u=fill(time, 4), r=fill(time, 4), lookBack=0.1, lookAhead=0.1) \"Block under test\";\n")
+case("PathDistance_SamplePeriod", RTR + "PathDistance", T + "ControlResponse.PathDistance.NoWindow", "dut(samplePeriod=-1)", "PathDistance: samplePeriod .{1,5} 0 required")
+for n, m in (("LookBack", "lookBack=-0.1"), ("LookAhead", "lookAhead=-0.1")):
+    case("PathDistance_" + n, RTR + "PathDistance", T + "ControlResponse.PathDistance.ThreeD", f"dut({m})", "lookBack .{1,5} 0 and lookAhead .{1,5} 0 required")
+ORI = "  Requirements.ControlResponse.ReferenceTracking.OrientationError dut(T=%s, TRef=%s) \"Block under test\";\n"
+for n, a, b, p in (("NotARotation", "{{1, time, 0}, {0, 1, 0}, {0, 0, 1}}", "identity(3)", "T is not a rotation matrix"), ("Reflection", "{{1, 0, 0}, {0, 1, 0}, {0, 0, if time < 0.5 then 1 else -1}}", "identity(3)", "T is not a rotation matrix"),
+                   ("Reference", "identity(3)", "{{1 + time, 0, 0}, {0, 1, 0}, {0, 0, 1}}", "TRef is not a rotation matrix")):
+    call("OrientationError_" + n, RTR + "OrientationError", "OrientationError: " + p, ORI % (a, b))
 case("FFT_Resolution", "ChecksInFixedWindow_withFFT.Internal.get_ns", FT + "WithinAbsoluteDomain.Base", "dut(f_resolution=-1)", "f_resolution .{1,5} 0 required")
 case("FFT_MaximumFrequency", "ChecksInFixedWindow_withFFT.Internal.get_ns", FT + "WithinAbsoluteDomain.Base", "dut(f_max=0.5)", "f_max .{1,5} f_resolution required")
 UP, LO, UL = "upperLimit .{1,5} window required", "lowerLimit .{1,5} window required", "lowerLimit .{1,5} upperLimit required"
