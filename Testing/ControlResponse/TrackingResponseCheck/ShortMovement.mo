@@ -32,5 +32,6 @@ model ShortMovement "The movement lasts 3 s, and the first 3.5 s of it do not co
 <p>The movement lasts 3 s, and the first 3.5 s of it do not count.</p>
 <p>MC/DC role: pairs with <code>SettleTime</code> for the length of the movement: Undefined to the end, never Satisfied</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/verdict"}));
 end ShortMovement;

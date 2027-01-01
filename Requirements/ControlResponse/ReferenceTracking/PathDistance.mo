@@ -135,5 +135,28 @@ Each sample costs a loop over lookBack + lookAhead divided by samplePeriod piece
 <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking\">Examples.Elementary.ReferenceTracking</a>.
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(id = "control-path-distance.distance", provides = {"distance"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "control-path-distance.distance/definition",
+            referent = "closed-form",
+            statement = "The output distance equals the value computed outside the library from the definition, at every check instant. Definition: closed forms of the distance of a point to a circle, a line and a corner. The distance belongs to the instant lookAhead before the output",
+            tolerance = "0.011 absolute; 1e-6 absolute; 1e-9 absolute; 2e-5 absolute; 2e-6 absolute, checked in every establishing test",
+            domain = "as run: n = 2, 3; lookBack = 0, 1, 0.5; lookAhead = 0, 0.5; samplePeriod = 0.01",
+            evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.PathDistance")}),
+        __CMP_Effect(id = "control-path-distance.valid", provides = {"valid"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "control-path-distance.valid/definition",
+            referent = "closed-form",
+            statement = "The output valid equals the value computed outside the library from the definition, at every check instant. Definition: closed forms of the distance of a point to a circle, a line and a corner. The distance belongs to the instant lookAhead before the output",
+            tolerance = "exact, checked in every establishing test",
+            domain = "as run: n = 2, 3; lookBack = 0, 1, 0.5; lookAhead = 0, 0.5; samplePeriod = 0.01",
+            evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.PathDistance")})},
+      limitations = {"the path is straight between two samples of r: on an arc of radius R at the speed v it deviates by up to (v*samplePeriod)^2/(8 R)",
+        "a window that holds two passes of a path near each other can find the wrong one and give a distance that is too small"}));
 end PathDistance;

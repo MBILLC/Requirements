@@ -44,5 +44,8 @@ model StaircaseLag "The time lag behind a staircase"
 <p>The time lag behind a staircase.</p>
 <p>MC/DC role: pairs with <code>TimeLag</code>: the speed is the slope over the detection window, 2, not that of a step</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.time-lag/margin",
+      "control-tracking-response-check.time-lag/value",
+      "control-tracking-response-check.time-lag/verdict"}));
 end StaircaseLag;

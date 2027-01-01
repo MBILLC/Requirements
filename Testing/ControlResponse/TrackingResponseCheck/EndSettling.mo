@@ -57,5 +57,8 @@ model EndSettling "Within 0.2 of the end point after 0.9 s, bound 1.5 s"
 <p>Within 0.2 of the end point after 0.9 s, bound 1.5 s.</p>
 <p>MC/DC role: pairs with <code>EndSettlingExceeded</code>: in the band at 4.4 s and outside again at 4.6 s, so only the last entry counts</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-settling-time/margin",
+      "control-tracking-response-check.end-settling-time/value",
+      "control-tracking-response-check.end-settling-time/verdict"}));
 end EndSettling;

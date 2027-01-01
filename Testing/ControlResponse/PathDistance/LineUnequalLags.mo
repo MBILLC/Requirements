@@ -26,5 +26,7 @@ model LineUnequalLags "A line at 45 degrees at the speed 2, the axes late by 0.5
 <p>A line at 45 degrees at the speed 2, the axes late by 0.5 s and 0.2 s.</p>
 <p>MC/DC role: pairs with <code>Base</code> for a straight path: the distance is 2*(0.5 - 0.2)/2</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-path-distance.distance/definition",
+      "control-path-distance.valid/definition"}));
 end LineUnequalLags;

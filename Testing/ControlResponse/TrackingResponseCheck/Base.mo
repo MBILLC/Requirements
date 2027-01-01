@@ -55,5 +55,8 @@ model Base "The tracking error of 1 keeps its bound of 1.2"
 <p>The tracking error of 1 keeps its bound of 1.2.</p>
 <p>MC/DC role: decided when the movement ends, each movement by itself</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/margin",
+      "control-tracking-response-check.tracking-error/value",
+      "control-tracking-response-check.tracking-error/verdict"}));
 end Base;

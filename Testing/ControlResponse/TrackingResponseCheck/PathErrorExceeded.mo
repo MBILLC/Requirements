@@ -56,5 +56,8 @@ model PathErrorExceeded "0.5 s late and 0.3 beside the path, bound 0.2"
 <p>0.5 s late and 0.3 beside the path, bound 0.2.</p>
 <p>MC/DC role: pairs with <code>PathError</code>: Violated at the first sample that counts</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/margin",
+      "control-tracking-response-check.path-error/value",
+      "control-tracking-response-check.path-error/verdict"}));
 end PathErrorExceeded;

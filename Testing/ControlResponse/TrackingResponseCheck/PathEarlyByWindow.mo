@@ -56,5 +56,8 @@ model PathEarlyByWindow "One sample per second: early by exactly lookAhead"
 <p>One sample per second: early by exactly lookAhead.</p>
 <p>MC/DC role: pairs with <code>PathEarlyBeyondWindow</code>: the sample lookAhead later belongs to the path</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/margin",
+      "control-tracking-response-check.path-error/value",
+      "control-tracking-response-check.path-error/verdict"}));
 end PathEarlyByWindow;

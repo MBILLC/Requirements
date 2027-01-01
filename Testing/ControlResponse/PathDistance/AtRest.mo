@@ -26,5 +26,7 @@ model AtRest "The reference rests"
 <p>The reference rests.</p>
 <p>MC/DC role: pairs with <code>ThreeD</code> for pieces of length 0</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-path-distance.distance/definition",
+      "control-path-distance.valid/definition"}));
 end AtRest;

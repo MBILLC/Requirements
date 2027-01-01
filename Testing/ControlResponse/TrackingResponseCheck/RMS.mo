@@ -55,5 +55,8 @@ model RMS "Root mean square of the error 0.882, bound 1"
 <p>Root mean square of the error 0.882, bound 1.</p>
 <p>MC/DC role: pairs with <code>RMSExceeded</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.rms-tracking-error/margin",
+      "control-tracking-response-check.rms-tracking-error/value",
+      "control-tracking-response-check.rms-tracking-error/verdict"}));
 end RMS;

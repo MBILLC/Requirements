@@ -56,5 +56,8 @@ model PathCrossingLongWindow "The same with a window that holds both branches"
 <p>The same with a window that holds both branches.</p>
 <p>MC/DC role: pairs with <code>PathCrossing</code>: the response is on the path of another time; documented limit of a long window</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/margin",
+      "control-tracking-response-check.path-error/value",
+      "control-tracking-response-check.path-error/verdict"}));
 end PathCrossingLongWindow;

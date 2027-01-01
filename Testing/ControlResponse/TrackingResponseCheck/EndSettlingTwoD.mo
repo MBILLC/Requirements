@@ -56,5 +56,8 @@ model EndSettlingTwoD "The response rests 0.15 away from the end point in both c
 <p>The response rests 0.15 away from the end point in both components.</p>
 <p>MC/DC role: pairs with <code>EndSettling</code> for <code>n = 2</code>: the distance of 0.212 is outside of the band of 0.2</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-settling-time/margin",
+      "control-tracking-response-check.end-settling-time/value",
+      "control-tracking-response-check.end-settling-time/verdict"}));
 end EndSettlingTwoD;

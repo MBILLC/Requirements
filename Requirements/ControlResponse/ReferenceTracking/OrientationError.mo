@@ -63,5 +63,18 @@ Close to &pi; the angle is only known to about 1e-8 rad, and the axis of the rot
 <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking.RobotTool\">Examples.Elementary.ReferenceTracking.RobotTool</a>.
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+__CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
+      semanticHash = "unset-until-the-generator-exists",
+      effects = {
+        __CMP_Effect(id = "control-orientation-error.angle", provides = {"angle"},
+          domain = "the documented parameter ranges; verified at the values named in each claim",
+          claims = {
+          __CMP_Claim(id = "control-orientation-error.angle/definition",
+            referent = "closed-form",
+            statement = "The output angle equals the value computed outside the library from the definition, at every check instant. Definition: a rotation matrix written out with Rodrigues' formula for the axis {1, 2, 2}/3; the error is the angle that was put in",
+            tolerance = "1e-12 absolute; 1e-14 absolute; 1e-7 absolute, checked in every establishing test",
+            domain = "as run: the stimuli of the establishing tests",
+            evidence = "report sec 3.5; 4 tests in Testing.ControlResponse.OrientationError")})},
+      limitations = {"close to pi the angle is known to about 1e-8 rad only"}));
 end OrientationError;

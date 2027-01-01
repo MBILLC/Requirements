@@ -37,5 +37,6 @@ model TimeLagSlowPartCounts "The same movement with a speedMin below its slow pa
 <p>The same movement with a speedMin below its slow part.</p>
 <p>MC/DC role: pairs with <code>TimeLagSlowPart</code>: the error of 0.1 is 2 s at the speed of 0.05</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.time-lag/verdict"}));
 end TimeLagSlowPartCounts;

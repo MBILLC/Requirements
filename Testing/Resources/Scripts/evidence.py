@@ -194,8 +194,11 @@ def build():
     family("3.4", "spectrum-checks", "Checks of a spectrum", "Amplitude limits over the frequency and the total harmonic distortion of a sampled phase of a signal. Referent: the line spectrum of a sum of sines at multiples of the frequency resolution.",
            ["ChecksInFixedWindow_withFFT." + x for x in ("WithinAbsoluteDomain", "WithinRelativeDomain", "MaxTotalHarmonicDistortion", "Internal")])
     family("3.5", "control-response", "Control response", "Metrics of a control loop and their bounds. Step response: overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio of a sampled response. "
-           "Disturbance rejection: peak and residual deviation from the reference, recovery time and return overshoot. Referent: the corner points of a polygonal response.",
-           ["ControlResponse.StepResponse.StepResponse", "ControlResponse.StepResponse.StepResponseCheck", "ControlResponse.DisturbanceRejection.DisturbanceResponse", "ControlResponse.DisturbanceRejection.DisturbanceResponseCheck"])
+           "Disturbance rejection: peak and residual deviation from the reference, recovery time and return overshoot. "
+           "Reference tracking: tracking error, time lag, path, speed and orientation error, overshoot and settling time at the end point. "
+           "Referents: the corner points of polygonal signals, closed forms of the distance to a circle and a line, rotations by a known angle.",
+           ["ControlResponse.StepResponse.StepResponse", "ControlResponse.StepResponse.StepResponseCheck", "ControlResponse.DisturbanceRejection.DisturbanceResponse", "ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+            "ControlResponse.ReferenceTracking.TrackingResponse", "ControlResponse.ReferenceTracking.TrackingResponseCheck", "ControlResponse.ReferenceTracking.PathDistance", "ControlResponse.ReferenceTracking.OrientationError"])
     family("3.6", "eigenvalue-checks", "Eigenvalue checks", "Real part, damping, frequency and time constant of the modes of a state matrix or a mode table, and regions of the complex plane. Referent: closed forms of the eigenvalues of second-order blocks.",
            ["LinearAnalysis", *("LinearAnalysis." + x for x in ("EigenvalueCheck", "EigenvaluesWithinRegion", "ModeTableCheck", "ModesWithinRegion"))])
     family("3.7", "signals-and-locators", "Time locators, signal analysis, sources and units", "Blocks that say when a check applies, that prepare its signals, or that supply constants and data, and the unit conversions. Referents: truth tables, exact integrals and derivatives, unit definitions.",
@@ -287,6 +290,13 @@ def build():
         limit(c, "the ring buffer holds 20 changes: with more changes in one window the result covers only the newest ones" if c.split(".")[-1] not in ("MaxIncrease", "MaxPercentageIncrease") else "before the end of the first window the change counts from the initial value")
     limit("ControlResponse.StepResponse.StepResponseCheck", "samples u: instants are known to samplePeriod and peaks to slope * samplePeriod")
     limit("ControlResponse.StepResponse.StepResponse", "samples u: instants are known to samplePeriod and peaks to slope * samplePeriod", "the final value of the response itself is not offered as a target")
+    for c in ("TrackingResponse", "TrackingResponseCheck"):
+        limit("ControlResponse.ReferenceTracking." + c, "samples u and r: instants are known to samplePeriod and values to slope * samplePeriod; a pause of the movement shorter than samplePeriod is not seen",
+              "the path error covers the samples of the movement only: the last piece of the path that a late response follows after the end of the movement is not judged",
+              "the time lag has no meaning near rest and is evaluated at speedMin and above only")
+    limit("ControlResponse.ReferenceTracking.PathDistance", "the path is straight between two samples of r: on an arc of radius R at the speed v it deviates by up to (v*samplePeriod)^2/(8 R)",
+          "a window that holds two passes of a path near each other can find the wrong one and give a distance that is too small")
+    limit("ControlResponse.ReferenceTracking.OrientationError", "close to pi the angle is known to about 1e-8 rad only")
     for c in ("DisturbanceResponse", "DisturbanceResponseCheck"):
         limit("ControlResponse.DisturbanceRejection." + c, "samples u, yRef and d: instants are known to samplePeriod and peaks to slope * samplePeriod; a step of d that returns between two samples is not seen",
               "a disturbance that changes gradually is seen as a step at every sample at which it changes by the threshold")

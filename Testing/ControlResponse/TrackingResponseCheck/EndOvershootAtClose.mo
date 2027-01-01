@@ -45,5 +45,8 @@ model EndOvershootAtClose "The bound is passed only at the sample that closes th
 <p>The bound is passed only at the sample that closes the window.</p>
 <p>MC/DC role: pairs with <code>EndOvershootAtBound</code>: that sample counts</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-overshoot/margin",
+      "control-tracking-response-check.end-overshoot/value",
+      "control-tracking-response-check.end-overshoot/verdict"}));
 end EndOvershootAtClose;

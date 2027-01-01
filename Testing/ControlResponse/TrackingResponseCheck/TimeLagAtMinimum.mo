@@ -43,5 +43,8 @@ model TimeLagAtMinimum "The reference moves at exactly speedMin, and the lag is 
 <p>The reference moves at exactly speedMin, and the lag is exactly the bound.</p>
 <p>MC/DC role: pairs with <code>TimeLagSlowPart</code> for <code>speed &gt;= speedMin</code> and <code>TimeLagExceeded</code> for the bound: the lag counts, and the bound itself is allowed</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.time-lag/margin",
+      "control-tracking-response-check.time-lag/value",
+      "control-tracking-response-check.time-lag/verdict"}));
 end TimeLagAtMinimum;

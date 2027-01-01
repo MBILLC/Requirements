@@ -44,5 +44,6 @@ model PathCrossing "Where the path crosses itself the response takes the branch 
 <p>Where the path crosses itself the response takes the branch that belongs to a later time.</p>
 <p>MC/DC role: pairs with <code>PathCrossingLongWindow</code> for the window: a short one sees it</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/verdict"}));
 end PathCrossing;

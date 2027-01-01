@@ -44,5 +44,6 @@ model PathAfterEnd "Beside the path only after the movement"
 <p>Beside the path only after the movement.</p>
 <p>MC/DC role: pairs with <code>PathAtLastSample</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/verdict"}));
 end PathAfterEnd;

@@ -43,5 +43,8 @@ model RMSRecovers "The root mean square is above its bound after 0.5 s and below
 <p>The root mean square is above its bound after 0.5 s and below it at the end.</p>
 <p>MC/DC role: pairs with <code>SettleTimeNone</code> for a metric that can fall: no early decision</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.rms-tracking-error/margin",
+      "control-tracking-response-check.rms-tracking-error/value",
+      "control-tracking-response-check.rms-tracking-error/verdict"}));
 end RMSRecovers;

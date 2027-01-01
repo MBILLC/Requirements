@@ -69,5 +69,12 @@ model NoDirection "The Boolean is true for a second without a movement of the re
 <p>The Boolean is true for a second without a movement of the reference, and the response leaves it downwards.</p>
 <p>MC/DC role: pairs with <code>Moving</code> for the direction of arrival: there is none, so the excursion counts to every side</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response.end-active/definition",
+      "control-tracking-response.end-overshoot/definition",
+      "control-tracking-response.end-settling-time/definition",
+      "control-tracking-response.is-moving/definition",
+      "control-tracking-response.n-movements/definition",
+      "control-tracking-response.time-lag/definition",
+      "control-tracking-response.tracking-error/definition"}));
 end NoDirection;

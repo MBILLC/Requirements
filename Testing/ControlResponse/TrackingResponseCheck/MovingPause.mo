@@ -38,5 +38,6 @@ model MovingPause "The Boolean is false for one sample between two movements"
 <p>The Boolean is false for one sample between two movements.</p>
 <p>MC/DC role: pairs with <code>Moving</code>: two movements, the window after the first is cut short after one sample</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-overshoot/verdict"}));
 end MovingPause;

@@ -31,5 +31,6 @@ model ViolatedBeforeEnd "The run ends during the movement after the bound was ex
 <p>The run ends during the movement after the bound was exceeded.</p>
 <p>MC/DC role: pairs with <code>RunEndsEarly</code>: a violation already proven stands</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/verdict"}));
 end ViolatedBeforeEnd;

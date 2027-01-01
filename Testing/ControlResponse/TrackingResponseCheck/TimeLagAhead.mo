@@ -43,5 +43,8 @@ model TimeLagAhead "The response is 0.5 s ahead of the reference, bound 0.4 s"
 <p>The response is 0.5 s ahead of the reference, bound 0.4 s.</p>
 <p>MC/DC role: pairs with <code>TimeLagExceeded</code> for the sign: too early counts like too late</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.time-lag/margin",
+      "control-tracking-response-check.time-lag/value",
+      "control-tracking-response-check.time-lag/verdict"}));
 end TimeLagAhead;

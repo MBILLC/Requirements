@@ -26,5 +26,7 @@ model NoWindow "A window of 0 before and after"
 <p>A window of 0 before and after.</p>
 <p>MC/DC role: pairs with <code>LineUnequalLags</code> for the window: the distance to the reference itself</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-path-distance.distance/definition",
+      "control-path-distance.valid/definition"}));
 end NoWindow;

@@ -45,5 +45,8 @@ model EndOvershootDownwards "On the way back the response passes the end point 0
 <p>On the way back the response passes the end point 0 by 0.4.</p>
 <p>MC/DC role: pairs with <code>EndOvershoot</code> for the direction of arrival: below the end point counts</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-overshoot/margin",
+      "control-tracking-response-check.end-overshoot/value",
+      "control-tracking-response-check.end-overshoot/verdict"}));
 end EndOvershootDownwards;

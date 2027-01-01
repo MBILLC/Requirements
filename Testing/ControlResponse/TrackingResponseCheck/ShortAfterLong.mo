@@ -32,5 +32,6 @@ model ShortAfterLong "A movement of 3 s, then one of 1 s; the first 1.5 s do not
 <p>A movement of 3 s, then one of 1 s; the first 1.5 s do not count.</p>
 <p>MC/DC role: pairs with <code>ShortMovement</code>: the decision of the first movement stays</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/verdict"}));
 end ShortAfterLong;

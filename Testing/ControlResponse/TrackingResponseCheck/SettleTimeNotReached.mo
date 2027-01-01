@@ -32,5 +32,6 @@ model SettleTimeNotReached "The bound is passed only at the sample before"
 <p>The bound is passed only at the sample before.</p>
 <p>MC/DC role: pairs with <code>SettleTimeReached</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/verdict"}));
 end SettleTimeNotReached;

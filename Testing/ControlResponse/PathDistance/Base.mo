@@ -26,5 +26,7 @@ model Base "A point on a circle of 101 mm, 8.07 degrees behind a reference on a 
 <p>A point on a circle of 101 mm, 8.07 degrees behind a reference on a circle of 100 mm.</p>
 <p>MC/DC role: the distance is 1 mm, although the error has no component across the path: 101 mm * cos(8.07 degrees) = 100 mm</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-path-distance.distance/definition",
+      "control-path-distance.valid/definition"}));
 end Base;

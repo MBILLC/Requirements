@@ -31,5 +31,6 @@ model ErrorAtBound "The error is exactly the bound to the end"
 <p>The error is exactly the bound to the end.</p>
 <p>MC/DC role: pairs with <code>ErrorExceeded</code> for <code>value &gt; bound</code>: the bound itself is allowed</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/verdict"}));
 end ErrorAtBound;

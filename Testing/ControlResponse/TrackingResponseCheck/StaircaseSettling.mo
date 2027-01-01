@@ -46,5 +46,8 @@ model StaircaseSettling "The end point of a staircase is its last step, at 1.9 s
 <p>The end point of a staircase is its last step, at 1.9 s.</p>
 <p>MC/DC role: pairs with <code>EndSettling</code>: the time counts from the last step, not from the instant at which the end is noticed, 0.1 s later</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-settling-time/margin",
+      "control-tracking-response-check.end-settling-time/value",
+      "control-tracking-response-check.end-settling-time/verdict"}));
 end StaircaseSettling;

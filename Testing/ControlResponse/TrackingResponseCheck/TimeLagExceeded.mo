@@ -55,5 +55,8 @@ model TimeLagExceeded "0.5 s late, bound 0.4 s"
 <p>0.5 s late, bound 0.4 s.</p>
 <p>MC/DC role: pairs with <code>TimeLag</code>: Violated as soon as the lag passes 0.4 s</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.time-lag/margin",
+      "control-tracking-response-check.time-lag/value",
+      "control-tracking-response-check.time-lag/verdict"}));
 end TimeLagExceeded;

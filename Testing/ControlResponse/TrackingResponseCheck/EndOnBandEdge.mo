@@ -45,5 +45,8 @@ model EndOnBandEdge "The response rests exactly on the edge of its band"
 <p>The response rests exactly on the edge of its band.</p>
 <p>MC/DC role: pairs with <code>EndSettlingNever</code> for <code>|u - r| &lt;= band</code>: the edge belongs to the band</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-settling-time/margin",
+      "control-tracking-response-check.end-settling-time/value",
+      "control-tracking-response-check.end-settling-time/verdict"}));
 end EndOnBandEdge;

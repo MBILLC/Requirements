@@ -36,5 +36,7 @@ model CircleWithLag "Both axes follow a unit circle at 1 rad/s with a lag of 0.5
 <p>Both axes follow a unit circle at 1 rad/s with a lag of 0.5 s.</p>
 <p>MC/DC role: pairs with <code>Base</code> for a smaller circle: the distance is 1 - 1/sqrt(1 + 0.25)</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-path-distance.distance/definition",
+      "control-path-distance.valid/definition"}));
 end CircleWithLag;

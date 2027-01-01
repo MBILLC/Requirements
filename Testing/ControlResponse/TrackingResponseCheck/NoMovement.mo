@@ -31,5 +31,6 @@ model NoMovement "The reference creeps at 0.4 per second, below speedMin"
 <p>The reference creeps at 0.4 per second, below speedMin.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>speedMin</code>: no movement, Undefined to the end</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/verdict"}));
 end NoMovement;

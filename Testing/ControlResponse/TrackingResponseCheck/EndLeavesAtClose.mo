@@ -45,5 +45,8 @@ model EndLeavesAtClose "The response leaves the band only at the sample that clo
 <p>The response leaves the band only at the sample that closes the window.</p>
 <p>MC/DC role: pairs with <code>EndOnBandEdge</code> for the band at the close: Violated, although the bound is longer than the window</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-settling-time/margin",
+      "control-tracking-response-check.end-settling-time/value",
+      "control-tracking-response-check.end-settling-time/verdict"}));
 end EndLeavesAtClose;

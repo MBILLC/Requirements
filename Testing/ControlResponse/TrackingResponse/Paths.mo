@@ -114,5 +114,16 @@ model Paths "All metrics at once: a path in space with its orientation, 0.5 s la
 <p>All metrics at once: a path in space with its orientation, 0.5 s late, 0.3 and 0.4 beside it.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>n = 3</code> and both options</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response.end-active/definition",
+      "control-tracking-response.end-overshoot/definition",
+      "control-tracking-response.end-settling-time/definition",
+      "control-tracking-response.is-moving/definition",
+      "control-tracking-response.n-movements/definition",
+      "control-tracking-response.orientation-error/definition",
+      "control-tracking-response.path-distance/definition",
+      "control-tracking-response.path-error/definition",
+      "control-tracking-response.speed-error/definition",
+      "control-tracking-response.time-lag/definition",
+      "control-tracking-response.tracking-error/definition"}));
 end Paths;

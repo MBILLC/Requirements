@@ -54,5 +54,8 @@ model SpeedError "The response moves at 1.5 along the path, the reference at 2; 
 <p>The response moves at 1.5 along the path, the reference at 2; bound 0.6.</p>
 <p>MC/DC role: pairs with <code>SpeedErrorExceeded</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.speed-error/margin",
+      "control-tracking-response-check.speed-error/value",
+      "control-tracking-response-check.speed-error/verdict"}));
 end SpeedError;

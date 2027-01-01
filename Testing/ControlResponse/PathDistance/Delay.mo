@@ -27,5 +27,7 @@ model Delay "The reference rests and the point moves away: the output is the dis
 <p>The reference rests and the point moves away: the output is the distance 0.5 s ago.</p>
 <p>MC/DC role: pairs with <code>AtRest</code> for the delay, rounded up to whole samples</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-path-distance.distance/definition",
+      "control-path-distance.valid/definition"}));
 end Delay;

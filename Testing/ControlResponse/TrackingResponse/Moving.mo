@@ -75,5 +75,13 @@ model Moving "The phase is a Boolean that stays true for 0.5 s after the referen
 <p>The phase is a Boolean that stays true for 0.5 s after the reference has stopped.</p>
 <p>MC/DC role: pairs with <code>Base</code> for <code>useMoving</code>: the end is the falling edge, and the direction of arrival is the last one in which the reference moved</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response.end-active/definition",
+      "control-tracking-response.end-overshoot/definition",
+      "control-tracking-response.end-settling-time/definition",
+      "control-tracking-response.is-moving/definition",
+      "control-tracking-response.n-movements/definition",
+      "control-tracking-response.t-end/definition",
+      "control-tracking-response.time-lag/definition",
+      "control-tracking-response.tracking-error/definition"}));
 end Moving;

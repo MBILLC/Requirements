@@ -31,5 +31,6 @@ model RunEndsEarly "The run ends during the movement"
 <p>The run ends during the movement.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the end of the movement: Undecided, so the requirement is untested</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/verdict"}));
 end RunEndsEarly;

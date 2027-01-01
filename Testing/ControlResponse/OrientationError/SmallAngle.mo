@@ -17,5 +17,6 @@ model SmallAngle "Angles of 1e-7 rad"
 <p>Angles of 1e-7 rad.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the accuracy: the arc cosine of the trace would give 0 or 1.5e-8 steps</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-orientation-error.angle/definition"}));
 end SmallAngle;

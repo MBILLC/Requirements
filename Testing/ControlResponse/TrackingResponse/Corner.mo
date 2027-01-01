@@ -69,5 +69,10 @@ model Corner "A corner of 90 degrees at the speed 2, both axes with a lag of 0.5
 <p>A corner of 90 degrees at the speed 2, both axes with a lag of 0.5 s.</p>
 <p>MC/DC role: pairs with <code>Paths</code>: a dynamic response; it cuts the corner by 2*0.5/e, its speed falls to 2/sqrt(2) there, and the lag does not show in the path error</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response.end-overshoot/definition",
+      "control-tracking-response.end-settling-time/definition",
+      "control-tracking-response.path-error/definition",
+      "control-tracking-response.speed-error/definition",
+      "control-tracking-response.tracking-error/definition"}));
 end Corner;

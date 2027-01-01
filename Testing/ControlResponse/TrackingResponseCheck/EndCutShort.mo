@@ -33,5 +33,6 @@ model EndCutShort "The next movement starts before the response is in the band"
 <p>The next movement starts before the response is in the band.</p>
 <p>MC/DC role: pairs with <code>EndCutShortSettled</code> for the band at the next movement: Violated, although the bound of 4 s has not passed</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-settling-time/verdict"}));
 end EndCutShort;

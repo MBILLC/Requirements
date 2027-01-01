@@ -91,12 +91,16 @@ families:
     role: mathematical-algorithmic
     level: CL2
     title: 'Control response'
-    summary: 'Metrics of a control loop and their bounds. Step response: overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio of a sampled response. Disturbance rejection: peak and residual deviation from the reference, recovery time and return overshoot. Referent: the corner points of a polygonal response.'
+    summary: 'Metrics of a control loop and their bounds. Step response: overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio of a sampled response. Disturbance rejection: peak and residual deviation from the reference, recovery time and return overshoot. Reference tracking: tracking error, time lag, path, speed and orientation error, overshoot and settling time at the end point. Referents: the corner points of polygonal signals, closed forms of the distance to a circle and a line, rotations by a known angle.'
     classes:
     - Requirements.ControlResponse.StepResponse.StepResponse
     - Requirements.ControlResponse.StepResponse.StepResponseCheck
     - Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse
     - Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck
+    - Requirements.ControlResponse.ReferenceTracking.TrackingResponse
+    - Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck
+    - Requirements.ControlResponse.ReferenceTracking.PathDistance
+    - Requirements.ControlResponse.ReferenceTracking.OrientationError
   eigenvalue-checks:
     role: mathematical-algorithmic
     level: CL2

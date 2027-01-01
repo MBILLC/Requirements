@@ -56,5 +56,8 @@ model EndOvershootTwoD "Past the end point by 0.4 and sideways by 0.4"
 <p>Past the end point by 0.4 and sideways by 0.4.</p>
 <p>MC/DC role: pairs with <code>EndOvershoot</code> for <code>n = 2</code>: only the part in the direction of arrival counts</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-overshoot/margin",
+      "control-tracking-response-check.end-overshoot/value",
+      "control-tracking-response-check.end-overshoot/verdict"}));
 end EndOvershootTwoD;

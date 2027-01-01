@@ -77,5 +77,14 @@ model Staircase "Ten steps of 0.2 every 0.1 s with a detection window of 0.1 s"
 <p>Ten steps of 0.2 every 0.1 s with a detection window of 0.1 s.</p>
 <p>MC/DC role: pairs with <code>StaircaseNoWindow</code>: one movement, from the first to the last step</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response.end-active/definition",
+      "control-tracking-response.end-overshoot/definition",
+      "control-tracking-response.end-settling-time/definition",
+      "control-tracking-response.is-moving/definition",
+      "control-tracking-response.n-movements/definition",
+      "control-tracking-response.t-end/definition",
+      "control-tracking-response.t-start/definition",
+      "control-tracking-response.time-lag/definition",
+      "control-tracking-response.tracking-error/definition"}));
 end Staircase;

@@ -56,5 +56,8 @@ model PathEarly "0.5 s ahead of the reference but on the path"
 <p>0.5 s ahead of the reference but on the path.</p>
 <p>MC/DC role: pairs with <code>PathEarlyTooShort</code> for <code>lookAhead</code>: no path error</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/margin",
+      "control-tracking-response-check.path-error/value",
+      "control-tracking-response-check.path-error/verdict"}));
 end PathEarly;

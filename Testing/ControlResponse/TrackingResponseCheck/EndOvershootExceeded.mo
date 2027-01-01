@@ -57,5 +57,8 @@ model EndOvershootExceeded "Past the end point by 0.4, bound 0.3"
 <p>Past the end point by 0.4, bound 0.3.</p>
 <p>MC/DC role: pairs with <code>EndOvershoot</code>: Violated as soon as 0.3 is passed</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-overshoot/margin",
+      "control-tracking-response-check.end-overshoot/value",
+      "control-tracking-response-check.end-overshoot/verdict"}));
 end EndOvershootExceeded;

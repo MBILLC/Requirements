@@ -44,5 +44,6 @@ model PathNextMovement "The next movement starts 0.2 s after the first, before l
 <p>The next movement starts 0.2 s after the first, before lookAhead = 0.5 s has passed.</p>
 <p>MC/DC role: pairs with <code>PathErrorExceeded</code>: each movement keeps its own verdict</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/verdict"}));
 end PathNextMovement;

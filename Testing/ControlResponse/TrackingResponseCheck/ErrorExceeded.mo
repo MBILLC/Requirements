@@ -55,5 +55,8 @@ model ErrorExceeded "The tracking error of 1 exceeds its bound of 0.8"
 <p>The tracking error of 1 exceeds its bound of 0.8.</p>
 <p>MC/DC role: pairs with <code>Base</code>: Violated as soon as 0.8 is passed; the next movement is judged by itself</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/margin",
+      "control-tracking-response-check.tracking-error/value",
+      "control-tracking-response-check.tracking-error/verdict"}));
 end ErrorExceeded;

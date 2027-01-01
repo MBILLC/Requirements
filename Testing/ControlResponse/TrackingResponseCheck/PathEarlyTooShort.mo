@@ -56,5 +56,8 @@ model PathEarlyTooShort "0.5 s ahead of the reference, and the path is searched 
 <p>0.5 s ahead of the reference, and the path is searched only 0.2 s ahead.</p>
 <p>MC/DC role: pairs with <code>PathEarly</code>: the error becomes larger</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/margin",
+      "control-tracking-response-check.path-error/value",
+      "control-tracking-response-check.path-error/verdict"}));
 end PathEarlyTooShort;

@@ -56,5 +56,8 @@ model PathError "0.5 s late and 0.3 beside the path, bound 0.5"
 <p>0.5 s late and 0.3 beside the path, bound 0.5.</p>
 <p>MC/DC role: pairs with <code>PathErrorExceeded</code>: the lag does not count; every verdict comes lookAhead = 0.2 s later</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/margin",
+      "control-tracking-response-check.path-error/value",
+      "control-tracking-response-check.path-error/verdict"}));
 end PathError;

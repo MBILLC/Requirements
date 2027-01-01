@@ -461,7 +461,17 @@ See the release note of each version, linked in the table above.
 <li> New partial block <a href=\"modelica://Requirements.Interfaces.PartialResponseWindowCheck\">Interfaces.PartialResponseWindowCheck</a>: the decision for one metric in the window after an event.</li>
 <li> New examples <a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection.LoadStep\">DisturbanceRejection.LoadStep</a>, a loop that follows its setpoint well and needs 151 s to recover from a load, and
      <a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection.LoadConnected\">DisturbanceRejection.LoadConnected</a>, a disturbance given by an event.</li>
-<li> <code>Testing</code> has 517 tests and 47 refusal cases.</li>
+<li> <b>New package <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking\">ControlResponse.ReferenceTracking</a></b> for a response that follows a moving reference: a setpoint ramp, the speed or position of a servo, or a path in two or three dimensions.
+     <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.TrackingResponse\">TrackingResponse</a> finds the movements, from a Boolean or from the speed of the reference, and computes for each the tracking error, its root mean square, the time lag, the path, speed and
+     orientation error, and the overshoot and settling time at the end point. <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck\">TrackingResponseCheck</a> bounds one of them
+     (<a href=\"modelica://Requirements.Types.TrackingMetric\">Types.TrackingMetric</a>) and gives a Property and a margin.</li>
+<li> The path error is the distance to the reference path, whatever the timing (<a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.PathDistance\">PathDistance</a>). The path is searched from <code>lookBack</code> before to <code>lookAhead</code> after each instant, so
+     the verdict comes <code>lookAhead</code> later. A window that is too short only makes the error larger. The path error does not notice a response that is late but on its path: state a tracking error or a time lag beside it.</li>
+<li> The angle between two frames is in <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.OrientationError\">OrientationError</a>.</li>
+<li> Each movement is judged by itself. A movement that is shorter than <code>settleTime</code> is not judged.</li>
+<li> New examples in <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking\">Examples.Elementary.ReferenceTracking</a>: <code>RampLoop</code>, <code>ServoSpeed</code>, <code>MillingTable</code>, <code>DroneGust</code> and <code>RobotTool</code>. The two robots are those of the
+     Modelica Standard Library, extended.</li>
+<li> <code>Testing</code> has 619 tests and 68 refusal cases.</li>
 </ul>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));

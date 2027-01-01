@@ -5431,6 +5431,1253 @@
    ]
   }
  },
+ "control-tracking-response-check.tracking-error/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.Base": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ErrorExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SecondExceeds": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SettleTime": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SettleTimeNone": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ShortMovement": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ShortAfterLong": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.Scale": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.NoMargin": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.RunEndsEarly": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ViolatedBeforeEnd": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.NoMovement": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.Moving": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.MovingFromStart": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.Staircase": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseNoWindow": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ErrorAtBound": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ErrorAtLastSample": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ErrorAfterEnd": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SettleTimeReached": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SettleTimeNotReached": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedAtMinimum": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TrackingErrorTwoD": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-tracking-response-check.tracking-error/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.Base": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ErrorExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SecondExceeds": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SettleTime": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SettleTimeNone": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.Scale": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.Moving": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.MovingFromStart": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.Staircase": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TrackingErrorTwoD": [
+    "value1"
+   ]
+  }
+ },
+ "control-tracking-response-check.tracking-error/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.Base": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ErrorExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SecondExceeds": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SettleTime": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SettleTimeNone": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.Scale": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.Moving": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.MovingFromStart": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.Staircase": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TrackingErrorTwoD": [
+    "margin1"
+   ]
+  }
+ },
+ "control-tracking-response-check.rms-tracking-error/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.RMS": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.RMSExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.RMSRecovers": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-tracking-response-check.rms-tracking-error/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.RMS": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.RMSExceeded": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.RMSRecovers": [
+    "value1"
+   ]
+  }
+ },
+ "control-tracking-response-check.rms-tracking-error/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.RMS": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.RMSExceeded": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.RMSRecovers": [
+    "margin1"
+   ]
+  }
+ },
+ "control-tracking-response-check.time-lag/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLag": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagAhead": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagSlowPart": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagSlowPartCounts": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseLag": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagAtMinimum": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagTwoD": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-tracking-response-check.time-lag/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLag": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagAhead": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagSlowPart": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseLag": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagAtMinimum": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagTwoD": [
+    "value1"
+   ]
+  }
+ },
+ "control-tracking-response-check.time-lag/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLag": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagAhead": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagSlowPart": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseLag": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagAtMinimum": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.TimeLagTwoD": [
+    "margin1"
+   ]
+  }
+ },
+ "control-tracking-response-check.end-overshoot/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershoot": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootDownwards": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.RunEndsInEndWindow": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootAtBound": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootAtClose": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootAfterClose": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.MovingPause": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootTwoD": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-tracking-response-check.end-overshoot/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershoot": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootDownwards": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootAtClose": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootAfterClose": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootTwoD": [
+    "value1"
+   ]
+  }
+ },
+ "control-tracking-response-check.end-overshoot/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershoot": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootDownwards": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootAtClose": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootAfterClose": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOvershootTwoD": [
+    "margin1"
+   ]
+  }
+ },
+ "control-tracking-response-check.end-settling-time/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettling": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingNever": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.MovingEnd": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseSettling": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseTight": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingAtBound": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOnBandEdge": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndLeavesAtClose": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndCutShort": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndCutShortSettled": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingTwoD": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-tracking-response-check.end-settling-time/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettling": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingExceeded": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingNever": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.MovingEnd": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseSettling": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseTight": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingAtBound": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOnBandEdge": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndLeavesAtClose": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingTwoD": [
+    "value1"
+   ]
+  }
+ },
+ "control-tracking-response-check.end-settling-time/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettling": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingExceeded": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingNever": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.MovingEnd": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseSettling": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.StaircaseTight": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingAtBound": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndOnBandEdge": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndLeavesAtClose": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.EndSettlingTwoD": [
+    "margin1"
+   ]
+  }
+ },
+ "control-tracking-response-check.path-error/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.PathError": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathErrorExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLate": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLateTooShort": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarly": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarlyTooShort": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathRepeatedPoints": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathBeyondEnd": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathCrossing": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathCrossingLongWindow": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathThreeD": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathNextMovement": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathSettleTime": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLateByWindow": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLateBeyondWindow": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarlyByWindow": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarlyBeyondWindow": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathAtLastSample": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathAfterEnd": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathAtBound": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-tracking-response-check.path-error/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.PathError": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathErrorExceeded": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLate": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLateTooShort": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarly": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarlyTooShort": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathRepeatedPoints": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathBeyondEnd": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathCrossingLongWindow": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathThreeD": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathSettleTime": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLateByWindow": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLateBeyondWindow": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarlyByWindow": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarlyBeyondWindow": [
+    "value1"
+   ]
+  }
+ },
+ "control-tracking-response-check.path-error/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.PathError": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathErrorExceeded": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLate": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLateTooShort": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarly": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarlyTooShort": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathRepeatedPoints": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathBeyondEnd": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathCrossingLongWindow": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathThreeD": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathSettleTime": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLateByWindow": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathLateBeyondWindow": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarlyByWindow": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathEarlyBeyondWindow": [
+    "margin1"
+   ]
+  }
+ },
+ "control-tracking-response-check.speed-error/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedError": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedErrorExceeded": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedErrorFaster": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedErrorAcross": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-tracking-response-check.speed-error/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedError": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedErrorExceeded": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedErrorFaster": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedErrorAcross": [
+    "value1"
+   ]
+  }
+ },
+ "control-tracking-response-check.speed-error/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedError": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedErrorExceeded": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedErrorFaster": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.SpeedErrorAcross": [
+    "margin1"
+   ]
+  }
+ },
+ "control-tracking-response-check.orientation-error/verdict": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.OrientationError": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.OrientationErrorExceeded": [
+    "yCheck"
+   ]
+  }
+ },
+ "control-tracking-response-check.orientation-error/value": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.OrientationError": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.OrientationErrorExceeded": [
+    "value1"
+   ]
+  }
+ },
+ "control-tracking-response-check.orientation-error/margin": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponseCheck.OrientationError": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.OrientationErrorExceeded": [
+    "margin1"
+   ]
+  }
+ },
+ "control-tracking-response.tracking-error/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "trackingErrorCheck",
+    "duringTrackingError"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "trackingErrorCheck",
+    "duringTrackingError"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "trackingErrorCheck",
+    "duringTrackingError"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Moving": [
+    "trackingErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.NoDirection": [
+    "trackingErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Staircase": [
+    "trackingErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CutShort": [
+    "trackingErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "trackingErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Corner": [
+    "trackingErrorCheck"
+   ]
+  }
+ },
+ "control-tracking-response.rms-tracking-error/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "rmsTrackingErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "rmsTrackingErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "rmsTrackingErrorCheck"
+   ]
+  }
+ },
+ "control-tracking-response.time-lag/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "timeLagCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "timeLagCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "timeLagCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Moving": [
+    "timeLagCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.NoDirection": [
+    "timeLagCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Staircase": [
+    "timeLagCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CutShort": [
+    "timeLagCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "timeLagCheck"
+   ]
+  }
+ },
+ "control-tracking-response.end-overshoot/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "endOvershootCheck",
+    "duringEndOvershoot"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "endOvershootCheck",
+    "duringEndOvershoot"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "endOvershootCheck",
+    "duringEndOvershoot"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Moving": [
+    "endOvershootCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.NoDirection": [
+    "endOvershootCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Staircase": [
+    "endOvershootCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CutShort": [
+    "endOvershootCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "endOvershootCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Corner": [
+    "endOvershootCheck"
+   ]
+  }
+ },
+ "control-tracking-response.end-settling-time/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "endSettlingTimeCheck",
+    "duringEndSettlingTime"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "endSettlingTimeCheck",
+    "duringEndSettlingTime"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "endSettlingTimeCheck",
+    "duringEndSettlingTime"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Moving": [
+    "endSettlingTimeCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.NoDirection": [
+    "endSettlingTimeCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Staircase": [
+    "endSettlingTimeCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CutShort": [
+    "endSettlingTimeCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "endSettlingTimeCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Corner": [
+    "settleCheck"
+   ]
+  }
+ },
+ "control-tracking-response.t-start/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "tStartCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "tStartCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "tStartCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Staircase": [
+    "tStartCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.StaircaseNoWindow": [
+    "tStartCheck"
+   ]
+  }
+ },
+ "control-tracking-response.t-end/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "tEndCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "tEndCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "tEndCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Moving": [
+    "tEndCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Staircase": [
+    "tEndCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.StaircaseNoWindow": [
+    "tEndCheck"
+   ]
+  }
+ },
+ "control-tracking-response.error/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "duringError"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "duringError"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "duringError"
+   ]
+  }
+ },
+ "control-tracking-response.lag/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "duringLag"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "duringLag"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "duringLag"
+   ]
+  }
+ },
+ "control-tracking-response.n-movements/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "nMovementsCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "nMovementsCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "nMovementsCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Moving": [
+    "nMovementsCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.NoDirection": [
+    "nMovementsCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Staircase": [
+    "nMovementsCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.StaircaseNoWindow": [
+    "nMovementsCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CutShort": [
+    "nMovementsCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "nMovementsCheck"
+   ]
+  }
+ },
+ "control-tracking-response.is-moving/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "isMovingCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "isMovingCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "isMovingCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Moving": [
+    "isMovingCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.NoDirection": [
+    "isMovingCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Staircase": [
+    "isMovingCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.StaircaseNoWindow": [
+    "isMovingCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CutShort": [
+    "isMovingCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "isMovingCheck"
+   ]
+  }
+ },
+ "control-tracking-response.end-active/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Base": [
+    "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Negative": [
+    "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Ahead": [
+    "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Moving": [
+    "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.NoDirection": [
+    "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Staircase": [
+    "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.StaircaseNoWindow": [
+    "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CutShort": [
+    "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "endActiveCheck"
+   ]
+  }
+ },
+ "control-tracking-response.cut-short/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.CutShort": [
+    "cutShortCheck"
+   ]
+  }
+ },
+ "control-tracking-response.path-error/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "pathErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Corner": [
+    "pathErrorCheck"
+   ]
+  }
+ },
+ "control-tracking-response.speed-error/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "speedErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.Corner": [
+    "speedErrorCheck"
+   ]
+  }
+ },
+ "control-tracking-response.orientation-error/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "orientationErrorCheck"
+   ]
+  }
+ },
+ "control-tracking-response.path-distance/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.TrackingResponse",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.TrackingResponse.Paths": [
+    "duringPathDistance"
+   ]
+  }
+ },
+ "control-path-distance.distance/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.PathDistance",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.PathDistance.Base": [
+    "distance"
+   ],
+   "Testing.ControlResponse.PathDistance.CircleWithLag": [
+    "distance"
+   ],
+   "Testing.ControlResponse.PathDistance.LineUnequalLags": [
+    "distance"
+   ],
+   "Testing.ControlResponse.PathDistance.ThreeD": [
+    "distance"
+   ],
+   "Testing.ControlResponse.PathDistance.NoWindow": [
+    "distance"
+   ],
+   "Testing.ControlResponse.PathDistance.AtRest": [
+    "distance"
+   ],
+   "Testing.ControlResponse.PathDistance.Delay": [
+    "distance"
+   ]
+  }
+ },
+ "control-path-distance.valid/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.PathDistance",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.PathDistance.Base": [
+    "validCheck"
+   ],
+   "Testing.ControlResponse.PathDistance.CircleWithLag": [
+    "validCheck"
+   ],
+   "Testing.ControlResponse.PathDistance.LineUnequalLags": [
+    "validCheck"
+   ],
+   "Testing.ControlResponse.PathDistance.ThreeD": [
+    "validCheck"
+   ],
+   "Testing.ControlResponse.PathDistance.NoWindow": [
+    "validCheck"
+   ],
+   "Testing.ControlResponse.PathDistance.AtRest": [
+    "validCheck"
+   ],
+   "Testing.ControlResponse.PathDistance.Delay": [
+    "validCheck"
+   ]
+  }
+ },
+ "control-orientation-error.angle/definition": {
+  "section": "3.5",
+  "cls": "Requirements.ControlResponse.ReferenceTracking.OrientationError",
+  "referent": "closed-form",
+  "tests": {
+   "Testing.ControlResponse.OrientationError.Base": [
+    "angleCheck"
+   ],
+   "Testing.ControlResponse.OrientationError.SmallAngle": [
+    "angleCheck"
+   ],
+   "Testing.ControlResponse.OrientationError.Transposed": [
+    "angleCheck"
+   ],
+   "Testing.ControlResponse.OrientationError.TwoAxes": [
+    "angleCheck"
+   ]
+  }
+ },
  "signal-time-monitoring.output/definition": {
   "section": "3.7",
   "cls": "Requirements.SignalAnalysis.TimeMonitoring",

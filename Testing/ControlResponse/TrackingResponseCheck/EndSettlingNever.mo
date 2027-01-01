@@ -45,5 +45,8 @@ model EndSettlingNever "The response rests 1 short of the end point; the window 
 <p>The response rests 1 short of the end point; the window closes before the bound of 3 s.</p>
 <p>MC/DC role: pairs with <code>EndSettling</code> for the band at the close: Violated with margin -bound, although the running value is below the bound</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-settling-time/margin",
+      "control-tracking-response-check.end-settling-time/value",
+      "control-tracking-response-check.end-settling-time/verdict"}));
 end EndSettlingNever;

@@ -17,5 +17,6 @@ model Transposed "Both matrices take vectors from the frame to the world"
 <p>Both matrices take vectors from the frame to the world.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the convention: the same angle</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-orientation-error.angle/definition"}));
 end Transposed;

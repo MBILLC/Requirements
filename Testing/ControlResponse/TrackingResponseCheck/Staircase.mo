@@ -44,5 +44,8 @@ model Staircase "A setpoint in steps every 0.1 s, bridged by a detection window 
 <p>A setpoint in steps every 0.1 s, bridged by a detection window of 0.1 s.</p>
 <p>MC/DC role: pairs with <code>StaircaseNoWindow</code> for <code>detectionWindow</code>: one movement, decided when no step has come for 0.1 s</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/margin",
+      "control-tracking-response-check.tracking-error/value",
+      "control-tracking-response-check.tracking-error/verdict"}));
 end Staircase;

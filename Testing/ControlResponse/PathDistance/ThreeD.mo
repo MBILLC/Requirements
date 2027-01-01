@@ -26,5 +26,7 @@ model ThreeD "A line in space, the point 0.3 and 0.4 beside it"
 <p>A line in space, the point 0.3 and 0.4 beside it.</p>
 <p>MC/DC role: pairs with <code>LineUnequalLags</code> for <code>n = 3</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-path-distance.distance/definition",
+      "control-path-distance.valid/definition"}));
 end ThreeD;

@@ -17,5 +17,6 @@ model Base "The angle grows from 0 to pi"
 <p>The angle grows from 0 to pi.</p>
 <p>MC/DC role: every angle, against a reference that turns as well</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-orientation-error.angle/definition"}));
 end Base;

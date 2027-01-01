@@ -31,5 +31,6 @@ model StaircaseNoWindow "The same setpoint without a detection window"
 <p>The same setpoint without a detection window.</p>
 <p>MC/DC role: pairs with <code>Staircase</code>: every step is a movement of its own, decided at the next sample; the last step has the error 0.8</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/verdict"}));
 end StaircaseNoWindow;

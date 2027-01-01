@@ -55,5 +55,8 @@ model SecondExceeds "Only the second movement exceeds the bound"
 <p>Only the second movement exceeds the bound.</p>
 <p>MC/DC role: pairs with <code>ErrorExceeded</code> for the movement: one violation is enough, whatever came before</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.tracking-error/margin",
+      "control-tracking-response-check.tracking-error/value",
+      "control-tracking-response-check.tracking-error/verdict"}));
 end SecondExceeds;

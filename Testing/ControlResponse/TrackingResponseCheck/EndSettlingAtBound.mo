@@ -45,5 +45,8 @@ model EndSettlingAtBound "Back in the band after exactly the bound, 1.5 s"
 <p>Back in the band after exactly the bound, 1.5 s.</p>
 <p>MC/DC role: pairs with <code>EndSettlingExceeded</code>: the bound itself is allowed</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-settling-time/margin",
+      "control-tracking-response-check.end-settling-time/value",
+      "control-tracking-response-check.end-settling-time/verdict"}));
 end EndSettlingAtBound;

@@ -49,5 +49,8 @@ model TimeLagSlowPart "A movement with a slow part below speedMin, signalled by 
 <p>A movement with a slow part below speedMin, signalled by a Boolean.</p>
 <p>MC/DC role: pairs with <code>TimeLagSlowPartCounts</code> for <code>speedMin</code>: the slow part has no time lag</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.time-lag/margin",
+      "control-tracking-response-check.time-lag/value",
+      "control-tracking-response-check.time-lag/verdict"}));
 end TimeLagSlowPart;

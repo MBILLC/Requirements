@@ -57,5 +57,8 @@ model PathSettleTime "Beside the path in the first 0.6 s of the movement only; t
 <p>Beside the path in the first 0.6 s of the movement only; the first 1.5 s do not count.</p>
 <p>MC/DC role: pairs with <code>PathErrorExceeded</code> for <code>settleTime</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/margin",
+      "control-tracking-response-check.path-error/value",
+      "control-tracking-response-check.path-error/verdict"}));
 end PathSettleTime;

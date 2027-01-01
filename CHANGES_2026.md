@@ -41,7 +41,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.24.0 | 2026-12-29 | Tests that check the library against its definitions (package `Testing`), a credibility report, and the fixes of what the tests found |
 | 0.25.0 | 2026-12-30 | Rising edges at the start of a phase count; `AfterUntil` refuses simultaneous edges; tests on Modelon Impact |
 | 0.26.0 | 2026-12-31 | The FFT blocks use `evaluationTime` in a tool without `terminal()`; the credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's |
-| 0.27.0 | not released yet | New package `ControlResponse`; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly |
+| 0.27.0 | not released yet | New package `ControlResponse`; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly; new blocks for disturbance rejection and reference tracking |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
@@ -263,7 +263,19 @@ This release changes requirement semantics.
 - New partial block `Interfaces.PartialResponseWindowCheck`: the decision for one metric in the window after an event.
 - New examples `Examples.Elementary.DisturbanceRejection.LoadStep`, a loop that follows its setpoint well and needs 151 s to recover
   from a load, and `LoadConnected`, a disturbance given by an event.
-- `Testing` has 517 tests and 47 refusal cases.
+- **New package `ControlResponse.ReferenceTracking`** for a response that follows a moving reference: a setpoint ramp, the speed or
+  position of a servo, or a path in two or three dimensions. `TrackingResponse` finds the movements, from a Boolean or from the speed of
+  the reference, and computes for each the tracking error, its root mean square, the time lag, the path, speed and orientation error,
+  and the overshoot and settling time at the end point. `TrackingResponseCheck` bounds one of them (`Types.TrackingMetric`) and gives a
+  Property and a margin.
+- The path error is the distance to the reference path, whatever the timing (`PathDistance`). The path is searched from `lookBack` before
+  to `lookAhead` after each instant, so the verdict comes `lookAhead` later. A window that is too short only makes the error larger. The
+  path error does not notice a response that is late but on its path: state a tracking error or a time lag beside it.
+- The angle between two frames is in `OrientationError`.
+- Each movement is judged by itself. A movement that is shorter than `settleTime` is not judged.
+- New examples in `Examples.Elementary.ReferenceTracking`: `RampLoop`, `ServoSpeed`, `MillingTable`, `DroneGust` and `RobotTool`. The
+  two robots are those of the Modelica Standard Library, extended.
+- `Testing` has 619 tests and 68 refusal cases.
 
 ---
 ## 0.26.0 — FFT blocks at a fixed instant, and Modelon Impact in the credibility report

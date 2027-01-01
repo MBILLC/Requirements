@@ -17,5 +17,6 @@ model TwoAxes "Turned about x by 90 degrees and about y by 90 degrees"
 <p>Turned about x by 90 degrees and about y by 90 degrees.</p>
 <p>MC/DC role: pairs with <code>Base</code> for two different axes: one rotation by 120 degrees takes one to the other</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-orientation-error.angle/definition"}));
 end TwoAxes;

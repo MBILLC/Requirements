@@ -33,5 +33,6 @@ model EndCutShortSettled "The next movement starts after the response is in the 
 <p>The next movement starts after the response is in the band.</p>
 <p>MC/DC role: pairs with <code>EndCutShort</code>: Satisfied with what was seen until the sample before</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-settling-time/verdict"}));
 end EndCutShortSettled;

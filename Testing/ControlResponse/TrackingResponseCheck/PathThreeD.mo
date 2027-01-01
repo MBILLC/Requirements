@@ -66,5 +66,8 @@ model PathThreeD "Beside the path by 0.3 and above it by 0.4"
 <p>Beside the path by 0.3 and above it by 0.4.</p>
 <p>MC/DC role: pairs with <code>PathError</code> for <code>n = 3</code>: the distance is 0.5</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/margin",
+      "control-tracking-response-check.path-error/value",
+      "control-tracking-response-check.path-error/verdict"}));
 end PathThreeD;

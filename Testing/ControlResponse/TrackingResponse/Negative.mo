@@ -10,5 +10,17 @@ model Negative "The mirrored ramp and response"
 <p>The mirrored ramp and response.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the direction: the same metrics</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response.end-active/definition",
+      "control-tracking-response.end-overshoot/definition",
+      "control-tracking-response.end-settling-time/definition",
+      "control-tracking-response.error/definition",
+      "control-tracking-response.is-moving/definition",
+      "control-tracking-response.lag/definition",
+      "control-tracking-response.n-movements/definition",
+      "control-tracking-response.rms-tracking-error/definition",
+      "control-tracking-response.t-end/definition",
+      "control-tracking-response.t-start/definition",
+      "control-tracking-response.time-lag/definition",
+      "control-tracking-response.tracking-error/definition"}));
 end Negative;

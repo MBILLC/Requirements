@@ -44,5 +44,6 @@ model PathAtBound "Beside the path by exactly the bound"
 <p>Beside the path by exactly the bound.</p>
 <p>MC/DC role: pairs with <code>PathErrorExceeded</code>: the bound itself is allowed</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/verdict"}));
 end PathAtBound;

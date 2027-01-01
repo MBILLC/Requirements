@@ -54,5 +54,8 @@ model TimeLagTwoD "1 behind the reference and 0.75 beside the path"
 <p>1 behind the reference and 0.75 beside the path.</p>
 <p>MC/DC role: pairs with <code>TrackingErrorTwoD</code>: only the part along the path counts for the lag of 0.5 s</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.time-lag/margin",
+      "control-tracking-response-check.time-lag/value",
+      "control-tracking-response-check.time-lag/verdict"}));
 end TimeLagTwoD;

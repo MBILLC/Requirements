@@ -52,5 +52,10 @@ model StaircaseNoWindow "The same steps without a detection window"
 <p>The same steps without a detection window.</p>
 <p>MC/DC role: pairs with <code>Staircase</code>: ten movements</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response.end-active/definition",
+      "control-tracking-response.is-moving/definition",
+      "control-tracking-response.n-movements/definition",
+      "control-tracking-response.t-end/definition",
+      "control-tracking-response.t-start/definition"}));
 end StaircaseNoWindow;

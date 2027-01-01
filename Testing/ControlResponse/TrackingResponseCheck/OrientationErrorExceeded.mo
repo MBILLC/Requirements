@@ -66,5 +66,8 @@ model OrientationErrorExceeded "The tool is turned by 0.1 rad against its refere
 <p>The tool is turned by 0.1 rad against its reference, bound 0.05.</p>
 <p>MC/DC role: pairs with <code>OrientationError</code></p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.orientation-error/margin",
+      "control-tracking-response-check.orientation-error/value",
+      "control-tracking-response-check.orientation-error/verdict"}));
 end OrientationErrorExceeded;

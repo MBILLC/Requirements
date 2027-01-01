@@ -5760,6 +5760,420 @@ Both stop with an error if a metric, a verdict or a margin differs from its expe
 </html>"));
   end DisturbanceRejection;
 
+  package ReferenceTracking "Library of examples asserting the reference-tracking blocks on a ramp, a servo, a milling table, a drone and a robot"
+    extends Modelica.Icons.ExamplesPackage;
+
+    model RampLoop "A temperature loop follows a setpoint ramp with a constant lag"
+      extends Modelica.Icons.Example;
+      import Requirements.Types.Property;
+      import Requirements.Types.TrackingMetric;
+      constant Real T = 10 "Time constant of the closed loop [s]";
+      constant Real D = 120 "Duration of the ramp [s]";
+      constant Real rmsExact = 0.5*T*sqrt(1 - 2*T/D*(1 - exp(-D/T)) + T/(2*D)*(1 - exp(-2*D/T))) "Root mean square of 0.5*T*(1 - exp(-t/T)) over the ramp";
+      Modelica.Blocks.Sources.Ramp setpoint(height=60, duration=D, offset=20, startTime=10) "The setpoint rises at 0.5 K/s"
+        annotation (Placement(transformation(extent={{-200,-10},{-180,10}})));
+      Modelica.Blocks.Math.Feedback error "Setpoint minus temperature"
+        annotation (Placement(transformation(extent={{-160,-10},{-140,10}})));
+      Modelica.Blocks.Math.Gain controller(k=1/T) "Proportional controller"
+        annotation (Placement(transformation(extent={{-120,-10},{-100,10}})));
+      Modelica.Blocks.Continuous.Integrator furnace(initType=Modelica.Blocks.Types.Init.InitialState, y_start=20) "The furnace; its output is the temperature"
+        annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck following(metric=TrackingMetric.TrackingError, bound=6, speedMin=0.1, samplePeriod=0.01)
+        "The temperature shall be within 6 K of the setpoint during the ramp: 5 K, satisfied"
+        annotation (Placement(transformation(extent={{40,70},{80,90}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck lag(metric=TrackingMetric.TimeLag, bound=8, speedMin=0.1, samplePeriod=0.01)
+        "It shall be at most 8 s late: 10 s, violated"
+        annotation (Placement(transformation(extent={{40,40},{80,60}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck overshoot(metric=TrackingMetric.EndOvershoot, bound=1, T_end=30, speedMin=0.1, samplePeriod=0.01)
+        "It shall not pass the end of the ramp by more than 1 K: it does not pass it, satisfied"
+        annotation (Placement(transformation(extent={{40,10},{80,30}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck settling(metric=TrackingMetric.EndSettlingTime, bound=20, T_end=30, band=1, speedMin=0.1, samplePeriod=0.01)
+        "It shall be within 1 K of the end of the ramp after 20 s: 16.1 s, satisfied"
+        annotation (Placement(transformation(extent={{40,-20},{80,0}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponse metrics(T_end=30, band=1, speedMin=0.1, samplePeriod=0.01) "The running metrics"
+        annotation (Placement(transformation(extent={{40,-80},{80,-40}})));
+    equation
+      connect(setpoint.y, error.u1) annotation (Line(points={{-179,0},{-158,0}}, color={0,0,127}));
+      connect(error.y, controller.u) annotation (Line(points={{-141,0},{-122,0}}, color={0,0,127}));
+      connect(controller.y, furnace.u) annotation (Line(points={{-99,0},{-82,0}}, color={0,0,127}));
+      connect(furnace.y, error.u2) annotation (Line(points={{-59,0},{-40,0},{-40,-30},{-150,-30},{-150,-8}}, color={0,0,127}));
+      connect(furnace.y, following.u[1]) annotation (Line(points={{-59,0},{0,0},{0,86},{38,86}}, color={0,0,127}));
+      connect(setpoint.y, following.r[1]) annotation (Line(points={{-179,0},{-170,0},{-170,98},{20,98},{20,81},{38,81}}, color={0,0,127}));
+      connect(furnace.y, lag.u[1]) annotation (Line(points={{-59,0},{0,0},{0,56},{38,56}}, color={0,0,127}));
+      connect(setpoint.y, lag.r[1]) annotation (Line(points={{-179,0},{-170,0},{-170,98},{20,98},{20,51},{38,51}}, color={0,0,127}));
+      connect(furnace.y, overshoot.u[1]) annotation (Line(points={{-59,0},{0,0},{0,26},{38,26}}, color={0,0,127}));
+      connect(setpoint.y, overshoot.r[1]) annotation (Line(points={{-179,0},{-170,0},{-170,98},{20,98},{20,21},{38,21}}, color={0,0,127}));
+      connect(furnace.y, settling.u[1]) annotation (Line(points={{-59,0},{0,0},{0,-4},{38,-4}}, color={0,0,127}));
+      connect(setpoint.y, settling.r[1]) annotation (Line(points={{-179,0},{-170,0},{-170,98},{20,98},{20,-9},{38,-9}}, color={0,0,127}));
+      connect(furnace.y, metrics.u[1]) annotation (Line(points={{-59,0},{0,0},{0,-48},{36,-48}}, color={0,0,127}));
+      connect(setpoint.y, metrics.r[1]) annotation (Line(points={{-179,0},{-170,0},{-170,98},{20,98},{20,-58},{36,-58}}, color={0,0,127}));
+      when time >= 50 then
+        assert(noEvent(following.y == Property.Undecided and overshoot.y == Property.Undefined), "following: undecided during the ramp; overshoot: not applicable before its end");
+        assert(noEvent(lag.y == Property.Violated), "lag: violated as soon as the lag passes 8 s");
+      end when;
+      when time >= 165 then
+        // the closed forms, see the documentation
+        assert(noEvent(abs(metrics.trackingError - 5) < 0.01), "metrics: the tracking error is not 5 K");
+        assert(noEvent(abs(metrics.rmsTrackingError - rmsExact) < 0.01), "metrics: the root mean square error differs from the closed form");
+        assert(noEvent(abs(metrics.timeLag - T) < 0.03), "metrics: the time lag is not the time constant");
+        assert(noEvent(abs(metrics.endOvershoot) < 0.001), "metrics: the temperature passes the end of the ramp");
+        assert(noEvent(abs(metrics.endSettlingTime - T*log(5)) < 0.05), "metrics: the settling time at the end is not 16.1 s");
+        assert(noEvent(following.y == Property.Satisfied and abs(following.margin - 1) < 0.01), "following: satisfied with a margin of 1 K");
+        assert(noEvent(lag.y == Property.Violated and abs(lag.margin + 2) < 0.03), "lag: violated by 2 s");
+        assert(noEvent(overshoot.y == Property.Satisfied and abs(overshoot.margin - 1) < 0.001), "overshoot: satisfied with the whole bound as margin");
+        assert(noEvent(settling.y == Property.Satisfied and abs(settling.margin - 3.906) < 0.05), "settling: satisfied with a margin of 3.9 s");
+      end when;
+      annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-210,-110},{100,110}})),
+        experiment(StopTime=170, Interval=0.05, Tolerance=1e-06), Documentation(info="<html>
+<p>
+A proportional controller on an integrating furnace gives a first-order loop with the time constant T = 10 s. On a ramp of 0.5 K/s the
+temperature is <code>0.5 T (1 - exp(-t/T))</code> below the setpoint: 5 K, which is a lag of T. After the end of the ramp the rest decays
+without overshoot and is below 1 K after <code>T log(5)</code> = 16.1 s.
+</p>
+<p>
+The movement of the setpoint is found from its speed: it moves while it changes by at least 0.1 K/s. The requirement on the lag is
+violated, the three others are satisfied. The simulation stops with an error if a metric, a verdict or a margin differs from the closed
+form.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+    end RampLoop;
+
+    model ServoSpeed "The speed of one axis of the robot r3 against its reference"
+      extends Modelica.Mechanics.MultiBody.Examples.Systems.RobotR3.OneAxis;
+      import Requirements.Types.Property;
+      import Requirements.Types.TrackingMetric;
+      Modelica.Blocks.Sources.RealExpression speed(y=load.w) "The speed of the axis"
+        annotation (Placement(transformation(extent={{100,60},{130,80}})));
+      Modelica.Blocks.Sources.RealExpression speedRef(y=pathPlanning.path.qd[1]) "The reference speed of the axis"
+        annotation (Placement(transformation(extent={{100,40},{130,60}})));
+      Modelica.Blocks.Sources.BooleanExpression moving(y=pathPlanning.path.moving[1]) "= true from the start to the end of the movement"
+        annotation (Placement(transformation(extent={{100,20},{130,40}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck following(metric=TrackingMetric.TrackingError, bound=0.1, useMoving=true)
+        "The speed shall be within 0.1 rad/s of its reference during the whole movement: 0.089, satisfied"
+        annotation (Placement(transformation(extent={{180,50},{220,70}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck overshoot(metric=TrackingMetric.EndOvershoot, bound=0.05, speedMin=1, T_end=0.3)
+        "After each ramp the speed shall not pass its new value by more than 0.05 rad/s: 0.08, violated"
+        annotation (Placement(transformation(extent={{180,10},{220,30}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponse metrics(useMoving=true, T_end=0.3, band=0.1) "The running metrics of the whole movement"
+        annotation (Placement(transformation(extent={{180,-50},{220,-10}})));
+    equation
+      connect(speed.y, following.u[1]) annotation (Line(points={{131.5,70},{150,70},{150,66},{178,66}}, color={0,0,127}));
+      connect(speedRef.y, following.r[1]) annotation (Line(points={{131.5,50},{156,50},{156,61},{178,61}}, color={0,0,127}));
+      connect(moving.y, following.moving) annotation (Line(points={{131.5,30},{162,30},{162,56},{178,56}}, color={255,0,255}));
+      connect(speed.y, overshoot.u[1]) annotation (Line(points={{131.5,70},{150,70},{150,26},{178,26}}, color={0,0,127}));
+      connect(speedRef.y, overshoot.r[1]) annotation (Line(points={{131.5,50},{156,50},{156,21},{178,21}}, color={0,0,127}));
+      connect(speed.y, metrics.u[1]) annotation (Line(points={{131.5,70},{150,70},{150,-18},{176,-18}}, color={0,0,127}));
+      connect(speedRef.y, metrics.r[1]) annotation (Line(points={{131.5,50},{156,50},{156,-28},{176,-28}}, color={0,0,127}));
+      connect(moving.y, metrics.moving) annotation (Line(points={{131.5,30},{162,30},{162,-38},{176,-38}}, color={255,0,255}));
+      when time >= 1.35 then
+        // expected values from a simulation: the axis has no closed form
+        assert(noEvent(abs(metrics.trackingError - 0.0891) < 0.001 and abs(metrics.rmsTrackingError - 0.0200) < 0.0005), "metrics: the tracking errors changed");
+        assert(noEvent(metrics.nMovements == 1 and overshoot.response.nMovements == 2), "one movement of the axis, two ramps of its speed");
+        assert(noEvent(following.y == Property.Satisfied), "following: satisfied");
+        assert(noEvent(overshoot.y == Property.Violated and abs(overshoot.value - 0.0801) < 0.001), "overshoot: violated by 0.03 rad/s");
+      end when;
+      annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{240,100}})),
+        experiment(StopTime=1.4, Interval=0.001, Tolerance=1e-06), Documentation(info="<html>
+<p>
+The model <a href=\"modelica://Modelica.Mechanics.MultiBody.Examples.Systems.RobotR3.OneAxis\">OneAxis</a> of the Modelica Standard Library,
+extended by requirements on the speed of the axis. A servo needs no block of its own: the speed is u and its reference is r.
+</p>
+<p>
+The reference speed rises to 3 rad/s in 0.3 s, stays there for 0.4 s and falls to 0 in 0.3 s. There are two ways to say when the
+reference moves, and they answer different questions:
+</p>
+<ul>
+<li> <b>following</b> takes the Boolean of the path planning, which is true during the whole movement of the axis. The speed must
+     stay close to its reference all the time.</li>
+<li> <b>overshoot</b> finds the phases in which the <i>reference speed</i> changes, by at least 1 rad/s&sup2;. These are the two ramps,
+     and the end point of each is the speed it ends at.</li>
+</ul>
+<p>
+The speed stays within 0.089 rad/s of its reference but passes the end of a ramp by 0.080 rad/s, which violates the second requirement. The
+axis has no closed form; the expected values come from a simulation, and the run stops with an error if they change.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+    end ServoSpeed;
+
+    model MillingTable "Two axes with a lag follow a corner, a slanted line and a circle: path error and feed rate"
+      extends Modelica.Icons.Example;
+      import Requirements.Types.Property;
+      import Requirements.Types.TrackingMetric;
+      constant Real v = 0.1 "Feed rate [m/s]";
+      constant Real T = 0.02 "Lag of an axis [s]";
+      constant Real dT = 0.01 "Additional lag of the second axis on the slanted line [s]";
+      constant Real R = 0.05 "Radius of the circle [m]";
+      Modelica.Blocks.Sources.CombiTimeTable corner(table=[0, 0, 0; 0.5, 0, 0; 1.5, v, 0; 2.5, v, v; 4, v, v]) "Along x, then along y: a corner of 90 degrees"
+        annotation (Placement(transformation(extent={{-200,50},{-180,70}})));
+      Modelica.Blocks.Sources.CombiTimeTable line(table=[0, 0, 0; 0.5, 0, 0; 2.5, 2*v/sqrt(2), 2*v/sqrt(2); 4, 2*v/sqrt(2), 2*v/sqrt(2)]) "A line at 45 degrees"
+        annotation (Placement(transformation(extent={{-200,-10},{-180,10}})));
+      Modelica.Blocks.Sources.Cosine circle[2](each amplitude=R, each f=v/R/(2*Modelica.Constants.pi), phase={0, -Modelica.Constants.pi/2}) "A circle"
+        annotation (Placement(transformation(extent={{-200,-70},{-180,-50}})));
+      Modelica.Blocks.Sources.BooleanTable milling(table={0.5, 3.5}) "= true while the tool mills the circle"
+        annotation (Placement(transformation(extent={{-200,-100},{-180,-80}})));
+      Modelica.Blocks.Continuous.FirstOrder axesCorner[2](each T=T, each initType=Modelica.Blocks.Types.Init.InitialState) "The position loops of the two axes"
+        annotation (Placement(transformation(extent={{-140,50},{-120,70}})));
+      Modelica.Blocks.Continuous.FirstOrder axesLine[2](T={T, T + dT}, each initType=Modelica.Blocks.Types.Init.InitialState) "The same, the second axis slower"
+        annotation (Placement(transformation(extent={{-140,-10},{-120,10}})));
+      Modelica.Blocks.Continuous.FirstOrder axesCircle[2](each T=T, each initType=Modelica.Blocks.Types.Init.InitialState, y_start={R, 0}) "The same as for the corner"
+        annotation (Placement(transformation(extent={{-140,-70},{-120,-50}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck cornerPath(n=2, metric=TrackingMetric.PathError, bound=5e-4, speedMin=0.01, lookBack=0.1, lookAhead=0.02, scale=1e-4)
+        "The tool shall be within 0.5 mm of the corner: it cuts it by 0.74 mm, violated"
+        annotation (Placement(transformation(extent={{0,70},{40,90}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck cornerError(n=2, metric=TrackingMetric.TrackingError, bound=3e-3, speedMin=0.01, scale=1e-4)
+        "It shall be within 3 mm of the reference at every instant: 2 mm, satisfied"
+        annotation (Placement(transformation(extent={{0,40},{40,60}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck linePath(n=2, metric=TrackingMetric.PathError, bound=6e-4, speedMin=0.01, lookBack=0.1, lookAhead=0.02, scale=1e-4)
+        "The tool shall be within 0.6 mm of the line: 0.5 mm, satisfied"
+        annotation (Placement(transformation(extent={{0,-10},{40,10}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck circlePath(n=2, metric=TrackingMetric.PathError, bound=5e-5, useMoving=true, lookBack=0.1, lookAhead=0.02, scale=1e-4)
+        "The tool shall be within 0.05 mm of the circle: 0.04 mm, satisfied"
+        annotation (Placement(transformation(extent={{0,-50},{40,-30}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck circleFeed(n=2, metric=TrackingMetric.SpeedError, bound=1e-3, useMoving=true, scale=1e-3)
+        "The feed rate shall be within 1 mm/s of 100 mm/s: 0.08 mm/s, satisfied"
+        annotation (Placement(transformation(extent={{0,-90},{40,-70}})));
+    equation
+      connect(corner.y, axesCorner.u) annotation (Line(points={{-179,60},{-142,60}}, color={0,0,127}));
+      connect(line.y, axesLine.u) annotation (Line(points={{-179,0},{-142,0}}, color={0,0,127}));
+      connect(circle.y, axesCircle.u) annotation (Line(points={{-179,-60},{-142,-60}}, color={0,0,127}));
+      connect(axesCorner.y, cornerPath.u) annotation (Line(points={{-119,60},{-60,60},{-60,86},{-2,86}}, color={0,0,127}));
+      connect(corner.y, cornerPath.r) annotation (Line(points={{-179,60},{-160,60},{-160,81},{-2,81}}, color={0,0,127}));
+      connect(axesCorner.y, cornerError.u) annotation (Line(points={{-119,60},{-60,60},{-60,56},{-2,56}}, color={0,0,127}));
+      connect(corner.y, cornerError.r) annotation (Line(points={{-179,60},{-160,60},{-160,40},{-50,40},{-50,51},{-2,51}}, color={0,0,127}));
+      connect(axesLine.y, linePath.u) annotation (Line(points={{-119,0},{-60,0},{-60,6},{-2,6}}, color={0,0,127}));
+      connect(line.y, linePath.r) annotation (Line(points={{-179,0},{-160,0},{-160,-20},{-50,-20},{-50,1},{-2,1}}, color={0,0,127}));
+      connect(axesCircle.y, circlePath.u) annotation (Line(points={{-119,-60},{-60,-60},{-60,-34},{-2,-34}}, color={0,0,127}));
+      connect(circle.y, circlePath.r) annotation (Line(points={{-179,-60},{-160,-60},{-160,-39},{-2,-39}}, color={0,0,127}));
+      connect(milling.y, circlePath.moving) annotation (Line(points={{-179,-90},{-40,-90},{-40,-44},{-2,-44}}, color={255,0,255}));
+      connect(axesCircle.y, circleFeed.u) annotation (Line(points={{-119,-60},{-60,-60},{-60,-74},{-2,-74}}, color={0,0,127}));
+      connect(circle.y, circleFeed.r) annotation (Line(points={{-179,-60},{-160,-60},{-160,-79},{-2,-79}}, color={0,0,127}));
+      connect(milling.y, circleFeed.moving) annotation (Line(points={{-179,-90},{-40,-90},{-40,-84},{-2,-84}}, color={255,0,255}));
+      when time >= 3.8 then
+        // the closed forms, see the documentation
+        assert(noEvent(abs(cornerPath.value - v*T*exp(-1)) < 2.5e-5), "cornerPath: the largest path error is not v*T/e");
+        assert(noEvent(abs(cornerError.value - v*T) < 1e-5), "cornerError: the largest tracking error is not v*T");
+        assert(noEvent(abs(linePath.value - v*dT/2) < 1e-6), "linePath: the path error is not v*dT/2");
+        assert(noEvent(abs(circlePath.value - R*(1 - 1/sqrt(1 + (v*T/R)^2))) < 2e-6), "circlePath: the path error is not R*(1 - 1/sqrt(1 + (w*T)^2))");
+        assert(noEvent(abs(circleFeed.value - v*(1 - 1/sqrt(1 + (v*T/R)^2))) < 2e-6), "circleFeed: the feed rate error is not v*(1 - 1/sqrt(1 + (w*T)^2))");
+        assert(noEvent(cornerPath.y == Property.Violated and cornerPath.margin < 0), "cornerPath: the corner is cut by more than 0.5 mm, violated");
+        assert(noEvent(cornerError.y == Property.Satisfied and linePath.y == Property.Satisfied and circlePath.y == Property.Satisfied and circleFeed.y == Property.Satisfied), "the four others: satisfied");
+      end when;
+      annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-210,-110},{60,110}})),
+        experiment(StopTime=4, Interval=0.002, Tolerance=1e-08), Documentation(info="<html>
+<p>
+The position loops of the two axes of a milling table, each a first-order lag of T = 20 ms, at the feed rate v = 100 mm/s. Three contours
+with known closed forms:
+</p>
+<ul>
+<li> A corner of 90 degrees is cut by at most <code>v T/e</code> = 0.74 mm. The tool is 2 mm behind its reference all the time, but
+     on a straight piece that does not show in the workpiece.</li>
+<li> On a line at 45 degrees equal lags would give no path error. Here the second axis is 10 ms slower: <code>v dT/2</code> = 0.5 mm.</li>
+<li> On a circle of 50 mm the tool moves on a smaller circle, by <code>R (1 - 1/&radic;(1 + (v T/R)&sup2;))</code> = 0.04 mm, and its feed
+     rate is lower by the same ratio.</li>
+</ul>
+<p>
+The path error says what the workpiece looks like, the tracking error what the axes do. The path is searched 0.1 s back, five times the
+lag, and 0.02 s ahead. The simulation stops with an error if a metric or a verdict differs from the closed form.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+    end MillingTable;
+
+    model DroneGust "A drone on a helix is hit by a gust: limits for the horizontal and the vertical error, and the recovery"
+      extends Modelica.Icons.Example;
+      import Requirements.Types.DisturbanceMetric;
+      import Requirements.Types.Property;
+      import Requirements.Types.TrackingMetric;
+      constant Real w = 2 "Natural frequency of the position control [rad/s]";
+      constant Real D = 0.7 "Damping ratio of the position control";
+      constant Real R = 5 "Radius of the helix [m]";
+      constant Real W = 0.4 "Angular speed on the helix [rad/s]";
+      constant Real climb = 0.5 "Climb rate [m/s]";
+      constant Real a[3] = {1, 0, 0.4} "Acceleration of the drone by the gust [m/s2]";
+      constant Real peakPerUnit = (1 + exp(-Modelica.Constants.pi*D/sqrt(1 - D^2)))/w^2 "Largest deviation for a gust of 1 m/s2 [m]";
+      Modelica.Blocks.Interfaces.RealOutput r[3] = {R*cos(W*time), R*sin(W*time), climb*time} "The reference: a helix"
+        annotation (Placement(transformation(extent={{-140,50},{-120,70}})));
+      Modelica.Blocks.Interfaces.RealOutput p[3](start={R, 0, 0}, each fixed=true) "The position of the drone, a point mass"
+        annotation (Placement(transformation(extent={{-140,-10},{-120,10}})));
+      Real s[3](start={0, R*W, climb}, each fixed=true) "Its velocity";
+      Modelica.Blocks.Sources.BooleanStep gust(startTime=10) "The gust starts at 10 s and stays"
+        annotation (Placement(transformation(extent={{-160,-70},{-140,-50}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck horizontal(n=2, metric=TrackingMetric.TrackingError, bound=0.3, speedMin=0.1)
+        "The horizontal error shall be at most 0.3 m: 0.26 m, satisfied"
+        annotation (Placement(transformation(extent={{0,70},{40,90}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck vertical(metric=TrackingMetric.TrackingError, bound=0.1, speedMin=0.1)
+        "The vertical error shall be at most 0.1 m: 0.105 m, violated"
+        annotation (Placement(transformation(extent={{0,40},{40,60}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck path(n=3, metric=TrackingMetric.PathError, bound=0.3, speedMin=0.1, lookBack=0.5, lookAhead=0.5)
+        "The drone shall be within 0.3 m of the helix, whatever the timing: satisfied"
+        annotation (Placement(transformation(extent={{0,10},{40,30}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck peak(useEvent=true, metric=DisturbanceMetric.PeakDeviation, bound=0.3, T_window=8, band=0.27)
+        "The deviation in the direction x after the gust shall be at most 0.3 m: 0.26 m, satisfied"
+        annotation (Placement(transformation(extent={{0,-50},{40,-30}})));
+      Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck residual(useEvent=true, metric=DisturbanceMetric.ResidualDeviation, bound=0.2, T_window=8, band=0.27)
+        "The deviation in the direction x 8 s after the gust shall be at most 0.2 m: 0.25 m, violated"
+        annotation (Placement(transformation(extent={{0,-80},{40,-60}})));
+    equation
+      der(p) = s;
+      // position control with the velocity and the acceleration of the reference fed forward
+      der(s) = {-R*W^2*cos(W*time), -R*W^2*sin(W*time), 0} + w^2*(r - p) + 2*D*w*({-R*W*sin(W*time), R*W*cos(W*time), climb} - s) + (if gust.y then a else zeros(3));
+      connect(p[1:2], horizontal.u) annotation (Line(points={{-130,0},{-40,0},{-40,86},{-2,86}}, color={0,0,127}));
+      connect(r[1:2], horizontal.r) annotation (Line(points={{-130,60},{-60,60},{-60,81},{-2,81}}, color={0,0,127}));
+      connect(p[3], vertical.u[1]) annotation (Line(points={{-130,0},{-40,0},{-40,56},{-2,56}}, color={0,0,127}));
+      connect(r[3], vertical.r[1]) annotation (Line(points={{-130,60},{-60,60},{-60,51},{-2,51}}, color={0,0,127}));
+      connect(p, path.u) annotation (Line(points={{-130,0},{-40,0},{-40,26},{-2,26}}, color={0,0,127}));
+      connect(r, path.r) annotation (Line(points={{-130,60},{-60,60},{-60,21},{-2,21}}, color={0,0,127}));
+      connect(p[1], peak.u) annotation (Line(points={{-130,0},{-40,0},{-40,-34},{-2,-34}}, color={0,0,127}));
+      connect(r[1], peak.yRef) annotation (Line(points={{-130,60},{-60,60},{-60,-39},{-2,-39}}, color={0,0,127}));
+      connect(gust.y, peak.event) annotation (Line(points={{-139,-60},{-80,-60},{-80,-49},{-2,-49}}, color={255,0,255}));
+      connect(p[1], residual.u) annotation (Line(points={{-130,0},{-40,0},{-40,-64},{-2,-64}}, color={0,0,127}));
+      connect(r[1], residual.yRef) annotation (Line(points={{-130,60},{-60,60},{-60,-69},{-2,-69}}, color={0,0,127}));
+      connect(gust.y, residual.event) annotation (Line(points={{-139,-60},{-80,-60},{-80,-79},{-2,-79}}, color={255,0,255}));
+      when time >= 9 then
+        assert(noEvent(horizontal.value < 1e-3 and vertical.value < 1e-3 and path.value < 1e-3), "the drone is not on its reference before the gust");
+        assert(noEvent(peak.y == Property.Undefined), "peak: not applicable before the gust");
+      end when;
+      when time >= 18.5 then
+        // the closed forms, see the documentation
+        assert(noEvent(abs(horizontal.value - peakPerUnit*a[1]) < 1e-3), "horizontal: the largest error differs from the closed form");
+        assert(noEvent(abs(vertical.value - peakPerUnit*a[3]) < 1e-3), "vertical: the largest error differs from the closed form");
+        assert(noEvent(path.value < sqrt(horizontal.value^2 + vertical.value^2)), "path: the distance to the path is larger than the tracking error");
+        assert(noEvent(abs(residual.value - a[1]/w^2) < 1e-3), "residual: the steady deviation is not a/w^2");
+        assert(noEvent(horizontal.y == Property.Undecided and path.y == Property.Undecided), "horizontal, path: undecided as long as the reference moves");
+        assert(noEvent(vertical.y == Property.Violated), "vertical: violated although the movement goes on");
+        assert(noEvent(peak.y == Property.Satisfied and residual.y == Property.Violated), "peak: satisfied, residual: violated");
+      end when;
+      annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-170,-100},{60,100}})),
+        experiment(StopTime=20, Interval=0.005, Tolerance=1e-08), Documentation(info="<html>
+<p>
+A drone, taken as a point mass with a position controller, flies a helix exactly until a gust accelerates it at 10 s. The gust stays, and
+the controller has no integral action, so the drone settles <code>a/w&sup2;</code> beside its reference: 0.25 m horizontally and 0.1 m
+vertically. The largest deviation is <code>a/w&sup2; (1 + exp(-&pi; D/&radic;(1 - D&sup2;)))</code>, 5 % more.
+</p>
+<p>
+Limits that differ between the horizontal and the vertical direction need two checks, one with n = 2 on x and y and one with n = 1 on
+z. The requirement on the height is violated.
+</p>
+<p>
+The same gust is a disturbance for <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection\">DisturbanceRejection</a>: the
+Boolean is its event. The reference of the deviation moves, which that block allows.
+</p>
+<p>
+The helix does not end in this run, so the two requirements that hold are still Undecided at the end: the movement has not been judged to
+its end, and a report must call them untested. The simulation stops with an error if a value or a verdict differs from the closed form.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+    end DroneGust;
+
+    model RobotTool "The tool of the robot r3 in space: position, path and orientation against an ideal robot"
+      extends Modelica.Mechanics.MultiBody.Examples.Systems.RobotR3.FullRobot(mechanics(animation=false));
+      import Requirements.Types.Property;
+      import Requirements.Types.TrackingMetric;
+      Modelica.Mechanics.MultiBody.Examples.Systems.RobotR3.Utilities.MechanicalStructure ideal(mLoad=mLoad, rLoad=rLoad, g=g, animation=false)
+        "The same arm, driven exactly along the reference angles: its tool is the reference"
+        annotation (Placement(transformation(extent={{160,-30},{220,30}})));
+      Modelica.Mechanics.Rotational.Sources.Move move[6] "The reference angles, speeds and accelerations"
+        annotation (Placement(transformation(extent={{120,-10},{140,10}})));
+      Modelica.Blocks.Interfaces.RealOutput tool[3] = mechanics.load.frame_b.r_0 "Position of the load"
+        annotation (Placement(transformation(extent={{240,60},{260,80}})));
+      Modelica.Blocks.Interfaces.RealOutput toolRef[3] = ideal.load.frame_b.r_0 "Position of the load of the ideal arm"
+        annotation (Placement(transformation(extent={{240,30},{260,50}})));
+      Modelica.Blocks.Interfaces.RealOutput T[3, 3] = mechanics.load.frame_b.R.T "Orientation of the load"
+        annotation (Placement(transformation(extent={{240,-50},{260,-30}})));
+      Modelica.Blocks.Interfaces.RealOutput TRef[3, 3] = ideal.load.frame_b.R.T "Orientation of the load of the ideal arm"
+        annotation (Placement(transformation(extent={{240,-80},{260,-60}})));
+      Modelica.Blocks.Interfaces.BooleanOutput moving = pathPlanning.path.moving[1] "= true while the reference moves"
+        annotation (Placement(transformation(extent={{240,-10},{260,10}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck position(n=3, metric=TrackingMetric.TrackingError, bound=0.02, useMoving=true, scale=1e-3)
+        "The tool shall be within 20 mm of its reference at every instant: 22 mm, violated"
+        annotation (Placement(transformation(extent={{320,70},{360,90}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck path(n=3, metric=TrackingMetric.PathError, bound=0.015, useMoving=true, lookBack=0.1, lookAhead=0.1, scale=1e-3)
+        "The tool shall be within 15 mm of its path: 14.5 mm, satisfied"
+        annotation (Placement(transformation(extent={{320,40},{360,60}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck orientation(n=3, metric=TrackingMetric.OrientationError, bound=Modelica.Units.Conversions.from_deg(2), useMoving=true,
+        scale=Modelica.Units.Conversions.from_deg(1))
+        "The tool shall be turned by at most 2 degrees against its reference: 1.8 degrees, satisfied"
+        annotation (Placement(transformation(extent={{320,-20},{360,0}})));
+      Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck settling(n=3, metric=TrackingMetric.EndSettlingTime, bound=0.1, band=5e-3, T_end=0.4, useMoving=true, scale=0.01)
+        "The tool shall be within 5 mm of the end point 0.1 s after the movement: after 0.035 s, satisfied"
+        annotation (Placement(transformation(extent={{320,-70},{360,-50}})));
+    equation
+      for i in 1:6 loop
+        move[i].u = {pathPlanning.path.q[i], pathPlanning.path.qd[i], pathPlanning.path.qdd[i]};
+      end for;
+      connect(move[1].flange, ideal.axis1) annotation (Line(points={{140,0},{150,0},{150,-25.5},{158.5,-25.5}}, color={0,0,0}));
+      connect(move[2].flange, ideal.axis2) annotation (Line(points={{140,0},{150,0},{150,-16.5},{158.5,-16.5}}, color={0,0,0}));
+      connect(move[3].flange, ideal.axis3) annotation (Line(points={{140,0},{150,0},{150,-7.5},{158.5,-7.5}}, color={0,0,0}));
+      connect(move[4].flange, ideal.axis4) annotation (Line(points={{140,0},{150,0},{150,1.5},{158.5,1.5}}, color={0,0,0}));
+      connect(move[5].flange, ideal.axis5) annotation (Line(points={{140,0},{150,0},{150,10.5},{158.5,10.5}}, color={0,0,0}));
+      connect(move[6].flange, ideal.axis6) annotation (Line(points={{140,0},{150,0},{150,19.5},{158.5,19.5}}, color={0,0,0}));
+      connect(tool, position.u) annotation (Line(points={{250,70},{280,70},{280,86},{318,86}}, color={0,0,127}));
+      connect(toolRef, position.r) annotation (Line(points={{250,40},{288,40},{288,81},{318,81}}, color={0,0,127}));
+      connect(moving, position.moving) annotation (Line(points={{250,0},{296,0},{296,76},{318,76}}, color={255,0,255}));
+      connect(tool, path.u) annotation (Line(points={{250,70},{280,70},{280,56},{318,56}}, color={0,0,127}));
+      connect(toolRef, path.r) annotation (Line(points={{250,40},{288,40},{288,51},{318,51}}, color={0,0,127}));
+      connect(moving, path.moving) annotation (Line(points={{250,0},{296,0},{296,46},{318,46}}, color={255,0,255}));
+      connect(tool, orientation.u) annotation (Line(points={{250,70},{280,70},{280,-4},{318,-4}}, color={0,0,127}));
+      connect(toolRef, orientation.r) annotation (Line(points={{250,40},{288,40},{288,-9},{318,-9}}, color={0,0,127}));
+      connect(moving, orientation.moving) annotation (Line(points={{250,0},{296,0},{296,-14},{318,-14}}, color={255,0,255}));
+      connect(T, orientation.T) annotation (Line(points={{250,-40},{304,-40},{304,-18},{318,-18}}, color={0,0,127}));
+      connect(TRef, orientation.TRef) annotation (Line(points={{250,-70},{310,-70},{310,-22},{318,-22}}, color={0,0,127}));
+      connect(tool, settling.u) annotation (Line(points={{250,70},{280,70},{280,-54},{318,-54}}, color={0,0,127}));
+      connect(toolRef, settling.r) annotation (Line(points={{250,40},{288,40},{288,-59},{318,-59}}, color={0,0,127}));
+      connect(moving, settling.moving) annotation (Line(points={{250,0},{296,0},{296,-64},{318,-64}}, color={255,0,255}));
+      when time >= 1.78 then
+        // expected values from a separate evaluation of the trajectories of both arms, see the documentation
+        assert(noEvent(abs(position.value - 0.02224) < 5e-5), "position: the largest position error is not 22.2 mm");
+        assert(noEvent(abs(path.value - 0.01445) < 5e-5), "path: the largest distance to the path is not 14.5 mm");
+        assert(noEvent(abs(orientation.value - Modelica.Units.Conversions.from_deg(1.825)) < 1e-4), "orientation: the largest angle is not 1.825 degrees");
+        assert(noEvent(position.y == Property.Violated and path.y == Property.Satisfied), "position: violated, path: satisfied");
+        assert(noEvent(orientation.y == Property.Satisfied and settling.y == Property.Satisfied), "orientation, settling: satisfied");
+      end when;
+      annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{380,100}})),
+        experiment(StopTime=1.8, Interval=0.001, Tolerance=1e-06), Documentation(info="<html>
+<p>
+The model <a href=\"modelica://Modelica.Mechanics.MultiBody.Examples.Systems.RobotR3.FullRobot\">FullRobot</a> of the Modelica Standard
+Library, extended and not changed. Its reference exists as six joint angles only. A second arm without motors and gears is driven exactly
+along these angles; its load is the reference in space for the load of the real arm.
+</p>
+<p>
+The tool is up to 22.2 mm away from its reference, which violates the first requirement, but only up to 14.5 mm away from its path: a part
+of the error is time. It is turned by up to 1.8 degrees. After the movement it is within 5 mm of the end point after 0.035 s.
+</p>
+<p>
+The robot has no closed form. The expected values were computed outside the library from the trajectories of both arms: the largest
+distance of the two positions, the distance to the whole reference path, and the angle between the two frames.
+</p>
+<p>
+FullRobot ends the simulation itself, <b>refSwingTime</b> = 0.5 s after the movement, at 1.856 s. The window for the end point, 0.4 s, and
+lookAhead, 0.1 s, must be shorter than that; otherwise the requirement is untested. Set refSwingTime for a longer window.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+    end RobotTool;
+    annotation (Documentation(info="<html>
+<p>
+The blocks of <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking\">ControlResponse.ReferenceTracking</a> on five plants:
+</p>
+<ul>
+<li> <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking.RampLoop\">RampLoop</a>: a temperature loop on a setpoint ramp,</li>
+<li> <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking.ServoSpeed\">ServoSpeed</a>: the speed of one axis of a robot,</li>
+<li> <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking.MillingTable\">MillingTable</a>: a corner, a line and a circle in the plane,</li>
+<li> <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking.DroneGust\">DroneGust</a>: a helix in space and a gust,</li>
+<li> <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking.RobotTool\">RobotTool</a>: the tool of a robot with six axes, in position and orientation.</li>
+</ul>
+<p>
+The ramp, the milling table and the drone have closed forms. The two robots have none: their expected values come from a simulation, and
+for the tool of the robot from a separate evaluation of the trajectories. All stop with an error if a value or a verdict differs, so they
+also serve as regression tests.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end ReferenceTracking;
+
   package LinearAnalysis "Library of examples asserting the eigenvalue blocks on a shipped second-order state matrix"
     extends Modelica.Icons.ExamplesPackage;
 

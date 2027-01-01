@@ -46,5 +46,8 @@ model StaircaseTight "The same with a bound of 0.25 s"
 <p>The same with a bound of 0.25 s.</p>
 <p>MC/DC role: pairs with <code>StaircaseSettling</code>: 0.3 s from the last step is too long</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.end-settling-time/margin",
+      "control-tracking-response-check.end-settling-time/value",
+      "control-tracking-response-check.end-settling-time/verdict"}));
 end StaircaseTight;

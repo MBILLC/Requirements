@@ -69,5 +69,13 @@ model CutShort "The next movement starts 1 s after the first has ended"
 <p>The next movement starts 1 s after the first has ended.</p>
 <p>MC/DC role: pairs with <code>Base</code> for the end of the window: the metrics of the movement start again, those of the end point hold until the next end</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response.cut-short/definition",
+      "control-tracking-response.end-active/definition",
+      "control-tracking-response.end-overshoot/definition",
+      "control-tracking-response.end-settling-time/definition",
+      "control-tracking-response.is-moving/definition",
+      "control-tracking-response.n-movements/definition",
+      "control-tracking-response.time-lag/definition",
+      "control-tracking-response.tracking-error/definition"}));
 end CutShort;

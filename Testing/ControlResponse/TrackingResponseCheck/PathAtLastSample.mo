@@ -44,5 +44,6 @@ model PathAtLastSample "Beside the path only from the last sample that sees the 
 <p>Beside the path only from the last sample that sees the reference move.</p>
 <p>MC/DC role: pairs with <code>PathAfterEnd</code>: that sample counts</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
-</html>"));
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"control-tracking-response-check.path-error/verdict"}));
 end PathAtLastSample;
