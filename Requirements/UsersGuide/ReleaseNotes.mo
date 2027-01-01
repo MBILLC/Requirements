@@ -472,6 +472,8 @@ See the release note of each version, linked in the table above.
 <li> Each movement is judged by itself. A movement that is shorter than <code>settleTime</code> is not judged.</li>
 <li> New examples in <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking\">Examples.Elementary.ReferenceTracking</a>: <code>RampLoop</code>, <code>ServoSpeed</code>, <code>MillingTable</code>, <code>DroneGust</code> and <code>RobotTool</code>. The two robots are those of the
      Modelica Standard Library, extended.</li>
+<li> New unit type <a href=\"modelica://Requirements.Units.NonSI.TemperatureSlope_Kpmin\">Units.NonSI.TemperatureSlope_Kpmin</a> and conversions <a href=\"modelica://Requirements.Units.Conversions.from_Kpmin\">from_Kpmin</a> and
+     <a href=\"modelica://Requirements.Units.Conversions.to_Kpmin\">to_Kpmin</a>: heating and cooling rates in K/min.</li>
 <li> <code>Testing</code> has 622 tests and 70 refusal cases.</li>
 </ul>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>

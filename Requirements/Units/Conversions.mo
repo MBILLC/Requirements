@@ -1044,6 +1044,32 @@ package Conversions "Conversion functions to/from the non-SI units of Requiremen
 </html>"));
   end from_barps;
 
+  function to_Kpmin "Convert from kelvin per second to kelvin per minute"
+    extends Modelica.Units.Icons.Conversion;
+    input SI.TemperatureSlope K_s "Value in kelvin per second";
+    output NonSI.TemperatureSlope_Kpmin K_min "Value in kelvin per minute";
+  algorithm
+    K_min := 60*K_s;
+    annotation (Inline=true, Documentation(info="<html>
+<p>Convert from kelvin per second to kelvin per minute: <code>K_min := 60*K_s</code>. The input <code>K_s</code> is the value in kelvin per second (type <a href=\"modelica://Modelica.Units.SI.TemperatureSlope\">Modelica.Units.SI.TemperatureSlope</a>), the output <code>K_min</code> the value in kelvin per minute (type <a href=\"modelica://Requirements.Units.NonSI.TemperatureSlope_Kpmin\">NonSI.TemperatureSlope_Kpmin</a>). The inverse is <a href=\"modelica://Requirements.Units.Conversions.from_Kpmin\">from_Kpmin</a>.</p>
+<p>The conversion is a multiplication by a constant factor, without offset, so it converts differences and rates alike; it is exact up to floating-point rounding and has no limits on the input. The function is inlined. A check model uses it to give a variable of the model in the unit in which the requirement states it; see <a href=\"modelica://Requirements.Units.Conversions\">Conversions</a>. <a href=\"modelica://Requirements.Examples.Elementary.Units.Conversions\">Examples.Elementary.Units.Conversions</a> asserts it through the round trip <code>to_Kpmin(from_Kpmin(7))</code>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end to_Kpmin;
+
+  function from_Kpmin "Convert from kelvin per minute to kelvin per second"
+    extends Modelica.Units.Icons.Conversion;
+    input NonSI.TemperatureSlope_Kpmin K_min "Value in kelvin per minute";
+    output SI.TemperatureSlope K_s "Value in kelvin per second";
+  algorithm
+    K_s := K_min/60;
+    annotation (Inline=true, Documentation(info="<html>
+<p>Convert from kelvin per minute to kelvin per second: <code>K_s := K_min/60</code>. The input <code>K_min</code> is the value in kelvin per minute (type <a href=\"modelica://Requirements.Units.NonSI.TemperatureSlope_Kpmin\">NonSI.TemperatureSlope_Kpmin</a>), the output <code>K_s</code> the value in kelvin per second (type <a href=\"modelica://Modelica.Units.SI.TemperatureSlope\">Modelica.Units.SI.TemperatureSlope</a>). The inverse is <a href=\"modelica://Requirements.Units.Conversions.to_Kpmin\">to_Kpmin</a>.</p>
+<p>The conversion is a multiplication by a constant factor, without offset, so it converts differences and rates alike; it is exact up to floating-point rounding and has no limits on the input. The function is inlined. A check model uses it to write a value of a requirement in the unit in which the requirement states it, <code>from_Kpmin(&lt;value as written&gt;)</code>, so that the model reads like the statement; see <a href=\"modelica://Requirements.Units.Conversions\">Conversions</a>. <a href=\"modelica://Requirements.Examples.Elementary.Units.Conversions\">Examples.Elementary.Units.Conversions</a> asserts its factor and the round trip <code>to_Kpmin(from_Kpmin(7))</code>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end from_Kpmin;
+
   annotation (Documentation(info="<html>
 <p>Conversion functions in the manner of <a href=\"modelica://Modelica.Units.Conversions\">Modelica.Units.Conversions</a> for the non-SI units of <a href=\"modelica://Requirements.Units.NonSI\">NonSI</a>: <code>from_&lt;unit&gt;</code> converts a value written in the non-SI unit to the SI unit, <code>to_&lt;unit&gt;</code> the reverse; every function is inlined. A check model, hand-written or generated from a requirement statement, can write every quantity of the statement as <code>from_&lt;unit&gt;(&lt;value as written&gt;)</code>, so the model reads like the statement and the conversion is this library's, not the author's (or a generator's) arithmetic; a plant variable that is in a non-SI unit is converted the same way into the SI output the check reads, which keeps the original unit in its <code>displayUnit</code>. Units that <code>Modelica.Units.Conversions</code> already covers (degC, bar, rpm, km/h, min, h, ...) are taken from there.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
@@ -1132,7 +1158,9 @@ __CMP_Evidence(schema = "0.3", updated = "2026-12-31T06:47:28Z",
             "to_mT",
             "from_mT",
             "to_barps",
-            "from_barps"},
+            "from_barps",
+            "to_Kpmin",
+            "from_Kpmin"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
           __CMP_Claim(id = "unit-conversions.factors/definition",

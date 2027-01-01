@@ -1,5 +1,5 @@
 within Testing.Functions.Units;
-model Conversions "All 80 conversion functions"
+model Conversions "All 82 conversion functions"
   extends Modelica.Icons.Example;
   Integer nFail = (if abs(Requirements.Units.Conversions.to_ms(2)/(2*(1000)) - 1) < 1e-12 then 0 else 1)
     + (if abs(Requirements.Units.Conversions.to_mm(2)/(2*(1000)) - 1) < 1e-12 then 0 else 1)
@@ -41,6 +41,7 @@ model Conversions "All 80 conversion functions"
     + (if abs(Requirements.Units.Conversions.to_mm2(2)/(2*(1e6)) - 1) < 1e-12 then 0 else 1)
     + (if abs(Requirements.Units.Conversions.to_mT(2)/(2*(1000)) - 1) < 1e-12 then 0 else 1)
     + (if abs(Requirements.Units.Conversions.to_barps(2)/(2*(1e-5)) - 1) < 1e-12 then 0 else 1)
+    + (if abs(Requirements.Units.Conversions.to_Kpmin(2)/(2*(60)) - 1) < 1e-12 then 0 else 1)
     + (if abs(Requirements.Units.Conversions.from_ms(2)*(1000)/2 - 1) < 1e-12 then 0 else 1)
     + (if abs(Requirements.Units.Conversions.from_mm(2)*(1000)/2 - 1) < 1e-12 then 0 else 1)
     + (if abs(Requirements.Units.Conversions.from_cm(2)*(100)/2 - 1) < 1e-12 then 0 else 1)
@@ -80,11 +81,12 @@ model Conversions "All 80 conversion functions"
     + (if abs(Requirements.Units.Conversions.from_cm2(2)*(1e4)/2 - 1) < 1e-12 then 0 else 1)
     + (if abs(Requirements.Units.Conversions.from_mm2(2)*(1e6)/2 - 1) < 1e-12 then 0 else 1)
     + (if abs(Requirements.Units.Conversions.from_mT(2)*(1000)/2 - 1) < 1e-12 then 0 else 1)
-    + (if abs(Requirements.Units.Conversions.from_barps(2)*(1e-5)/2 - 1) < 1e-12 then 0 else 1) "Number of deviations";
+    + (if abs(Requirements.Units.Conversions.from_barps(2)*(1e-5)/2 - 1) < 1e-12 then 0 else 1)
+    + (if abs(Requirements.Units.Conversions.from_Kpmin(2)*(60)/2 - 1) < 1e-12 then 0 else 1) "Number of deviations";
   Boolean passed = nFail == 0 "= true, if every value agreed";
   annotation (experiment(StopTime=1, Tolerance=1e-8),
     Documentation(info="<html>
-<p>All 80 conversion functions.</p>
+<p>All 82 conversion functions.</p>
 <p>MC/DC role: each factor, and each inverse</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),

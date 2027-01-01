@@ -4469,6 +4469,7 @@ the inputs of check blocks when the signals do not come from a physical model.
       assert(abs(C.from_mm2(400) - 0.0004) < eps*abs(0.0004), "from_mm2");
       assert(abs(C.from_mT(800) - 0.8) < eps*abs(0.8), "from_mT");
       assert(abs(C.from_barps(0.2) - 20000) < eps*abs(20000), "from_barps");
+      assert(abs(C.from_Kpmin(90) - 1.5) < eps*abs(1.5), "from_Kpmin");
       // round trips
       assert(abs(C.to_ms(C.from_ms(7)) - 7) < eps*7, "ms round trip");
       assert(abs(C.to_mm(C.from_mm(7)) - 7) < eps*7, "mm round trip");
@@ -4510,6 +4511,7 @@ the inputs of check blocks when the signals do not come from a physical model.
       assert(abs(C.to_mm2(C.from_mm2(7)) - 7) < eps*7, "mm2 round trip");
       assert(abs(C.to_mT(C.from_mT(7)) - 7) < eps*7, "mT round trip");
       assert(abs(C.to_barps(C.from_barps(7)) - 7) < eps*7, "barps round trip");
+      assert(abs(C.to_Kpmin(C.from_Kpmin(7)) - 7) < eps*7, "Kpmin round trip");
       annotation (experiment(StopTime=1), Documentation(info="<html>
 <p>Asserts every factor of <a href=\"modelica://Requirements.Units.Conversions\">Requirements.Units.Conversions</a> (the international foot is 0.3048 m exactly, 1 kft = 304.8 m, 1 kg/min = 1/60 kg/s, ...) and every round trip; a model that translates and runs is the test. The two variables show how a check model writes a quantity stated in a non-SI unit: <code>from_kft(4.65)</code>, not 1417.32.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>

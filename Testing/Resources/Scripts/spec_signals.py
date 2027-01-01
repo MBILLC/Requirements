@@ -1190,7 +1190,8 @@ s = Suite("Functions", "Units", "Requirements.Units", "Referent: the definitions
 UN = {"ms": "1000", "mm": "1000", "cm": "100", "km": "1e-3", "ft": "1/0.3048", "kft": "1/304.8", "g": "1000", "kgpmin": "60", "ftps": "1/0.3048", "ftpmin": "60/0.3048",
       "kPa": "1e-3", "MPa": "1e-6", "mbar": "1e-2", "kW": "1e-3", "percent": "100", "kJ": "1e-3", "degps": "180/Modelica.Constants.pi", "degps2": "180/Modelica.Constants.pi",
       "lpmin": "60000", "m3ph": "3600", "kJpkg": "1e-3", "gpkg": "1000", "mH": "1000", "uH": "1e6", "mWb": "1000", "kOhm": "1e-3", "MOhm": "1e-6", "mOhm": "1000", "uF": "1e6",
-      "nF": "1e9", "pF": "1e12", "kVA": "1e-3", "kvar": "1e-3", "kJpkgK": "1e-3", "gpcm3": "1e-3", "mPas": "1000", "cm2": "1e4", "mm2": "1e6", "mT": "1000", "barps": "1e-5"}
+      "nF": "1e9", "pF": "1e12", "kVA": "1e-3", "kvar": "1e-3", "kJpkgK": "1e-3", "gpcm3": "1e-3", "mPas": "1000", "cm2": "1e4", "mm2": "1e6", "mT": "1000", "barps": "1e-5",
+      "Kpmin": "60"}
 CV = "Requirements.Units.Conversions."
 values(s, "Conversions", f"All {2 * len(UN)} conversion functions", "each factor, and each inverse", [
     f"abs({CV}to_{k}(2)/(2*({v})) - 1) < 1e-12" for k, v in UN.items()] + [f"abs({CV}from_{k}(2)*({v})/2 - 1) < 1e-12" for k, v in UN.items()])
