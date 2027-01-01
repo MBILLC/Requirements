@@ -244,6 +244,8 @@ This release changes requirement semantics.
   | `ChecksInFixedWindow.StepResponseCheck` | `ControlResponse.StepResponse.StepResponseCheck` |
 
   A conversion script renames them in a model. Parameters and connectors are unchanged.
+- **Bug fix for Modelon Impact: a step of exactly `threshold` was not seen.** Impact compares with a tolerance, so `StepResponse` opened no window
+  and the requirement stayed untested. Steps above the threshold, and the default `threshold = 0`, were not affected.
 - **Bug fix: a load step on a loop with a standing offset could pass falsely.** With `target = Reference`, a loop without integral
   action rests away from its setpoint. A load that pushed it further away was measured as if the setpoint had stepped, so its deviation
   did not count as overshoot. Example: proportional gain 4, setpoint 1, a load of 2: the deviation grows from 0.2 to 0.6, and a

@@ -33,6 +33,7 @@ SetpointStepWithReference
 ClosedByNextStep
 NextStepBeforeWindowEnds
 BelowThreshold
+AtThreshold
 NoMargin
 RiseTimeAtBound
 DelayTimeAtBound

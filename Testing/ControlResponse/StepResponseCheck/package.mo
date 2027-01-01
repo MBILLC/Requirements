@@ -20,7 +20,7 @@ package StepResponseCheck "Tests of Requirements.ControlResponse.StepResponse.St
 <tr><td>window and base</td><td>no base</td><td><code>Disturbance</code></td><td><code>Base</code></td></tr>
 <tr><td>window and base</td><td>T_window &gt; 0</td><td><code>Base</code></td><td><code>ClosedByNextStep</code></td></tr>
 <tr><td>window and base</td><td>closed by a step</td><td><code>NextStepBeforeWindowEnds</code></td><td><code>Base</code></td></tr>
-<tr><td>window and base</td><td>|change of r| &gt; threshold</td><td><code>Base</code></td><td><code>BelowThreshold</code></td></tr>
+<tr><td>window and base</td><td>|change of r| &gt;= threshold</td><td><code>AtThreshold</code></td><td><code>BelowThreshold</code></td></tr>
 <tr><td>window and base</td><td>bandIsFraction</td><td><code>SettlingTime</code></td><td><code>SettlingBandAbsolute</code></td></tr>
 <tr><td>window and base</td><td>target == Reference</td><td><code>DisturbanceAbsolute</code></td><td><code>Base</code></td></tr>
 <tr><td>window and base</td><td>yRef stepped with r</td><td><code>SetpointStepWithReference</code></td><td><code>DisturbanceWithOffset</code></td></tr>

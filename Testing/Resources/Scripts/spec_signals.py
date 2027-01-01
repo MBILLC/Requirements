@@ -285,6 +285,8 @@ extra("NextStepBeforeWindowEnds", "A window of 8 s is closed by the next step af
       passed="yCheck.passed and nSatisfied == 1 and nViolated == 1")
 extra("BelowThreshold", "Steps of 1 are ignored with a threshold of 1.5", P1 + "<code>Base</code> for <code>threshold</code>: no step, so Undefined",
       dict(metric=R(SM + "Overshoot"), bound=50, threshold=fr("1.5")), two, [(0, 4)])
+extra("AtThreshold", "Steps of 1 with a threshold of 1: a step of exactly the threshold counts", P1 + "<code>BelowThreshold</code> for the threshold itself",
+      dict(metric=R(SM + "Overshoot"), bound=50, T_window=4, threshold=1), two, [(0, 4), (1, 2), (5, 3), (6, 2), (10, 3)])
 extra("NoMargin", "No margin output", P1 + "<code>Base</code> for <code>computeMargin</code>", dict(metric=R(SM + "Overshoot"), bound=50, T_window=4, computeMargin=False),
       two, [(0, 4), (1, 2), (5, 3), (6, 2), (10, 3)], decl="  Requirements.Interfaces.MarginOutput margin \"Must have no other equation\";", eq="  connect(dut.margin, margin);\n  margin = 0;\n")
 # one sample per second, so that a value lies exactly on its bound at one sample; the first step is seen at 1.5 s
@@ -312,7 +314,7 @@ for d, a, b in (("metric Overshoot: rho < 0", "OvershootExceeded", "Base"), ("me
                 ("metric DecayRatio: neClosed >= 3", "DecayRatioEarly", "DecayRatioExceeded"), ("metric DecayRatio: decay > bound", "DecayRatioEarly", "DecayRatio"),
                 ("boundIsPercent", "SteadyStateError", "SteadyStateErrorAbsolute"), ("no base", "Disturbance", "Base"),
                 ("T_window > 0", "Base", "ClosedByNextStep"), ("closed by a step", "NextStepBeforeWindowEnds", "Base"),
-                ("|change of r| > threshold", "Base", "BelowThreshold"), ("bandIsFraction", "SettlingTime", "SettlingBandAbsolute"),
+                ("|change of r| >= threshold", "AtThreshold", "BelowThreshold"), ("bandIsFraction", "SettlingTime", "SettlingBandAbsolute"),
                 ("target == Reference", "DisturbanceAbsolute", "Base"), ("yRef stepped with r", "SetpointStepWithReference", "DisturbanceWithOffset"), ("computeMargin", "Base", "NoMargin")):
     s.decide("early decision" if d.startswith("metric") else "window and base", d, C(a), C(b))
 

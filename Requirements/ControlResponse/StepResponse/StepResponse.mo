@@ -91,7 +91,8 @@ equation
 algorithm
   when sample(samplePeriod/2, samplePeriod) then
     // -- the step: a change of r between two samples
-    stepNow := abs(r - pre(rS)) > (if threshold > 0 then threshold*(1 - 1e-12) else 0);
+    // (noEvent: Modelon Impact compares with a tolerance otherwise and misses a step of exactly the threshold)
+    stepNow := noEvent(abs(r - pre(rS)) > (if threshold > 0 then threshold*(1 - 1e-12) else 0));
     // -- closing the open window: at the next step or T_window after the step
     closed := pre(active) and (stepNow or (T_window > 0 and time >= pre(tStep) + T_window - 1e-9*samplePeriod));
     if pre(active) and closed and not stepNow and pre(segSign) <> 0 then

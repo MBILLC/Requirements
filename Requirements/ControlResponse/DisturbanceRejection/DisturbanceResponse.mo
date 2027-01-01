@@ -92,8 +92,9 @@ equation
   end when;
 algorithm
   when sample(samplePeriod/2, samplePeriod) then
+    // noEvent: Modelon Impact compares with a tolerance otherwise and misses a step of exactly the threshold
     eventNow := if useEvent then nEdges > pre(nEdgesS) else
-      abs(dInternal - pre(dS)) > (if threshold > 0 then threshold*(1 - 1e-12) else 0);
+      noEvent(abs(dInternal - pre(dS)) > (if threshold > 0 then threshold*(1 - 1e-12) else 0));
     closed := pre(active) and (eventNow or time >= pre(tEvent) + T_window - 1e-9*samplePeriod);
     if closed then
       cutShort := eventNow;
