@@ -278,8 +278,8 @@ This release changes requirement semantics.
 - Each movement is judged by itself. A movement that is shorter than `settleTime` is not judged.
 - New examples in `Examples.Elementary.ReferenceTracking`: `RampLoop`, `ServoSpeed`, `MillingTable`, `DroneGust` and `RobotTool`. The
   two robots are those of the Modelica Standard Library, extended.
-- New unit type `Units.NonSI.TemperatureSlope_Kpmin` and conversions `Units.Conversions.from_Kpmin` and `to_Kpmin`: heating and cooling
-  rates in K/min.
+- New unit types `Units.NonSI.TemperatureSlope_Kpmin` (heating and cooling rates in K/min) and `Velocity_mmps` (speeds of machine axes in
+  mm/s), with the conversions `Units.Conversions.from_Kpmin`, `to_Kpmin`, `from_mmps` and `to_mmps`.
 - `Testing` has 622 tests and 70 refusal cases.
 
 ---

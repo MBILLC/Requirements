@@ -1070,6 +1070,32 @@ package Conversions "Conversion functions to/from the non-SI units of Requiremen
 </html>"));
   end from_Kpmin;
 
+  function to_mmps "Convert from metre per second to millimetre per second"
+    extends Modelica.Units.Icons.Conversion;
+    input SI.Velocity m_s "Value in metre per second";
+    output NonSI.Velocity_mmps mm_s "Value in millimetre per second";
+  algorithm
+    mm_s := 1000*m_s;
+    annotation (Inline=true, Documentation(info="<html>
+<p>Convert from metre per second to millimetre per second: <code>mm_s := 1000*m_s</code>. The input <code>m_s</code> is the value in metre per second (type <a href=\"modelica://Modelica.Units.SI.Velocity\">Modelica.Units.SI.Velocity</a>), the output <code>mm_s</code> the value in millimetre per second (type <a href=\"modelica://Requirements.Units.NonSI.Velocity_mmps\">NonSI.Velocity_mmps</a>). The inverse is <a href=\"modelica://Requirements.Units.Conversions.from_mmps\">from_mmps</a>.</p>
+<p>The conversion is a multiplication by a constant factor, without offset, so it converts differences and rates alike; it is exact up to floating-point rounding and has no limits on the input. The function is inlined. A check model uses it to give a variable of the model in the unit in which the requirement states it; see <a href=\"modelica://Requirements.Units.Conversions\">Conversions</a>. <a href=\"modelica://Requirements.Examples.Elementary.Units.Conversions\">Examples.Elementary.Units.Conversions</a> asserts it through the round trip <code>to_mmps(from_mmps(7))</code>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end to_mmps;
+
+  function from_mmps "Convert from millimetre per second to metre per second"
+    extends Modelica.Units.Icons.Conversion;
+    input NonSI.Velocity_mmps mm_s "Value in millimetre per second";
+    output SI.Velocity m_s "Value in metre per second";
+  algorithm
+    m_s := mm_s/1000;
+    annotation (Inline=true, Documentation(info="<html>
+<p>Convert from millimetre per second to metre per second: <code>m_s := mm_s/1000</code>. The input <code>mm_s</code> is the value in millimetre per second (type <a href=\"modelica://Requirements.Units.NonSI.Velocity_mmps\">NonSI.Velocity_mmps</a>), the output <code>m_s</code> the value in metre per second (type <a href=\"modelica://Modelica.Units.SI.Velocity\">Modelica.Units.SI.Velocity</a>). The inverse is <a href=\"modelica://Requirements.Units.Conversions.to_mmps\">to_mmps</a>.</p>
+<p>The conversion is a multiplication by a constant factor, without offset, so it converts differences and rates alike; it is exact up to floating-point rounding and has no limits on the input. The function is inlined. A check model uses it to write a value of a requirement in the unit in which the requirement states it, <code>from_mmps(&lt;value as written&gt;)</code>, so that the model reads like the statement; see <a href=\"modelica://Requirements.Units.Conversions\">Conversions</a>. <a href=\"modelica://Requirements.Examples.Elementary.Units.Conversions\">Examples.Elementary.Units.Conversions</a> asserts its factor and the round trip <code>to_mmps(from_mmps(7))</code>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end from_mmps;
+
   annotation (Documentation(info="<html>
 <p>Conversion functions in the manner of <a href=\"modelica://Modelica.Units.Conversions\">Modelica.Units.Conversions</a> for the non-SI units of <a href=\"modelica://Requirements.Units.NonSI\">NonSI</a>: <code>from_&lt;unit&gt;</code> converts a value written in the non-SI unit to the SI unit, <code>to_&lt;unit&gt;</code> the reverse; every function is inlined. A check model, hand-written or generated from a requirement statement, can write every quantity of the statement as <code>from_&lt;unit&gt;(&lt;value as written&gt;)</code>, so the model reads like the statement and the conversion is this library's, not the author's (or a generator's) arithmetic; a plant variable that is in a non-SI unit is converted the same way into the SI output the check reads, which keeps the original unit in its <code>displayUnit</code>. Units that <code>Modelica.Units.Conversions</code> already covers (degC, bar, rpm, km/h, min, h, ...) are taken from there.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
@@ -1160,7 +1186,9 @@ __CMP_Evidence(schema = "0.3", updated = "2026-12-31T06:47:28Z",
             "to_barps",
             "from_barps",
             "to_Kpmin",
-            "from_Kpmin"},
+            "from_Kpmin",
+            "to_mmps",
+            "from_mmps"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
           __CMP_Claim(id = "unit-conversions.factors/definition",
