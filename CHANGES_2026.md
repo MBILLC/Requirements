@@ -243,7 +243,9 @@ This release changes requirement semantics.
   | `SignalAnalysis.StepResponse` | `ControlResponse.StepResponse.StepResponse` |
   | `ChecksInFixedWindow.StepResponseCheck` | `ControlResponse.StepResponse.StepResponseCheck` |
 
-  A conversion script renames them in a model. Parameters and connectors are unchanged.
+  A conversion script renames them in a model. Parameters and connectors are unchanged. OpenModelica (1.28) does not rename a class that is
+  used through an unqualified import (`import Requirements.SignalAnalysis.*;`), nor links in documentation: change these by hand. Dymola does both.
+- The conversion script for 0.21.1 and earlier now also replaces `Types.Event`, removed in 0.22.0, by `Boolean`.
 - **Bug fix for Modelon Impact: a step of exactly `threshold` was not seen.** Impact compares with a tolerance, so `StepResponse` opened no window
   and the requirement stayed untested. Steps above the threshold, and the default `threshold = 0`, were not affected.
 - **Bug fix: a load step on a loop with a standing offset could pass falsely.** With `target = Reference`, a loop without integral

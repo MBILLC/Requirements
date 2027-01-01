@@ -8,6 +8,9 @@ convertClass("Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTo
 convertClass("Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHamonicDistortion2",
              "Requirements.Examples.Elementary.ChecksInFixedWindow_withFFT.MaxTotalHarmonicDistortion2");
 
+// Issue #40: the alias of Boolean was removed
+convertClass("Requirements.Types.Event", "Boolean");
+
 // The step-response blocks moved to the package ControlResponse
 convertClass("Requirements.SignalAnalysis.StepResponse",
              "Requirements.ControlResponse.StepResponse.StepResponse");

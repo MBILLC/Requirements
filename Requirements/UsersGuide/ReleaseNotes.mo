@@ -446,7 +446,9 @@ See the release note of each version, linked in the table above.
 <li> <b>New package <a href=\"modelica://Requirements.ControlResponse\">ControlResponse</a></b> for requirements on the response of a control loop. The step-response blocks move there:
      <code>SignalAnalysis.StepResponse</code> is now <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">ControlResponse.StepResponse.StepResponse</a>, and
      <code>ChecksInFixedWindow.StepResponseCheck</code> is now <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">ControlResponse.StepResponse.StepResponseCheck</a>.
-     A conversion script renames them in a model. Parameters and connectors are unchanged.</li>
+     A conversion script renames them in a model. Parameters and connectors are unchanged. OpenModelica (1.28) does not rename a class that is used through an unqualified import
+     (<code>import Requirements.SignalAnalysis.*;</code>), nor links in documentation: change these by hand. Dymola does both.</li>
+<li> The conversion script for 0.21.1 and earlier now also replaces <code>Types.Event</code>, removed in 0.22.0, by <code>Boolean</code>.</li>
 <li> <b>Bug fix: a load step on a loop with a standing offset could pass falsely.</b> With <code>target = Reference</code>, a loop without integral action rests away from its setpoint. A load that pushed it further away was
      measured as if the setpoint had stepped, so its deviation did not count as overshoot. The block now compares the reference before and after the step. If only <code>r</code> stepped, the step is a disturbance: the overshoot is the
      largest deviation from the reference since the step, and a bound in percent is <code>Undefined</code>.</li>
