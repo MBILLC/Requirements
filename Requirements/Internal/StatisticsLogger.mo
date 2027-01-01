@@ -31,8 +31,7 @@ initial equation
   pre(ok) = 1.0;
 equation
   connect(dummy.sortingPort, printViolations.sortingPort);
-  when (if printViolations.useEvaluationTime then time >= printViolations.evaluationTime
-        else terminal()) then
+  when printViolations.verdictInstant then
     ok = Requirements.Internal.printStatisticsToLogFile(
         printViolations.logFile,
         observationID.name,

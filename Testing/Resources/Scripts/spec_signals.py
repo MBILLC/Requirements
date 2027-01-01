@@ -847,15 +847,15 @@ s.decide("method", "method == Continuous", C("Base"), C("Ratchet"))
 
 s = Suite(VF, "Requirement", "Requirements.Verify.Requirement",
           "Referent: the documented verdict of a run and the documented format of the log line. The verdict is taken at a fixed instant (<code>useEvaluationTime</code>), so that the test "
-          "can read the log file afterwards; the verdict at <code>terminal()</code> is therefore not covered here, only by the library's examples.")
+          "can read the log file afterwards; <code>AtTheEnd</code> takes it at <code>terminal()</code>.")
 RQ = "Requirements.Verify.Requirement"
 
 
-def req(name, desc, role, comps, lines, sat, n, stop=7):
+def req(name, desc, role, comps, lines, sat, n, stop=7, decl="", at=5):
     log = f"Testing_{s.name}_{name}_log"
     d = (f"  inner Requirements.Interfaces.ObservationID observationID(name=\"rig\") \"Name of the observed instance\";\n"
-         f"  inner Requirements.Verify.PrintViolations printViolations(\n    logFile=\"{log}.txt\",\n    htmlFile=\"{log}.html\",\n    useEvaluationTime=true,\n    evaluationTime=5) \"Collects the verdicts\";\n"
-         "  Integer nFail(start=0, fixed=true) \"Number of missing or wrong log lines\";\n  Boolean passed(start=false, fixed=true) \"= true, if the log file and the satisfaction are as documented\";")
+         f"  inner Requirements.Verify.PrintViolations printViolations(\n    logFile=\"{log}.txt\",\n    htmlFile=\"{log}.html\",\n    useEvaluationTime=true,\n    evaluationTime={at}) \"Collects the verdicts\";\n"
+         "  Integer nFail(start=0, fixed=true) \"Number of missing or wrong log lines\";\n  Boolean passed(start=false, fixed=true) \"= true, if the log file and the satisfaction are as documented\";" + decl)
     e = "  when time >= 6 then\n    nFail = " + "\n      + ".join(f"(if Testing.Utilities.countLinesWith(\"{log}.txt\", {ln}, time) == 1 then 0 else 1)" for ln in lines)
     e += (f"\n      + (if Testing.Utilities.countLinesWith(\"{log}.txt\", \",\", time) == {n} then 0 else 1);\n    passed = nFail == 0 and abs(printViolations.satisfaction - {sat}) < 1e-6;\n  end when;\n")
     s.model(name, desc, role, comps, stop, decl=d, eq=e)
@@ -884,7 +884,40 @@ req("Statistics", "The statistics are logged beside the verdict", "pairs with <c
     Comp(U + "PropertySignal", "p_", dict(t=R("{0, 1, 3}"), c=R("{P.Satisfied, P.Violated, P.Satisfied}")), "Violated from 1 s to 3 s", 0),
     Comp(RQ, "logged", dict(property=R("p_.y"), text=R("\"logged\""), computeStatistics=True, useMargin=True, margin=R("if time < 1 then 1 elseif time < 3 then -0.5 else 1")), "With statistics", 1)],
     [ln("Violated", "logged", "1,1,logged", "Statistics"), "\"Statistics,rig,Statistics.logged,1,2,0.4,2,1,-0.5,1,0,0\""], "0", 2)
+req("AtTheInstant", "The property changes exactly at the evaluation instant", "pairs with <code>ViolatedLater</code>: the value that the property takes at the evaluation instant counts", [
+    Comp(U + "PropertySignal", "p_", dict(t=R("{0, 5}"), c=R("{P.Satisfied, P.Violated}")), "Violated from 5 s on", 0), Comp(U + "PropertySignal", "q_", dict(t=R("{0, 5}"), c=R("{P.Undecided, P.Violated}")), "Decided at 5 s: Violated", 0),
+    Comp(U + "PropertySignal", "r_", dict(t=R("{0, 5}"), c=R("{P.Undecided, P.Satisfied}")), "Decided at 5 s: Satisfied", 0), Comp(U + "PropertySignal", "v_", dict(t=R("{0, 5}"), c=R("{P.Satisfied, P.Undefined}")), "No longer applicable at 5 s", 0),
+    Comp(RQ, "lost", dict(property=R("p_.y"), text=R("\"lost\"")), "Satisfied before 5 s", 1), Comp(RQ, "missed", dict(property=R("q_.y"), text=R("\"missed\"")), "Undecided before 5 s", 1),
+    Comp(RQ, "met", dict(property=R("r_.y"), text=R("\"met\"")), "Undecided before 5 s", 1), Comp(RQ, "over", dict(property=R("v_.y"), text=R("\"over\"")), "Satisfied before 5 s", 1)],
+    [ln("Violated", "lost", "5,1,lost", "AtTheInstant"), ln("Violated", "missed", "5,1,missed", "AtTheInstant"), ln("Satisfied", "met", "1,met", "AtTheInstant"), ln("Satisfied", "over", "1,over", "AtTheInstant")], "50", 4)
+BRIEF = ("\n  Boolean at3(start=false, fixed=true) = time >= 3 \"3 s reached\";\n  Boolean at3b(start=false, fixed=true) = pre(at3) \"One event iteration later\";\n  Boolean at3c(start=false, fixed=true) = pre(at3b) \"Two event iterations later\";"
+         "\n  Boolean at5(start=false, fixed=true) = time >= 5 \"5 s reached\";\n  Boolean at5b(start=false, fixed=true) = pre(at5) \"One event iteration later\";\n  Boolean at5c(start=false, fixed=true) = pre(at5b) \"Two event iterations later\";")
+brief = lambda k, base, short, last: R(f"if at{k} and not at{k}{last} then P.{short} else P.{base}")
+req("BriefValues", "Values that last for one or two event iterations only", "pairs with <code>AtTheInstant</code> for the values that are taken back: the property has its old value again at the end of the same event, at 3 s and at the evaluation instant", [
+    *[Comp(RQ, f"violated{k}{x}", dict(property=brief(k, "Satisfied", "Violated", x), text=R(f"\"violated{k}{x}\"")), f"Violated at {k} s for {n}", 1) for k in "35" for x, n in (("b", "one iteration"), ("c", "two iterations"))],
+    *[Comp(RQ, f"decided{k}{x}", dict(property=brief(k, "Undecided", "Satisfied", x), text=R(f"\"decided{k}{x}\"")), f"Satisfied at {k} s for {n}", 1) for k in "35" for x, n in (("b", "one iteration"), ("c", "two iterations"))]],
+    [ln("Satisfied", f"violated{k}{x}", f"1,violated{k}{x}", "BriefValues") for k in "35" for x in "bc"] + [ln("Untested", f"decided{k}{x}", f"1,decided{k}{x}", "BriefValues") for k in "35" for x in "bc"], "75", 8, decl=BRIEF)
+SPECTRUM = lambda limit, cond: dict(condition=R(cond), u=R("(if time < 2.5 then 0.1 else 5)*sin(4*Modelica.Constants.pi*time)"), f_resolution=1, f_max=10, storeFFTonFile=False, maxAmplitude=R(f"[0, {limit}; 10, {limit}]"))
+req("SpectrumAtTheInstant", "The last spectrum is computed at the evaluation instant, from a buffer that is half full", "pairs with <code>Base</code> for a check block that decides at the evaluation instant only", [
+    Comp("Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain", "twice", SPECTRUM("0.5", "time >= 1 and time < 1.5 or time >= 4.47"), "Satisfied at 2 s, violated at 5 s", 0),
+    Comp("Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain", "once", SPECTRUM("0.5", "time >= 4.47"), "Violated at 5 s", 0),
+    Comp("Requirements.ChecksInFixedWindow_withFFT.WithinAbsoluteDomain", "open", SPECTRUM("50", "time >= 4.47"), "Below the limit at 5 s, but the buffer is not full: Undecided", 0),
+    Comp(RQ, "lost", dict(property=R("twice.y"), text=R("\"lost\"")), "Satisfied, then violated", 1), Comp(RQ, "missed", dict(property=R("once.y"), text=R("\"missed\"")), "Violated", 1), Comp(RQ, "unknown", dict(property=R("open.y"), text=R("\"unknown\"")), "Never decided", 1)],
+    [ln("Violated", "lost", "5,1,lost", "SpectrumAtTheInstant"), ln("Violated", "missed", "5,1,missed", "SpectrumAtTheInstant"), ln("Untested", "unknown", "1,unknown", "SpectrumAtTheInstant")], "1/6*100", 3)
+END = "Testing_Requirement_AtTheEnd_log"
+s.model("AtTheEnd", "The verdict at the end of the run (<code>terminal()</code>), with properties that change exactly there", "pairs with <code>AtTheInstant</code> for <code>useEvaluationTime</code>. A tool without <code>terminal()</code> writes no verdict; the test then shows nothing", [
+    Comp(U + "PropertySignal", "p_", dict(t=R("{0, 5}"), c=R("{P.Satisfied, P.Violated}")), "Violated at 5 s", 0), Comp(U + "PropertySignal", "q_", dict(t=R("{0, 5}"), c=R("{P.Undecided, P.Satisfied}")), "Decided at 5 s: Satisfied", 0),
+    Comp(RQ, "lost", dict(property=R("p_.y"), text=R("\"lost\"")), "Satisfied before 5 s", 1), Comp(RQ, "met", dict(property=R("q_.y"), text=R("\"met\"")), "Undecided before 5 s", 1), Comp(RQ, "brief", dict(property=brief("5", "Satisfied", "Violated", "b"), text=R("\"brief\"")), "Violated at 5 s for one event iteration", 1)], 5,
+    decl=(f"  inner Requirements.Interfaces.ObservationID observationID(name=\"rig\") \"Name of the observed instance\";\n  inner Requirements.Verify.PrintViolations printViolations(\n    logFile=\"{END}.txt\",\n    htmlFile=\"{END}.html\") \"Collects the verdicts at terminal()\";\n"
+          "  Boolean passed = true \"The check is the assert in the last event\";" + BRIEF[BRIEF.index("\n  Boolean at5("):]),
+    eq=("  when printViolations.closed then\n    assert(" + "\n      and ".join(f"Testing.Utilities.countLinesWith(\"{END}.txt\", {x}, time) == 1" for x in
+        (ln("Violated", "lost", "5,1,lost", "AtTheEnd"), ln("Satisfied", "met", "1,met", "AtTheEnd"), ln("Satisfied", "brief", "1,brief", "AtTheEnd"))) +
+        ",\n      \"CheckPropertyAtEnd: a verdict at the end of the run is not the expected one\");\n    Modelica.Utilities.Streams.print(\"CheckPropertyAtEnd: as expected\");\n  end when;\n"))
+s.models[-1]["passed"] = None
 s.decide("status", "atLeastOneFailure", C("Base"), C("ViolatedLater"))
 s.decide("status", "untested", C("Base"), C("ViolatedLater"))
-s.decide("verdict still open", "time < evaluationTime", C("Base"), C("ViolatedLater"))
+s.decide("verdict still open", "time <= evaluationTime", C("AtTheInstant"), C("ViolatedLater"))
+s.decide("violation taken back", "property left Violated at the same instant", C("BriefValues"), C("AtTheInstant"))
+s.decide("decision taken back", "property left Satisfied and Violated at the same instant", C("BriefValues"), C("AtTheInstant"))
+s.decide("instant of the verdict", "useEvaluationTime", C("AtTheInstant"), C("AtTheEnd"))
 s.decide("Conditional statistics", "computeStatistics", C("Statistics"), C("Base"))

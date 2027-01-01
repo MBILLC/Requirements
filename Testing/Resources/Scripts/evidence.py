@@ -224,6 +224,14 @@ def build():
         claim(LIB + "Verify.Requirement", "verify-requirement.verdict", "log-line", ["property"], "The verdict of the run and its log line are as documented. " + log, "exact text", v + t, ["passed"], {"evaluation": "at a fixed instant (useEvaluationTime = true)"})
         claim(LIB + "Verify.PrintViolations", "verify-print-violations.satisfaction", "share-satisfied", ["satisfaction"], "The satisfaction is the share of all requirements that are Satisfied, in percent, and the log file holds one line per requirement",
               "1e-6 absolute", v + t, ["passed"], {"requirements": {"Base": "4", "ViolatedLater": "1", "InitiallyViolated": "1"}[t]})
+    claim(LIB + "Verify.Requirement", "verify-requirement.verdict", "last-instant", ["property"], "The value that the property has at the instant of the verdict counts, whether it was decided before or not", "exact text", v + "AtTheInstant", ["passed"],
+          {"evaluation": "at a fixed instant (useEvaluationTime = true)"})
+    claim(LIB + "Verify.Requirement", "verify-requirement.verdict", "last-instant", ["property"], "The value that the property has at the instant of the verdict counts, whether it was decided before or not", "exact text", v + "SpectrumAtTheInstant", ["passed"],
+          {"evaluation": "at a fixed instant (useEvaluationTime = true)"})
+    claim(LIB + "Verify.Requirement", "verify-requirement.verdict", "settled-values", ["property"], "A violation, or a first decision, that the property leaves again within the same event does not count", "exact text", v + "BriefValues", ["passed"],
+          {"evaluation": "at a fixed instant (useEvaluationTime = true)", "duration": "one and two event iterations"})
+    claim(LIB + "Verify.Requirement", "verify-requirement.verdict", "end-of-run", ["property"], "Without a fixed instant the verdict is taken in the last event of the run, with the values that the properties have there", "exact text", v + "AtTheEnd", ["passed"],
+          {"evaluation": "at terminal()"})
     claim(LIB + "Verify.Requirement", "verify-requirement.statistics", "log-line", ["property"], "With computeStatistics = true a second log line gives number, total and longest duration, fraction, worst margin and their instants as documented", "exact text",
           v + "Statistics", ["passed"], {"evaluation": "at a fixed instant (useEvaluationTime = true)"})
     claim(LIB + "Verify.BooleanRequirement", "verify-boolean-requirement.verdict", "log-line", ["u"], "The verdict of the run is Satisfied when u was true throughout and Violated when it was false at any instant, and the log line says so", "exact text",

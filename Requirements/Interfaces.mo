@@ -1125,6 +1125,9 @@ one with name = \"\" is used and a corresponding message is given.
     Integer attempts
       "Number of times the property became applicable (maximal phases with property <> Property.Undefined)";
     Boolean applicable "= true while property <> Property.Undefined";
+    Boolean violated = localProperty == Property.Violated "= true while the property is Violated";
+    Boolean decided = localProperty == Property.Satisfied or localProperty == Property.Violated
+      "= true while the property is Satisfied or Violated";
     Real firstFailureTime "Instant of the first violation (startTime if never violated)";
     Real firstTestedTime "Instant at which the property was first Satisfied or Violated (startTime if untested)";
     parameter Real startTime(fixed=false) "Start time of the simulation";
@@ -1155,8 +1158,6 @@ one with name = \"\" is used and a corresponding message is given.
     // assignments: OpenModelica cannot bring such an if-equation into residual form.
     atLeastOneFailure     = localProperty == Property.Violated;
     untested              = localProperty == Property.Undecided or localProperty == Property.Undefined;
-    pre(status)           = if localProperty == Property.Violated then 0 else
-                              (if untested then 1 else 2);
 
   equation
     /* Print information about violated and untested requirements to file.
@@ -1167,35 +1168,37 @@ one with name = \"\" is used and a corresponding message is given.
   */
 
   algorithm
-    // The evaluation instant comes from the inner printViolations: terminal(),
-    // or a fixed evaluationTime for tools without terminal() (opt-in there).
-    when (if printViolations.useEvaluationTime then time < printViolations.evaluationTime
-          else not terminal()) and change(localProperty) then
-       if not pre(atLeastOneFailure) and localProperty==Property.Violated then
-          atLeastOneFailure :=true;
-          firstFailureTime :=time;
-       elseif pre(atLeastOneFailure) and time <= firstFailureTime and
-            localProperty<>Property.Violated then
-          // current event iteration changed property to Satisfied, Undecided or Undefined
-          atLeastOneFailure := false;
-          firstFailureTime := startTime;
-       end if;
+    // Every change up to and including the instant of the verdict counts (printViolations.closed
+    // becomes true after it). During an event iteration the property can pass through values
+    // that do not last: a violation, or a first decision, that is gone again at the same
+    // instant is taken back. Entering and leaving are two conditions, because the condition
+    // change(localProperty) would stay true over two successive iterations and fire only once.
+    when violated then
+      if not printViolations.closed and not pre(atLeastOneFailure) then
+        atLeastOneFailure := true;
+        firstFailureTime := time;
+      end if;
+    elsewhen not violated then
+      if not printViolations.closed and pre(atLeastOneFailure) and time <= firstFailureTime then
+        atLeastOneFailure := false;
+        firstFailureTime := startTime;
+      end if;
+    end when;
 
-       if pre(untested) and
-          (localProperty==Property.Satisfied or localProperty==Property.Violated) then
-          untested :=false;
-          firstTestedTime := time;
-       elseif not pre(untested) and time <= firstTestedTime and
-              (localProperty==Property.Undecided or localProperty==Property.Undefined) then
-           // current event iteration changed property back to Undecided or Undefined
-          untested := true;
-          firstTestedTime := startTime;
-       end if;
-
-       status :=if atLeastOneFailure then 0 else (if untested then 1 else 2);
+    when decided then
+      if not printViolations.closed and pre(untested) then
+        untested := false;
+        firstTestedTime := time;
+      end if;
+    elsewhen not decided then
+      if not printViolations.closed and not pre(untested) and time <= firstTestedTime then
+        untested := true;
+        firstTestedTime := startTime;
+      end if;
     end when;
 
   equation
+    status = if atLeastOneFailure then 0 else (if untested then 1 else 2);
     connect(dummy.sortingPort, printViolations.sortingPort);
     connect(margin, statistics.margin)
       annotation (Line(points={{-90,-70},{-70,-70},{-70,-48},{-64,-48}}, color={0,0,127}));
@@ -1206,8 +1209,7 @@ one with name = \"\" is used and a corresponding message is given.
        attempts = pre(attempts) + 1;
     end when;
 
-    when (if printViolations.useEvaluationTime then time >= printViolations.evaluationTime
-          else terminal()) then
+    when printViolations.verdictInstant then
       ok =Requirements.Internal.printViolationsToLogFile(
           printViolations.logFile,
           observationID.name,
@@ -1226,7 +1228,8 @@ one with name = \"\" is used and a corresponding message is given.
 This block is used to verify a requirement. The input signal \"property\" can have the
 four values Violated, Undecided, Satisfied or Undefined
 (<a href=\"modelica://Requirements.Types.Property\">Property</a>). The goal is that \"property\" is
-always Satisfied. A requirement is violated, if property = Violated at any instant. It is untested,
+always Satisfied. A requirement is violated, if property = Violated at any instant up to and including the
+instant of the verdict, after the event iteration at that instant has settled. It is untested,
 if property was Undecided (applicable, but not decided) or Undefined (not applicable) all the time:
 the four values collapse to the three verdicts violated / untested / satisfied here, and the log
 records beside the verdict the number of <em>attempts</em>, the phases in which the property was

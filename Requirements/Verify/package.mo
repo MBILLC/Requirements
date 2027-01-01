@@ -29,7 +29,8 @@ the simulation run to the output window.
 </ul>
 <p>
 The verdict is taken when <code>terminal()</code> becomes true, or at <code>evaluationTime</code> of
-PrintViolations for tools without <code>terminal()</code>. Examples are in
+PrintViolations for tools without <code>terminal()</code>. The values that the properties have at that instant count,
+after its event iteration has settled; later changes do not. Examples are in
 <a href=\"modelica://Requirements.Examples.Elementary.Verify\">Examples.Elementary.Verify</a> and
 <a href=\"modelica://Requirements.Examples.Elementary.ViolationStatistics\">Examples.Elementary.ViolationStatistics</a>.
 </p>
