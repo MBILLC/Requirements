@@ -35,7 +35,7 @@ SECTION_OF = {
     "verify_fixed_window": ("3.2", "Checks in a fixed window"),
     "verify_sliding_window": ("3.3", "Checks in a sliding window"),
     "verify_spectrum": ("3.4", "Checks of a spectrum"),
-    "verify_step_response": ("3.5", "Step-response metrics"),
+    "verify_control_response": ("3.5", "Control response"),
     "verify_eigenvalues": ("3.6", "Eigenvalue checks"),
     "verify_signals": ("3.7", "Time locators, signal analysis, sources and units"),
     "verify_verdicts": ("3.8", "Verdicts of a run, log file and violation statistics"),
@@ -134,8 +134,8 @@ def verify_spectrum():
     return _verify_section("3.4")
 
 
-def verify_step_response():
-    """3.5 -- eight metrics of a polygonal response and their bounds."""
+def verify_control_response():
+    """3.5 -- metrics of the response to a step, a disturbance and a moving reference, and their bounds."""
     return _verify_section("3.5")
 
 
@@ -316,10 +316,10 @@ _NEXT = {
     "3.2": ("CL2", "sweep: one or two limits per class, times on a grid of 0.1 s; a change of check at the same instant as one of the condition is covered for the counts of rising edges only"),
     "3.3": ("CL2", "sweep: one window of 4 s; the overflow of the ring buffer is tested in the functions, not through the blocks"),
     "3.4": ("CL2", "sweep: one resolution and one number of samples; no line between two frequencies of the grid (leakage)"),
-    "3.5": ("CL2", "sweep: one response shape and one sample period (10 ms); the error as a function of the sample period is derived, not swept"),
+    "3.5": ("CL2", "sweep: one or a few response shapes per metric and one sample period (10 ms); the error as a function of the sample period is derived, not swept"),
     "3.6": ("CL2", "sweep: two modes per matrix; no repeated or nearly equal eigenvalues, no large matrix"),
     "3.7": ("CL2", "sweep: one or two parameter sets per block"),
-    "3.8": ("CL2", "options: the verdict at the end of the simulation (useEvaluationTime = false) and the HTML report have no test here"),
+    "3.8": ("CL2", "options: the HTML report has no test here"),
 }
 
 
