@@ -449,6 +449,14 @@ See the release note of each version, linked in the table above.
      A conversion script renames them in a model. Parameters and connectors are unchanged. OpenModelica (1.28) does not rename a class that is used through an unqualified import
      (<code>import Requirements.SignalAnalysis.*;</code>), nor links in documentation: change these by hand. Dymola does both.</li>
 <li> The conversion script for 0.21.1 and earlier now also replaces <code>Types.Event</code>, removed in 0.22.0, by <code>Boolean</code>.</li>
+<li> <b>Bug fix: <a href=\"modelica://Requirements.Verify.Requirement\">Verify.Requirement</a> counts the value at the instant of the
+     verdict.</b> A violation found exactly there, for example by an FFT or by a minimum duration missed at the end of the run, was in the
+     output <code>y</code> of the block but could be missing from the verdict. The value is taken after the event has settled: a violation
+     that the property leaves again within the same event does not count, at any instant. Verdicts can change in these two cases.
+     No parameter or connector changes.</li>
+<li> <b>Bug fix for Modelon Impact: a step of exactly <code>threshold</code> was not seen.</b> Impact compares with a tolerance, so
+     <code>StepResponse</code> opened no window and the requirement stayed untested. Steps above the threshold, and the default
+     <code>threshold = 0</code>, were not affected.</li>
 <li> <b>Bug fix: a load step on a loop with a standing offset could pass falsely.</b> With <code>target = Reference</code>, a loop without integral action rests away from its setpoint. A load that pushed it further away was
      measured as if the setpoint had stepped, so its deviation did not count as overshoot. The block now compares the reference before and after the step. If only <code>r</code> stepped, the step is a disturbance: the overshoot is the
      largest deviation from the reference since the step, and a bound in percent is <code>Undefined</code>.</li>
