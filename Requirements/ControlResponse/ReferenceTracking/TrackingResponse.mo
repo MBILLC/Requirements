@@ -501,6 +501,11 @@ The metrics hold their values until the next movement starts, those of the end p
 <li> An instant is known to one samplePeriod, a value to its slope times samplePeriod. A pause shorter than samplePeriod is not seen.</li>
 <li> If r starts or stops between two samples, its slope there is too small. The lag and the speed error therefore use the higher speed of
      the last two samples and do not count the sample in which r starts.</li>
+<li> <b>A reference that turns back sharply between two samples</b> has a low mean speed in that sample. If it is below speedMin, the movement
+     ends there and a new one starts, although r never rests: the samples are the same as for a stop of one sample. The metrics then start again,
+     and the end point is judged at the corner, where a late response is outside of the band, so a bound of the end settling time can be
+     violated. It depends on where the corner lies between the samples, and a smaller samplePeriod does not remove it. Give the phase of
+     the movement with the input <b>moving</b> for such a reference.</li>
 <li> What u does later than T_path after the end of the movement is not in the path error, with the default 0 the last piece of the path of a
      late tool.</li>
 <li> An excursion beyond the end point before r has reached it is not in the end overshoot, but in the tracking error.</li>

@@ -4192,6 +4192,66 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_TrackingResponseCheck_CornerAtSampleEndSettlingTime
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.CornerAtSampleEndSettlingTime
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_CornerAtSampleTimeLag
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.CornerAtSampleTimeLag
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_CornerMidSampleEndSettlingTime
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.CornerMidSampleEndSettlingTime
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_CornerMidSampleTimeLag
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.CornerMidSampleTimeLag
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_CornerQuarterSampleEndSettlingTime
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.CornerQuarterSampleEndSettlingTime
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_CornerQuarterSampleTimeLag
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.CornerQuarterSampleTimeLag
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_TrackingResponseCheck_EndCutShort
     enabled: true
     model: Testing.ControlResponse.TrackingResponseCheck.EndCutShort

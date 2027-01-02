@@ -102,3 +102,9 @@ SpeedErrorFaster
 SpeedErrorAcross
 OrientationError
 OrientationErrorExceeded
+CornerMidSampleEndSettlingTime
+CornerMidSampleTimeLag
+CornerQuarterSampleEndSettlingTime
+CornerQuarterSampleTimeLag
+CornerAtSampleEndSettlingTime
+CornerAtSampleTimeLag

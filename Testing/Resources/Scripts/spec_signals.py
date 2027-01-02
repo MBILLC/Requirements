@@ -834,6 +834,16 @@ for d, a, b in (("value > bound, tracking error", "ErrorExceeded", "ErrorAtBound
                 ("another step follows", "StaircaseLeavesBetween", "StaircaseLeavesAfterEnd"), ("useMoving", "Moving", "Base"), ("computeMargin", "Base", "NoMargin")):
     s.decide("window and decision", d, C(a), C(b))
 
+# a reference that turns back at 2 s, in the middle of a sample, at a quarter of one and at a sample; the response follows 0.3 s later
+for where, x in (("MidSample", "0"), ("QuarterSample", "0.0025"), ("AtSample", "0.005")):
+    c = 2 + fr(x)
+    e = 2*c - 1
+    there, late = PWL((0, 0), (1, 0, 1), (c, c - 1, -1), (e, 0)), PWL((0, 0), ("1.3", 0, 1), (c + fr("0.3"), c - 1, -1), (e + fr("0.3"), 0))
+    for metric, bound, seq, v, what in (("EndSettlingTime", fr("0.5"), [(0, 4), (e, 2), (e + 2, 3)], "0.2", "only the end of the phase is judged"), ("TimeLag", 1, [(0, 4), (1, 2), (e, 3)], "0.3", "the corner does not disturb the time lag of 0.3 s")):
+        end = metric == "EndSettlingTime"
+        tracking(f"Corner{where}{metric}", f"The reference turns back between two samples ({'in the middle' if x == '0' else 'at a quarter' if where == 'QuarterSample' else 'at the second one'}), and moving is true all the time: {what}",
+                 P1 + ("<code>CornerAtSample" if where != "AtSample" else "<code>CornerMidSample") + f"{metric}</code>: the result does not depend on where the corner lies", trk(metric, bound, late, there, Bool(0, 1, e), **(dict(band=fr("0.1")) if end else dict(speedMin=fr("0.2")))),
+                 seq, [(e + (2 if end else 0), 6, v, float(bound) - float(v))], stop=6)
 s = Suite(CO, "TrackingResponse", RT + "TrackingResponse", GEOT)
 
 

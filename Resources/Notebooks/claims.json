@@ -6521,6 +6521,15 @@
    ],
    "Testing.ControlResponse.TrackingResponseCheck.TimeLagTwoD": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerMidSampleTimeLag": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerQuarterSampleTimeLag": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerAtSampleTimeLag": [
+    "yCheck"
    ]
   }
  },
@@ -6551,6 +6560,15 @@
    ],
    "Testing.ControlResponse.TrackingResponseCheck.TimeLagTwoD": [
     "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerMidSampleTimeLag": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerQuarterSampleTimeLag": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerAtSampleTimeLag": [
+    "value1"
    ]
   }
  },
@@ -6580,6 +6598,15 @@
     "margin1"
    ],
    "Testing.ControlResponse.TrackingResponseCheck.TimeLagTwoD": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerMidSampleTimeLag": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerQuarterSampleTimeLag": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerAtSampleTimeLag": [
     "margin1"
    ]
   }
@@ -6712,6 +6739,15 @@
    ],
    "Testing.ControlResponse.TrackingResponseCheck.EndSettlingTwoD": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerMidSampleEndSettlingTime": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerQuarterSampleEndSettlingTime": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerAtSampleEndSettlingTime": [
+    "yCheck"
    ]
   }
  },
@@ -6752,6 +6788,15 @@
    ],
    "Testing.ControlResponse.TrackingResponseCheck.EndSettlingTwoD": [
     "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerMidSampleEndSettlingTime": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerQuarterSampleEndSettlingTime": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerAtSampleEndSettlingTime": [
+    "value1"
    ]
   }
  },
@@ -6791,6 +6836,15 @@
     "margin1"
    ],
    "Testing.ControlResponse.TrackingResponseCheck.EndSettlingTwoD": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerMidSampleEndSettlingTime": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerQuarterSampleEndSettlingTime": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.CornerAtSampleEndSettlingTime": [
     "margin1"
    ]
   }
