@@ -1,5 +1,5 @@
 within Testing.ControlResponse.StepResponseCheck;
-model RisesAtOnceDelayTime "The response rises by 0.6 at the very step of a disturbance: half of no change is reached at the step"
+model RisesAtOnceDelayTime "The response rises by 0.6 at the very step of a disturbance: a delay time does not apply to a disturbance, so it is Undefined with a value of 0"
   extends Modelica.Icons.Example;
   import P = Requirements.Types.Property;
   Testing.Utilities.RealSignal u_(
@@ -25,8 +25,8 @@ model RisesAtOnceDelayTime "The response rises by 0.6 at the very step of a dist
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));
   Testing.Utilities.CheckProperty yCheck(
     actual=dut.y,
-    t={0, 1, 1.05},
-    expected={P.Undefined, P.Undecided, P.Satisfied}) "The verdict against its definition"
+    t={0},
+    expected={P.Undefined}) "The verdict against its definition"
     annotation (Placement(transformation(extent={{40,60},{60,80}})));
   Testing.Utilities.CheckReal valueCheck(
     actual=dut.value,
@@ -37,7 +37,7 @@ model RisesAtOnceDelayTime "The response rises by 0.6 at the very step of a dist
   Boolean passed = yCheck.passed and valueCheck.passed "= true, if every check of this test passed";
   annotation (experiment(StopTime=6, Tolerance=1e-8),
     Documentation(info="<html>
-<p>The response rises by 0.6 at the very step of a disturbance: half of no change is reached at the step.</p>
+<p>The response rises by 0.6 at the very step of a disturbance: a delay time does not apply to a disturbance, so it is Undefined with a value of 0.</p>
 <p>MC/DC role: pairs with <code>FallsAtOnceDelayTime</code>, its mirror image: the same verdict and value</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),

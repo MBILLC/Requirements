@@ -68,7 +68,7 @@ protected
   discrete Real decayClosed "Decay ratio a3/a1 from the closed extrema only (decides early)";
   discrete Boolean ib "= true while u is inside the settling band (window being judged)";
   discrete Boolean nb "= true if the step has no base for the damping ratio from the overshoot alone";
-  discrete Boolean noPercent "= true if a percent metric of the step has no base (a disturbance): never applicable";
+  discrete Boolean notApplicable "= true if the metric needs a base (a percent, a rise time, a delay time) and the step has none (a disturbance)";
   discrete Real val "The metric's value now";
   discrete Real rho "The running robustness";
   discrete Boolean early "The bound is provably broken (or met) now";
@@ -96,7 +96,9 @@ algorithm
     er := if closingByStep then pre(stepResponse.error) else stepResponse.error;
     ib := if closingByStep then pre(stepResponse.inBand) else stepResponse.inBand;
     nb := if closingByStep then pre(stepResponse.noBase) else stepResponse.noBase;
-    noPercent := boundIsPercent and (metric == StepMetric.Overshoot or metric == StepMetric.Undershoot or metric == StepMetric.SteadyStateError)
+    // a percent, a rise time and a delay time count from the change of the target: a disturbance, or a step that lost its base, has none
+    notApplicable := (metric == StepMetric.RiseTime or metric == StepMetric.DelayTime
+      or boundIsPercent and (metric == StepMetric.Overshoot or metric == StepMetric.Undershoot or metric == StepMetric.SteadyStateError))
       and (nb or (if closingByStep then pre(stepResponse.disturbance) else stepResponse.disturbance));
     ts := if closingByStep then pre(stepResponse.tStep) else stepResponse.tStep;
     ne := if closingByStep then pre(stepResponse.nExtrema) else stepResponse.nExtrema;
@@ -180,8 +182,8 @@ algorithm
     if stepResponse.closed then
       // the window being judged closes: its decision, unless decided already
       if not pre(decided) then
-        if noPercent then
-          yNew := Property.Undefined;          // a percent metric on a disturbance: no base (never applicable)
+        if notApplicable then
+          yNew := Property.Undefined;          // no base for this metric (never applicable)
         else
           yNew := if rho >= 0 then Property.Satisfied else Property.Violated;
         end if;
@@ -195,10 +197,10 @@ algorithm
       // the first window (or one after a closed-and-held window) opens
       yNew := Property.Undecided;
       decided := false;
-    elseif stepResponse.active and not pre(decided) and (early or noPercent) then
-      // decided before the window closes; a percent metric on a disturbance (no base) is
-      // Undefined as soon as that is known: it is never applicable
-      if noPercent then
+    elseif stepResponse.active and not pre(decided) and (early or notApplicable) then
+      // decided before the window closes; a metric that needs a base is Undefined as soon as it is
+      // known that the step has none (a disturbance): it is never applicable
+      if notApplicable then
         yNew := Property.Undefined;
       else
         yNew := if rho >= 0 then Property.Satisfied else Property.Violated;
@@ -225,7 +227,7 @@ initial equation
   early = false;
   ov = 0; us = 0; dy = 0; tl1 = -1; tl2 = -1; th = -1; rt = 0; dl = 0; st = 0; er = 0; oa = 0; aa1 = 0; aa2 = 0; aa3 = 0; ts = -1;
   ne = 0; os = 0; neClosed = 0; zetaClosed = 1; decayClosed = 0;
-  ib = true; nb = false; noPercent = false;
+  ib = true; nb = false; notApplicable = false;
 equation
   value = val;
   annotation (defaultComponentName="stepCheck1",
@@ -267,6 +269,12 @@ The bound of an overshoot, undershoot or steady-state error is a percent of the 
 A step is a disturbance if the change of the response is below a quarter of its largest deviation or, with
 <b>target</b> = Reference, if r steps and yRef does not. Its overshoot is the largest deviation from the reference after the
 step, also when the response rests away from the reference, as in a loop without integral action.
+</p>
+<p>
+A rise time and a delay time count from the change of the target. They do not apply to a disturbance: the property is Undefined, so the
+requirement stays untested. From rest both times would be 0 and keep any bound, even if the response never returned. Bound the recovery time of
+<a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a> or the settling time
+instead. What was decided before the response got that far from the target stays decided.
 </p>
 <h4>Margin</h4>
 <p>
@@ -325,8 +333,8 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             referent = "closed-form",
             statement = "The output y equals the value computed outside the library from the definition, at every check instant, for the metric Undershoot. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: bound = 10, 25, 0.4; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 4 tests in Testing.ControlResponse.StepResponseCheck"),
+            domain = "as run: bound = 10, 25, 50, 0.4; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; target = Reference; yRef = 1",
+            evidence = "report sec 3.5; 5 tests in Testing.ControlResponse.StepResponseCheck"),
           __CMP_Claim(id = "fixed-step-response-check.undershoot/value",
             referent = "closed-form",
             statement = "The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric Undershoot. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response",
@@ -348,8 +356,8 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             referent = "closed-form",
             statement = "The output y equals the value computed outside the library from the definition, at every check instant, for the metric RiseTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: bound = 1, 2, 5, 0.3; boundIsPercent = true; samplePeriod = 1, 0.01; T_window = 4, 8; band = 0.05; threshold = 0; scale = 1; level1 = 0.1, 0.25; level2 = 0.9; bandIsFraction = true; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 8 tests in Testing.ControlResponse.StepResponseCheck"),
+            domain = "as run: bound = 1, 2, 3, 5, 0.3; boundIsPercent = true; samplePeriod = 1, 0.01; T_window = 1, 4, 8; band = 0.05; threshold = 0; scale = 1; level1 = 0.1, 0.25; level2 = 0.9; bandIsFraction = true; target = Reference; yRef = 1",
+            evidence = "report sec 3.5; 25 tests in Testing.ControlResponse.StepResponseCheck"),
           __CMP_Claim(id = "fixed-step-response-check.rise-time/value",
             referent = "closed-form",
             statement = "The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric RiseTime. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response",
@@ -417,8 +425,8 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             referent = "closed-form",
             statement = "The output y equals the value computed outside the library from the definition, at every check instant, for the metric SteadyStateError. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: bound = 5, 0.05; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4, 8; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true",
-            evidence = "report sec 3.5; 3 tests in Testing.ControlResponse.StepResponseCheck"),
+            domain = "as run: bound = 5, 50, 0.05; boundIsPercent = true, false; samplePeriod = 0.01; T_window = 4, 8; band = 0.05; threshold = 0; scale = 1; level1 = 0.1; level2 = 0.9; bandIsFraction = true; target = Reference; yRef = 1",
+            evidence = "report sec 3.5; 4 tests in Testing.ControlResponse.StepResponseCheck"),
           __CMP_Claim(id = "fixed-step-response-check.steady-state-error/value",
             referent = "closed-form",
             statement = "The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric SteadyStateError. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent). The second step of r gets no response",

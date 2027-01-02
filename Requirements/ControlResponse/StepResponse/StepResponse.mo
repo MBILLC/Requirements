@@ -344,10 +344,10 @@ the side changes, and each swing stays one extremum. Of two equally large deviat
 A disturbance can push a response that rests away from its target still further away. The deviation counts from the target, so once it
 is four times the distance before the step, or more, the swing away is the first extremum. The levels lie between y0 and the target and are
 reached in that direction only: the swing away reaches none of them, and <b>tLevel1</b>, <b>tHalf</b>, <b>tLevel2</b>, <b>riseTime</b> and
-<b>delayTime</b> are those of the way back. If the response does not come back, a bound on the rise time or the delay time is violated.
+<b>delayTime</b> are those of the way back.
 If the response rests at its target before the step (deltaY = 0), the levels are y0 itself and count as reached at the step; close to the
-target the sign of a tiny offset decides whether they are met at once or on the way back. Rise and delay time therefore have little meaning
-for a disturbance from (nearly) rest: use the recovery time of
+target the sign of a tiny offset decides whether they are met at once or on the way back. Rise and delay time are therefore not applicable to a disturbance:
+<a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">StepResponseCheck</a> gives Undefined for them. Use the recovery time of
 <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a>.
 </p>
 <p>

@@ -18,6 +18,9 @@ package StepResponseCheck "Tests of Requirements.ControlResponse.StepResponse.St
 <tr><td>early decision</td><td>metric DecayRatio: decay &gt; bound</td><td><code>DecayRatioEarly</code></td><td><code>DecayRatio</code></td></tr>
 <tr><td>window and base</td><td>boundIsPercent</td><td><code>SteadyStateError</code></td><td><code>SteadyStateErrorAbsolute</code></td></tr>
 <tr><td>window and base</td><td>no base</td><td><code>Disturbance</code></td><td><code>Base</code></td></tr>
+<tr><td>window and base</td><td>time metric: no base</td><td><code>BaseLostFirst</code></td><td><code>SetpointStepTimes</code></td></tr>
+<tr><td>window and base</td><td>time metric: disturbance</td><td><code>PushedAwayLittle</code></td><td><code>SetpointStepTimes</code></td></tr>
+<tr><td>window and base</td><td>decided before the base is lost</td><td><code>BaseLostLater</code></td><td><code>BaseLostFirst</code></td></tr>
 <tr><td>window and base</td><td>T_window &gt; 0</td><td><code>Base</code></td><td><code>ClosedByNextStep</code></td></tr>
 <tr><td>window and base</td><td>closed by a step</td><td><code>NextStepBeforeWindowEnds</code></td><td><code>Base</code></td></tr>
 <tr><td>window and base</td><td>|change of r| &gt;= threshold</td><td><code>AtThreshold</code></td><td><code>BelowThreshold</code></td></tr>

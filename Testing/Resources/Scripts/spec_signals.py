@@ -140,6 +140,7 @@ def poly(*p):
 # undershoot 0.2, the target 1 reached at 2, extrema 0.4, 0.2, 0.1, settled at 4
 RESP = poly((1, 0), ("1.2", "-0.2"), (2, 1), ("2.4", "1.4"), ("3.2", "0.8"), ("3.6", "1.1"), (4, 1))
 RESP4 = poly((1, 0), ("1.2", "-0.2"), (2, 1), ("2.4", "1.4"), ("3.2", "0.8"), ("3.6", "1.1"), (4, "0.95"), ("4.2", 1))
+ONE = PWL((0, 0), (1, 1))
 STEP2 = PWL((0, 0), (1, 1), (6, 2))
 z = lambda q: 2 * math.log(q) / math.sqrt(4 * math.pi**2 + (2 * math.log(q))**2)
 ZETA = repr(z(2.0))
@@ -261,17 +262,55 @@ DIST = [stim("u_", poly((1, 1), (2, 2), (3, 1)), "The response to a disturbance:
 extra("Disturbance", "A disturbance step against a constant reference has no base for a percent",
       P1 + "<code>DisturbanceAbsolute</code>: Undefined", dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "Overshoot"), bound=50, T_window=4), DIST,
       [(0, 4)], decl="", stop=6)
+for metric, what in (("Undershoot", "undershoot"), ("SteadyStateError", "steady-state error")):
+    extra("Disturbance" + metric, f"The same disturbance with a bound in percent on the {what}", P1 + "<code>Disturbance</code> for the metric: Undefined as well",
+          dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + metric), bound=50, T_window=4), DIST, [(0, 4)], stop=6)
 extra("AlmostAtRestDampingRatio", "The response rests 0.001 below its reference; a disturbance takes it 0.6 down at the very step, then it swings back by 0.3 and 0.05", P1 + "<code>DampingRatioMissed</code> for a start that is not exactly at rest: the first swing counts, "
       "and the damping ratio of 0.215 misses its bound of 0.3; without that swing it would be 0.495", dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "DampingRatio"), bound=fr("0.3"), T_window=4),
       [stim("u_", PWL((0, "0.999"), *FALLS.seg[1:]), "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")], [(0, 4), (1, 2), (3, 1)], stop=6)
 AWAY = PWL((0, "0.8"), (1, "0.8", -1), (2, "-0.2"))
 AWAY_BACK = PWL((0, "0.8"), (1, "0.8", -1), (2, "-0.2", 1), ("3.2", 1))
-for name, u, metric, bound, want, what in (("PushedAwayRiseTime", AWAY, "RiseTime", 1, [(0, 4), (1, 2), (5, 1)], "and it stays there: no level is reached, so there is no rise time that could keep the bound"),
-                                           ("PushedAwayDelayTime", AWAY, "DelayTime", 1, [(0, 4), (1, 2), (2, 1)], "and it stays there: half the way to the reference is not reached within the bound"),
-                                           ("PushedAwayReturns", AWAY_BACK, "RiseTime", 1, [(0, 4), (1, 2), ("3.18", 3)], "and it returns: the rise time of 0.16 s is that of the return"),
-                                           ("PushedAwayReturnsLate", AWAY_BACK, "DelayTime", 2, [(0, 4), (1, 2), (3, 1)], "and it returns: half the way is reached 2.1 s after the step, later than the bound of 2 s")):
-    extra(name, "The response rests at 0.8 for the reference 1, a disturbance takes it to -0.2, " + what, P1 + f"<code>PushedAway{dict(PushedAwayRiseTime='Returns', PushedAwayDelayTime='ReturnsLate', PushedAwayReturns='RiseTime', PushedAwayReturnsLate='DelayTime')[name]}</code>: the response moves away from its "
-          "reference first, and that reaches no level", dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + metric), bound=bound, T_window=4), [stim("u_", u, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")], want, stop=6)
+for name, u, metric, other, what in (("PushedAwayRiseTime", AWAY, "RiseTime", "PushedAwayReturnsRiseTime", "and it stays there"), ("PushedAwayDelayTime", AWAY, "DelayTime", "PushedAwayReturnsDelayTime", "and it stays there"),
+                                     ("PushedAwayReturnsRiseTime", AWAY_BACK, "RiseTime", "PushedAwayRiseTime", "and it returns"), ("PushedAwayReturnsDelayTime", AWAY_BACK, "DelayTime", "PushedAwayDelayTime", "and it returns")):
+    extra(name, f"The response rests at 0.8 for the reference 1, a disturbance takes it to -0.2, {what}: a {'rise' if metric == 'RiseTime' else 'delay'} time does not apply to a disturbance", P1 + f"<code>{other}</code>: whether the response returns does not matter, Undefined",
+          dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + metric), bound=1, T_window=4), [stim("u_", u, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")], [(0, 4)], stop=6)
+
+
+def times(name, desc, role, u, rise, delay, r=ONE, stop=6, **par):
+    """A bound on the rise time and one on the delay time of the same response: (bound, verdicts) for each."""
+    def dut(metric, bound):
+        m = dict(u=R("u_.y"), r=R("r_.y"), samplePeriod=R("0.01"), T_window=4, metric=R(SM + metric), bound=bound)
+        m.update(par)
+        return m
+    c = "Requirements.ControlResponse.StepResponse.StepResponseCheck"
+    s.model(name, desc, role, [stim("u_", u, "The response"), stim("r_", r, "The stepping signal"), Comp(c, "dut", dut("RiseTime", rise[0]), "Block under test", 1), Comp(c, "delay", dut("DelayTime", delay[0]), "The same with the delay time", 1),
+                               Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *rise[1])}, "The verdict on the rise time against its definition", 2), Comp(CP, "delayCheck", {"actual": R("delay.y"), **tl("P", *delay[1])}, "The verdict on the delay time against its definition", 2)], stop)
+
+
+# A disturbance has no change from which a rise or a delay could count. From exact rest both times are 0 and would keep any bound
+LOADED = dict(target=R(ST + "Reference"), yRef=1)
+NONE = (1, [(0, 4)])
+for side, mirror in (("Falls", lambda x: x), ("Rises", flip)):
+    other, way = "Rises" if side == "Falls" else "Falls", "down" if side == "Falls" else "up"
+    times(f"AtRest{side}Stays", f"A disturbance takes the response from its reference 0.6 {way} at the very step, and it stays there", P1 + f"<code>AtRest{other}Stays</code>, its mirror image, and with <code>AtRest{side}Returns</code>: Undefined, although both times are 0",
+          mirror(PWL((0, 1), (1, "0.4"))), NONE, NONE, **LOADED)
+    times(f"AtRest{side}Returns", f"A disturbance takes the response from its reference 0.6 {way} within 0.5 s, and it returns", P1 + f"<code>AtRest{other}Returns</code>, its mirror image, and with <code>AtRest{side}Stays</code>: Undefined",
+          mirror(PWL((0, 1), (1, 1, "-1.2"), ("1.5", "0.4", "1.2"), (2, 1))), NONE, NONE, **LOADED)
+    for y0 in ("0.999", "1.001"):
+        at, opposite = ("Below", "Above") if (y0 == "0.999") == (side == "Falls") else ("Above", "Below")
+        for how, u in (("Jump", PWL((0, y0), *FALLS.seg[1:])), ("", PWL((0, y0), (1, y0, "-1.2"), ("1.5", fr(y0) - fr("0.6"), "1.2"), (2, y0)))):
+            times(f"{side}{how}From{at}", f"The response rests 0.001 {at.lower()} its reference; a disturbance takes it 0.6 {way} {'at the very step' if how else 'within 0.5 s'}, and it returns", P1 + f"<code>{other}{how}From{opposite}</code>, its mirror image, and with <code>{side}{how}From{opposite}</code>: "
+                  "Undefined, whichever side of its reference the response starts on", mirror(u), NONE, NONE, **LOADED)
+times("PushedAwayLittle", "The response rests at 0.8 for the reference 1, a disturbance takes it to 0.3", P1 + "<code>SetpointStepTimes</code> for the disturbance alone: the change of 0.2 is more than a quarter of the largest deviation, but the reference did not step, so Undefined",
+      PWL((0, "0.8"), (1, "0.8", -1), ("1.5", "0.3")), NONE, NONE, **LOADED)
+times("SetpointStepTimes", "The setpoint steps and is the reference too: the rise time of 0.533 s and the delay time of 0.667 s keep their bounds of 1 s", P1 + "<code>PushedAwayLittle</code> for the step of the reference: judged as with <code>target = Stepping</code>",
+      RESP, (1, [(0, 4), (1, 2), ("1.933", 3)]), (1, [(0, 4), (1, 2), ("1.667", 3)]), target=R(ST + "Reference"), yRef=R("r_.y"))
+times("BaseLostFirst", "After a step of 1 the response goes the wrong way to -3.5: from a deviation of 4 on the step has no base", P1 + "<code>BaseLostLater</code> for a step of the target without a base: Undecided until the base is lost, then Undefined",
+      PWL((0, 0), (1, 0, "-3.5"), (2, "-3.5")), (3, [(0, 4), (1, 2), ("1.857", 4)]), (3, [(0, 4), (1, 2), ("1.857", 4)]))
+times("BaseLostLater", "The response rises to 1 within 1 s and runs on to 6: the base is lost at 2.8 s, after both times are known", P1 + "<code>BaseLostFirst</code>: what was decided before stays",
+      PWL((0, 0), (1, 0, 1), (2, 1, 5), (3, 6)), (1, [(0, 4), (1, 2), ("1.9", 3)]), (1, [(0, 4), (1, 2), ("1.5", 3)]))
+times("OneSampleWindow", "One sample per second and a window of 1 s: it closes at the sample after the disturbance", P1 + "<code>AtRestFallsStays</code> for a window that closes before the sample at which the disturbance is reported: Undefined at the close",
+      PWL((0, 1), (1, "0.5")), (1, [(0, 4), ("1.5", 2), ("2.5", 4)]), (1, [(0, 4), ("1.5", 2), ("2.5", 4)]), **{**LOADED, "samplePeriod": 1, "T_window": 1})
 extra("DisturbanceAbsolute", "The peak deviation of 1 against an absolute bound of 0.5", P1 + "<code>Disturbance</code> for <code>boundIsPercent</code>",
       dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "Overshoot"), bound=fr("0.5"), boundIsPercent=False, T_window=4), DIST,
       [(0, 4), (1, 2), ("1.5", 1)], stop=6)
@@ -294,10 +333,10 @@ extra("SetpointStepWithReference", "The setpoint steps and is the reference too:
       [const("valueCheck", "dut.value", "40.0", "2.1", "time > 5.02")], stop=6)
 for side, sig, other in (("Falls", FALLS, "Rises"), ("Rises", flip(FALLS), "Falls")):
     for metric, bound, seq, v, what in (("DampingRatio", "0.3", ("3.05", 1), z(2.0), "the damping ratio of 0.215 misses its bound of 0.3"), ("DecayRatio", "0.05", (5, 1), 1/12, "the decay ratio of 0.083 exceeds its bound of 0.05"),
-                                        ("Undershoot", "0.4", (5, 3), 0.3, "the undershoot of 0.3 keeps its bound of 0.4"), ("DelayTime", "0.5", ("1.05", 3), 0, "half of no change is reached at the step")):
+                                        ("Undershoot", "0.4", (5, 3), 0.3, "the undershoot of 0.3 keeps its bound of 0.4"), ("DelayTime", "0.5", None, 0, "a delay time does not apply to a disturbance, so it is Undefined with a value of 0")):
         extra(f"{side}AtOnce{metric}", f"The response {side.lower()} by 0.6 at the very step of a disturbance: {what}", P1 + f"<code>{other}AtOnce{metric}</code>, its mirror image: the same verdict and value",
               dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + metric), bound=fr(bound), boundIsPercent=False, T_window=4), [stim("u_", sig, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")],
-              [(0, 4), (1, 2), seq], peak(v), stop=6)
+              [(0, 4), (1, 2), seq] if seq else [(0, 4)], peak(v), stop=6)
 for side, sig, other in (("FirstDown", GROWS, "FirstUp"), ("FirstUp", flip(GROWS), "FirstDown")):
     for metric, bound, seq, v, what in (("DampingRatio", 0, (5, 1), z(0.5), "the damping ratio of -0.215 misses its bound of 0"), ("DecayRatio", fr("0.5"), (5, 3), 0, "there are only two extrema, so there is no decay ratio to exceed the bound of 0.5")):
         extra(f"Growing{side}{metric}", f"After a disturbance the response swings by 0.3 {side[5:].lower()} and then by 0.6 to the other side: {what}", P1 + f"<code>Growing{other}{metric}</code>, its mirror image: the same verdict and value",
@@ -352,7 +391,7 @@ for d, a, b in (("metric Overshoot: rho < 0", "OvershootExceeded", "Base"), ("me
                 ("metric SettlingTime: time > ts + bound and not inBand", "SettlingTimeExceeded", "SettlingTime"),
                 ("metric DampingRatio: neClosed >= 2 and zeta < bound", "DampingRatioMissed", "DampingRatio"),
                 ("metric DecayRatio: neClosed >= 3", "DecayRatioEarly", "DecayRatioExceeded"), ("metric DecayRatio: decay > bound", "DecayRatioEarly", "DecayRatio"),
-                ("boundIsPercent", "SteadyStateError", "SteadyStateErrorAbsolute"), ("no base", "Disturbance", "Base"),
+                ("boundIsPercent", "SteadyStateError", "SteadyStateErrorAbsolute"), ("no base", "Disturbance", "Base"), ("time metric: no base", "BaseLostFirst", "SetpointStepTimes"), ("time metric: disturbance", "PushedAwayLittle", "SetpointStepTimes"), ("decided before the base is lost", "BaseLostLater", "BaseLostFirst"),
                 ("T_window > 0", "Base", "ClosedByNextStep"), ("closed by a step", "NextStepBeforeWindowEnds", "Base"),
                 ("|change of r| >= threshold", "AtThreshold", "BelowThreshold"), ("bandIsFraction", "SettlingTime", "SettlingBandAbsolute"),
                 ("target == Reference", "DisturbanceAbsolute", "Base"), ("yRef stepped with r", "SetpointStepWithReference", "DisturbanceWithOffset"), ("computeMargin", "Base", "NoMargin")):
@@ -373,7 +412,6 @@ def resp(u, r, vals, ints, d=None, on=(1, 5), dist=((0, False),)):
             Comp(CB, "disturbanceCheck", {"actual": R("dut.disturbance"), **tl("B", *dist)}, "Only r stepped", 2)]
 
 
-ONE = PWL((0, 0), (1, 1))
 V = dict(y0=0, yInf=1, deltaY=1, overshoot="0.4", undershoot="0.2", tPeak="2.4", tLevel1="1.4", tHalf="1.666667", tLevel2="1.933333", riseTime="0.533333",
          delayTime="0.666667", settlingTime="2.8", error=0, a1="0.4", a2="0.2", a3="0.1", zeta=ZETA, decayRatio="0.25")
 N = dict(nSteps=[(0, 0), (1, 1)], nExtrema=[(0, 0), ("2.9", 1), ("3.5", 2), (5, 3)])      # segments end at 2.933 and 3.467

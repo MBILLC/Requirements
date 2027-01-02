@@ -3488,6 +3488,9 @@
    "Testing.ControlResponse.StepResponseCheck.UndershootExceeded": [
     "yCheck"
    ],
+   "Testing.ControlResponse.StepResponseCheck.DisturbanceUndershoot": [
+    "yCheck"
+   ],
    "Testing.ControlResponse.StepResponseCheck.FallsAtOnceUndershoot": [
     "yCheck"
    ],
@@ -3555,8 +3558,76 @@
    "Testing.ControlResponse.StepResponseCheck.PushedAwayRiseTime": [
     "yCheck"
    ],
-   "Testing.ControlResponse.StepResponseCheck.PushedAwayReturns": [
+   "Testing.ControlResponse.StepResponseCheck.PushedAwayReturnsRiseTime": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.AtRestFallsStays": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.AtRestFallsReturns": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsJumpFromBelow": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsFromBelow": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsJumpFromAbove": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsFromAbove": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.AtRestRisesStays": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.AtRestRisesReturns": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesJumpFromAbove": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesFromAbove": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesJumpFromBelow": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesFromBelow": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.PushedAwayLittle": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.SetpointStepTimes": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.BaseLostFirst": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.BaseLostLater": [
+    "yCheck",
+    "delayCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.OneSampleWindow": [
+    "yCheck",
+    "delayCheck"
    ],
    "Testing.ControlResponse.StepResponseCheck.RiseTimeAtBound": [
     "yCheck"
@@ -3634,7 +3705,7 @@
    "Testing.ControlResponse.StepResponseCheck.PushedAwayDelayTime": [
     "yCheck"
    ],
-   "Testing.ControlResponse.StepResponseCheck.PushedAwayReturnsLate": [
+   "Testing.ControlResponse.StepResponseCheck.PushedAwayReturnsDelayTime": [
     "yCheck"
    ],
    "Testing.ControlResponse.StepResponseCheck.FallsAtOnceDelayTime": [
@@ -3766,6 +3837,9 @@
     "yCheck"
    ],
    "Testing.ControlResponse.StepResponseCheck.SteadyStateErrorAbsolute": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.DisturbanceSteadyStateError": [
     "yCheck"
    ],
    "Testing.ControlResponse.StepResponseCheck.NextStepBeforeWindowEnds": [
