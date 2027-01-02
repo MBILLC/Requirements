@@ -463,6 +463,11 @@ See the release note of each version, linked in the table above.
 <li> <b>Verdicts can change</b> for <code>target = Reference</code> when <code>r</code> steps, <code>yRef</code> does not and the response is away from <code>yRef</code> at the step: overshoot, and the percent bounds of overshoot, undershoot and
      steady-state error. All other metrics and uses are unchanged. This includes a step of a plant input whose response is compared with a constant final value: the distance at the start now counts as deviation.
      Use <code>target = Stepping</code>, or a <code>yRef</code> that steps with <code>r</code>, if that is not meant.</li>
+<li> <b>Bug fix: a disturbance that moves the response down at its very step was measured with the wrong side.</b> <code>StepResponse</code> took the first sample of a disturbance as a deviation upwards, whatever its side, and corrected this only
+     when a later sample deviated at least as much. Now the side at the step is that of the deviation there, and a response and its mirror image have the same metrics. <b>Verdicts can change</b> for a disturbance (the target does not move by a quarter of
+     the largest deviation) whose response falls below its target at the sample of the step: with direct feedthrough, or a <code>samplePeriod</code> that is coarse for the response. Damping and decay ratio missed the first extremum, so their bounds could
+     pass falsely. Undershoot and delay time were too large and could be violated falsely; the level crossings and the rise time were affected too. Overshoot, its instant, settling time and steady-state error were right, and so is every setpoint step whose
+     response is at that sample less than four times the change away from its target. The fault is in all versions from 0.10.0, the first one with the block, to 0.26.0.</li>
 <li> New output <code>disturbance</code> of <code>StepResponse</code>.</li>
 <li> <b>New package <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection\">ControlResponse.DisturbanceRejection</a></b> for the deviation from the reference after a disturbance. <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse\">DisturbanceResponse</a> computes
      peak deviation, recovery time, residual deviation and return overshoot, and the peak deviation per unit step of the disturbance. <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a> bounds one of them
@@ -486,7 +491,7 @@ See the release note of each version, linked in the table above.
      Modelica Standard Library, extended.</li>
 <li> New unit types <a href=\"modelica://Requirements.Units.NonSI.TemperatureSlope_Kpmin\">Units.NonSI.TemperatureSlope_Kpmin</a> (heating and cooling rates in K/min) and <a href=\"modelica://Requirements.Units.NonSI.Velocity_mmps\">Velocity_mmps</a> (speeds of machine axes in mm/s), with the conversions
      <a href=\"modelica://Requirements.Units.Conversions.from_Kpmin\">from_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.to_Kpmin\">to_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.from_mmps\">from_mmps</a> and <a href=\"modelica://Requirements.Units.Conversions.to_mmps\">to_mmps</a>.</li>
-<li> <code>Testing</code> has 644 tests and 71 refusal cases.</li>
+<li> <code>Testing</code> has 658 tests and 71 refusal cases.</li>
 </ul>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));

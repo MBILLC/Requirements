@@ -3487,6 +3487,12 @@
    ],
    "Testing.ControlResponse.StepResponseCheck.UndershootExceeded": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsAtOnceUndershoot": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesAtOnceUndershoot": [
+    "yCheck"
    ]
   }
  },
@@ -3502,6 +3508,12 @@
    "Testing.ControlResponse.StepResponseCheck.UndershootExceeded": [
     "value1",
     "value2"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsAtOnceUndershoot": [
+    "valueCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesAtOnceUndershoot": [
+    "valueCheck"
    ]
   }
  },
@@ -3613,6 +3625,12 @@
    "Testing.ControlResponse.StepResponseCheck.DelayTimeNeverReached": [
     "yCheck"
    ],
+   "Testing.ControlResponse.StepResponseCheck.FallsAtOnceDelayTime": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesAtOnceDelayTime": [
+    "yCheck"
+   ],
    "Testing.ControlResponse.StepResponseCheck.DelayTimeAtBound": [
     "yCheck"
    ]
@@ -3634,6 +3652,12 @@
    "Testing.ControlResponse.StepResponseCheck.DelayTimeNeverReached": [
     "value1",
     "value2"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsAtOnceDelayTime": [
+    "valueCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesAtOnceDelayTime": [
+    "valueCheck"
    ]
   }
  },
@@ -3777,6 +3801,12 @@
    ],
    "Testing.ControlResponse.StepResponseCheck.DampingRatioMissed": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsAtOnceDampingRatio": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesAtOnceDampingRatio": [
+    "yCheck"
    ]
   }
  },
@@ -3792,6 +3822,12 @@
    "Testing.ControlResponse.StepResponseCheck.DampingRatioMissed": [
     "value1",
     "value2"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsAtOnceDampingRatio": [
+    "valueCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesAtOnceDampingRatio": [
+    "valueCheck"
    ]
   }
  },
@@ -3823,6 +3859,12 @@
    ],
    "Testing.ControlResponse.StepResponseCheck.DecayRatioEarly": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsAtOnceDecayRatio": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesAtOnceDecayRatio": [
+    "yCheck"
    ]
   }
  },
@@ -3842,6 +3884,12 @@
    "Testing.ControlResponse.StepResponseCheck.DecayRatioEarly": [
     "value1",
     "value2"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.FallsAtOnceDecayRatio": [
+    "valueCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.RisesAtOnceDecayRatio": [
+    "valueCheck"
    ]
   }
  },
@@ -3899,6 +3947,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "y0Check"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "y0Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "y0Check"
    ]
@@ -3937,6 +3997,18 @@
     "yInfCheck"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "yInfCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -3979,6 +4051,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "deltaYCheck"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "deltaYCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "deltaYCheck"
    ]
@@ -4017,6 +4101,18 @@
     "overshootCheck"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "overshootCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4059,6 +4155,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "undershootCheck"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "undershootCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "undershootCheck"
    ]
@@ -4097,6 +4205,18 @@
     "tPeakCheck"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "tPeakCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4139,6 +4259,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "tLevel1Check"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "tLevel1Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "tLevel1Check"
    ]
@@ -4177,6 +4309,18 @@
     "tHalfCheck"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "tHalfCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4219,6 +4363,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "tLevel2Check"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "tLevel2Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "tLevel2Check"
    ]
@@ -4257,6 +4413,18 @@
     "riseTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "riseTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4299,6 +4467,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "delayTimeCheck"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "delayTimeCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "delayTimeCheck"
    ]
@@ -4337,6 +4517,18 @@
     "settlingTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "settlingTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4379,6 +4571,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "errorCheck"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "errorCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "errorCheck"
    ]
@@ -4417,6 +4621,18 @@
     "a1Check"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "a1Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4459,6 +4675,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "a2Check"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "a2Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "a2Check"
    ]
@@ -4497,6 +4725,18 @@
     "a3Check"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "a3Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4539,6 +4779,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "zetaCheck"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "zetaCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "zetaCheck"
    ]
@@ -4577,6 +4829,18 @@
     "decayRatioCheck"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "decayRatioCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4619,6 +4883,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "nStepsCheck"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "nStepsCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "nStepsCheck"
    ]
@@ -4657,6 +4933,18 @@
     "nExtremaCheck"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "nExtremaCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4699,6 +4987,18 @@
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
     "activeCheck"
    ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
+    "activeCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "activeCheck"
    ]
@@ -4737,6 +5037,18 @@
     "disturbanceCheck"
    ],
    "Testing.ControlResponse.StepResponse.DisturbanceWithOffset": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnce": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnce": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.FallsAtOnceAndRests": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "disturbanceCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5111,6 +5423,14 @@
     "peakDeviationCheck",
     "duringPeakDeviation"
    ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "peakDeviationCheck",
+    "duringPeakDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
+    "peakDeviationCheck",
+    "duringPeakDeviation"
+   ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
     "peakDeviationCheck",
     "duringPeakDeviation"
@@ -5141,6 +5461,14 @@
     "duringRecoveryTime"
    ],
    "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "recoveryTimeCheck",
+    "duringRecoveryTime"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "recoveryTimeCheck",
+    "duringRecoveryTime"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
     "recoveryTimeCheck",
     "duringRecoveryTime"
    ],
@@ -5177,6 +5505,14 @@
     "residualDeviationCheck",
     "duringResidualDeviation"
    ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "residualDeviationCheck",
+    "duringResidualDeviation"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
+    "residualDeviationCheck",
+    "duringResidualDeviation"
+   ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
     "residualDeviationCheck",
     "duringResidualDeviation"
@@ -5210,6 +5546,14 @@
     "returnOvershootCheck",
     "duringReturnOvershoot"
    ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "returnOvershootCheck",
+    "duringReturnOvershoot"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
+    "returnOvershootCheck",
+    "duringReturnOvershoot"
+   ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
     "returnOvershootCheck",
     "duringReturnOvershoot"
@@ -5237,6 +5581,12 @@
     "peakPerUnitCheck"
    ],
    "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "peakPerUnitCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "peakPerUnitCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
     "peakPerUnitCheck"
    ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
@@ -5267,6 +5617,12 @@
    "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
     "stepSizeCheck"
    ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "stepSizeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
+    "stepSizeCheck"
+   ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
     "stepSizeCheck"
    ],
@@ -5295,6 +5651,12 @@
    "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
     "deviationCheck"
    ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "deviationCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
+    "deviationCheck"
+   ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
     "deviationCheck"
    ],
@@ -5318,6 +5680,12 @@
     "tEventCheck"
    ],
    "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "tEventCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "tEventCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
     "tEventCheck"
    ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
@@ -5348,6 +5716,12 @@
    "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
     "nEventsCheck"
    ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "nEventsCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
+    "nEventsCheck"
+   ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
     "nEventsCheck"
    ],
@@ -5376,6 +5750,12 @@
    "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
     "activeCheck"
    ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
+    "activeCheck"
+   ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
     "activeCheck"
    ],
@@ -5401,6 +5781,12 @@
    "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
     "outsideAtStartCheck"
    ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "outsideAtStartCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
+    "outsideAtStartCheck"
+   ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [
     "outsideAtStartCheck"
    ],
@@ -5424,6 +5810,12 @@
     "cutShortCheck"
    ],
    "Testing.ControlResponse.DisturbanceResponse.OutsideAtStart": [
+    "cutShortCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.FallsAtOnce": [
+    "cutShortCheck"
+   ],
+   "Testing.ControlResponse.DisturbanceResponse.RisesAtOnce": [
     "cutShortCheck"
    ],
    "Testing.ControlResponse.DisturbanceResponse.CoarseSamples": [

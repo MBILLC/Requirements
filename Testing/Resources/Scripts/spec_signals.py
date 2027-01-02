@@ -147,6 +147,12 @@ GEO = ("Referent: the metrics of a polygonal response, read off its corner point
        "has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: "
        "the stated tolerance is 0.02 in the metric's unit (2 in percent).")
 CO = "ControlResponse"
+# A disturbance with direct feedthrough: the response falls by 0.6 at the very step, then swings about its reference 1 by 0.3 and 0.05. In the second
+# one it first rests at its largest deviation. Each is also used mirrored: a metric does not depend on the side.
+SWING = ((2, 1, "0.6"), ("2.5", "1.3", "-0.6"), (3, 1, "-0.2"), ("3.25", "0.95", "0.2"), ("3.5", 1))
+FALLS = PWL((0, 1), (1, "0.4", "0.6"), *SWING)
+FALLS_RESTS = PWL((0, 1), (1, "0.4"), ("1.5", "0.4", "1.2"), *SWING)
+flip = lambda x: PWL(*[(a, 2 - b, -c) for a, b, c in x.seg])       # mirrored about 1
 s = Suite(CO, "StepResponseCheck", "Requirements.ControlResponse.StepResponse.StepResponseCheck", GEO + " The second step of r gets no response.")
 
 
@@ -271,6 +277,12 @@ extra("DisturbanceTowardsTarget", "A load that moves the response from 0.8 to 0.
 extra("SetpointStepWithReference", "The setpoint steps and is the reference too: the overshoot of 40 % keeps its bound of 50 %", P1 + "<code>DisturbanceWithOffset</code>: the same metrics as in <code>Base</code>",
       dict(REFT, yRef=R("r_.y"), bound=50), [stim("u_", RESP, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The setpoint")], [(0, 4), (1, 2), (5, 3)],
       [const("valueCheck", "dut.value", "40.0", "2.1", "time > 5.02")], stop=6)
+for side, sig, other in (("Falls", FALLS, "Rises"), ("Rises", flip(FALLS), "Falls")):
+    for metric, bound, seq, v, what in (("DampingRatio", "0.3", ("3.05", 1), z(2.0), "the damping ratio of 0.215 misses its bound of 0.3"), ("DecayRatio", "0.05", (5, 1), 1/12, "the decay ratio of 0.083 exceeds its bound of 0.05"),
+                                        ("Undershoot", "0.4", (5, 3), 0.3, "the undershoot of 0.3 keeps its bound of 0.4"), ("DelayTime", "0.5", ("1.05", 3), 0, "half of no change is reached at the step")):
+        extra(f"{side}AtOnce{metric}", f"The response {side.lower()} by 0.6 at the very step of a disturbance: {what}", P1 + f"<code>{other}AtOnce{metric}</code>, its mirror image: the same verdict and value",
+              dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + metric), bound=fr(bound), boundIsPercent=False, T_window=4), [stim("u_", sig, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")],
+              [(0, 4), (1, 2), seq], peak(v), stop=6)
 two = [stim("u_", RESP, "The response"), stim("r_", STEP2, "The stepping signal")]
 seen = ("  discrete Integer nSatisfied(start=0, fixed=true) \"Number of times the verdict became Satisfied\";\n"
         "  discrete Integer nViolated(start=0, fixed=true) \"Number of times the verdict became Violated\";\n")
@@ -368,6 +380,11 @@ s.variant("DisturbanceWithRipple", "A disturbance of 1 against a constant refere
 s.variant("DisturbanceWithOffset", "A load moves the response of a P loop from 0.8 to 0.4 while its reference stays at 1", P1 + "<code>DisturbanceWithRipple</code> for the change <code>deltaY</code> of 0.2: the overshoot is the peak deviation of 0.6",
           resp(poly((1, "0.8"), ("1.8", "0.4")), ONE, {**FLAT, "y0": "0.8", "deltaY": "0.2", "overshoot": "0.6", "undershoot": "0.4", "tPeak": "1.8", "tLevel1": -1, "tHalf": -1, "tLevel2": -1,
                "riseTime": 0, "delayTime": 4, "settlingTime": 4, "error": "0.6"}, dict(N, nExtrema=[(0, 0)]), dict(target=R(ST + "Reference"), yRef=1), dist=((0, False), (1, True))), 6)
+for name, u, d in (("FallsAtOnce", FALLS, "falls by 0.6 at the very step and turns"), ("RisesAtOnce", flip(FALLS), "rises by 0.6 at the very step and turns"),
+                   ("FallsAtOnceAndRests", FALLS_RESTS, "falls by 0.6 at the very step and rests"), ("RisesAtOnceAndRests", flip(FALLS_RESTS), "rises by 0.6 at the very step and rests")):
+    s.variant(name, f"The response to a disturbance {d}, then it swings about its reference", P1 + f"<code>{name.replace('Falls', 'X').replace('Rises', 'Falls').replace('X', 'Rises')}</code>, its mirror image: the same metrics, and the first extremum is the one at the step",
+              resp(u, ONE, dict(y0=1, yInf=1, deltaY=0, overshoot="0.6", undershoot="0.3", tPeak=1, tLevel1=1, tHalf=1, tLevel2=1, riseTime=0, delayTime=0, settlingTime="1.833333", error=0, a1="0.6", a2="0.3", a3="0.05", zeta=repr(z(2.0)),
+                                decayRatio=repr(1/12)), dict(N, nExtrema=[(0, 0), (2, 1), (3, 2), (5, 3)]), dict(target=R(ST + "Reference"), yRef=1, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
 s.decide("disturbance", "the reference did not step", C("DisturbanceWithOffset"), C("SetpointStep"))
 s.variant("SetpointStep", "The setpoint is the reference and steps with r", P1 + "<code>DisturbanceWithOffset</code> for the change of the reference: the same metrics as in <code>Base</code>",
           resp(RESP, ONE, V, N, dict(target=R(ST + "Reference"), yRef=R("r_.y"))), 6)
@@ -516,6 +533,10 @@ s.variant("OutsideAtStart", "The response rests 0.2 below its reference, falls t
           dresp({**VD, "peakDeviation": "0.6", "recoveryTime": "2.5", "residualDeviation": 0, "returnOvershoot": "0.2", "peakPerUnit": "0.3", "deviation": 0}, dict(outsideAtStart=[(0, False), (1, True)]),
                 u=poly((1, "0.8"), ("1.4", "0.4"), (2, 1), (3, "1.2"), (4, 1)),
                 run=[("peakDeviation", "1.42", "5", "0.6"), ("recoveryTime", "1.8", "1.9", "0.85"), ("residualDeviation", "3.02", "3.08", "0.19"), ("returnOvershoot", "2.42", "2.48", "0.09")]), 6)
+for name, side, u in (("FallsAtOnce", "falls", FALLS), ("RisesAtOnce", "rises", flip(FALLS))):
+    s.variant(name, f"The response {side} by 0.6 at the very step of the disturbance, then it swings about its reference", P1 + f"<code>{'RisesAtOnce' if side == 'falls' else 'FallsAtOnce'}</code>, its mirror image: the first excursion is the one at the step",
+              dresp({**VD, "peakDeviation": "0.6", "recoveryTime": "1.833333", "residualDeviation": 0, "returnOvershoot": "0.3", "peakPerUnit": "0.3", "deviation": 0}, u=u,
+                    run=[("peakDeviation", "1.05", "5", "0.6"), ("recoveryTime", "1.9", "2.1", "0.833333"), ("residualDeviation", "2.62", "2.68", "0.21"), ("returnOvershoot", "2.42", "2.48", "0.27")]), 6)
 s.variant("CoarseSamples", "A return along a straight line, sampled every 0.4 s: the edge of the band lies between two samples", P1 + "<code>Base</code>: without the interpolation the recovery time would be 0.2 s short",
           dresp({**VD, "peakDeviation": "0.78", "recoveryTime": "3.4", "residualDeviation": 0, "returnOvershoot": 0, "peakPerUnit": "0.39", "deviation": 0, "tEvent": "1.4"}, dict(nEvents=[(0, 0), ("1.4", 1)]),
                 u=PWL((0, 1), ("1.3", "0.2", "0.2"), ("5.3", 1)), d=PWL((0, 0), ("1.3", 2)), on=("1.4", "5.8"),

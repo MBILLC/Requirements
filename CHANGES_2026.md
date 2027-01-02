@@ -261,6 +261,15 @@ This release changes requirement semantics.
   overshoot, and the percent bounds of overshoot, undershoot and steady-state error. All other metrics and all other uses are unchanged.
   This includes a step of a plant input whose response is compared with a constant final value: the distance at the start
   now counts as deviation. Use `target = Stepping`, or a `yRef` that steps with `r`, if that is not meant.
+- **Bug fix: a disturbance that moves the response down at its very step was measured with the wrong side.** `StepResponse` took the
+  first sample of a disturbance as a deviation upwards, whatever its side, and corrected this only when a later sample deviated at
+  least as much. Now the side at the step is that of the deviation there, and a response and its mirror image have the same metrics.
+  **Verdicts can change** for a disturbance (the target does not move by a quarter of the largest deviation) whose response falls below
+  its target at the sample of the step: with direct feedthrough, or a `samplePeriod` that is coarse for the response. Damping and decay
+  ratio missed the first extremum, so their bounds could pass falsely. Undershoot and delay time were too large and could be violated
+  falsely; the level crossings and the rise time were affected too. Overshoot, its instant, settling time and steady-state error were
+  right, and so is every setpoint step whose response is at that sample less than four times the change away from its target. The fault is in all versions from
+  0.10.0, the first one with the block, to 0.26.0.
 - New output `disturbance` of `StepResponse`.
 - **New package `ControlResponse.DisturbanceRejection`** for the deviation from the reference after a disturbance. `DisturbanceResponse`
   computes peak deviation, recovery time, residual deviation and return overshoot, and the peak deviation per unit step of the
@@ -289,7 +298,7 @@ This release changes requirement semantics.
   two robots are those of the Modelica Standard Library, extended.
 - New unit types `Units.NonSI.TemperatureSlope_Kpmin` (heating and cooling rates in K/min) and `Velocity_mmps` (speeds of machine axes in
   mm/s), with the conversions `Units.Conversions.from_Kpmin`, `to_Kpmin`, `from_mmps` and `to_mmps`.
-- `Testing` has 644 tests and 71 refusal cases.
+- `Testing` has 658 tests and 71 refusal cases.
 
 ---
 ## 0.26.0 — FFT blocks at a fixed instant, and Modelon Impact in the credibility report

@@ -2802,6 +2802,16 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_DisturbanceResponse_FallsAtOnce
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.FallsAtOnce
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_DisturbanceResponse_InBand
     enabled: true
     model: Testing.ControlResponse.DisturbanceResponse.InBand
@@ -2825,6 +2835,16 @@ cases:
   - name: ControlResponse_DisturbanceResponse_OutsideAtStart
     enabled: true
     model: Testing.ControlResponse.DisturbanceResponse.OutsideAtStart
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_RisesAtOnce
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.RisesAtOnce
     start_time: 0.0
     final_time: 6.0
     ncp: 200
@@ -3322,6 +3342,26 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_StepResponse_FallsAtOnce
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.FallsAtOnce
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_FallsAtOnceAndRests
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.FallsAtOnceAndRests
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_StepResponse_Levels
     enabled: true
     model: Testing.ControlResponse.StepResponse.Levels
@@ -3365,6 +3405,26 @@ cases:
   - name: ControlResponse_StepResponse_RestsOnLevel
     enabled: true
     model: Testing.ControlResponse.StepResponse.RestsOnLevel
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_RisesAtOnce
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.RisesAtOnce
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_RisesAtOnceAndRests
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.RisesAtOnceAndRests
     start_time: 0.0
     final_time: 6.0
     ncp: 200
@@ -3592,6 +3652,46 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_StepResponseCheck_FallsAtOnceDampingRatio
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.FallsAtOnceDampingRatio
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_FallsAtOnceDecayRatio
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.FallsAtOnceDecayRatio
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_FallsAtOnceDelayTime
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.FallsAtOnceDelayTime
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_FallsAtOnceUndershoot
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.FallsAtOnceUndershoot
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_StepResponseCheck_NextStepBeforeWindowEnds
     enabled: true
     model: Testing.ControlResponse.StepResponseCheck.NextStepBeforeWindowEnds
@@ -3707,6 +3807,46 @@ cases:
     model: Testing.ControlResponse.StepResponseCheck.RiseTimeUpperLevelMissed
     start_time: 0.0
     final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_RisesAtOnceDampingRatio
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.RisesAtOnceDampingRatio
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_RisesAtOnceDecayRatio
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.RisesAtOnceDecayRatio
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_RisesAtOnceDelayTime
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.RisesAtOnceDelayTime
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_RisesAtOnceUndershoot
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.RisesAtOnceUndershoot
+    start_time: 0.0
+    final_time: 6.0
     ncp: 200
     rtol: 1.0e-08
     modifiers: {}

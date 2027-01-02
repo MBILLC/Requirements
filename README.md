@@ -89,7 +89,7 @@ A copied folder does not know where the library is: give `scripts/find_examples.
 
 - **New package `ControlResponse`** with three groups of blocks: `StepResponse`, `DisturbanceRejection` (peak deviation, recovery time, residual deviation, return overshoot) and `ReferenceTracking` (ramps, servos, and paths in two and three dimensions).
 - **The step-response blocks move** to `ControlResponse.StepResponse`. A conversion script renames them in a model.
-- **Bug fixes that can change verdicts:** a load step on a loop with a standing offset could pass falsely; `Verify.Requirement` now counts a violation found exactly at the instant of the verdict; on Modelon Impact a step of exactly `threshold` was not seen.
+- **Bug fixes that can change verdicts:** a load step on a loop with a standing offset could pass falsely; damping and decay ratio could pass falsely after a disturbance that moves the response down at its very step; `Verify.Requirement` now counts a violation found exactly at the instant of the verdict; on Modelon Impact a step of exactly `threshold` was not seen.
 - **New unit conversions** for K/min and mm/s.
 
 Models that use the step-response blocks need the conversion; your tool offers it when it opens the model. Details: [CHANGES_2026.md](CHANGES_2026.md).
