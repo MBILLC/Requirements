@@ -59,10 +59,6 @@
   "equivalent": true,
   "why": "tLevel2 is -1 or an instant after the first sample, never 0"
  },
- "ControlResponse.StepResponse.StepResponse#2": {
-  "equivalent": false,
-  "why": "differs only where two deviations to opposite sides are equal to the last digit, the largest so far, and the response did not rest at its target before; the undershoot then changes. The documentation does not say which of the two gives the side, so no test can be derived from it"
- },
  "ControlResponse.ReferenceTracking.TrackingResponse#1.6": {
   "equivalent": true,
   "why": "the changed limit is an internal allowance of a thousandth of the highest speed, against rounding; it differs only for a speed of exactly that value"

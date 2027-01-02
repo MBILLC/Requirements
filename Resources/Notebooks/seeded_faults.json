@@ -6408,10 +6408,13 @@
     "kind": "limit included or not",
     "was": "elseif stepNow or abs(u - yInf) >= pre(maxDev) then",
     "now": "elseif stepNow or abs(u - yInf) > pre(maxDev) then",
-    "tests": 81,
-    "caught_by": [],
+    "tests": 29,
+    "caught_by": [
+     "Testing.ControlResponse.StepResponse.EqualDeviationsDown",
+     "Testing.ControlResponse.StepResponse.EqualDeviationsUp"
+    ],
     "not_run": [],
-    "result": "SURVIVED",
+    "result": "caught",
     "detail": ""
    },
    {

@@ -271,7 +271,8 @@ This release changes requirement semantics.
   right, and so is every setpoint step whose response is at that sample less than four times the change away from its target. The fault is in all versions from
   0.10.0, the first one with the block, to 0.26.0.
 - **Bug fix: after a disturbance a swing could be counted twice, or two swings as one.** When a later swing to the other side became the
-  largest, `StepResponse` turned its side but not the sign of the extremum that was open. The swing was then split at the height of the
+  largest, `StepResponse` turned its side but not the sign of the extremum that was open (of two equally large deviations to opposite sides the
+  later one gives the side; this is documented now). The swing was then split at the height of the
   earlier one; if it passed that height within one sample, it was merged with the earlier one instead. Now each swing is one extremum, as
   documented, and the undershoot keeps what was seen before the side changed. **Verdicts can change** for a disturbance whose largest
   deviation is not the first one: a growing oscillation, or a small first movement the wrong way. A damping ratio that is negative was 0 or
@@ -306,7 +307,7 @@ This release changes requirement semantics.
   two robots are those of the Modelica Standard Library, extended.
 - New unit types `Units.NonSI.TemperatureSlope_Kpmin` (heating and cooling rates in K/min) and `Velocity_mmps` (speeds of machine axes in
   mm/s), with the conversions `Units.Conversions.from_Kpmin`, `to_Kpmin`, `from_mmps` and `to_mmps`.
-- `Testing` has 691 tests and 71 refusal cases.
+- `Testing` has 693 tests and 71 refusal cases.
 
 ---
 ## 0.26.0 — FFT blocks at a fixed instant, and Modelon Impact in the credibility report

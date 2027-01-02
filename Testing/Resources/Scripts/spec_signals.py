@@ -424,6 +424,12 @@ for side, w, v, goal in (("Down", PWL((0, "0.8"), (1, "0.8", -1), (2, "-0.2", 1)
               "<code>DisturbanceWithOffset</code> for a deviation of four times the one before: from there on the swing away is the first extremum, and the levels count as reached",
               resp(w, ONE, {**v, "overshoot": "1.2", "undershoot": "0.5", "tPeak": 2, "tLevel1": "1.6", "tHalf": "1.6", "tLevel2": "1.6", "riseTime": 0, "delayTime": "0.6", "settlingTime": "2.833333", "error": 0, "a1": "1.2", "a2": "0.3", "a3": 0,
                             "zeta": repr(z(4.0)), "decayRatio": 0}, dict(N, nExtrema=[(0, 0), ("3.2", 1), (5, 2)]), dict(target=R(ST + "Reference"), yRef=goal, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
+EQUAL = PWL((0, "0.75"), (1, 0), (2, 2), (3, 1))
+for side, w, y0 in (("Down", EQUAL, "0.75"), ("Up", flip(EQUAL), "1.25")):
+    s.variant("EqualDeviations" + side, f"The response rests 0.25 from its reference; a disturbance takes it first {side.lower()} to exactly 1 from it, then to exactly 1 on the other side", P1 + f"<code>EqualDeviations{'Up' if side == 'Down' else 'Down'}</code>, its mirror "
+              "image, and with <code>GrowingDown</code> for two deviations of the same size: the later one gives the side, so the undershoot is 0.75 and not 1.25",
+              resp(w, ONE, {**TURN, "y0": y0, "deltaY": repr(1 - float(y0)), "overshoot": 1, "undershoot": "0.75", "tPeak": 1, "settlingTime": 2, "a1": 1, "a2": 1, "a3": 0, "zeta": 0, "decayRatio": 0}, dict(N, nExtrema=[(0, 0), (2, 1), (5, 2)]),
+                   dict(target=R(ST + "Reference"), yRef=1, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
 s.decide("disturbance", "the reference did not step", C("DisturbanceWithOffset"), C("SetpointStep"))
 s.variant("SetpointStep", "The setpoint is the reference and steps with r", P1 + "<code>DisturbanceWithOffset</code> for the change of the reference: the same metrics as in <code>Base</code>",
           resp(RESP, ONE, V, N, dict(target=R(ST + "Reference"), yRef=R("r_.y"))), 6)

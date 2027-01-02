@@ -4037,6 +4037,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "y0Check"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "y0Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "y0Check"
    ]
@@ -4123,6 +4129,12 @@
     "yInfCheck"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "yInfCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4213,6 +4225,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "deltaYCheck"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "deltaYCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "deltaYCheck"
    ]
@@ -4299,6 +4317,12 @@
     "overshootCheck"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "overshootCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4389,6 +4413,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "undershootCheck"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "undershootCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "undershootCheck"
    ]
@@ -4475,6 +4505,12 @@
     "tPeakCheck"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "tPeakCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4565,6 +4601,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "tLevel1Check"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "tLevel1Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "tLevel1Check"
    ]
@@ -4651,6 +4693,12 @@
     "tHalfCheck"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "tHalfCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4741,6 +4789,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "tLevel2Check"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "tLevel2Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "tLevel2Check"
    ]
@@ -4827,6 +4881,12 @@
     "riseTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "riseTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4917,6 +4977,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "delayTimeCheck"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "delayTimeCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "delayTimeCheck"
    ]
@@ -5003,6 +5069,12 @@
     "settlingTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "settlingTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5093,6 +5165,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "errorCheck"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "errorCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "errorCheck"
    ]
@@ -5179,6 +5257,12 @@
     "a1Check"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "a1Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5269,6 +5353,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "a2Check"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "a2Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "a2Check"
    ]
@@ -5355,6 +5445,12 @@
     "a3Check"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "a3Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5445,6 +5541,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "zetaCheck"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "zetaCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "zetaCheck"
    ]
@@ -5531,6 +5633,12 @@
     "decayRatioCheck"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "decayRatioCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5621,6 +5729,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "nStepsCheck"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "nStepsCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "nStepsCheck"
    ]
@@ -5707,6 +5821,12 @@
     "nExtremaCheck"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "nExtremaCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5797,6 +5917,12 @@
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "activeCheck"
    ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "activeCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "activeCheck"
    ]
@@ -5883,6 +6009,12 @@
     "disturbanceCheck"
    ],
    "Testing.ControlResponse.StepResponse.PushedAwayUp": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsDown": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "disturbanceCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
