@@ -246,6 +246,10 @@ This release changes requirement semantics.
   A conversion script renames them in a model. Parameters and connectors are unchanged. OpenModelica (1.28) does not rename a class that is
   used through an unqualified import (`import Requirements.SignalAnalysis.*;`), nor links in documentation: change these by hand. Dymola does both.
 - The conversion script for 0.21.1 and earlier now also replaces `Types.Event`, removed in 0.22.0, by `Boolean`.
+- **Bug fix: `Verify.Requirement` counts the value at the instant of the verdict.** A violation found exactly there, for example by an FFT
+  or by a minimum duration missed at the end of the run, was in the output `y` of the block but could be missing from the verdict. The
+  value is taken after the event has settled: a violation that the property leaves again within the same event does not count, at any
+  instant. Verdicts can change in these two cases. No parameter or connector changes.
 - **Bug fix for Modelon Impact: a step of exactly `threshold` was not seen.** Impact compares with a tolerance, so `StepResponse` opened no window
   and the requirement stayed untested. Steps above the threshold, and the default `threshold = 0`, were not affected.
 - **Bug fix: a load step on a loop with a standing offset could pass falsely.** With `target = Reference`, a loop without integral
