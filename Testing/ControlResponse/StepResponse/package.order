@@ -26,4 +26,8 @@ PushedAwayDown
 PushedAwayUp
 EqualDeviationsDown
 EqualDeviationsUp
+AlmostAtRestFallsFromBelow
+AlmostAtRestFallsFromAbove
+AlmostAtRestRisesFromAbove
+AlmostAtRestRisesFromBelow
 SetpointStep

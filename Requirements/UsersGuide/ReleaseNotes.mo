@@ -468,6 +468,13 @@ See the release note of each version, linked in the table above.
      the largest deviation) whose response falls below its target at the sample of the step: with direct feedthrough, or a <code>samplePeriod</code> that is coarse for the response. Damping and decay ratio missed the first extremum, so their bounds could
      pass falsely. Undershoot and delay time were too large and could be violated falsely; the level crossings and the rise time were affected too. Overshoot, its instant, settling time and steady-state error were right, and so is every setpoint step whose
      response is at that sample less than four times the change away from its target. The fault is in all versions from 0.10.0, the first one with the block, to 0.26.0.</li>
+<li> <b>Bug fix: a disturbance that pushed the response away from its target could pass a rise time or a delay time.</b> The levels lie between
+     <code>y0</code> and the target, but <code>StepResponse</code> looked for them in the direction of the largest deviation. Once the deviation was four times the
+     one before the step, they counted as reached. Example: the response rests at 0.8 for the reference 1, a load takes it to -0.2 and it stays
+     there: a rise time of 0 s and a delay time of 0.605 s kept their bounds of 1 s. Now the direction is that of the change <code>yInf - y0</code>, and
+     both are violated. If the response comes back, the times are those of the way back. <b>Verdicts can change</b> for the rise time and the delay time after a
+     disturbance, if the response was not exactly at its target before. All other metrics, setpoint steps and disturbances from rest are
+     unchanged. The fault is in all versions from 0.10.0 to 0.26.0.</li>
 <li> <b>Bug fix: after a disturbance a swing could be counted twice, or two swings as one.</b> When a later swing to the other side became the largest, <code>StepResponse</code> turned its side but not the sign of the extremum that was
      open (of two equally large deviations to opposite sides the later one gives the side; this is documented now). The swing was then split at the height of the earlier one; if it passed that height within one sample, it was merged with the earlier one instead. Now each swing is one extremum, as documented, and the undershoot keeps what
      was seen before the side changed. <b>Verdicts can change</b> for a disturbance whose largest deviation is not the first one: a growing oscillation, or a small first movement the wrong way. A damping ratio that is negative was 0 or
@@ -496,7 +503,7 @@ See the release note of each version, linked in the table above.
      Modelica Standard Library, extended.</li>
 <li> New unit types <a href=\"modelica://Requirements.Units.NonSI.TemperatureSlope_Kpmin\">Units.NonSI.TemperatureSlope_Kpmin</a> (heating and cooling rates in K/min) and <a href=\"modelica://Requirements.Units.NonSI.Velocity_mmps\">Velocity_mmps</a> (speeds of machine axes in mm/s), with the conversions
      <a href=\"modelica://Requirements.Units.Conversions.from_Kpmin\">from_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.to_Kpmin\">to_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.from_mmps\">from_mmps</a> and <a href=\"modelica://Requirements.Units.Conversions.to_mmps\">to_mmps</a>.</li>
-<li> <code>Testing</code> has 693 tests and 71 refusal cases.</li>
+<li> <code>Testing</code> has 702 tests and 71 refusal cases.</li>
 </ul>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));

@@ -261,6 +261,17 @@ DIST = [stim("u_", poly((1, 1), (2, 2), (3, 1)), "The response to a disturbance:
 extra("Disturbance", "A disturbance step against a constant reference has no base for a percent",
       P1 + "<code>DisturbanceAbsolute</code>: Undefined", dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "Overshoot"), bound=50, T_window=4), DIST,
       [(0, 4)], decl="", stop=6)
+extra("AlmostAtRestDampingRatio", "The response rests 0.001 below its reference; a disturbance takes it 0.6 down at the very step, then it swings back by 0.3 and 0.05", P1 + "<code>DampingRatioMissed</code> for a start that is not exactly at rest: the first swing counts, "
+      "and the damping ratio of 0.215 misses its bound of 0.3; without that swing it would be 0.495", dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "DampingRatio"), bound=fr("0.3"), T_window=4),
+      [stim("u_", PWL((0, "0.999"), *FALLS.seg[1:]), "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")], [(0, 4), (1, 2), (3, 1)], stop=6)
+AWAY = PWL((0, "0.8"), (1, "0.8", -1), (2, "-0.2"))
+AWAY_BACK = PWL((0, "0.8"), (1, "0.8", -1), (2, "-0.2", 1), ("3.2", 1))
+for name, u, metric, bound, want, what in (("PushedAwayRiseTime", AWAY, "RiseTime", 1, [(0, 4), (1, 2), (5, 1)], "and it stays there: no level is reached, so there is no rise time that could keep the bound"),
+                                           ("PushedAwayDelayTime", AWAY, "DelayTime", 1, [(0, 4), (1, 2), (2, 1)], "and it stays there: half the way to the reference is not reached within the bound"),
+                                           ("PushedAwayReturns", AWAY_BACK, "RiseTime", 1, [(0, 4), (1, 2), ("3.18", 3)], "and it returns: the rise time of 0.16 s is that of the return"),
+                                           ("PushedAwayReturnsLate", AWAY_BACK, "DelayTime", 2, [(0, 4), (1, 2), (3, 1)], "and it returns: half the way is reached 2.1 s after the step, later than the bound of 2 s")):
+    extra(name, "The response rests at 0.8 for the reference 1, a disturbance takes it to -0.2, " + what, P1 + f"<code>PushedAway{dict(PushedAwayRiseTime='Returns', PushedAwayDelayTime='ReturnsLate', PushedAwayReturns='RiseTime', PushedAwayReturnsLate='DelayTime')[name]}</code>: the response moves away from its "
+          "reference first, and that reaches no level", dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + metric), bound=bound, T_window=4), [stim("u_", u, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")], want, stop=6)
 extra("DisturbanceAbsolute", "The peak deviation of 1 against an absolute bound of 0.5", P1 + "<code>Disturbance</code> for <code>boundIsPercent</code>",
       dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "Overshoot"), bound=fr("0.5"), boundIsPercent=False, T_window=4), DIST,
       [(0, 4), (1, 2), ("1.5", 1)], stop=6)
@@ -421,14 +432,21 @@ for name, u, d, n, v in (("Growing", GROWS, "by 0.3 and then by 0.6 to the other
 for side, w, v, goal in (("Down", PWL((0, "0.8"), (1, "0.8", -1), (2, "-0.2", 1), ("3.5", "1.3", "-0.6"), (4, 1)), dict(y0="0.8", yInf=1, deltaY="0.2"), 1),
                          ("Up", PWL((0, "1.2"), (1, "1.2", 1), (2, "2.2", -1), ("3.5", "0.7", "0.6"), (4, 1)), dict(y0="1.2", yInf=1, deltaY="-0.2"), 1)):
     s.variant("PushedAway" + side, f"The response rests 0.2 from its reference; a disturbance pushes it {side.lower()} to 1.2 from it, and it returns past it by 0.3", P1 + f"<code>PushedAway{'Up' if side == 'Down' else 'Down'}</code>, its mirror image, and with "
-              "<code>DisturbanceWithOffset</code> for a deviation of four times the one before: from there on the swing away is the first extremum, and the levels count as reached",
-              resp(w, ONE, {**v, "overshoot": "1.2", "undershoot": "0.5", "tPeak": 2, "tLevel1": "1.6", "tHalf": "1.6", "tLevel2": "1.6", "riseTime": 0, "delayTime": "0.6", "settlingTime": "2.833333", "error": 0, "a1": "1.2", "a2": "0.3", "a3": 0,
+              "<code>DisturbanceWithOffset</code> for a deviation of four times the one before: the swing away is the first extremum, and the levels are reached only on the way back",
+              resp(w, ONE, {**v, "overshoot": "1.2", "undershoot": "0.5", "tPeak": 2, "tLevel1": "3.02", "tHalf": "3.1", "tLevel2": "3.18", "riseTime": "0.16", "delayTime": "2.1", "settlingTime": "2.833333", "error": 0, "a1": "1.2", "a2": "0.3", "a3": 0,
                             "zeta": repr(z(4.0)), "decayRatio": 0}, dict(N, nExtrema=[(0, 0), ("3.2", 1), (5, 2)]), dict(target=R(ST + "Reference"), yRef=goal, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
 EQUAL = PWL((0, "0.75"), (1, 0), (2, 2), (3, 1))
 for side, w, y0 in (("Down", EQUAL, "0.75"), ("Up", flip(EQUAL), "1.25")):
     s.variant("EqualDeviations" + side, f"The response rests 0.25 from its reference; a disturbance takes it first {side.lower()} to exactly 1 from it, then to exactly 1 on the other side", P1 + f"<code>EqualDeviations{'Up' if side == 'Down' else 'Down'}</code>, its mirror "
-              "image, and with <code>GrowingDown</code> for two deviations of the same size: the later one gives the side, so the undershoot is 0.75 and not 1.25",
-              resp(w, ONE, {**TURN, "y0": y0, "deltaY": repr(1 - float(y0)), "overshoot": 1, "undershoot": "0.75", "tPeak": 1, "settlingTime": 2, "a1": 1, "a2": 1, "a3": 0, "zeta": 0, "decayRatio": 0}, dict(N, nExtrema=[(0, 0), (2, 1), (5, 2)]),
+              "image, and with <code>GrowingDown</code> for two deviations of the same size: the later one gives the side, so the undershoot is 0.75 and not 1.25; the levels are reached with the second one",
+              resp(w, ONE, {**TURN, "y0": y0, "deltaY": repr(1 - float(y0)), "overshoot": 1, "undershoot": "0.75", "tPeak": 1, "tLevel1": 2, "tHalf": 2, "tLevel2": 2, "delayTime": 1, "settlingTime": 2, "a1": 1, "a2": 1, "a3": 0, "zeta": 0, "decayRatio": 0}, dict(N, nExtrema=[(0, 0), (2, 1), (5, 2)]),
+                   dict(target=R(ST + "Reference"), yRef=1, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
+for side, u, y0, at in (("FallsFromBelow", FALLS, "0.999", 2), ("FallsFromAbove", FALLS, "1.001", 1), ("RisesFromAbove", flip(FALLS), "1.001", 2), ("RisesFromBelow", flip(FALLS), "0.999", 1)):
+    mirror = side.replace("Falls", "X").replace("Rises", "Falls").replace("X", "Rises").replace("Below", "Y").replace("Above", "Below").replace("Y", "Above")
+    s.variant("AlmostAtRest" + side, f"The response rests 0.001 {side[9:].lower()} its reference, and a disturbance takes it 0.6 {'down' if side[0] == 'F' else 'up'} at the very step: {'away from' if at == 2 else 'across'} the reference, so the levels are reached "
+              + ("on the way back" if at == 2 else "there"), P1 + f"<code>AlmostAtRest{mirror}</code>, its mirror image, and with <code>{side[:5]}AtOnce</code>, which starts at rest: a small offset does not change the extrema, and it makes the delay time longer or leaves it",
+              resp(PWL((0, y0), *u.seg[1:]), ONE, dict(y0=y0, yInf=1, deltaY=repr(round(1 - float(y0), 3)), overshoot="0.6", undershoot="0.3", tPeak=1, tLevel1=at, tHalf=at, tLevel2=at, riseTime=0, delayTime=at - 1, settlingTime="1.833333",
+                   error=0, a1="0.6", a2="0.3", a3="0.05", zeta=repr(z(2.0)), decayRatio=repr(1/12)), dict(N, nExtrema=[(0, 0), (2, 1), (3, 2), (5, 3)]),
                    dict(target=R(ST + "Reference"), yRef=1, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
 s.decide("disturbance", "the reference did not step", C("DisturbanceWithOffset"), C("SetpointStep"))
 s.variant("SetpointStep", "The setpoint is the reference and steps with r", P1 + "<code>DisturbanceWithOffset</code> for the change of the reference: the same metrics as in <code>Base</code>",

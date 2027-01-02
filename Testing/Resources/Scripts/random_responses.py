@@ -149,15 +149,11 @@ def step_reference(c):
     if over > 3*tol and max(near) - min(near) < 1e-9:
         out["tPeak"] = around(near, dt + 2*tol/max(1e-9, min((abs(k) for *_, k in e if k), default=1)))
     out["undershoot"] = around([max(0, largest([(a, b, v - y0, k) for a, b, v, k in w], lambda x: -s*x))], tol)
-    # the levels: the first instant at which they are reached, coming from y0; without a change they are y0 itself, reached at the step.
-    # A disturbance that takes the response four times as far from the target as it was: levels and target count as reached there
+    # the levels: the first instant at which they are reached, coming from y0; without a change they are y0 itself, reached at the step
     go = 1 if dy > 0 else -1 if dy < 0 else 0
-    far = [None, None] if base or not go else [min((t for t in (first(e, x, x*(4*abs(dy) + y)) for x in (1, -1)) if t is not None), default=None) for y in (-tol, tol)]
-    sooner = lambda t, x: x if t is None else t if x is None else min(t, x)
     lev = {}
     for name, part in (("tLevel1", 0.1), ("tHalf", 0.5), ("tLevel2", 0.9)):
         t = [first(w, go, y0 + part*dy + x) for x in (-tol, tol)] if go else [T0, T0]
-        t = [sooner(x, y) for x in t for y in far]
         # a level that is touched, or reached at the step itself, can be seen either way
         lev[name] = (-1 if None in t else min(t) - dt, max([x for x in t if x is not None], default=-1) + dt) if any(t) else (-1, -1)
         if None not in t or not any(t):
@@ -167,7 +163,10 @@ def step_reference(c):
         out["riseTime"] = (0, 0) if a[1] < 0 else (max(0, (b[0] if b[1] >= 0 else end - dt) - a[1]), max(0, (b[1] if b[1] >= 0 else end + 2*dt) - a[0]))
     if "tHalf" in out:
         out["delayTime"] = (c["T"] - dt, c["T"] + 2*dt) if out["tHalf"][1] < 0 else (out["tHalf"][0] - T0 - dt, out["tHalf"][1] - T0 + dt)
-    # the extrema beyond the target, from the first time that the target is reached
+    # the extrema beyond the target, from the first time that the target is reached. A disturbance that takes the response four times as far
+    # from the target as it was: the swing away is the first extremum
+    far = [None, None] if base or not go else [min((t for t in (first(e, x, x*(4*abs(dy) + y)) for x in (1, -1)) if t is not None), default=None) for y in (-tol, tol)]
+    sooner = lambda t, x: x if t is None else t if x is None else min(t, x)
     t, late = (sooner(first(e, go, 0), x) if go else T0 for x in far)
     if t != late and (t is None or late is None or late - t > dt):
         return out                                                 # four times as far or not: too close to tell

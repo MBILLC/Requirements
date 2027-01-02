@@ -3552,6 +3552,12 @@
    "Testing.ControlResponse.StepResponseCheck.RiseTimeUpperLevelMissed": [
     "yCheck"
    ],
+   "Testing.ControlResponse.StepResponseCheck.PushedAwayRiseTime": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.PushedAwayReturns": [
+    "yCheck"
+   ],
    "Testing.ControlResponse.StepResponseCheck.RiseTimeAtBound": [
     "yCheck"
    ]
@@ -3623,6 +3629,12 @@
     "yCheck"
    ],
    "Testing.ControlResponse.StepResponseCheck.DelayTimeNeverReached": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.PushedAwayDelayTime": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.PushedAwayReturnsLate": [
     "yCheck"
    ],
    "Testing.ControlResponse.StepResponseCheck.FallsAtOnceDelayTime": [
@@ -3800,6 +3812,9 @@
     "yCheck"
    ],
    "Testing.ControlResponse.StepResponseCheck.DampingRatioMissed": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.AlmostAtRestDampingRatio": [
     "yCheck"
    ],
    "Testing.ControlResponse.StepResponseCheck.FallsAtOnceDampingRatio": [
@@ -4043,6 +4058,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "y0Check"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "y0Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "y0Check"
    ]
@@ -4135,6 +4162,18 @@
     "yInfCheck"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "yInfCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4231,6 +4270,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "deltaYCheck"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "deltaYCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "deltaYCheck"
    ]
@@ -4323,6 +4374,18 @@
     "overshootCheck"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "overshootCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4419,6 +4482,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "undershootCheck"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "undershootCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "undershootCheck"
    ]
@@ -4511,6 +4586,18 @@
     "tPeakCheck"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "tPeakCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4607,6 +4694,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "tLevel1Check"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "tLevel1Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "tLevel1Check"
    ]
@@ -4699,6 +4798,18 @@
     "tHalfCheck"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "tHalfCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4795,6 +4906,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "tLevel2Check"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "tLevel2Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "tLevel2Check"
    ]
@@ -4887,6 +5010,18 @@
     "riseTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "riseTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4983,6 +5118,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "delayTimeCheck"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "delayTimeCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "delayTimeCheck"
    ]
@@ -5075,6 +5222,18 @@
     "settlingTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "settlingTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5171,6 +5330,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "errorCheck"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "errorCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "errorCheck"
    ]
@@ -5263,6 +5434,18 @@
     "a1Check"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "a1Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5359,6 +5542,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "a2Check"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "a2Check"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "a2Check"
    ]
@@ -5451,6 +5646,18 @@
     "a3Check"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "a3Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5547,6 +5754,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "zetaCheck"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "zetaCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "zetaCheck"
    ]
@@ -5639,6 +5858,18 @@
     "decayRatioCheck"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "decayRatioCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5735,6 +5966,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "nStepsCheck"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "nStepsCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "nStepsCheck"
    ]
@@ -5827,6 +6070,18 @@
     "nExtremaCheck"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "nExtremaCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5923,6 +6178,18 @@
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
     "activeCheck"
    ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
+    "activeCheck"
+   ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
     "activeCheck"
    ]
@@ -6015,6 +6282,18 @@
     "disturbanceCheck"
    ],
    "Testing.ControlResponse.StepResponse.EqualDeviationsUp": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromBelow": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestFallsFromAbove": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromAbove": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.AlmostAtRestRisesFromBelow": [
     "disturbanceCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [

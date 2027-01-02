@@ -270,6 +270,13 @@ This release changes requirement semantics.
   falsely; the level crossings and the rise time were affected too. Overshoot, its instant, settling time and steady-state error were
   right, and so is every setpoint step whose response is at that sample less than four times the change away from its target. The fault is in all versions from
   0.10.0, the first one with the block, to 0.26.0.
+- **Bug fix: a disturbance that pushed the response away from its target could pass a rise time or a delay time.** The levels lie between
+  `y0` and the target, but `StepResponse` looked for them in the direction of the largest deviation. Once the deviation was four times the
+  one before the step, they counted as reached. Example: the response rests at 0.8 for the reference 1, a load takes it to -0.2 and it stays
+  there: a rise time of 0 s and a delay time of 0.605 s kept their bounds of 1 s. Now the direction is that of the change `yInf - y0`, and
+  both are violated. If the response comes back, the times are those of the way back. **Verdicts can change** for the rise time and the delay time after a
+  disturbance, if the response was not exactly at its target before. All other metrics, setpoint steps and disturbances from rest are
+  unchanged. The fault is in all versions from 0.10.0 to 0.26.0.
 - **Bug fix: after a disturbance a swing could be counted twice, or two swings as one.** When a later swing to the other side became the
   largest, `StepResponse` turned its side but not the sign of the extremum that was open (of two equally large deviations to opposite sides the
   later one gives the side; this is documented now). The swing was then split at the height of the
@@ -307,7 +314,7 @@ This release changes requirement semantics.
   two robots are those of the Modelica Standard Library, extended.
 - New unit types `Units.NonSI.TemperatureSlope_Kpmin` (heating and cooling rates in K/min) and `Velocity_mmps` (speeds of machine axes in
   mm/s), with the conversions `Units.Conversions.from_Kpmin`, `to_Kpmin`, `from_mmps` and `to_mmps`.
-- `Testing` has 693 tests and 71 refusal cases.
+- `Testing` has 702 tests and 71 refusal cases.
 
 ---
 ## 0.26.0 — FFT blocks at a fixed instant, and Modelon Impact in the credibility report

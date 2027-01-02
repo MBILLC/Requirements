@@ -11,11 +11,11 @@ model EqualDeviationsUp "The response rests 0.25 from its reference; a disturban
     y0Check(y0={1.25}),
     deltaYCheck(y0={-0.25}),
     overshootCheck(y0={1}),
-    tLevel1Check(y0={1}),
-    tHalfCheck(y0={1}),
-    tLevel2Check(y0={1}),
+    tLevel1Check(y0={2}),
+    tHalfCheck(y0={2}),
+    tLevel2Check(y0={2}),
     riseTimeCheck(y0={0}),
-    delayTimeCheck(y0={0}),
+    delayTimeCheck(y0={1}),
     undershootCheck(y0={0.75}),
     tPeakCheck(y0={1}),
     settlingTimeCheck(y0={2}),
@@ -31,7 +31,7 @@ model EqualDeviationsUp "The response rests 0.25 from its reference; a disturban
   annotation (experiment(StopTime=6, Tolerance=1e-8),
     Documentation(info="<html>
 <p>The response rests 0.25 from its reference; a disturbance takes it first up to exactly 1 from it, then to exactly 1 on the other side.</p>
-<p>MC/DC role: pairs with <code>EqualDeviationsDown</code>, its mirror image, and with <code>GrowingDown</code> for two deviations of the same size: the later one gives the side, so the undershoot is 0.75 and not 1.25</p>
+<p>MC/DC role: pairs with <code>EqualDeviationsDown</code>, its mirror image, and with <code>GrowingDown</code> for two deviations of the same size: the later one gives the side, so the undershoot is 0.75 and not 1.25; the levels are reached with the second one</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
     __CMP_Establishes(schema="0.1", claims={"signal-step-response.a1/definition",

@@ -70,6 +70,7 @@ protected
   discrete Real rS "r at the last sample";
   discrete Real uS "u at the last sample";
   discrete Real s "Orientation of the excursion: sign(deltaY), or the side of the largest deviation for a disturbance";
+  discrete Real way "Direction from y0 to the target: sign(deltaY), or s without a change (deltaY = 0)";
   discrete Real e "The excursion s (u - yInf) at the last sample";
   discrete Real eS "The excursion at the sample before";
   discrete Boolean reached "The response has reached its target since the step";
@@ -177,18 +178,20 @@ algorithm
       uMin := min(uMin, u);
       uMax := max(uMax, u);
       undershoot := max(0, if s > 0 then y0 - uMin else uMax - y0);
-      // -- the level crossings, interpolated between the two samples
-      if tLevel1 < 0 and s*(u - (y0 + level1*deltaY)) >= 0 then
-        tLevel1 := if stepNow or s*(pre(uS) - (y0 + level1*deltaY)) >= 0 then time else
-          time - samplePeriod*(s*(u - (y0 + level1*deltaY)))/(s*(u - pre(uS)));
+      // -- the level crossings, interpolated between the two samples. They lie between y0 and the target, so their direction is that
+      //    of the change, also after a disturbance; the side of the largest deviation is for the excursions
+      way := if noEvent(deltaY > 1e-12) then 1 elseif noEvent(deltaY < -1e-12) then -1 else s;
+      if tLevel1 < 0 and way*(u - (y0 + level1*deltaY)) >= 0 then
+        tLevel1 := if stepNow or way*(pre(uS) - (y0 + level1*deltaY)) >= 0 then time else
+          time - samplePeriod*(way*(u - (y0 + level1*deltaY)))/(way*(u - pre(uS)));
       end if;
-      if tLevel2 < 0 and s*(u - (y0 + level2*deltaY)) >= 0 then
-        tLevel2 := if stepNow or s*(pre(uS) - (y0 + level2*deltaY)) >= 0 then time else
-          time - samplePeriod*(s*(u - (y0 + level2*deltaY)))/(s*(u - pre(uS)));
+      if tLevel2 < 0 and way*(u - (y0 + level2*deltaY)) >= 0 then
+        tLevel2 := if stepNow or way*(pre(uS) - (y0 + level2*deltaY)) >= 0 then time else
+          time - samplePeriod*(way*(u - (y0 + level2*deltaY)))/(way*(u - pre(uS)));
       end if;
-      if tHalf < 0 and s*(u - (y0 + 0.5*deltaY)) >= 0 then
-        tHalf := if stepNow or s*(pre(uS) - (y0 + 0.5*deltaY)) >= 0 then time else
-          time - samplePeriod*(s*(u - (y0 + 0.5*deltaY)))/(s*(u - pre(uS)));
+      if tHalf < 0 and way*(u - (y0 + 0.5*deltaY)) >= 0 then
+        tHalf := if stepNow or way*(pre(uS) - (y0 + 0.5*deltaY)) >= 0 then time else
+          time - samplePeriod*(way*(u - (y0 + 0.5*deltaY)))/(way*(u - pre(uS)));
       end if;
       riseTime := if tLevel1 < 0 then 0 else (if tLevel2 >= 0 then tLevel2 else time) - tLevel1;
       delayTime := if tHalf >= 0 then tHalf - tStep else time - tStep;
@@ -263,6 +266,7 @@ initial equation
   yInf = 0;
   deltaY = 0;
   s = 1;
+  way = 1;
   e = 0;
   eS = 0;
   reached = false;
@@ -338,10 +342,13 @@ the side changes, and each swing stays one extremum. Of two equally large deviat
 </p>
 <p>
 A disturbance can push a response that rests away from its target still further away. The deviation counts from the target, so once it
-is four times the distance before the step, or more, the swing away is the first extremum. The levels and the first reach of the
-target have no meaning of their own then: what was not reached before counts as reached at the sample at which the deviation gets this large.
-<b>riseTime</b> is then 0, and <b>delayTime</b> the time to that sample, although the response has not moved towards its target. Do not state
-a rise time or a delay time for such a disturbance, but a peak deviation (overshoot) or a settling time.
+is four times the distance before the step, or more, the swing away is the first extremum. The levels lie between y0 and the target and are
+reached in that direction only: the swing away reaches none of them, and <b>tLevel1</b>, <b>tHalf</b>, <b>tLevel2</b>, <b>riseTime</b> and
+<b>delayTime</b> are those of the way back. If the response does not come back, a bound on the rise time or the delay time is violated.
+If the response rests at its target before the step (deltaY = 0), the levels are y0 itself and count as reached at the step; close to the
+target the sign of a tiny offset decides whether they are met at once or on the way back. Rise and delay time therefore have little meaning
+for a disturbance from (nearly) rest: use the recovery time of
+<a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a>.
 </p>
 <p>
 Outputs: <b>overshoot</b> and <b>undershoot</b> with <b>tPeak</b>; the level crossings <b>tLevel1</b>,
@@ -381,7 +388,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output y0 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.y-inf", provides = {"yInf"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -390,7 +397,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output yInf equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.delta-y", provides = {"deltaY"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -399,7 +406,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output deltaY equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.overshoot", provides = {"overshoot"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -408,7 +415,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output overshoot equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.undershoot", provides = {"undershoot"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -417,7 +424,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output undershoot equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.t-peak", provides = {"tPeak"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -426,7 +433,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output tPeak equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.t-level1", provides = {"tLevel1"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -435,7 +442,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output tLevel1 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.t-half", provides = {"tHalf"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -444,7 +451,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output tHalf equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.t-level2", provides = {"tLevel2"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -453,7 +460,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output tLevel2 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.rise-time", provides = {"riseTime"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -462,7 +469,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output riseTime equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.delay-time", provides = {"delayTime"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -471,7 +478,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output delayTime equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.settling-time", provides = {"settlingTime"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -480,7 +487,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output settlingTime equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.error", provides = {"error"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -489,7 +496,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output error equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.a1", provides = {"a1"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -498,7 +505,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output a1 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.a2", provides = {"a2"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -507,7 +514,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output a2 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.a3", provides = {"a3"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -516,7 +523,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output a3 equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.zeta", provides = {"zeta"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -525,7 +532,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output zeta equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.decay-ratio", provides = {"decayRatio"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -534,7 +541,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output decayRatio equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "0.02 absolute, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.n-steps", provides = {"nSteps"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -543,7 +550,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output nSteps equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "exact, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.n-extrema", provides = {"nExtrema"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -552,7 +559,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output nExtrema equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "exact, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.active", provides = {"active"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -561,7 +568,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output active equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "exact, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")}),
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")}),
         __CMP_Effect(id = "signal-step-response.disturbance", provides = {"disturbance"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -570,7 +577,7 @@ __CMP_Evidence(schema = "0.1", updated = "2026-12-31T06:47:28Z",
             statement = "The output disturbance equals the value computed outside the library from the definition, at every check instant. Definition: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.02 in the metric's unit (2 in percent)",
             tolerance = "exact, checked in every establishing test",
             domain = "as run: samplePeriod = 0.4, 0.01; T_window = 4, 5.5; band = 0.1, 0.05, 0.15; level1 = 0.25; level2 = 0.75; bandIsFraction = false; target = Reference; yRef = 1",
-            evidence = "report sec 3.5; 29 tests in Testing.ControlResponse.StepResponse")})},
+            evidence = "report sec 3.5; 33 tests in Testing.ControlResponse.StepResponse")})},
       limitations = {"samples u: instants are known to samplePeriod and peaks to slope * samplePeriod",
         "the final value of the response itself is not offered as a target"}));
 end StepResponse;

@@ -24,6 +24,11 @@ DecayRatioExceeded
 DecayRatioEarly
 Scale
 Disturbance
+AlmostAtRestDampingRatio
+PushedAwayRiseTime
+PushedAwayDelayTime
+PushedAwayReturns
+PushedAwayReturnsLate
 DisturbanceAbsolute
 DisturbanceWithOffset
 DisturbanceWithOffsetPercent

@@ -13,11 +13,11 @@ model PushedAwayUp "The response rests 0.2 from its reference; a disturbance pus
     overshootCheck(y0={1.2}),
     undershootCheck(y0={0.5}),
     tPeakCheck(y0={2}),
-    tLevel1Check(y0={1.6}),
-    tHalfCheck(y0={1.6}),
-    tLevel2Check(y0={1.6}),
-    riseTimeCheck(y0={0}),
-    delayTimeCheck(y0={0.6}),
+    tLevel1Check(y0={3.02}),
+    tHalfCheck(y0={3.1}),
+    tLevel2Check(y0={3.18}),
+    riseTimeCheck(y0={0.16}),
+    delayTimeCheck(y0={2.1}),
     settlingTimeCheck(y0={2.833333}),
     a1Check(y0={1.2}),
     a2Check(y0={0.3}),
@@ -31,7 +31,7 @@ model PushedAwayUp "The response rests 0.2 from its reference; a disturbance pus
   annotation (experiment(StopTime=6, Tolerance=1e-8),
     Documentation(info="<html>
 <p>The response rests 0.2 from its reference; a disturbance pushes it up to 1.2 from it, and it returns past it by 0.3.</p>
-<p>MC/DC role: pairs with <code>PushedAwayDown</code>, its mirror image, and with <code>DisturbanceWithOffset</code> for a deviation of four times the one before: from there on the swing away is the first extremum, and the levels count as reached</p>
+<p>MC/DC role: pairs with <code>PushedAwayDown</code>, its mirror image, and with <code>DisturbanceWithOffset</code> for a deviation of four times the one before: the swing away is the first extremum, and the levels are reached only on the way back</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
     __CMP_Establishes(schema="0.1", claims={"signal-step-response.a1/definition",
