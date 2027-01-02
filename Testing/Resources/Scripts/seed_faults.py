@@ -6,8 +6,11 @@
 
 asserts: every assert of the library gets the condition "true", its message stays. Every refusal case must then stop passing.
 faults:  one fault at a time in the code of a class (never in documentation, declarations of attributes or asserts), and only the suites
-         of that class run. A fault is caught when a test that passes on the unchanged library gives another verdict. A fault that no
-         test can translate is not counted. The sample is reproducible: fixed seed, spread over the kinds of fault.
+         of that class run. A fault is caught when a test that passes on the unchanged library gives another verdict. A fault with which
+         tests no longer translate, and that no other test notices, is not counted: it cannot stay hidden. The sample is reproducible: fixed seed, spread over the kinds of fault.
+--refusals also runs the refusal cases of the class when none of its tests notices the fault: a model that must be refused and now runs
+counts as caught, and caught_by names the refusal case.
+--like FILE puts the faults of an earlier result in again, found by their text: a change of the library draws other faults for the same number.
 A tool process that does not end is stopped (some guards prevent an endless loop) and counted as noticed.
 The library itself is never changed. The settings of run_tests.py apply (OMC, DYMOLA, WORK).
 """
@@ -35,6 +38,10 @@ SHARED = {
     "Internal/SlidingWindow.mo": r"Testing\.(Functions\.SlidingWindow|ChecksInSlidingWindow\.(MaxDuration|MaxAccumulatedDuration|BandRising))\.",
     "Utilities.mo": r"Testing\.Functions\.Polygon\.",
 }
+FUNCTIONS = tuple(SHARED)        # these files get a larger sample
+# The metric blocks of ControlResponse are tested by the suites of their check blocks as well
+SHARED.update({f"ControlResponse/{p}/{c}.mo": rf"Testing\.ControlResponse\.{c}(Check)?\." for p, c in
+               (("StepResponse", "StepResponse"), ("DisturbanceRejection", "DisturbanceResponse"), ("ReferenceTracking", "TrackingResponse"))})
 FLIP = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
 EDGE = {"<": "<=", ">": ">=", "<=": "<", ">=": ">"}
 OTHER = {"Satisfied": "Violated", "Violated": "Satisfied", "Undecided": "Satisfied", "Undefined": "Satisfied"}
@@ -102,6 +109,29 @@ def sample(t, n, seed):
 STOPPED = re.compile(r"error was detected at time|Integrator failed|restart conditions failed|[Aa]ssertion", re.S)     # a test that ran on the library stops with an error
 
 
+def seeded(t, kind, a, b, new):
+    """(the line before, the line after, the whole text after)."""
+    ls, le = t.rfind("\n", 0, a) + 1, (t.find("\n", b) + 1 or len(t)) - 1
+    return t[ls:le].strip(), (t[ls:a] + new + t[b:le]).strip(), t[:a] + new + t[b:]
+
+
+def again(results, ids=()):
+    """The faults of an earlier result in the present text. One whose line is gone is listed and left out."""
+    out = []
+    for x in results:
+        if ids and x["id"] not in ids:
+            continue
+        t = (LIB / x["file"]).read_text()
+        found = [(abs(t.count("\n", 0, s[1]) + 1 - x["line"]), s) for s in sites(t) if s[0] == x["kind"] and seeded(t, *s)[:2] == (x["was"], x["now"])]
+        if not found:
+            print(f"{x['id']}: its line is no longer in {x['file']}")
+            continue
+        s = min(found)[1]
+        suite = SHARED.get(x["file"], "Testing\\." + re.escape(x["file"].split("/")[0] + "." + pathlib.Path(x["file"]).stem) + r"\.")
+        out.append(dict(id=x["id"], file=x["file"], line=t.count("\n", 0, s[1]) + 1, kind=x["kind"], was=x["was"], now=x["now"], text=seeded(t, *s)[2], suite=suite))
+    return out
+
+
 def faults(pattern, per, seed=0, ids=()):
     names = [c["name"] for c in rt.tests(".")]
     out = []
@@ -112,12 +142,11 @@ def faults(pattern, per, seed=0, ids=()):
         if rel.startswith(("Examples", "UsersGuide")) or not mine or not re.search(pattern, rel[:-3].replace("/", ".")):
             continue
         t = f.read_text()
-        n = 4*per if rel in SHARED else per + len(sites(t))//25
+        n = 4*per if rel in FUNCTIONS else per + len(sites(t))//25
         for i, (kind, a, b, new) in enumerate(sample(t, n, rel + (f" {seed}" if seed else ""))):
             line = t.count("\n", 0, a) + 1
-            ls, le = t.rfind("\n", 0, a) + 1, (t.find("\n", b) + 1 or len(t)) - 1
-            out.append(dict(id=f"{rel[:-3].replace('/', '.')}#{f'{seed}.' if seed else ''}{i + 1}", file=rel, line=line, kind=kind, was=t[ls:le].strip(), now=(t[ls:a] + new + t[b:le]).strip(),
-                            text=t[:a] + new + t[b:], suite=suite))
+            was, now, text = seeded(t, kind, a, b, new)
+            out.append(dict(id=f"{rel[:-3].replace('/', '.')}#{f'{seed}.' if seed else ''}{i + 1}", file=rel, line=line, kind=kind, was=was, now=now, text=text, suite=suite))
     return [x for x in out if not ids or x["id"] in ids]
 
 
@@ -159,11 +188,13 @@ def main():
     ap.add_argument("--per-class", type=int, default=2, help="faults per class; more in long classes")
     ap.add_argument("--seed", type=int, default=0, help="another number draws another sample")
     ap.add_argument("--ids", nargs="+", default=(), help="only these faults of the sample")
+    ap.add_argument("--refusals", action="store_true", help="also run the refusal cases of the class if no test notices the fault")
+    ap.add_argument("--like", help="put the faults of this result file in again")
     ap.add_argument("--json", help="write the results to this file, during the run")
     ap.add_argument("--list", action="store_true", help="only list the faults")
     a = ap.parse_args()
     run, t0 = rt.openmodelica if a.tool == "om" else rt.dymola, time.time()
-    fs = faults(a.pattern, a.per_class, a.seed, a.ids) if a.what == "faults" else []
+    fs = [] if a.what == "asserts" else again(json.loads(pathlib.Path(a.like).read_text()), a.ids) if a.like else faults(a.pattern, a.per_class, a.seed, a.ids)
     if a.list:
         for f in fs:
             print(f"{f['id']} [{f['kind']}] {f['file']}:{f['line']}\n    {f['was']}\n    {f['now']}")
@@ -193,7 +224,8 @@ def main():
                           "never ends" if "stopped at the time limit" in why else "stops for another reason", detail=why))
         bad = [r for r in done if r["result"] == "STILL PASSES"]
     else:
-        rt.LIMIT = 600
+        # a suite that is only long must not look like one that never ends
+        rt.LIMIT = max([600, *(30*len(rt.tests(x)) for x in {f["suite"] for f in fs})])
 
         def one(x):
             i, f = x
@@ -201,13 +233,29 @@ def main():
             d.mkdir()
             libs = copy(d)
             (d / "lib" / "Requirements" / f["file"]).write_text(f["text"])
-            (d / "w").mkdir()
-            res = run(rt.tests(f["suite"]), d / "w", libs)
-            hit = [n for n, v, _ in res if v == "FAIL"]
+            # the suite of the class itself first; that of its check block only if nothing was noticed
+            cases, own = rt.tests(f["suite"]), "." + pathlib.Path(f["file"]).stem + "."
+            res, hit = [], []
+            for j, part in enumerate(([c for c in cases if own in c["name"]], [c for c in cases if own not in c["name"]])):
+                if part and not hit:
+                    (d / f"w{j}").mkdir()
+                    res += run(part, d / f"w{j}", libs)
+                    hit = [n for n, v, _ in res if v == "FAIL"]
             r = {k: v for k, v in f.items() if k not in ("text", "suite")}
             r.update(tests=len(res), caught_by=hit, not_run=[n for n, v, _ in res if v == "ERROR"])
-            r["result"] = "caught" if hit else "never ends" if any("stopped at the time limit" in w for _, _, w in res) else "stops the run" if any(v == "ERROR" and STOPPED.search(w) for _, v, w in res) else "SURVIVED" if len(r["not_run"]) < len(res) else "not translated"
-            r["detail"] = "" if hit else "; ".join(w for _, v, w in res if v == "ERROR")[:600]
+            r["result"] = "caught" if hit else "never ends" if any("stopped at the time limit" in w for _, _, w in res) else "stops the run" if any(v == "ERROR" and STOPPED.search(w) for _, v, w in res) else "not translated" if r["not_run"] else "SURVIVED"
+            guard = "Requirements." + f["file"][:-3].replace("/", ".")
+            names = {c["name"] for c in spec_refusals.CASES if c["guard"] == guard}
+            cases = [c for c in rt.refusals(".") if c["name"] in names] if a.refusals and r["result"] == "SURVIVED" else []
+            if cases:
+                libs.append(d / "lib" / "RefusalCases.mo")
+                libs[-1].write_text(spec_refusals.package())
+                (d / "r").mkdir()
+                # only a model that runs to the end counts: a refusal for another reason says nothing about this fault
+                r["caught_by"] = ["RefusalCases." + n for n, v, w in run(cases, d / "r", libs) if v == "FAIL" and w.startswith("ran to the end")]
+                r["refusals"] = len(cases)
+                r["result"] = "caught" if r["caught_by"] else r["result"]
+            r["detail"] = "" if r["caught_by"] else "; ".join(w for _, v, w in res if v == "ERROR")[:600]
             shutil.rmtree(d, ignore_errors=True)
             return r
         with cf.ThreadPoolExecutor(a.jobs) as ex:

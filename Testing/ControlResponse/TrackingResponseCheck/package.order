@@ -102,6 +102,10 @@ SpeedErrorFaster
 SpeedErrorAcross
 OrientationError
 OrientationErrorExceeded
+ShortMovementRMSTrackingError
+ShortMovementTimeLag
+ShortMovementSpeedError
+OrientationShortMovement
 CornerMidSampleEndSettlingTime
 CornerMidSampleTimeLag
 CornerQuarterSampleEndSettlingTime

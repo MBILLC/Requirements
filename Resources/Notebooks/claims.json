@@ -3819,6 +3819,9 @@
    ],
    "Testing.ControlResponse.StepResponseCheck.KickedFirstUpDampingRatio": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.DampingRatioAtBound": [
+    "yCheck"
    ]
   }
  },
@@ -3851,6 +3854,9 @@
     "valueCheck"
    ],
    "Testing.ControlResponse.StepResponseCheck.KickedFirstUpDampingRatio": [
+    "valueCheck"
+   ],
+   "Testing.ControlResponse.StepResponseCheck.DampingRatioAtBound": [
     "valueCheck"
    ]
   }
@@ -3995,6 +4001,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "y0Check"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "y0Check"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "y0Check"
    ],
@@ -4011,6 +4029,12 @@
     "y0Check"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "y0Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "y0Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4065,6 +4089,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "yInfCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "yInfCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "yInfCheck"
    ],
@@ -4081,6 +4117,12 @@
     "yInfCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "yInfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "yInfCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4135,6 +4177,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "deltaYCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "deltaYCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "deltaYCheck"
    ],
@@ -4151,6 +4205,12 @@
     "deltaYCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "deltaYCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "deltaYCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4205,6 +4265,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "overshootCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "overshootCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "overshootCheck"
    ],
@@ -4221,6 +4293,12 @@
     "overshootCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "overshootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "overshootCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4275,6 +4353,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "undershootCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "undershootCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "undershootCheck"
    ],
@@ -4291,6 +4381,12 @@
     "undershootCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "undershootCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "undershootCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4345,6 +4441,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "tPeakCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "tPeakCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "tPeakCheck"
    ],
@@ -4361,6 +4469,12 @@
     "tPeakCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "tPeakCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "tPeakCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4415,6 +4529,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "tLevel1Check"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "tLevel1Check"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "tLevel1Check"
    ],
@@ -4431,6 +4557,12 @@
     "tLevel1Check"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "tLevel1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "tLevel1Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4485,6 +4617,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "tHalfCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "tHalfCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "tHalfCheck"
    ],
@@ -4501,6 +4645,12 @@
     "tHalfCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "tHalfCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "tHalfCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4555,6 +4705,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "tLevel2Check"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "tLevel2Check"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "tLevel2Check"
    ],
@@ -4571,6 +4733,12 @@
     "tLevel2Check"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "tLevel2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "tLevel2Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4625,6 +4793,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "riseTimeCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "riseTimeCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "riseTimeCheck"
    ],
@@ -4641,6 +4821,12 @@
     "riseTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "riseTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "riseTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4695,6 +4881,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "delayTimeCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "delayTimeCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "delayTimeCheck"
    ],
@@ -4711,6 +4909,12 @@
     "delayTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "delayTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "delayTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4765,6 +4969,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "settlingTimeCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "settlingTimeCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "settlingTimeCheck"
    ],
@@ -4781,6 +4997,12 @@
     "settlingTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "settlingTimeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "settlingTimeCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4835,6 +5057,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "errorCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "errorCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "errorCheck"
    ],
@@ -4851,6 +5085,12 @@
     "errorCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "errorCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "errorCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4905,6 +5145,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "a1Check"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "a1Check"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "a1Check"
    ],
@@ -4921,6 +5173,12 @@
     "a1Check"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "a1Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "a1Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -4975,6 +5233,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "a2Check"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "a2Check"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "a2Check"
    ],
@@ -4991,6 +5261,12 @@
     "a2Check"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "a2Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "a2Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5045,6 +5321,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "a3Check"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "a3Check"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "a3Check"
    ],
@@ -5061,6 +5349,12 @@
     "a3Check"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "a3Check"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "a3Check"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5115,6 +5409,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "zetaCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "zetaCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "zetaCheck"
    ],
@@ -5131,6 +5437,12 @@
     "zetaCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "zetaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "zetaCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5185,6 +5497,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "decayRatioCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "decayRatioCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "decayRatioCheck"
    ],
@@ -5201,6 +5525,12 @@
     "decayRatioCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "decayRatioCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "decayRatioCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5255,6 +5585,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "nStepsCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "nStepsCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "nStepsCheck"
    ],
@@ -5271,6 +5613,12 @@
     "nStepsCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "nStepsCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "nStepsCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5325,6 +5673,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "nExtremaCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "nExtremaCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "nExtremaCheck"
    ],
@@ -5341,6 +5701,12 @@
     "nExtremaCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "nExtremaCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "nExtremaCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5395,6 +5761,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "activeCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "activeCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "activeCheck"
    ],
@@ -5411,6 +5789,12 @@
     "activeCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "activeCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "activeCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -5465,6 +5849,18 @@
    "Testing.ControlResponse.StepResponse.RisesAtOnceAndRests": [
     "disturbanceCheck"
    ],
+   "Testing.ControlResponse.StepResponse.CoarseJump": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsHalf": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2": [
+    "disturbanceCheck"
+   ],
    "Testing.ControlResponse.StepResponse.GrowingDown": [
     "disturbanceCheck"
    ],
@@ -5481,6 +5877,12 @@
     "disturbanceCheck"
    ],
    "Testing.ControlResponse.StepResponse.KickedUp": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayDown": [
+    "disturbanceCheck"
+   ],
+   "Testing.ControlResponse.StepResponse.PushedAwayUp": [
     "disturbanceCheck"
    ],
    "Testing.ControlResponse.StepResponse.SetpointStep": [
@@ -6456,6 +6858,9 @@
    ],
    "Testing.ControlResponse.TrackingResponseCheck.RMSRecovers": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ShortMovementRMSTrackingError": [
+    "yCheck"
    ]
   }
  },
@@ -6520,6 +6925,9 @@
     "yCheck"
    ],
    "Testing.ControlResponse.TrackingResponseCheck.TimeLagTwoD": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ShortMovementTimeLag": [
     "yCheck"
    ],
    "Testing.ControlResponse.TrackingResponseCheck.CornerMidSampleTimeLag": [
@@ -7204,6 +7612,9 @@
    ],
    "Testing.ControlResponse.TrackingResponseCheck.SpeedErrorAcross": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.ShortMovementSpeedError": [
+    "yCheck"
    ]
   }
  },
@@ -7255,6 +7666,9 @@
    ],
    "Testing.ControlResponse.TrackingResponseCheck.OrientationErrorExceeded": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.OrientationShortMovement": [
+    "yCheck"
    ]
   }
  },
@@ -7297,6 +7711,12 @@
     "trackingErrorCheck",
     "duringTrackingError"
    ],
+   "Testing.ControlResponse.TrackingResponse.CoarseSamples": [
+    "trackingErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CreepsBack": [
+    "trackingErrorCheck"
+   ],
    "Testing.ControlResponse.TrackingResponse.Ahead": [
     "trackingErrorCheck",
     "duringTrackingError"
@@ -7333,6 +7753,12 @@
     "rmsTrackingErrorCheck"
    ],
    "Testing.ControlResponse.TrackingResponse.Negative": [
+    "rmsTrackingErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CoarseSamples": [
+    "rmsTrackingErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CreepsBack": [
     "rmsTrackingErrorCheck"
    ],
    "Testing.ControlResponse.TrackingResponse.Ahead": [
@@ -7387,6 +7813,12 @@
     "endOvershootCheck",
     "duringEndOvershoot"
    ],
+   "Testing.ControlResponse.TrackingResponse.CoarseSamples": [
+    "endOvershootCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CreepsBack": [
+    "endOvershootCheck"
+   ],
    "Testing.ControlResponse.TrackingResponse.Ahead": [
     "endOvershootCheck",
     "duringEndOvershoot"
@@ -7424,6 +7856,12 @@
     "endSettlingTimeCheck",
     "duringEndSettlingTime"
    ],
+   "Testing.ControlResponse.TrackingResponse.CoarseSamples": [
+    "endSettlingTimeCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CreepsBack": [
+    "endSettlingTimeCheck"
+   ],
    "Testing.ControlResponse.TrackingResponse.Ahead": [
     "endSettlingTimeCheck",
     "duringEndSettlingTime"
@@ -7459,6 +7897,12 @@
    "Testing.ControlResponse.TrackingResponse.Negative": [
     "tStartCheck"
    ],
+   "Testing.ControlResponse.TrackingResponse.CoarseSamples": [
+    "tStartCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CreepsBack": [
+    "tStartCheck"
+   ],
    "Testing.ControlResponse.TrackingResponse.Ahead": [
     "tStartCheck"
    ],
@@ -7482,6 +7926,12 @@
     "tEndCheck"
    ],
    "Testing.ControlResponse.TrackingResponse.Negative": [
+    "tEndCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CoarseSamples": [
+    "tEndCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CreepsBack": [
     "tEndCheck"
    ],
    "Testing.ControlResponse.TrackingResponse.Ahead": [
@@ -7544,6 +7994,12 @@
    "Testing.ControlResponse.TrackingResponse.Negative": [
     "nMovementsCheck"
    ],
+   "Testing.ControlResponse.TrackingResponse.CoarseSamples": [
+    "nMovementsCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CreepsBack": [
+    "nMovementsCheck"
+   ],
    "Testing.ControlResponse.TrackingResponse.Ahead": [
     "nMovementsCheck"
    ],
@@ -7581,6 +8037,12 @@
    "Testing.ControlResponse.TrackingResponse.Negative": [
     "isMovingCheck"
    ],
+   "Testing.ControlResponse.TrackingResponse.CoarseSamples": [
+    "isMovingCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CreepsBack": [
+    "isMovingCheck"
+   ],
    "Testing.ControlResponse.TrackingResponse.Ahead": [
     "isMovingCheck"
    ],
@@ -7616,6 +8078,12 @@
     "endActiveCheck"
    ],
    "Testing.ControlResponse.TrackingResponse.Negative": [
+    "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CoarseSamples": [
+    "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.CreepsBack": [
     "endActiveCheck"
    ],
    "Testing.ControlResponse.TrackingResponse.Ahead": [
@@ -7730,6 +8198,9 @@
    "Testing.ControlResponse.PathDistance.AtRest": [
     "distance"
    ],
+   "Testing.ControlResponse.PathDistance.FirstSamples": [
+    "distance"
+   ],
    "Testing.ControlResponse.PathDistance.Delay": [
     "distance"
    ]
@@ -7758,6 +8229,9 @@
    "Testing.ControlResponse.PathDistance.AtRest": [
     "validCheck"
    ],
+   "Testing.ControlResponse.PathDistance.FirstSamples": [
+    "validCheck"
+   ],
    "Testing.ControlResponse.PathDistance.Delay": [
     "validCheck"
    ]
@@ -7778,6 +8252,9 @@
     "angleCheck"
    ],
    "Testing.ControlResponse.OrientationError.TwoAxes": [
+    "angleCheck"
+   ],
+   "Testing.ControlResponse.OrientationError.AtTolerance": [
     "angleCheck"
    ]
   }

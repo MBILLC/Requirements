@@ -44,6 +44,7 @@ GrowingFirstUpDampingRatio
 GrowingFirstUpDecayRatio
 KickedFirstDownDampingRatio
 KickedFirstUpDampingRatio
+DampingRatioAtBound
 ClosedByNextStep
 NextStepBeforeWindowEnds
 BelowThreshold

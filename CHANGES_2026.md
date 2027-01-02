@@ -306,7 +306,7 @@ This release changes requirement semantics.
   two robots are those of the Modelica Standard Library, extended.
 - New unit types `Units.NonSI.TemperatureSlope_Kpmin` (heating and cooling rates in K/min) and `Velocity_mmps` (speeds of machine axes in
   mm/s), with the conversions `Units.Conversions.from_Kpmin`, `to_Kpmin`, `from_mmps` and `to_mmps`.
-- `Testing` has 676 tests and 71 refusal cases.
+- `Testing` has 691 tests and 71 refusal cases.
 
 ---
 ## 0.26.0 — FFT blocks at a fixed instant, and Modelon Impact in the credibility report

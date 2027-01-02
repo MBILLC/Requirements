@@ -12,10 +12,16 @@ FallsAtOnce
 RisesAtOnce
 FallsAtOnceAndRests
 RisesAtOnceAndRests
+CoarseJump
+ReferenceMeetsLevel1
+ReferenceMeetsHalf
+ReferenceMeetsLevel2
 GrowingDown
 GrowingUp
 WrongWayFirstDown
 WrongWayFirstUp
 KickedDown
 KickedUp
+PushedAwayDown
+PushedAwayUp
 SetpointStep

@@ -3192,6 +3192,16 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_OrientationError_AtTolerance
+    enabled: true
+    model: Testing.ControlResponse.OrientationError.AtTolerance
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_OrientationError_Base
     enabled: true
     model: Testing.ControlResponse.OrientationError.Base
@@ -3272,6 +3282,16 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_PathDistance_FirstSamples
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.FirstSamples
+    start_time: 0.0
+    final_time: 3.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_PathDistance_LineUnequalLags
     enabled: true
     model: Testing.ControlResponse.PathDistance.LineUnequalLags
@@ -3307,6 +3327,16 @@ cases:
     model: Testing.ControlResponse.StepResponse.Base
     start_time: 0.0
     final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_CoarseJump
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.CoarseJump
+    start_time: 0.0
+    final_time: 8.0
     ncp: 200
     rtol: 1.0e-08
     modifiers: {}
@@ -3442,6 +3472,56 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_StepResponse_PushedAwayDown
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.PushedAwayDown
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_PushedAwayUp
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.PushedAwayUp
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_ReferenceMeetsHalf
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.ReferenceMeetsHalf
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_ReferenceMeetsLevel1
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.ReferenceMeetsLevel1
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_ReferenceMeetsLevel2
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.ReferenceMeetsLevel2
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_StepResponse_RestsOnLevel
     enabled: true
     model: Testing.ControlResponse.StepResponse.RestsOnLevel
@@ -3557,6 +3637,16 @@ cases:
     model: Testing.ControlResponse.StepResponseCheck.DampingRatio
     start_time: 0.0
     final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DampingRatioAtBound
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DampingRatioAtBound
+    start_time: 0.0
+    final_time: 6.0
     ncp: 200
     rtol: 1.0e-08
     modifiers: {}
@@ -4092,11 +4182,31 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_TrackingResponse_CoarseSamples
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.CoarseSamples
+    start_time: 0.0
+    final_time: 9.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_TrackingResponse_Corner
     enabled: true
     model: Testing.ControlResponse.TrackingResponse.Corner
     start_time: 0.0
     final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_CreepsBack
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.CreepsBack
+    start_time: 0.0
+    final_time: 8.0
     ncp: 200
     rtol: 1.0e-08
     modifiers: {}
@@ -4525,6 +4635,16 @@ cases:
   - name: ControlResponse_TrackingResponseCheck_OrientationErrorExceeded
     enabled: true
     model: Testing.ControlResponse.TrackingResponseCheck.OrientationErrorExceeded
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_OrientationShortMovement
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.OrientationShortMovement
     start_time: 0.0
     final_time: 7.0
     ncp: 200
@@ -5065,6 +5185,36 @@ cases:
   - name: ControlResponse_TrackingResponseCheck_ShortMovement
     enabled: true
     model: Testing.ControlResponse.TrackingResponseCheck.ShortMovement
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_ShortMovementRMSTrackingError
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.ShortMovementRMSTrackingError
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_ShortMovementSpeedError
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.ShortMovementSpeedError
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_ShortMovementTimeLag
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.ShortMovementTimeLag
     start_time: 0.0
     final_time: 7.0
     ncp: 200

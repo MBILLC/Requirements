@@ -297,6 +297,9 @@ for side, sig, other in (("FirstDown", KICKED, "FirstUp"), ("FirstUp", flip(KICK
           "image, and with <code>GrowingFirstDownDampingRatio</code>: a swing that passes the last peak within one sample is an extremum of its own",
           dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "DampingRatio"), bound=fr("0.5"), boundIsPercent=False, T_window=4), [stim("u_", sig, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")],
           [(0, 4), (1, 2), (5, 1)], peak(z(0.5)), stop=6)
+extra("DampingRatioAtBound", "After a disturbance two swings of exactly 0.5 and a small third one: the damping ratio is exactly its bound of 0", P1 + "<code>DampingRatioMissed</code> for the bound itself: nothing is broken when the second swing has closed, so the verdict waits for the close, and the bound is allowed",
+      dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "DampingRatio"), bound=0, T_window=4), [stim("u_", PWL((0, 1), (1, "1.5"), ("1.5", "0.5"), (2, "1.25"), ("2.5", 1)), "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")],
+      [(0, 4), (1, 2), (5, 3)], peak(0), stop=6)
 two = [stim("u_", RESP, "The response"), stim("r_", STEP2, "The stepping signal")]
 seen = ("  discrete Integer nSatisfied(start=0, fixed=true) \"Number of times the verdict became Satisfied\";\n"
         "  discrete Integer nViolated(start=0, fixed=true) \"Number of times the verdict became Violated\";\n")
@@ -399,6 +402,14 @@ for name, u, d in (("FallsAtOnce", FALLS, "falls by 0.6 at the very step and tur
     s.variant(name, f"The response to a disturbance {d}, then it swings about its reference", P1 + f"<code>{name.replace('Falls', 'X').replace('Rises', 'Falls').replace('X', 'Rises')}</code>, its mirror image: the same metrics, and the first extremum is the one at the step",
               resp(u, ONE, dict(y0=1, yInf=1, deltaY=0, overshoot="0.6", undershoot="0.3", tPeak=1, tLevel1=1, tHalf=1, tLevel2=1, riseTime=0, delayTime=0, settlingTime="1.833333", error=0, a1="0.6", a2="0.3", a3="0.05", zeta=repr(z(2.0)),
                                 decayRatio=repr(1/12)), dict(N, nExtrema=[(0, 0), (2, 1), (3, 2), (5, 3)]), dict(target=R(ST + "Reference"), yRef=1, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
+# instants at the very sample of a step, and a reference that moves later
+s.variant("CoarseJump", "A response that jumps to its target with the step, sampled every 0.4 s", P1 + "<code>CoarseSamples</code> for the sample of the step: a level passed there counts from that sample on, it is not interpolated",
+          resp(PWL((0, 0), ("1.3", 1)), PWL((0, 0), ("1.3", 1)), {**FLAT, "tPeak": "1.4", "tLevel1": "1.4", "tHalf": "1.4", "tLevel2": "1.4", "riseTime": 0, "delayTime": 0, "settlingTime": 0},
+               dict(nSteps=[(0, 0), ("1.4", 1)], nExtrema=[(0, 0)]), dict(samplePeriod=fr("0.4"), T_window=fr("5.5")), on=("1.4", "7")), 8)
+for lvl, name, t1, th, t2, ts in (("0.25", "ReferenceMeetsLevel1", "2", "3.333333", "3.666667", "2.933333"), ("0.5", "ReferenceMeetsHalf", "2", "2", "3.5", "2.9"), ("0.75", "ReferenceMeetsLevel2", "2", "2", "2", "2.8")):
+    s.variant(name, f"The reference moves from 3.5 to 1 at 2 s, while the response rests at {lvl}", P1 + "<code>Levels</code>: levels that the reference brings to the response, one of them exactly, count from that sample on",
+              resp(PWL((0, 0), (1, 0, 2 * fr(lvl)), ("1.5", lvl), (3, lvl, 1 - fr(lvl)), (4, 1)), ONE, {**FLAT, "tPeak": 1, "tLevel1": t1, "tHalf": th, "tLevel2": t2, "riseTime": repr(float(t2) - 2), "delayTime": repr(float(th) - 1),
+                   "settlingTime": ts}, dict(N, nExtrema=[(0, 0)]), dict(level1=fr("0.25"), level2=fr("0.75"), target=R(ST + "Reference"), yRef=R("if time < 1 then 0 elseif time < 2 then 3.5 else 1"))), 6)
 TURN = dict(y0=1, yInf=1, deltaY=0, overshoot="0.6", tLevel1=1, tHalf=1, tLevel2=1, riseTime=0, delayTime=0, error=0)
 for name, u, d, n, v in (("Growing", GROWS, "by 0.3 and then by 0.6 to the other side", [(0, 0), (2, 1), (5, 2)], dict(undershoot="0.3", tPeak=3, settlingTime="2.833333", a1="0.3", a2="0.6", a3=0, zeta=repr(z(0.5)), decayRatio=0)),
                          ("WrongWayFirst", WRONG_WAY, "by 0.2 the wrong way, then by 0.6 and by 0.3", [(0, 0), (2, 1), (4, 2), (5, 3)], dict(undershoot="0.3", tPeak=3, settlingTime="3.666667", a1="0.2", a2="0.6", a3="0.3", zeta=repr(z(1/3)), decayRatio="1.5")),
@@ -407,6 +418,12 @@ for name, u, d, n, v in (("Growing", GROWS, "by 0.3 and then by 0.6 to the other
         s.variant(name + side, f"After a disturbance the response swings {d}; the first swing is {side.lower()}wards", P1 + f"<code>{name}{'Up' if side == 'Down' else 'Down'}</code>, its mirror image, and with <code>FallsAtOnce</code> for the side of the "
                   "largest deviation: it changes during the run, and a swing stays one extremum",
                   resp(w, ONE, {**TURN, **v}, dict(N, nExtrema=n), dict(target=R(ST + "Reference"), yRef=1, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
+for side, w, v, goal in (("Down", PWL((0, "0.8"), (1, "0.8", -1), (2, "-0.2", 1), ("3.5", "1.3", "-0.6"), (4, 1)), dict(y0="0.8", yInf=1, deltaY="0.2"), 1),
+                         ("Up", PWL((0, "1.2"), (1, "1.2", 1), (2, "2.2", -1), ("3.5", "0.7", "0.6"), (4, 1)), dict(y0="1.2", yInf=1, deltaY="-0.2"), 1)):
+    s.variant("PushedAway" + side, f"The response rests 0.2 from its reference; a disturbance pushes it {side.lower()} to 1.2 from it, and it returns past it by 0.3", P1 + f"<code>PushedAway{'Up' if side == 'Down' else 'Down'}</code>, its mirror image, and with "
+              "<code>DisturbanceWithOffset</code> for a deviation of four times the one before: from there on the swing away is the first extremum, and the levels count as reached",
+              resp(w, ONE, {**v, "overshoot": "1.2", "undershoot": "0.5", "tPeak": 2, "tLevel1": "1.6", "tHalf": "1.6", "tLevel2": "1.6", "riseTime": 0, "delayTime": "0.6", "settlingTime": "2.833333", "error": 0, "a1": "1.2", "a2": "0.3", "a3": 0,
+                            "zeta": repr(z(4.0)), "decayRatio": 0}, dict(N, nExtrema=[(0, 0), ("3.2", 1), (5, 2)]), dict(target=R(ST + "Reference"), yRef=goal, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
 s.decide("disturbance", "the reference did not step", C("DisturbanceWithOffset"), C("SetpointStep"))
 s.variant("SetpointStep", "The setpoint is the reference and steps with r", P1 + "<code>DisturbanceWithOffset</code> for the change of the reference: the same metrics as in <code>Base</code>",
           resp(RESP, ONE, V, N, dict(target=R(ST + "Reference"), yRef=R("r_.y"))), 6)
@@ -822,6 +839,13 @@ ROT = lambda a: R("outerProduct({1, 2, 2}/3, {1, 2, 2}/3) + (identity(3) - outer
 ori = lambda bound, a, b: trk("OrientationError", bound, [ON, FLAT, FLAT], [ON, FLAT, FLAT], T=ROT(a), TRef=ROT(b))
 tracking("OrientationError", "The tool is turned by 0.1 rad against its reference, bound 0.15", P1 + "<code>OrientationErrorExceeded</code>", ori(fr("0.15"), "0.3*time + 0.1", "0.3*time"), [(0, 4), (1, 2), (4, 3)], [(4, 7, "0.1", "0.05")], 7, tol="1e-6")
 tracking("OrientationErrorExceeded", "The tool is turned by 0.1 rad against its reference, bound 0.05", P1 + "<code>OrientationError</code>", ori(fr("0.05"), "0.3*time + 0.1", "0.3*time"), [(0, 4), (1, 1)], [(4, 7, "0.1", "-0.05")], 7, tol="1e-6")
+for metric in ("RMSTrackingError", "TimeLag"):
+    tracking("ShortMovement" + metric, "The response is 0.5 s late, and the first 3.5 s of a movement of 3 s do not count", P1 + "<code>ShortMovement</code> for the metric: it is not judged, so Undefined to the end",
+             trk(metric, fr("0.05"), poly((1, 0), ("1.5", 0), ("4.5", 6)), poly((1, 0), (4, 6)), settleTime=fr("3.5")), [(0, 4)], stop=7)
+tracking("ShortMovementSpeedError", "The feed rate is half of that of the reference, and the first 3.5 s of a movement of 3 s do not count", P1 + "<code>ShortMovement</code> for the metric: it is not judged, so Undefined to the end",
+         trk("SpeedError", fr("0.05"), [poly((1, 0), (4, 3)), FLAT], [poly((1, 0), (4, 6)), FLAT], settleTime=fr("3.5")), [(0, 4)], stop=7)
+tracking("OrientationShortMovement", "The tool is turned by 0.1 rad, and the first 3.5 s of a movement of 3 s do not count", P1 + "<code>OrientationError</code> for the length of the movement: it is not judged, so Undefined to the end",
+         trk("OrientationError", fr("0.05"), [ON, FLAT, FLAT], [ON, FLAT, FLAT], T=ROT("0.3*time + 0.1"), TRef=ROT("0.3*time"), settleTime=fr("3.5")), [(0, 4)], stop=7)
 for d, a, b in (("value > bound, path error", "PathErrorExceeded", "PathError"), ("value > bound, speed error", "SpeedErrorExceeded", "SpeedError"), ("value > bound, orientation error", "OrientationErrorExceeded", "OrientationError"),
                 ("late by more than lookBack", "PathLateBeyondWindow", "PathLateByWindow"), ("early by more than lookAhead", "PathEarlyBeyondWindow", "PathEarlyByWindow"), ("the reference moved at the judged sample", "PathAtLastSample", "PathAfterEnd"), ("T_path > 0", "PathExtra", "PathExtraNone"),
                 ("within T_path after a detected end", "PathExtraAtLastSample", "PathExtraAfterLast"), ("within T_path after the Boolean phase", "PathExtraMovingAtLast", "PathExtraMovingAfterLast"),
@@ -864,6 +888,13 @@ TRUN = [("trackingError", "1.52", "1.58", "0.55"), ("error", "4.42", "4.48", "0.
 s.model("Base", "Every metric of a ramp that is followed late and passed at its end", "all metrics for one movement; each also at one instant before its final value", tresp(VT, run=TRUN), 8)
 neg = lambda x: PWL(*[(a, -b, -c) for a, b, c in x.seg])
 s.variant("Negative", "The mirrored ramp and response", P1 + "<code>Base</code> for the direction: the same metrics", tresp(VT, u=neg(TRESP), r=neg(UP1), run=TRUN), 8)
+s.model("CoarseSamples", "The response jumps back by 1 at the end of the movement and returns along a straight line, sampled every 0.4 s: the edge of the band lies between two samples", P1 + "<code>Base</code>: without the interpolation the settling time would be 0.2 s off",
+        tresp(dict(trackingError=0, rmsTrackingError=0, endOvershoot=0, endSettlingTime=3, tStart="1.4", tEnd=3), dict(nMovements=[(0, 0), ("1.4", 1)], isMoving=[(0, False), ("1.4", True), (3, False)], endActive=[(0, False), (3, True), (7, False)]),
+              u=PWL((0, 0), ("1.1", 0, 1), ("2.9", "0.775", "0.25"), (7, "1.8")), r=poly(("1.1", 0), ("2.9", "1.8")), moving=Bool(0, "1.1", "2.9"), after="7.3", samplePeriod=fr("0.4")), 9)
+next(x for x in s.models[-1]["comps"] if x.name == "dut").mods.update(T_end=4, band=fr("0.25"))
+s.model("CreepsBack", "At its end point the reference creeps back by 0.002 in 2 s, a 2000th of its speed before, while moving stays true; the response passes the end point by 0.3", P1 + "<code>Base</code> for the direction of arrival: it is that of the ramp, not of the creep",
+        tresp(dict(trackingError=0, rmsTrackingError=0, endOvershoot="0.3", endSettlingTime="0.666667", tStart=1, tEnd=5), dict(isMoving=[(0, False), (1, True), (5, False)], endActive=[(0, False), (5, True), (7, False)]),
+              u=poly((1, 0), (3, 4), (5, "3.998"), ("5.5", "4.298"), (6, "3.998")), r=poly((1, 0), (3, 4), (5, "3.998")), moving=Bool(0, 1, 5), after=7), 8)
 s.variant("Ahead", "The response is 0.5 s ahead of the reference", P1 + "<code>Base</code> for the sign of the lag: the running lag is negative, the metric is its absolute value",
           tresp({**VT, "rmsTrackingError": math.sqrt(8 / 9), "endOvershoot": 0, "endSettlingTime": 0}, u=poly(("0.5", 0), ("3.5", 6)),
                 run=[("trackingError", "1.52", "1.58", 1), ("error", "4.42", "4.48", 0), ("lag", "2.1", "3.4", "-0.5"), ("endOvershoot", "4.62", "4.68", 0), ("endSettlingTime", "4.5", "4.6", 0)]), 8)
@@ -916,6 +947,8 @@ pdist("LineUnequalLags", "A line at 45 degrees at the speed 2, the axes late by 
 pdist("ThreeD", "A line in space, the point 0.3 and 0.4 beside it", P1 + "<code>LineUnequalLags</code> for <code>n = 3</code>", ["time - 0.2", "0.3", "-0.4"], ["time", "0", "0"], ["0.5"], ["time > 1.1"], 3, tol="1e-9")
 pdist("NoWindow", "A window of 0 before and after", P1 + "<code>LineUnequalLags</code> for the window: the distance to the reference itself", ["time - 0.3", "0.4"], ["time", "0"], ["0.5"], ["time > 0.1"], 3, lookBack=0, lookAhead=0, tol="1e-9")
 pdist("AtRest", "The reference rests", P1 + "<code>ThreeD</code> for pieces of length 0", ["0.3", "0.4"], ["0", "0"], ["0.5"], ["time > 0.6"], 2, tol="1e-9")
+pdist("FirstSamples", "The reference rests at 1, the point 0.6 before it; looked at before the window of 1.5 s has filled", P1 + "<code>AtRest</code> for the samples before the start: the path begins at the first value of the reference, not at 0", ["0.4", "0"], ["1", "0"], ["0.6"], ["time > 0.55"], 3, lookBack=1,
+      tol="1e-9")
 pdist("Delay", "The reference rests and the point moves away: the output is the distance 0.5 s ago", P1 + "<code>AtRest</code> for the delay, rounded up to whole samples", ["time", "0"], ["0", "0"], [0], ["time > 0.6"], 3, tol="0.011")
 s.models[-1]["comps"][-2].mods.update(y0=R("{-0.5}"), slope=R("{1}"))
 
@@ -930,6 +963,8 @@ orient("Base", "The angle grows from 0 to pi", "every angle, against a reference
 orient("SmallAngle", "Angles of 1e-7 rad", P1 + "<code>Base</code> for the accuracy: the arc cosine of the trace would give 0 or 1.5e-8 steps", ROT("0.7*time + 1e-7"), ROT("0.7*time"), "1e-7", "1e-14")
 orient("Transposed", "Both matrices take vectors from the frame to the world", P1 + "<code>Base</code> for the convention: the same angle", R("transpose(" + ROT("1.2*time") + ")"), R("transpose(" + ROT("0.7*time") + ")"), "0.5*time", "1e-7")
 orient("TwoAxes", "Turned about x by 90 degrees and about y by 90 degrees", P1 + "<code>Base</code> for two different axes: one rotation by 120 degrees takes one to the other", R("[1, 0, 0; 0, 0, 1; 0, -1, 0]"), R("[0, 0, -1; 0, 1, 0; 1, 0, 0]"), "2*Modelica.Constants.pi/3", "1e-12")
+orient("AtTolerance", "The rows of T deviate from a right angle by exactly the 1e-4 that are allowed", P1 + "the refusal case <code>OrientationError_NotARotation</code> for the limit itself: the matrix is accepted", R("[1, if time < 1 then 0 else 1e-4, 0; 0, 1, 0; 0, 0, 1]"), R("[1, 0, 0; 0, 1, 0; 0, 0, 1]"),
+       "if time < 1 then 0 else 2*asin(1e-4/(2*sqrt(2)))", "1e-12")
 
 SA = "SignalAnalysis"
 # ---- the blocks of SignalAnalysis ------------------------------------------------------------------------------
