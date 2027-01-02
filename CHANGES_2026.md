@@ -1,8 +1,8 @@
 # Requirements library — changes and additions in 2026
 
 This file summarizes what changed in the Modelica **Requirements** library
-(package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.26.0** (2026-12-31) in thirty releases.
+(package folder [`Requirements/`](Requirements/)) during 2026, with the release of 2 January 2027. The library went from
+**0.7.0** (Feb. 2025) to **0.27.0** (2027-01-02) in thirty-one releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -41,7 +41,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.24.0 | 2026-12-29 | Tests that check the library against its definitions (package `Testing`), a credibility report, and the fixes of what the tests found |
 | 0.25.0 | 2026-12-30 | Rising edges at the start of a phase count; `AfterUntil` refuses simultaneous edges; tests on Modelon Impact |
 | 0.26.0 | 2026-12-31 | The FFT blocks use `evaluationTime` in a tool without `terminal()`; the credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's |
-| 0.27.0 | not released yet | New package `ControlResponse`; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly; new blocks for disturbance rejection and reference tracking |
+| 0.27.0 | 2027-01-02 | New package `ControlResponse`; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly; new blocks for disturbance rejection and reference tracking |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
@@ -234,7 +234,7 @@ This release changes requirement semantics.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
 
-## 0.27.0 — Control response (not released yet)
+## 0.27.0 — Control response (2027-01-02)
 
 - **New package `ControlResponse`** for requirements on the response of a control loop. The step-response blocks move there:
 

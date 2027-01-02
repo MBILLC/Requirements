@@ -7,7 +7,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.26.0</b> (2026-12-31) in thirty
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.27.0</b> (2027-01-02) in thirty-one
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -78,7 +78,7 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Rising edges at the start of a phase count; <code>AfterUntil</code> refuses simultaneous edges; tests on Modelon Impact</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_26_0\">0.26.0</a></td><td>2026-12-31</td>
     <td>The FFT blocks use <code>evaluationTime</code> in a tool without <code>terminal()</code>; the credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's</td></tr>
-<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_27_0\">0.27.0</a></td><td>not released yet</td>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_27_0\">0.27.0</a></td><td>2027-01-02</td>
     <td>New package <code>ControlResponse</code>; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly</td></tr>
 </table>
 
@@ -438,7 +438,7 @@ See the release note of each version, linked in the table above.
 </html>"));
   end Summary2026;
 
-  class Version_0_27_0 "Version 0.27.0 (not released yet)"
+  class Version_0_27_0 "Version 0.27.0 (Jan. 2, 2027)"
   extends Modelica.Icons.ReleaseNotes;
 
     annotation (Documentation(info="<html>
