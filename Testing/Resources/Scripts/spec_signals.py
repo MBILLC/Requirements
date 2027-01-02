@@ -152,6 +152,10 @@ CO = "ControlResponse"
 SWING = ((2, 1, "0.6"), ("2.5", "1.3", "-0.6"), (3, 1, "-0.2"), ("3.25", "0.95", "0.2"), ("3.5", 1))
 FALLS = PWL((0, 1), (1, "0.4", "0.6"), *SWING)
 FALLS_RESTS = PWL((0, 1), (1, "0.4"), ("1.5", "0.4", "1.2"), *SWING)
+# the largest deviation comes second: 0.3 down, then 0.6 up; in WRONG_WAY 0.2 down, 0.6 up, 0.3 down; in KICKED the second one comes at once
+GROWS = PWL((0, 1), (1, 1, "-0.6"), ("1.5", "0.7", "0.6"), (3, "1.6", "-0.6"), (4, 1))
+WRONG_WAY = PWL((0, 1), (1, 1, "-0.4"), ("1.5", "0.8", "0.4"), (2, 1, "0.6"), (3, "1.6", "-0.6"), ("4.5", "0.7", "1.2"), ("4.75", 1))
+KICKED = PWL((0, 1), (1, 1, "-0.6"), ("1.5", "0.7"), (2, "1.6", "-0.6"), (3, 1))
 flip = lambda x: PWL(*[(a, 2 - b, -c) for a, b, c in x.seg])       # mirrored about 1
 s = Suite(CO, "StepResponseCheck", "Requirements.ControlResponse.StepResponse.StepResponseCheck", GEO + " The second step of r gets no response.")
 
@@ -283,6 +287,16 @@ for side, sig, other in (("Falls", FALLS, "Rises"), ("Rises", flip(FALLS), "Fall
         extra(f"{side}AtOnce{metric}", f"The response {side.lower()} by 0.6 at the very step of a disturbance: {what}", P1 + f"<code>{other}AtOnce{metric}</code>, its mirror image: the same verdict and value",
               dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + metric), bound=fr(bound), boundIsPercent=False, T_window=4), [stim("u_", sig, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")],
               [(0, 4), (1, 2), seq], peak(v), stop=6)
+for side, sig, other in (("FirstDown", GROWS, "FirstUp"), ("FirstUp", flip(GROWS), "FirstDown")):
+    for metric, bound, seq, v, what in (("DampingRatio", 0, (5, 1), z(0.5), "the damping ratio of -0.215 misses its bound of 0"), ("DecayRatio", fr("0.5"), (5, 3), 0, "there are only two extrema, so there is no decay ratio to exceed the bound of 0.5")):
+        extra(f"Growing{side}{metric}", f"After a disturbance the response swings by 0.3 {side[5:].lower()} and then by 0.6 to the other side: {what}", P1 + f"<code>Growing{other}{metric}</code>, its mirror image: the same verdict and value",
+              dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + metric), bound=bound, boundIsPercent=False, T_window=4), [stim("u_", sig, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")],
+              [(0, 4), (1, 2), seq], peak(v), stop=6)
+for side, sig, other in (("FirstDown", KICKED, "FirstUp"), ("FirstUp", flip(KICKED), "FirstDown")):
+    extra(f"Kicked{side}DampingRatio", f"After a disturbance the response swings by 0.3 {side[5:].lower()} and jumps to 0.6 on the other side between two samples: the damping ratio of -0.215 misses its bound of 0.5", P1 + f"<code>Kicked{other}DampingRatio</code>, its mirror "
+          "image, and with <code>GrowingFirstDownDampingRatio</code>: a swing that passes the last peak within one sample is an extremum of its own",
+          dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "DampingRatio"), bound=fr("0.5"), boundIsPercent=False, T_window=4), [stim("u_", sig, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The disturbance")],
+          [(0, 4), (1, 2), (5, 1)], peak(z(0.5)), stop=6)
 two = [stim("u_", RESP, "The response"), stim("r_", STEP2, "The stepping signal")]
 seen = ("  discrete Integer nSatisfied(start=0, fixed=true) \"Number of times the verdict became Satisfied\";\n"
         "  discrete Integer nViolated(start=0, fixed=true) \"Number of times the verdict became Violated\";\n")
@@ -385,6 +399,14 @@ for name, u, d in (("FallsAtOnce", FALLS, "falls by 0.6 at the very step and tur
     s.variant(name, f"The response to a disturbance {d}, then it swings about its reference", P1 + f"<code>{name.replace('Falls', 'X').replace('Rises', 'Falls').replace('X', 'Rises')}</code>, its mirror image: the same metrics, and the first extremum is the one at the step",
               resp(u, ONE, dict(y0=1, yInf=1, deltaY=0, overshoot="0.6", undershoot="0.3", tPeak=1, tLevel1=1, tHalf=1, tLevel2=1, riseTime=0, delayTime=0, settlingTime="1.833333", error=0, a1="0.6", a2="0.3", a3="0.05", zeta=repr(z(2.0)),
                                 decayRatio=repr(1/12)), dict(N, nExtrema=[(0, 0), (2, 1), (3, 2), (5, 3)]), dict(target=R(ST + "Reference"), yRef=1, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
+TURN = dict(y0=1, yInf=1, deltaY=0, overshoot="0.6", tLevel1=1, tHalf=1, tLevel2=1, riseTime=0, delayTime=0, error=0)
+for name, u, d, n, v in (("Growing", GROWS, "by 0.3 and then by 0.6 to the other side", [(0, 0), (2, 1), (5, 2)], dict(undershoot="0.3", tPeak=3, settlingTime="2.833333", a1="0.3", a2="0.6", a3=0, zeta=repr(z(0.5)), decayRatio=0)),
+                         ("WrongWayFirst", WRONG_WAY, "by 0.2 the wrong way, then by 0.6 and by 0.3", [(0, 0), (2, 1), (4, 2), (5, 3)], dict(undershoot="0.3", tPeak=3, settlingTime="3.666667", a1="0.2", a2="0.6", a3="0.3", zeta=repr(z(1/3)), decayRatio="1.5")),
+                         ("Kicked", KICKED, "by 0.3, rests there and jumps to 0.6 on the other side between two samples", [(0, 0), (2, 1), (5, 2)], dict(undershoot="0.3", tPeak=2, settlingTime="1.833333", a1="0.3", a2="0.6", a3=0, zeta=repr(z(0.5)), decayRatio=0))):
+    for side, w in (("Down", u), ("Up", flip(u))):
+        s.variant(name + side, f"After a disturbance the response swings {d}; the first swing is {side.lower()}wards", P1 + f"<code>{name}{'Up' if side == 'Down' else 'Down'}</code>, its mirror image, and with <code>FallsAtOnce</code> for the side of the "
+                  "largest deviation: it changes during the run, and a swing stays one extremum",
+                  resp(w, ONE, {**TURN, **v}, dict(N, nExtrema=n), dict(target=R(ST + "Reference"), yRef=1, band=fr("0.1"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
 s.decide("disturbance", "the reference did not step", C("DisturbanceWithOffset"), C("SetpointStep"))
 s.variant("SetpointStep", "The setpoint is the reference and steps with r", P1 + "<code>DisturbanceWithOffset</code> for the change of the reference: the same metrics as in <code>Base</code>",
           resp(RESP, ONE, V, N, dict(target=R(ST + "Reference"), yRef=R("r_.y"))), 6)

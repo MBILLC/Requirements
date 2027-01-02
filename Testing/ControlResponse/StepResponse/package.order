@@ -12,4 +12,10 @@ FallsAtOnce
 RisesAtOnce
 FallsAtOnceAndRests
 RisesAtOnceAndRests
+GrowingDown
+GrowingUp
+WrongWayFirstDown
+WrongWayFirstUp
+KickedDown
+KickedUp
 SetpointStep

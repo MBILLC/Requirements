@@ -468,6 +468,11 @@ See the release note of each version, linked in the table above.
      the largest deviation) whose response falls below its target at the sample of the step: with direct feedthrough, or a <code>samplePeriod</code> that is coarse for the response. Damping and decay ratio missed the first extremum, so their bounds could
      pass falsely. Undershoot and delay time were too large and could be violated falsely; the level crossings and the rise time were affected too. Overshoot, its instant, settling time and steady-state error were right, and so is every setpoint step whose
      response is at that sample less than four times the change away from its target. The fault is in all versions from 0.10.0, the first one with the block, to 0.26.0.</li>
+<li> <b>Bug fix: after a disturbance a swing could be counted twice, or two swings as one.</b> When a later swing to the other side became the largest, <code>StepResponse</code> turned its side but not the sign of the extremum that was
+     open. The swing was then split at the height of the earlier one; if it passed that height within one sample, it was merged with the earlier one instead. Now each swing is one extremum, as documented, and the undershoot keeps what
+     was seen before the side changed. <b>Verdicts can change</b> for a disturbance whose largest deviation is not the first one: a growing oscillation, or a small first movement the wrong way. A damping ratio that is negative was 0 or
+     a little above it, so a bound of 0 could pass falsely; with merged swings it was 1, so every bound could. A decay ratio was 1 or more where there are only two swings, and its bound could be violated falsely. Undershoot was too
+     small if the larger swing came within one sample. Peak, settling time, steady-state error and setpoint steps were not affected. The fault is in all versions from 0.10.0 to 0.26.0.</li>
 <li> New output <code>disturbance</code> of <code>StepResponse</code>.</li>
 <li> <b>New package <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection\">ControlResponse.DisturbanceRejection</a></b> for the deviation from the reference after a disturbance. <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse\">DisturbanceResponse</a> computes
      peak deviation, recovery time, residual deviation and return overshoot, and the peak deviation per unit step of the disturbance. <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a> bounds one of them
@@ -491,7 +496,7 @@ See the release note of each version, linked in the table above.
      Modelica Standard Library, extended.</li>
 <li> New unit types <a href=\"modelica://Requirements.Units.NonSI.TemperatureSlope_Kpmin\">Units.NonSI.TemperatureSlope_Kpmin</a> (heating and cooling rates in K/min) and <a href=\"modelica://Requirements.Units.NonSI.Velocity_mmps\">Velocity_mmps</a> (speeds of machine axes in mm/s), with the conversions
      <a href=\"modelica://Requirements.Units.Conversions.from_Kpmin\">from_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.to_Kpmin\">to_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.from_mmps\">from_mmps</a> and <a href=\"modelica://Requirements.Units.Conversions.to_mmps\">to_mmps</a>.</li>
-<li> <code>Testing</code> has 658 tests and 71 refusal cases.</li>
+<li> <code>Testing</code> has 670 tests and 71 refusal cases.</li>
 </ul>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));

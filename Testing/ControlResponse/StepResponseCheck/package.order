@@ -38,6 +38,12 @@ RisesAtOnceDampingRatio
 RisesAtOnceDecayRatio
 RisesAtOnceUndershoot
 RisesAtOnceDelayTime
+GrowingFirstDownDampingRatio
+GrowingFirstDownDecayRatio
+GrowingFirstUpDampingRatio
+GrowingFirstUpDecayRatio
+KickedFirstDownDampingRatio
+KickedFirstUpDampingRatio
 ClosedByNextStep
 NextStepBeforeWindowEnds
 BelowThreshold
