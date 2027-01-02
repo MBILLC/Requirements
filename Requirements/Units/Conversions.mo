@@ -1100,8 +1100,8 @@ package Conversions "Conversion functions to/from the non-SI units of Requiremen
 <p>Conversion functions in the manner of <a href=\"modelica://Modelica.Units.Conversions\">Modelica.Units.Conversions</a> for the non-SI units of <a href=\"modelica://Requirements.Units.NonSI\">NonSI</a>: <code>from_&lt;unit&gt;</code> converts a value written in the non-SI unit to the SI unit, <code>to_&lt;unit&gt;</code> the reverse; every function is inlined. A check model, hand-written or generated from a requirement statement, can write every quantity of the statement as <code>from_&lt;unit&gt;(&lt;value as written&gt;)</code>, so the model reads like the statement and the conversion is this library's, not the author's (or a generator's) arithmetic; a plant variable that is in a non-SI unit is converted the same way into the SI output the check reads, which keeps the original unit in its <code>displayUnit</code>. Units that <code>Modelica.Units.Conversions</code> already covers (degC, bar, rpm, km/h, min, h, ...) are taken from there.</p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
-__CMP_Evidence(schema = "0.3", updated = "2026-12-31T06:47:28Z",
-      semanticHash = "b86d095d199070e85fdce2dedccd51375d6f05e3b4ad819c7e46b179915a9d49",
+__CMP_Evidence(schema = "0.3", updated = "2027-01-02T13:08:24Z",
+      semanticHash = "aebdcda29f89481c0f8b9579a9f8177a42aa8e85a07567a0d11d210ea1bde592",
       effects = {
         __CMP_Effect(id = "unit-conversions.factors", provides = {"to_ms",
           "from_ms"},

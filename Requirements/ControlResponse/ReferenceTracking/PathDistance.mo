@@ -136,8 +136,8 @@ Each sample costs a loop over lookBack + lookAhead divided by samplePeriod piece
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
-      semanticHash = "unset-until-the-generator-exists",
+__CMP_Evidence(schema = "0.1", updated = "2027-01-02T13:08:24Z",
+      semanticHash = "4976ab69f82893240ff1a20c645d54645efc7dd98a71dffbacaa9f321b546598",
       effects = {
         __CMP_Effect(id = "control-path-distance.distance", provides = {"distance"},
           domain = "the documented parameter ranges; verified at the values named in each claim",

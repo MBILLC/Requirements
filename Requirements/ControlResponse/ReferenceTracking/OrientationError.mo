@@ -64,8 +64,8 @@ Close to &pi; the angle is only known to about 1e-8 rad, and the axis of the rot
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
-      semanticHash = "unset-until-the-generator-exists",
+__CMP_Evidence(schema = "0.1", updated = "2027-01-02T13:08:24Z",
+      semanticHash = "f82e600faa14b9f2af9a7c3dc96f076dc584c2ac358cac2a5080f729226377b0",
       effects = {
         __CMP_Effect(id = "control-orientation-error.angle", provides = {"angle"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
