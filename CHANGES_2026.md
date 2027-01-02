@@ -276,13 +276,16 @@ This release changes requirement semantics.
 - The path error is the distance to the reference path, whatever the timing (`PathDistance`). The path is searched from `lookBack` before
   to `lookAhead` after each instant, so the verdict comes `lookAhead` later. A window that is too short only makes the error larger. The
   path error does not notice a response that is late but on its path: state a tracking error or a time lag beside it.
+- A late tool still has the last piece of its path to go when the reference stops. With `T_path` the path error is judged for this much
+  longer after the end of a movement, or until the next one starts. The default 0 judges the movement only. The verdict comes `T_path` +
+  `lookAhead` after the end.
 - The angle between two frames is in `OrientationError`.
 - Each movement is judged by itself. A movement that is shorter than `settleTime` is not judged.
 - New examples in `Examples.Elementary.ReferenceTracking`: `RampLoop`, `ServoSpeed`, `MillingTable`, `DroneGust` and `RobotTool`. The
   two robots are those of the Modelica Standard Library, extended.
 - New unit types `Units.NonSI.TemperatureSlope_Kpmin` (heating and cooling rates in K/min) and `Velocity_mmps` (speeds of machine axes in
   mm/s), with the conversions `Units.Conversions.from_Kpmin`, `to_Kpmin`, `from_mmps` and `to_mmps`.
-- `Testing` has 622 tests and 70 refusal cases.
+- `Testing` has 644 tests and 71 refusal cases.
 
 ---
 ## 0.26.0 — FFT blocks at a fixed instant, and Modelon Impact in the credibility report

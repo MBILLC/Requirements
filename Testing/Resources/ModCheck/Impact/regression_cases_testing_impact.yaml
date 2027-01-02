@@ -3892,6 +3892,16 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_TrackingResponse_PathsExtra
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.PathsExtra
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: ControlResponse_TrackingResponse_Staircase
     enabled: true
     model: Testing.ControlResponse.TrackingResponse.Staircase
@@ -4317,6 +4327,216 @@ cases:
     model: Testing.ControlResponse.TrackingResponseCheck.PathErrorExceeded
     start_time: 0.0
     final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtra
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtra
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraAfterLast
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraAfterLast
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraAtBound
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraAtBound
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraAtLastSample
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraAtLastSample
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraFirstOfNext
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraFirstOfNext
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraLastBeforeNext
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraLastBeforeNext
+    start_time: 0.0
+    final_time: 19.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraLongWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraLongWindow
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraMoving
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraMoving
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraMovingAfterLast
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraMovingAfterLast
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraMovingAtLast
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraMovingAtLast
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraNextMovement
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraNextMovement
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraNextSettles
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraNextSettles
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraNone
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraNone
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraOnPath
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraOnPath
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraOtherMetric
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraOtherMetric
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraRunEnds
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraRunEnds
+    start_time: 0.0
+    final_time: 4.8
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraShortMovement
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraShortMovement
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraShortWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraShortWindow
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraStaircase
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircase
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraStaircaseAfter
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircaseAfter
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraStaircaseSettle
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircaseSettle
+    start_time: 0.0
+    final_time: 4.0
     ncp: 200
     rtol: 1.0e-08
     modifiers: {}
@@ -6458,6 +6678,17 @@ cases:
     rtol: 1.0e-08
     modifiers: {dut.band: -0.1}
     expect_failure: "TrackingResponse: band .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_PathTime
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Base
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.T_path: -0.1}
+    expect_failure: "TrackingResponse: T_path .{1,5} 0 required"
     variables: [time]
 
   - name: Refusal_TrackingResponse_NegativeSpeed

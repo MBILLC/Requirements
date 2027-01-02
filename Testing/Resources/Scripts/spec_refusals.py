@@ -39,7 +39,8 @@ call("DisturbanceCheck_NoThreshold", "ControlResponse.DisturbanceRejection.Distu
      "  Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck dut(u=0, yRef=0, d=if time < 0.5 then 0 else 1, bound=1, T_window=0.2, band=0.1) \"Block under test\";\n")
 TR, RTR = T + "ControlResponse.TrackingResponse.Base", "ControlResponse.ReferenceTracking."
 for n, m, p in (("SamplePeriod", "samplePeriod=0", "samplePeriod .{1,5} 0 required"), ("Speed", "speedMin=0", "speedMin .{1,5} 0 required to detect"), ("DetectionWindow", "detectionWindow=0.001", "detectionWindow .{1,5} samplePeriod required"),
-                ("SettleTime", "settleTime=-1", "settleTime .{1,5} 0 required"), ("Window", "T_end=0", "T_end .{1,5} 0 and T_end"), ("ShortWindow", "T_end=0.1, detectionWindow=0.2", "T_end .{1,5} 0 and T_end"), ("Band", "band=-0.1", "band .{1,5} 0 required")):
+                ("SettleTime", "settleTime=-1", "settleTime .{1,5} 0 required"), ("Window", "T_end=0", "T_end .{1,5} 0 and T_end"), ("ShortWindow", "T_end=0.1, detectionWindow=0.2", "T_end .{1,5} 0 and T_end"), ("Band", "band=-0.1", "band .{1,5} 0 required"),
+                ("PathTime", "T_path=-0.1", "T_path .{1,5} 0 required")):
     case("TrackingResponse_" + n, RTR + "TrackingResponse", TR, f"dut({m})", "TrackingResponse: " + p)
 case("TrackingResponse_NegativeSpeed", RTR + "TrackingResponse", T + "ControlResponse.TrackingResponse.Moving", "dut(speedMin=-1)", "TrackingResponse: speedMin .{1,5} 0 required")
 call("TrackingResponse_Components", RTR + "TrackingResponse", "TrackingResponse: n = 1, 2 or 3 required",

@@ -11,6 +11,11 @@ package TrackingResponseCheck "Tests of Requirements.ControlResponse.ReferenceTr
 <tr><td>path and orientation</td><td>late by more than lookBack</td><td><code>PathLateBeyondWindow</code></td><td><code>PathLateByWindow</code></td></tr>
 <tr><td>path and orientation</td><td>early by more than lookAhead</td><td><code>PathEarlyBeyondWindow</code></td><td><code>PathEarlyByWindow</code></td></tr>
 <tr><td>path and orientation</td><td>the reference moved at the judged sample</td><td><code>PathAtLastSample</code></td><td><code>PathAfterEnd</code></td></tr>
+<tr><td>path and orientation</td><td>T_path &gt; 0</td><td><code>PathExtra</code></td><td><code>PathExtraNone</code></td></tr>
+<tr><td>path and orientation</td><td>within T_path after a detected end</td><td><code>PathExtraAtLastSample</code></td><td><code>PathExtraAfterLast</code></td></tr>
+<tr><td>path and orientation</td><td>within T_path after the Boolean phase</td><td><code>PathExtraMovingAtLast</code></td><td><code>PathExtraMovingAfterLast</code></td></tr>
+<tr><td>path and orientation</td><td>before the next movement</td><td><code>PathExtraLastBeforeNext</code></td><td><code>PathExtraFirstOfNext</code></td></tr>
+<tr><td>path and orientation</td><td>within T_path after the last step</td><td><code>PathExtraStaircase</code></td><td><code>PathExtraStaircaseAfter</code></td></tr>
 <tr><td>window and decision</td><td>value &gt; bound, tracking error</td><td><code>ErrorExceeded</code></td><td><code>ErrorAtBound</code></td></tr>
 <tr><td>window and decision</td><td>value &gt; bound, RMS</td><td><code>RMSExceeded</code></td><td><code>RMS</code></td></tr>
 <tr><td>window and decision</td><td>value &gt; bound, time lag</td><td><code>TimeLagExceeded</code></td><td><code>TimeLag</code></td></tr>

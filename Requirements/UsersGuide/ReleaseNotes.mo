@@ -470,13 +470,15 @@ See the release note of each version, linked in the table above.
      (<a href=\"modelica://Requirements.Types.TrackingMetric\">Types.TrackingMetric</a>) and gives a Property and a margin.</li>
 <li> The path error is the distance to the reference path, whatever the timing (<a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.PathDistance\">PathDistance</a>). The path is searched from <code>lookBack</code> before to <code>lookAhead</code> after each instant, so
      the verdict comes <code>lookAhead</code> later. A window that is too short only makes the error larger. The path error does not notice a response that is late but on its path: state a tracking error or a time lag beside it.</li>
+<li> A late tool still has the last piece of its path to go when the reference stops. With <code>T_path</code> the path error is judged for this much longer after the end of a movement, or until the next one starts.
+     The default 0 judges the movement only. The verdict comes <code>T_path</code> + <code>lookAhead</code> after the end.</li>
 <li> The angle between two frames is in <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.OrientationError\">OrientationError</a>.</li>
 <li> Each movement is judged by itself. A movement that is shorter than <code>settleTime</code> is not judged.</li>
 <li> New examples in <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking\">Examples.Elementary.ReferenceTracking</a>: <code>RampLoop</code>, <code>ServoSpeed</code>, <code>MillingTable</code>, <code>DroneGust</code> and <code>RobotTool</code>. The two robots are those of the
      Modelica Standard Library, extended.</li>
 <li> New unit types <a href=\"modelica://Requirements.Units.NonSI.TemperatureSlope_Kpmin\">Units.NonSI.TemperatureSlope_Kpmin</a> (heating and cooling rates in K/min) and <a href=\"modelica://Requirements.Units.NonSI.Velocity_mmps\">Velocity_mmps</a> (speeds of machine axes in mm/s), with the conversions
      <a href=\"modelica://Requirements.Units.Conversions.from_Kpmin\">from_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.to_Kpmin\">to_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.from_mmps\">from_mmps</a> and <a href=\"modelica://Requirements.Units.Conversions.to_mmps\">to_mmps</a>.</li>
-<li> <code>Testing</code> has 622 tests and 70 refusal cases.</li>
+<li> <code>Testing</code> has 644 tests and 71 refusal cases.</li>
 </ul>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));

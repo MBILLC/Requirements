@@ -34,13 +34,15 @@ block TrackingResponseCheck
     annotation(Dialog(group="Path", enable=metric == TrackingMetric.PathError));
   parameter SI.Time lookAhead = 0 "The path ends this long after the judged instant: how early u may be; the verdict comes this much later"
     annotation(Dialog(group="Path", enable=metric == TrackingMetric.PathError));
+  parameter SI.Time T_path(min=0) = 0 "The path error is judged for this much longer after the end of a movement, the last piece of a late u; the next movement ends it early"
+    annotation(Dialog(group="Path", enable=metric == TrackingMetric.PathError));
   final parameter Boolean orientationMetric = metric == TrackingMetric.OrientationError "The metric needs the rotation matrices"
     annotation(Evaluate=true);
   final parameter Boolean endMetric = metric == TrackingMetric.EndOvershoot or metric == TrackingMetric.EndSettlingTime
     "The metric is judged after the end of a movement"
     annotation(Evaluate=true);
   Requirements.ControlResponse.ReferenceTracking.TrackingResponse response(
-    n=n, computeOrientationError=orientationMetric, computePathError=metric == TrackingMetric.PathError, lookBack=lookBack, lookAhead=lookAhead, useMoving=useMoving, speedMin=speedMin, detectionWindow=detectionWindow, settleTime=settleTime,
+    n=n, computeOrientationError=orientationMetric, computePathError=metric == TrackingMetric.PathError, lookBack=lookBack, lookAhead=lookAhead, T_path=T_path, useMoving=useMoving, speedMin=speedMin, detectionWindow=detectionWindow, settleTime=settleTime,
     T_end=if endMetric then T_end else 2*detectionWindow, band=band, samplePeriod=samplePeriod)
     "Computes the metrics of u for each movement of r"
     annotation (Placement(transformation(extent={{-60,-20},{-20,20}})));
@@ -91,7 +93,7 @@ the others. A value on the bound satisfies the check.
 <tr><td>TimeLag</td><td>1 to 3</td><td>speedMin</td><td>as soon as the bound is exceeded</td></tr>
 <tr><td>SpeedError</td><td>2, 3</td><td></td><td>as soon as the bound is exceeded</td></tr>
 <tr><td>OrientationError</td><td>3</td><td>T, TRef</td><td>as soon as the bound is exceeded</td></tr>
-<tr><td>PathError</td><td>2, 3</td><td>lookBack, lookAhead</td><td>the same, lookAhead later</td><td>as soon as the bound is exceeded, lookAhead later</td><td>at the end, lookAhead later</td></tr>
+<tr><td>PathError</td><td>2, 3</td><td>lookBack, lookAhead, T_path</td><td>the same, lookAhead later</td><td>as soon as the bound is exceeded, lookAhead later</td><td>T_path + lookAhead after the end, or when the next movement starts, lookAhead later</td></tr>
 <tr><td>EndOvershoot</td><td>1 to 3</td><td>T_end</td><td rowspan=\"2\">the end of a movement</td><td>as soon as the bound is exceeded</td><td>T_end after the end</td></tr>
 <tr><td>EndSettlingTime</td><td>1 to 3</td><td>T_end, band</td><td>as soon as u is outside of the band later than bound after the end, or if it is outside when the window closes</td>
     <td>T_end after the end, with u in the band</td></tr>
@@ -104,6 +106,13 @@ Undefined if nothing was judged before. A run that ends before the decision leav
 <p>
 If the next movement starts inside the window after an end, the window closes there. The end settling time is then Violated if u was still
 outside of the band, also if the bound had not passed.
+</p>
+<h4>The last piece of the path</h4>
+<p>
+A late tool is still on its way when the reference stops. The path error does not judge this piece with the default <b>T_path</b> = 0. Take
+T_path, and lookBack too, longer than the largest time lag, and let the run last until T_path + lookAhead after the end of the movement;
+otherwise y stays Undecided. T_path acts on the path error only. The exact rule is in
+<a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.TrackingResponse\">TrackingResponse</a>.
 </p>
 <h4>Which metric</h4>
 <p>
@@ -135,20 +144,20 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output y equals the value computed outside the library from the definition, at every check instant, for the metric TrackingError. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03. On the way back, from 7 s to 10 s, the response is 0.2 s late, 0.4 above the reference, and does not pass the end point",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: bound = 0.1, 0.3, 0.5, 0.8, 0.9, 1.2, 1.3; speedMin = 1, 0.5, 0.25; samplePeriod = 1, 0.01; settleTime = 2, 1.5, 3.5; scale = 10; computeMargin = false; useMoving = true; detectionWindow = 0.1; n = 2",
-            evidence = "report sec 3.5; 25 tests in Testing.ControlResponse.TrackingResponseCheck"),
+            domain = "as run: bound = 0.1, 0.3, 0.5, 0.8, 0.9, 1.2, 1.3; speedMin = 1, 0.5, 0.25; samplePeriod = 1, 0.01; settleTime = 2, 1.5, 3.5; scale = 10; computeMargin = false; useMoving = true; detectionWindow = 0.1; n = 2; T_path = 1",
+            evidence = "report sec 3.5; 26 tests in Testing.ControlResponse.TrackingResponseCheck"),
           __CMP_Claim(id = "control-tracking-response-check.tracking-error/value",
             referent = "closed-form",
             statement = "The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric TrackingError. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03. On the way back, from 7 s to 10 s, the response is 0.2 s late, 0.4 above the reference, and does not pass the end point",
             tolerance = "0.03 absolute, checked in every establishing test",
-            domain = "as run: bound = 0.3, 0.5, 0.8, 0.9, 1.2, 1.3; speedMin = 0.5; samplePeriod = 0.01; settleTime = 1.5; scale = 10; useMoving = true; detectionWindow = 0.1; n = 2",
-            evidence = "report sec 3.5; 12 tests in Testing.ControlResponse.TrackingResponseCheck"),
+            domain = "as run: bound = 0.3, 0.5, 0.8, 0.9, 1.2, 1.3; speedMin = 0.5; samplePeriod = 0.01; settleTime = 1.5; scale = 10; useMoving = true; detectionWindow = 0.1; n = 2; T_path = 1",
+            evidence = "report sec 3.5; 13 tests in Testing.ControlResponse.TrackingResponseCheck"),
           __CMP_Claim(id = "control-tracking-response-check.tracking-error/margin",
             referent = "closed-form",
             statement = "The margin equals the value computed outside the library from the definition, at every check instant, for the metric TrackingError. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03. On the way back, from 7 s to 10 s, the response is 0.2 s late, 0.4 above the reference, and does not pass the end point",
             tolerance = "0.003 absolute; 0.03 absolute, checked in every establishing test",
-            domain = "as run: bound = 0.3, 0.5, 0.8, 0.9, 1.2, 1.3; speedMin = 0.5; samplePeriod = 0.01; settleTime = 1.5; scale = 10; useMoving = true; detectionWindow = 0.1; n = 2",
-            evidence = "report sec 3.5; 12 tests in Testing.ControlResponse.TrackingResponseCheck")}),
+            domain = "as run: bound = 0.3, 0.5, 0.8, 0.9, 1.2, 1.3; speedMin = 0.5; samplePeriod = 0.01; settleTime = 1.5; scale = 10; useMoving = true; detectionWindow = 0.1; n = 2; T_path = 1",
+            evidence = "report sec 3.5; 13 tests in Testing.ControlResponse.TrackingResponseCheck")}),
         __CMP_Effect(id = "control-tracking-response-check.rms-tracking-error", provides = {"y",
           "value",
           "margin"},
@@ -250,20 +259,20 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output y equals the value computed outside the library from the definition, at every check instant, for the metric PathError. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03. On the way back, from 7 s to 10 s, the response is 0.2 s late, 0.4 above the reference, and does not pass the end point",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: n = 2, 3; bound = 0.2, 0.3, 0.5, 0.6; speedMin = 0.5, 0.25; samplePeriod = 1, 0.01; lookBack = 0, 1, 4, 0.2, 0.3, 0.5; lookAhead = 0, 1, 4, 0.2, 0.5, 0.6; useMoving = true; settleTime = 1.5",
-            evidence = "report sec 3.5; 20 tests in Testing.ControlResponse.TrackingResponseCheck"),
+            domain = "as run: n = 2, 3; bound = 0.2, 0.3, 0.5, 0.6; speedMin = 0, 0.5, 0.25; samplePeriod = 1, 0.01; lookBack = 0, 1, 4, 0.2, 0.3, 0.5; lookAhead = 0, 1, 4, 0.2, 0.5, 0.6; useMoving = true; settleTime = 1, 1.5, 3.5, 0.93; T_path = 0, 1, 2, 5, 0.05; detectionWindow = 0.1",
+            evidence = "report sec 3.5; 40 tests in Testing.ControlResponse.TrackingResponseCheck"),
           __CMP_Claim(id = "control-tracking-response-check.path-error/value",
             referent = "closed-form",
             statement = "The value of the metric equals the value computed outside the library from the definition, at every check instant, for the metric PathError. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03. On the way back, from 7 s to 10 s, the response is 0.2 s late, 0.4 above the reference, and does not pass the end point",
             tolerance = "0.03 absolute, checked in every establishing test",
-            domain = "as run: n = 2, 3; bound = 0.2, 0.3, 0.5, 0.6; speedMin = 0.5, 0.25; samplePeriod = 1, 0.01; lookBack = 0, 1, 4, 0.2, 0.3; lookAhead = 0, 1, 4, 0.2, 0.6; useMoving = true; settleTime = 1.5",
-            evidence = "report sec 3.5; 15 tests in Testing.ControlResponse.TrackingResponseCheck"),
+            domain = "as run: n = 2, 3; bound = 0.2, 0.3, 0.5, 0.6; speedMin = 0, 0.5, 0.25; samplePeriod = 1, 0.01; lookBack = 0, 1, 4, 0.2, 0.3; lookAhead = 0, 1, 4, 0.2, 0.6; useMoving = true; settleTime = 1, 1.5; T_path = 0, 1, 2, 5, 0.05; detectionWindow = 0.1",
+            evidence = "report sec 3.5; 32 tests in Testing.ControlResponse.TrackingResponseCheck"),
           __CMP_Claim(id = "control-tracking-response-check.path-error/margin",
             referent = "closed-form",
             statement = "The margin equals the value computed outside the library from the definition, at every check instant, for the metric PathError. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03. On the way back, from 7 s to 10 s, the response is 0.2 s late, 0.4 above the reference, and does not pass the end point",
             tolerance = "0.03 absolute, checked in every establishing test",
-            domain = "as run: n = 2, 3; bound = 0.2, 0.3, 0.5, 0.6; speedMin = 0.5, 0.25; samplePeriod = 1, 0.01; lookBack = 0, 1, 4, 0.2, 0.3; lookAhead = 0, 1, 4, 0.2, 0.6; useMoving = true; settleTime = 1.5",
-            evidence = "report sec 3.5; 15 tests in Testing.ControlResponse.TrackingResponseCheck")}),
+            domain = "as run: n = 2, 3; bound = 0.2, 0.3, 0.5, 0.6; speedMin = 0, 0.5, 0.25; samplePeriod = 1, 0.01; lookBack = 0, 1, 4, 0.2, 0.3; lookAhead = 0, 1, 4, 0.2, 0.6; useMoving = true; settleTime = 1, 1.5; T_path = 0, 1, 2, 5, 0.05; detectionWindow = 0.1",
+            evidence = "report sec 3.5; 32 tests in Testing.ControlResponse.TrackingResponseCheck")}),
         __CMP_Effect(id = "control-tracking-response-check.speed-error", provides = {"y",
           "value",
           "margin"},
@@ -312,6 +321,6 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             evidence = "report sec 3.5; 2 tests in Testing.ControlResponse.TrackingResponseCheck")})},
       limitations = {"says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid",
         "samples u and r: instants are known to samplePeriod and values to slope * samplePeriod; a pause of the movement shorter than samplePeriod is not seen",
-        "the path error covers the samples of the movement only: the last piece of the path that a late response follows after the end of the movement is not judged",
+        "the path error covers the samples of the movement and those up to T_path after it: with the default T_path = 0 the last piece of the path that a late response follows after the end of the movement is not judged",
         "the time lag has no meaning near rest and is evaluated at speedMin and above only"}));
 end TrackingResponseCheck;

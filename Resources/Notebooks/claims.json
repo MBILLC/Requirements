@@ -5511,6 +5511,9 @@
    "Testing.ControlResponse.TrackingResponseCheck.SpeedAtMinimum": [
     "yCheck"
    ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraOtherMetric": [
+    "yCheck"
+   ],
    "Testing.ControlResponse.TrackingResponseCheck.TrackingErrorTwoD": [
     "yCheck"
    ]
@@ -5558,6 +5561,9 @@
    "Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesBetween": [
     "value1"
    ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraOtherMetric": [
+    "value1"
+   ],
    "Testing.ControlResponse.TrackingResponseCheck.TrackingErrorTwoD": [
     "value1"
    ]
@@ -5603,6 +5609,9 @@
     "margin1"
    ],
    "Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesBetween": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraOtherMetric": [
     "margin1"
    ],
    "Testing.ControlResponse.TrackingResponseCheck.TrackingErrorTwoD": [
@@ -6026,6 +6035,66 @@
    ],
    "Testing.ControlResponse.TrackingResponseCheck.PathAtBound": [
     "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraNone": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtra": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraOnPath": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraShortWindow": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraLongWindow": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraNextMovement": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraNextSettles": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraRunEnds": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraMoving": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraShortMovement": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircase": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircaseAfter": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircaseSettle": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraAtBound": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraAtLastSample": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraAfterLast": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraMovingAtLast": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraMovingAfterLast": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraFirstOfNext": [
+    "yCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraLastBeforeNext": [
+    "yCheck"
    ]
   }
  },
@@ -6078,6 +6147,60 @@
    ],
    "Testing.ControlResponse.TrackingResponseCheck.PathEarlyBeyondWindow": [
     "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraNone": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtra": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraOnPath": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraShortWindow": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraLongWindow": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraNextMovement": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraNextSettles": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraMoving": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircase": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircaseAfter": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraAtBound": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraAtLastSample": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraAfterLast": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraMovingAtLast": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraMovingAfterLast": [
+    "value1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraFirstOfNext": [
+    "value1",
+    "value2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraLastBeforeNext": [
+    "value1",
+    "value2"
    ]
   }
  },
@@ -6130,6 +6253,60 @@
    ],
    "Testing.ControlResponse.TrackingResponseCheck.PathEarlyBeyondWindow": [
     "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraNone": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtra": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraOnPath": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraShortWindow": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraLongWindow": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraNextMovement": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraNextSettles": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraMoving": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircase": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircaseAfter": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraAtBound": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraAtLastSample": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraAfterLast": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraMovingAtLast": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraMovingAfterLast": [
+    "margin1"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraFirstOfNext": [
+    "margin1",
+    "margin2"
+   ],
+   "Testing.ControlResponse.TrackingResponseCheck.PathExtraLastBeforeNext": [
+    "margin1",
+    "margin2"
    ]
   }
  },
@@ -6261,6 +6438,9 @@
    "Testing.ControlResponse.TrackingResponse.Paths": [
     "trackingErrorCheck"
    ],
+   "Testing.ControlResponse.TrackingResponse.PathsExtra": [
+    "trackingErrorCheck"
+   ],
    "Testing.ControlResponse.TrackingResponse.Corner": [
     "trackingErrorCheck"
    ]
@@ -6309,6 +6489,9 @@
     "timeLagCheck"
    ],
    "Testing.ControlResponse.TrackingResponse.Paths": [
+    "timeLagCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.PathsExtra": [
     "timeLagCheck"
    ]
   }
@@ -6406,6 +6589,9 @@
    ],
    "Testing.ControlResponse.TrackingResponse.StaircaseNoWindow": [
     "tStartCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.PathsExtra": [
+    "tStartCheck"
    ]
   }
  },
@@ -6430,6 +6616,9 @@
     "tEndCheck"
    ],
    "Testing.ControlResponse.TrackingResponse.StaircaseNoWindow": [
+    "tEndCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.PathsExtra": [
     "tEndCheck"
    ]
   }
@@ -6497,6 +6686,9 @@
    ],
    "Testing.ControlResponse.TrackingResponse.Paths": [
     "nMovementsCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.PathsExtra": [
+    "nMovementsCheck"
    ]
   }
  },
@@ -6530,6 +6722,9 @@
     "isMovingCheck"
    ],
    "Testing.ControlResponse.TrackingResponse.Paths": [
+    "isMovingCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.PathsExtra": [
     "isMovingCheck"
    ]
   }
@@ -6565,6 +6760,9 @@
    ],
    "Testing.ControlResponse.TrackingResponse.Paths": [
     "endActiveCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.PathsExtra": [
+    "endActiveCheck"
    ]
   }
  },
@@ -6586,6 +6784,10 @@
    "Testing.ControlResponse.TrackingResponse.Paths": [
     "pathErrorCheck"
    ],
+   "Testing.ControlResponse.TrackingResponse.PathsExtra": [
+    "pathErrorCheck",
+    "duringPathError"
+   ],
    "Testing.ControlResponse.TrackingResponse.Corner": [
     "pathErrorCheck"
    ]
@@ -6597,6 +6799,9 @@
   "referent": "closed-form",
   "tests": {
    "Testing.ControlResponse.TrackingResponse.Paths": [
+    "speedErrorCheck"
+   ],
+   "Testing.ControlResponse.TrackingResponse.PathsExtra": [
     "speedErrorCheck"
    ],
    "Testing.ControlResponse.TrackingResponse.Corner": [

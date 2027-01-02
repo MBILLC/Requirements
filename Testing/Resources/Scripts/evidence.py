@@ -292,7 +292,7 @@ def build():
     limit("ControlResponse.StepResponse.StepResponse", "samples u: instants are known to samplePeriod and peaks to slope * samplePeriod", "the final value of the response itself is not offered as a target")
     for c in ("TrackingResponse", "TrackingResponseCheck"):
         limit("ControlResponse.ReferenceTracking." + c, "samples u and r: instants are known to samplePeriod and values to slope * samplePeriod; a pause of the movement shorter than samplePeriod is not seen",
-              "the path error covers the samples of the movement only: the last piece of the path that a late response follows after the end of the movement is not judged",
+              "the path error covers the samples of the movement and those up to T_path after it: with the default T_path = 0 the last piece of the path that a late response follows after the end of the movement is not judged",
               "the time lag has no meaning near rest and is evaluated at speedMin and above only")
     limit("ControlResponse.ReferenceTracking.PathDistance", "the path is straight between two samples of r: on an arc of radius R at the speed v it deviates by up to (v*samplePeriod)^2/(8 R)",
           "a window that holds two passes of a path near each other can find the wrong one and give a distance that is too small")

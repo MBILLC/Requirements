@@ -724,6 +724,44 @@ tracking("PathEarlyBeyondWindow", "One sample per second: early by one sample mo
 tracking("PathAtLastSample", "Beside the path only from the last sample that sees the reference move", P1 + "<code>PathAfterEnd</code>: that sample counts", trk("PathError", fr("0.5"), [CREF, PWL((0, 0), (5, 1))], [CREF, FLAT], lookBack=0, lookAhead=1, **SL), [(0, 4), ("2.5", 2), ("6.5", 1)])
 tracking("PathAfterEnd", "Beside the path only after the movement", P1 + "<code>PathAtLastSample</code>", trk("PathError", fr("0.5"), [CREF, PWL((0, 0), (6, 1))], [CREF, FLAT], lookBack=0, lookAhead=1, **SL), [(0, 4), ("2.5", 2), ("7.5", 3)])
 tracking("PathAtBound", "Beside the path by exactly the bound", P1 + "<code>PathErrorExceeded</code>: the bound itself is allowed", trk("PathError", fr("0.5"), [CREF, AT("0.5")], [CREF, FLAT], lookBack=1, lookAhead=1, **SL), [(0, 4), ("2.5", 2), ("7.5", 3)])
+# T_path: the path error goes on after the end of the movement
+BUMP = lambda a, b, v="0.3": poly((a, 0), (fr(a) + fr("0.01"), v), (b, v), (fr(b) + fr("0.01"), 0))
+TP = lambda b, u, r=(ON, FLAT), moving=None, **par: trk("PathError", fr(b), list(u), list(r), moving, **{**PW, "T_path": 1, **par})
+tracking("PathExtraNone", "0.5 s late; beside the path by 0.3 in the last piece only, after the reference has stopped", P1 + "<code>PathExtra</code>: without T_path this piece is not judged", TP("0.2", [LATE, BUMP("4.1", "4.4")], T_path=0), PE(("4.2", 3)), [("4.2", 7, 0, "0.2")], 7)
+tracking("PathExtra", "The same with T_path = 1 s", P1 + "<code>PathExtraNone</code>: the last piece counts", TP("0.2", [LATE, BUMP("4.1", "4.4")]), PE(("4.3", 1)), [("4.4", 7, "0.3", "-0.1")], 7)
+tracking("PathExtraOnPath", "0.5 s late and on the path to its end", P1 + "<code>PathExtra</code>: Satisfied, T_path + lookAhead after the end", TP("0.2", [LATE, FLAT]), PE(("5.2", 3)), [("5.2", 7, 0, "0.2")], 7)
+WAITS = poly((1, 0), ("3.7", "5.4"), ("4.2", "5.4"), ("4.5", 6))
+tracking("PathExtraShortWindow", "The response stops on its path at 5.4 from 3.7 s to 4.2 s; the path is searched only 0.3 s back", P1 + "<code>PathExtraLongWindow</code> for <code>lookBack</code>: the part on which the late response still is has left the window, the error becomes larger",
+         TP("0.2", [WAITS, FLAT], lookBack=fr("0.3")), PE(("4.3", 1)), [("4.5", 7, "0.4", "-0.2")], 7)
+tracking("PathExtraLongWindow", "The same with a path of 1 s", P1 + "<code>PathExtraShortWindow</code>", TP("0.2", [WAITS, FLAT]), PE(("5.2", 3)), [("5.2", 7, 0, "0.2")], 7)
+ON2 = poly((1, 0), (4, 6), ("4.5", 6), ("7.5", 12))
+tracking("PathExtraNextMovement", "Beside the path by 0.3 at 4.2 s; the next movement starts at 4.5 s, inside T_path", P1 + "<code>PathExtra</code>: the piece up to the next movement belongs to the first one, and the second one starts anew",
+         TP("0.2", [ON2, BUMP("4.2", "4.3")], [ON2, FLAT]), PE(("4.4", 1), ("4.7", 2), ("8.7", 3)), [("8.7", 10, 0, "0.2")], 10)
+tracking("PathExtraNextSettles", "Beside the path by 0.3 in the first second of the next movement, which does not count", P1 + "<code>PathExtraNextMovement</code>: the first movement is judged up to the start of the next one and no further",
+         TP("0.2", [ON2, BUMP("4.6", "4.9")], [ON2, FLAT], settleTime=1), [(0, 4), ("2.2", 2), ("4.7", 3), ("5.7", 2), ("8.7", 3)], [("4.7", "5.7", 0, "0.2"), ("8.7", 10, 0, "0.2")], 10)
+tracking("PathExtraRunEnds", "The run ends 0.8 s after the movement, inside T_path", P1 + "<code>PathExtraOnPath</code> for the end of the run: Undecided, so the requirement is untested", TP("0.2", [LATE, FLAT]), PE(), stop=fr("4.8"))
+tracking("PathExtraMoving", "The phase is a Boolean, and the last piece is beside the path", P1 + "<code>PathExtra</code> for <code>useMoving</code>: the same verdict", TP("0.2", [LATE, BUMP("4.1", "4.4")], moving=Bool(0, 1, 4)), PE(("4.3", 1)), [("4.4", 7, "0.3", "-0.1")], 7)
+tracking("PathExtraShortMovement", "Beside the path all the time; the first 3.5 s of a movement of 3 s do not count", P1 + "<code>PathExtra</code> for <code>settleTime</code>: T_path does not make a movement longer, it is not judged", TP("0.2", [ON, AT("0.3")], settleTime=fr("3.5")), [(0, 4)], stop=7)
+tracking("PathExtraOtherMetric", "The tracking error with T_path = 1 s; the response leaves the end point by 3 after the movement", P1 + "<code>PathExtra</code> for the metric: the window of the tracking error stays", trk("TrackingError", fr("1.2"), [LATE, BUMP("4.1", "4.6", 3)], [ON, FLAT], T_path=1),
+         [(0, 4), (1, 2), (4, 3)], [(4, 7, 1, "0.2")], 7)
+tracking("PathExtraStaircase", "A reference in steps with its last one at 1.9 s; beside the path 0.03 s later, T_path = 0.05 s", P1 + "<code>PathExtraStaircaseAfter</code>: this counts, although the end is only seen after the detection window of 0.1 s",
+         TP("0.2", [STAIR, BUMP("1.93", "1.96")], [STAIR, FLAT], T_path=fr("0.05"), **ST_), PE(("2.13", 1)), [("2.2", 4, "0.3", "-0.1")], 4)
+tracking("PathExtraStaircaseAfter", "The same, beside the path 0.07 s after the last step", P1 + "<code>PathExtraStaircase</code>: outside of T_path, and no step follows", TP("0.2", [STAIR, BUMP("1.97", "1.99")], [STAIR, FLAT], T_path=fr("0.05"), **ST_), PE(("2.2", 3)), [("2.2", 4, 0, "0.2")], 4)
+tracking("PathExtraStaircaseSettle", "The same, beside the path all the time; the first 0.93 s do not count, and the last step comes 0.9 s after the first", P1 + "<code>PathExtraStaircase</code> for <code>settleTime</code>: samples after the last step alone do not make a judged movement",
+         TP("0.2", [STAIR, AT("0.3")], [STAIR, FLAT], T_path=fr("0.05"), settleTime=fr("0.93"), **ST_), [(0, 4)], stop=4)
+# one sample per second at 0.5, 1.5, ...: the reference moves up to the sample 5.5, with the Boolean up to 4.5
+TS = lambda u, r=CREF, moving=None, **par: trk("PathError", fr("0.5"), [r, u], [r, FLAT], moving, **{**dict(lookBack=1, lookAhead=1, T_path=2), **SL, **par})
+CP_ = lambda *d: [(0, 4), ("2.5", 2), *d]
+tracking("PathExtraAtBound", "One sample per second: beside the path by exactly the bound after the movement", P1 + "<code>PathExtra</code>: the bound itself is allowed", TS(PWL((0, 0), (6, "0.5"))), CP_(("8.5", 3)), [("8.5", 13, "0.5", 0)])
+tracking("PathExtraAtLastSample", "Beside the path only from the last sample within T_path", P1 + "<code>PathExtraAfterLast</code>: that sample counts", TS(PWL((0, 0), (7, 1))), CP_(("8.5", 1)), [("8.5", 13, 1, "-0.5")])
+tracking("PathExtraAfterLast", "Beside the path only from the sample after it", P1 + "<code>PathExtraAtLastSample</code>", TS(PWL((0, 0), (8, 1))), CP_(("8.5", 3)), [("8.5", 13, 0, "0.5")])
+MV5 = dict(moving=Bool(0, 1, 5), speedMin=0)
+tracking("PathExtraMovingAtLast", "Boolean phase, beside the path only from the last sample within T_path", P1 + "<code>PathExtraMovingAfterLast</code>: T_path counts from the last sample of the phase", TS(PWL((0, 0), (6, 1)), **MV5), CP_(("7.5", 1)), [("7.5", 13, 1, "-0.5")])
+tracking("PathExtraMovingAfterLast", "Boolean phase, beside the path only from the sample after it", P1 + "<code>PathExtraMovingAtLast</code>", TS(PWL((0, 0), (7, 1)), **MV5), CP_(("7.5", 3)), [("7.5", 13, 0, "0.5")])
+tracking("PathExtraFirstOfNext", "Beside the path from the first sample of the next movement on", P1 + "<code>PathExtraLastBeforeNext</code>: this sample counts for the next movement only", TS(PWL((0, 0), (7, 1)), PWL((0, 0), (1, 0, 1), (5, 4), (7, 4, 1), (11, 8)), T_path=5),
+         CP_(("8.5", 3), ("9.5", 1)), [("8.5", "9.5", 0, "0.5"), ("9.5", 13, 1, "-0.5")])
+tracking("PathExtraLastBeforeNext", "Beside the path only at the sample before the next movement", P1 + "<code>PathExtraFirstOfNext</code>: this sample counts for the first movement only", TS(PWL((0, 0), (6, 1), (7, 0)), PWL((0, 0), (1, 0, 1), (5, 4), (7, 4, 1), (11, 8)), T_path=5),
+         CP_(("7.5", 1), ("9.5", 2), ("17.5", 3)), [("7.5", "9.5", 1, "-0.5"), ("17.5", 19, 0, "0.5")], 19)
 tracking("TrackingErrorTwoD", "1 behind the reference and 0.75 beside the path", P1 + "<code>Base</code> for <code>n = 2</code>: the error is the distance to the reference, 1.25", trk("TrackingError", fr("1.3"), [LATE, AT("0.75")], [ON, FLAT]), [(0, 4), (1, 2), (4, 3)], [(4, 7, "1.25", "0.05")], 7)
 tracking("TimeLagTwoD", "1 behind the reference and 0.75 beside the path", P1 + "<code>TrackingErrorTwoD</code>: only the part along the path counts for the lag of 0.5 s", trk("TimeLag", fr("0.55"), [LATE, AT("0.75")], [ON, FLAT]), [(0, 4), (1, 2), (4, 3)], [(4, 7, "0.5", "0.05")], 7)
 TO = [poly((1, 0), (4, "3.6")), poly((1, 0), (4, "4.8"))]
@@ -742,7 +780,9 @@ ori = lambda bound, a, b: trk("OrientationError", bound, [ON, FLAT, FLAT], [ON, 
 tracking("OrientationError", "The tool is turned by 0.1 rad against its reference, bound 0.15", P1 + "<code>OrientationErrorExceeded</code>", ori(fr("0.15"), "0.3*time + 0.1", "0.3*time"), [(0, 4), (1, 2), (4, 3)], [(4, 7, "0.1", "0.05")], 7, tol="1e-6")
 tracking("OrientationErrorExceeded", "The tool is turned by 0.1 rad against its reference, bound 0.05", P1 + "<code>OrientationError</code>", ori(fr("0.05"), "0.3*time + 0.1", "0.3*time"), [(0, 4), (1, 1)], [(4, 7, "0.1", "-0.05")], 7, tol="1e-6")
 for d, a, b in (("value > bound, path error", "PathErrorExceeded", "PathError"), ("value > bound, speed error", "SpeedErrorExceeded", "SpeedError"), ("value > bound, orientation error", "OrientationErrorExceeded", "OrientationError"),
-                ("late by more than lookBack", "PathLateBeyondWindow", "PathLateByWindow"), ("early by more than lookAhead", "PathEarlyBeyondWindow", "PathEarlyByWindow"), ("the reference moved at the judged sample", "PathAtLastSample", "PathAfterEnd")):
+                ("late by more than lookBack", "PathLateBeyondWindow", "PathLateByWindow"), ("early by more than lookAhead", "PathEarlyBeyondWindow", "PathEarlyByWindow"), ("the reference moved at the judged sample", "PathAtLastSample", "PathAfterEnd"), ("T_path > 0", "PathExtra", "PathExtraNone"),
+                ("within T_path after a detected end", "PathExtraAtLastSample", "PathExtraAfterLast"), ("within T_path after the Boolean phase", "PathExtraMovingAtLast", "PathExtraMovingAfterLast"),
+                ("before the next movement", "PathExtraLastBeforeNext", "PathExtraFirstOfNext"), ("within T_path after the last step", "PathExtraStaircase", "PathExtraStaircaseAfter")):
     s.decide("path and orientation", d, C(a), C(b))
 for d, a, b in (("value > bound, tracking error", "ErrorExceeded", "ErrorAtBound"), ("value > bound, RMS", "RMSExceeded", "RMS"), ("value > bound, time lag", "TimeLagExceeded", "TimeLag"), ("value > bound, end overshoot", "EndOvershootExceeded", "EndOvershoot"),
                 ("value > bound, end settling", "EndSettlingExceeded", "EndSettling"), ("decided before the close", "SettleTimeNone", "RMSRecovers"), ("settleTime has passed", "SettleTimeReached", "SettleTimeNotReached"),
@@ -792,6 +832,8 @@ s.decide("phase", "within the detection window", C("Staircase"), C("StaircaseNoW
 s.model("Paths", "All metrics at once: a path in space with its orientation, 0.5 s late, 0.3 and 0.4 beside it", P1 + "<code>Base</code> for <code>n = 3</code> and both options",
         tresp(dict(pathError="0.5", trackingError=math.sqrt(1.25), timeLag="0.5", speedError=2, orientationError="0.1", endOvershoot=0, endSettlingTime=2), dict(endActive=[(0, False), (4, True), (6, False)]), u=[LATE, AT("0.3"), AT("0.4")], r=[ON, FLAT, FLAT],
               run=[("pathDistance", "1.3", 6, "0.5")], computeOrientationError=True, T=ROT("0.3*time + 0.1"), TRef=ROT("0.3*time"), **PW), 8)
+s.model("PathsExtra", "Beside the path by 0.3 after the movement only, with T_path = 1 s", P1 + "<code>Paths</code>: only the path error sees it, the other metrics and both windows stay",
+          tresp(dict(pathError="0.3", trackingError=1, timeLag="0.5", speedError=2, tStart=1, tEnd=4), dict(endActive=[(0, False), (4, True), (6, False)]), u=[LATE, BUMP("4.1", "4.4")], r=[ON, FLAT], run=[("pathError", "1.3", "4.2", 0)], T_path=1, **PW), 8)
 s.model("Corner", "A corner of 90 degrees at the speed 2, both axes with a lag of 0.5 s", P1 + "<code>Paths</code>: a dynamic response; it cuts the corner by 2*0.5/e, its speed falls to 2/sqrt(2) there, and the lag does not show in the path error",
         [*[stim(n, x, "The reference") for n, x in (("r1_", UP1), ("r2_", poly((4, 0), (7, 6))))],
          *[Comp("Modelica.Blocks.Continuous.FirstOrder", f"u{i}_", dict(T=fr("0.5"), initType=R("Modelica.Blocks.Types.Init.InitialState"), u=R(f"r{i}_.y")), "An axis with a lag of 0.5 s", 0) for i in (1, 2)],

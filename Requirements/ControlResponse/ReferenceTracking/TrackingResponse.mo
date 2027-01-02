@@ -25,6 +25,8 @@ block TrackingResponse
     annotation(Dialog(group="Path", enable=computePathError));
   parameter SI.Time lookAhead = 0 "The path ends this long after the judged instant: how early u may be; the path error is known this much later"
     annotation(Dialog(group="Path", enable=computePathError));
+  parameter SI.Time T_path(min=0) = 0 "The path error is judged for this much longer after the end of a movement; the next movement ends it early"
+    annotation(Dialog(group="Path", enable=computePathError));
   parameter Real speedMin = 0 "Speed from which r moves, in r's unit per second; the time lag only counts at this speed or above"
     annotation(Dialog(group="Movement"));
   parameter SI.Time detectionWindow = samplePeriod "For a reference in steps: the time between two steps. The speed is the slope over this time"
@@ -86,6 +88,8 @@ protected
   final parameter Integer nD(min=1) = if samplePeriod > 0 then max(1, integer(ceil(detectionWindow/samplePeriod - small))) else 1 "The detection window in samples";
   final parameter Integer nAhead(min=0) = if computePathError and samplePeriod > 0 then max(0, integer(ceil(lookAhead/samplePeriod - small))) else 0
     "Samples by which the path error is known later";
+  final parameter Integer nExtra(min=0) = if computePathError and samplePeriod > 0 then max(0, integer(ceil(T_path/samplePeriod - small))) else 0
+    "Samples after the last one of a movement that count for the path error";
   Requirements.ControlResponse.ReferenceTracking.PathDistance path(n=n, lookBack=lookBack, lookAhead=lookAhead, samplePeriod=samplePeriod) if computePathError
     "Distance of u to the path of r"
     annotation (Placement(transformation(extent={{-70,-80},{-50,-60}})));
@@ -134,6 +138,9 @@ protected
   discrete Real peakPathLater "Largest distance since then";
   discrete Integer nPath "Number of samples that count, up to the last judged sample at which r moved";
   discrete Integer nPathLater "Number of samples that count, since then";
+  discrete Integer nSince "Judged samples since the last one at which r moved, at most nExtra + 1";
+  discrete Boolean pathEnded "The end of the movement is seen and its path error is not complete yet";
+  discrete Real pathOfLast "Path error of the movement that the next one closes at this sample";
   // the end point is the last sample at which r moved, as far as known now
   discrete Real tLast "Instant from which the time at the end point counts";
   discrete Real overshoot "Largest excursion since tLast";
@@ -180,6 +187,9 @@ initial equation
   peakPathLater = 0;
   nPath = 0;
   nPathLater = 0;
+  nSince = nExtra + 1;
+  pathEnded = false;
+  pathOfLast = 0;
   tLast = time;
   overshoot = 0;
   settling = 0;
@@ -204,6 +214,7 @@ equation
   assert(speedMin >= 0, "TrackingResponse: speedMin >= 0 required");
   assert(detectionWindow >= samplePeriod*(1 - small), "TrackingResponse: detectionWindow >= samplePeriod required");
   assert(settleTime >= 0, "TrackingResponse: settleTime >= 0 required");
+  assert(T_path >= 0, "TrackingResponse: T_path >= 0 required");
   assert(T_end > 0 and (useMoving or T_end > detectionWindow), "TrackingResponse: T_end > 0 and T_end > detectionWindow required");
   assert(band >= 0, "TrackingResponse: band >= 0 required");
   connect(moving, movingInternal)
@@ -337,24 +348,34 @@ algorithm
     wasEnd[iw] := ended;
     didCount[iw] := isMoving and counts[1];
     if wasStart[ij] then
+      // the next movement: the one before is judged up to here, this sample belongs to the new one
+      closes[kPath] := pathEnded;
+      pathOfLast := peakPath;
+      pathEnded := false;
       peakPath := 0;
       peakPathLater := 0;
       nPath := 0;
       nPathLater := 0;
     end if;
-    if didCount[ij] then
+    nSince := if wasMover[ij] then 0 else min(nSince + 1, nExtra + 1);
+    pathEnded := pathEnded or (wasEnd[ij] and nPath > 0);
+    if didCount[ij] or (pathEnded and nSince <= nExtra) then
       peakPathLater := max(peakPathLater, pathDistance);
       nPathLater := nPathLater + 1;
     end if;
-    if wasMover[ij] then
+    // the first nExtra samples after the last movement of r count in any case
+    if wasMover[ij] or (nPath > 0 and nSince <= nExtra) then
       opens[kPath] := nPath == 0 and nPathLater > 0;
       peakPath := max(peakPath, peakPathLater);
       nPath := nPath + nPathLater;
       peakPathLater := 0;
       nPathLater := 0;
     end if;
-    value[kPath] := peakPath;
-    closes[kPath] := wasEnd[ij] and nPath > 0;
+    value[kPath] := if closes[kPath] then pathOfLast else peakPath;
+    if pathEnded and nSince >= nExtra then
+      closes[kPath] := true;
+      pathEnded := false;
+    end if;
 
     // the end point: counted anew from every sample that can be the end of the movement
     if isMoving or ended then
@@ -436,12 +457,30 @@ During the movement, from <b>settleTime</b> after its start:
 <li> <b>timeLag</b>: the largest error along the direction of r, divided by the speed of r. Late and early count alike; the output
      <b>lag</b> has the sign. It only counts while the speed is at least speedMin: near rest the quotient has no meaning.</li>
 <li> <b>pathError</b>: the largest distance to the path of r, see
-     <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.PathDistance\">PathDistance</a>, for the samples of the movement. It
-     is known <b>lookAhead</b> later. With lookBack = lookAhead = 0 it is the tracking error.</li>
+     <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.PathDistance\">PathDistance</a>, for the samples of the movement and, with
+     <b>T_path</b> &gt; 0, for some after it, see below. It is known <b>lookAhead</b> later. With lookBack = lookAhead = T_path = 0 it is the
+     tracking error.</li>
 <li> <b>speedError</b>: the largest difference between the speeds |du/dt| and |dr/dt|, in milling the feed rate. The directions do not
      count.</li>
 <li> <b>orientationError</b>: the largest angle between the frames with the rotation matrices <b>T</b> and <b>TRef</b>, see
      <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.OrientationError\">OrientationError</a>.</li>
+</ul>
+<h4>The last piece of the path</h4>
+<p>
+A late tool is still on its way when the reference stops. With <b>T_path</b> = 0 what it does then is not in the path error. With T_path
+&gt; 0 the path error is judged for this much longer: also the samples up to T_path after the last one of the movement count. Nothing else
+changes, neither the other metrics nor settleTime.
+</p>
+<ul>
+<li> Take T_path at least as long as the largest time lag.</li>
+<li> The path is that of the sampled reference, whose end point now stands still. <b>lookBack</b> must reach back to the piece on which the
+     late tool still is, so it must be longer than the lag as well; otherwise the error only gets larger.</li>
+<li> The path error is complete T_path + lookAhead after the end of the movement, for a reference in steps not before detectionWindow +
+     lookAhead. If the run ends earlier, it is not complete.</li>
+<li> If the next movement starts within T_path, the movement is judged up to the sample before it. The first sample of the next movement
+     belongs to that one: no sample counts twice, and none is left out except those of its settleTime. At the sample that completes the
+     movement so, pathError still has its value.</li>
+<li> A movement that is shorter than settleTime is not judged, whatever T_path is.</li>
 </ul>
 <h4>End point</h4>
 <p>
@@ -462,8 +501,8 @@ The metrics hold their values until the next movement starts, those of the end p
 <li> An instant is known to one samplePeriod, a value to its slope times samplePeriod. A pause shorter than samplePeriod is not seen.</li>
 <li> If r starts or stops between two samples, its slope there is too small. The lag and the speed error therefore use the higher speed of
      the last two samples and do not count the sample in which r starts.</li>
-<li> What u does after the end of the movement is not in the path error: a late tool still has the last piece of its path to go. Let the
-     Boolean moving stay true for the time of the lag, or bound the end settling time as well.</li>
+<li> What u does later than T_path after the end of the movement is not in the path error, with the default 0 the last piece of the path of a
+     late tool.</li>
 <li> An excursion beyond the end point before r has reached it is not in the end overshoot, but in the tracking error.</li>
 <li> If u runs away along the path, only the tracking error and the time lag show it, and the path error when u leaves the window.</li>
 </ul>
@@ -483,8 +522,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output trackingError equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.01 absolute; 0.03 absolute, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; settleTime = 2.5",
-            evidence = "report sec 3.5; 9 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1; settleTime = 2.5",
+            evidence = "report sec 3.5; 10 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.rms-tracking-error", provides = {"rmsTrackingError"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -501,8 +540,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output timeLag equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.03 absolute, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2",
-            evidence = "report sec 3.5; 8 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1",
+            evidence = "report sec 3.5; 9 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.end-overshoot", provides = {"endOvershoot"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -528,8 +567,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output tStart equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.03 absolute, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; detectionWindow = 0.1",
-            evidence = "report sec 3.5; 5 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; detectionWindow = 0.1; n = 2; T_path = 1; lookBack = 1; lookAhead = 0.2",
+            evidence = "report sec 3.5; 6 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.t-end", provides = {"tEnd"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -537,8 +576,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output tEnd equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.03 absolute, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1",
-            evidence = "report sec 3.5; 6 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2; T_path = 1; lookBack = 1; lookAhead = 0.2",
+            evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.error", provides = {"error"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -564,8 +603,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output nMovements equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2",
-            evidence = "report sec 3.5; 9 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1",
+            evidence = "report sec 3.5; 10 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.is-moving", provides = {"isMoving"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -573,8 +612,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output isMoving equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2",
-            evidence = "report sec 3.5; 9 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1",
+            evidence = "report sec 3.5; 10 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.end-active", provides = {"endActive"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -582,8 +621,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output endActive equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2",
-            evidence = "report sec 3.5; 9 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1",
+            evidence = "report sec 3.5; 10 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.cut-short", provides = {"cutShort"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -600,8 +639,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output pathError equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.01 absolute; 0.03 absolute, checked in every establishing test",
-            domain = "as run: n = 2, 3; speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; settleTime = 2.5",
-            evidence = "report sec 3.5; 2 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: n = 2, 3; speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1; settleTime = 2.5",
+            evidence = "report sec 3.5; 3 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.speed-error", provides = {"speedError"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -609,8 +648,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output speedError equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.01 absolute; 0.03 absolute, checked in every establishing test",
-            domain = "as run: n = 2, 3; speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; settleTime = 2.5",
-            evidence = "report sec 3.5; 2 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: n = 2, 3; speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1; settleTime = 2.5",
+            evidence = "report sec 3.5; 3 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.orientation-error", provides = {"orientationError"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -630,6 +669,6 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             domain = "as run: n = 3; speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; computeOrientationError = true; lookBack = 1; lookAhead = 0.2",
             evidence = "report sec 3.5; Testing.ControlResponse.TrackingResponse.Paths")})},
       limitations = {"samples u and r: instants are known to samplePeriod and values to slope * samplePeriod; a pause of the movement shorter than samplePeriod is not seen",
-        "the path error covers the samples of the movement only: the last piece of the path that a late response follows after the end of the movement is not judged",
+        "the path error covers the samples of the movement and those up to T_path after it: with the default T_path = 0 the last piece of the path that a late response follows after the end of the movement is not judged",
         "the time lag has no meaning near rest and is evaluated at speedMin and above only"}));
 end TrackingResponse;
