@@ -337,6 +337,13 @@ deviation, and the first extremum is the first excursion from the target. If a l
 the side changes, and each swing stays one extremum. In a growing oscillation a2 is larger than a1, and <b>zeta</b> is negative.
 </p>
 <p>
+A disturbance can push a response that rests away from its target still further away. The deviation counts from the target, so once it
+is four times the distance before the step, or more, the swing away is the first extremum. The levels and the first reach of the
+target have no meaning of their own then: what was not reached before counts as reached at the sample at which the deviation gets this large.
+<b>riseTime</b> is then 0, and <b>delayTime</b> the time to that sample, although the response has not moved towards its target. Do not state
+a rise time or a delay time for such a disturbance, but a peak deviation (overshoot) or a settling time.
+</p>
+<p>
 Outputs: <b>overshoot</b> and <b>undershoot</b> with <b>tPeak</b>; the level crossings <b>tLevel1</b>,
 <b>tLevel2</b>, <b>tHalf</b> interpolated between the two samples around them, and from them
 <b>riseTime</b> (a lower bound -- the time since the lower level, 0 before it -- until the upper level is reached)
