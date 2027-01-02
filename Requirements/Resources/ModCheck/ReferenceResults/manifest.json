@@ -4081,6 +4081,206 @@
     }
   },
   {
+    "name": "MR_Examples_Elementary_DisturbanceRejection_LoadConnected",
+    "model": "Requirements.Examples.Elementary.DisturbanceRejection.LoadConnected",
+    "variables": [
+      "connected.y",
+      "controller.y",
+      "dip.margin",
+      "dip.value",
+      "dip.y",
+      "drive.y",
+      "error.y",
+      "load.y",
+      "recovery.margin",
+      "recovery.value",
+      "recovery.y",
+      "returnOvershoot.margin",
+      "returnOvershoot.value",
+      "returnOvershoot.y",
+      "setpoint.y",
+      "time",
+      "torque.y"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 2.827590169967152,
+      "steps": 10004,
+      "rhs_evaluations": 67022,
+      "jacobian_evaluations": 10004,
+      "time_events": 10003,
+      "error_test_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'cr-store-req-1824425'",
+    "tool": "impact",
+    "units": {
+      "dip.margin": "1",
+      "recovery.margin": "1",
+      "returnOvershoot.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 330936,
+    "record": {
+      "schema": 1,
+      "record_id": "3e03aaf5dc2c2e2966434cc7b4adecf59ccfbb2407dcd994be75a2a16358d83d",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2027-01-02T03:52:15",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "66d17c0a6e2f8b8445d7cc96addb9cd2",
+        "impact_fmu_id": "_les_elementary_disturbancerejection_loadconnected_20270102_035213_0a73439",
+        "model_description_sha256": "0d16dc5bbc0ab5edfe28a557e400f141f13de0034aed074f41081f16f946fd3e"
+      },
+      "experiment": {
+        "case_entry_sha256": "0d4a5afad839e9282948400e544328e367771135860f0cd6d9ce9aa8ff9de084",
+        "descriptor": "impact workspace 'cr-store-req-1824425'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_les_elementary_disturbancerejection_loadconnected_20270102_035213_d851b40",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "cr-store-req-1824425",
+        "definition_sha256": "5a3d9690e72aaf51a5666680f4c7a30f329a66edbf364a53766cf103f19b0939"
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.DisturbanceRejection.LoadConnected",
+        "libraries": [
+          {
+            "git_commit": "8ffea947283e1859c22874bcf1e51ad4c2134798",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {
+              "Modelica": "4.1.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 330936,
+        "file": "MR_Examples_Elementary_DisturbanceRejection_LoadConnected.npz",
+        "format": "npz",
+        "sha256": "0cce7f862e6e20fa78d525ebaf6d1c4c263b1a7d848ce3b66848529bba815e9f"
+      },
+      "run": {
+        "utc": "2027-01-02T03:52:23+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_Examples_Elementary_DisturbanceRejection_LoadStep",
+    "model": "Requirements.Examples.Elementary.DisturbanceRejection.LoadStep",
+    "variables": [
+      "controller.y",
+      "error.y",
+      "fast.y",
+      "load.y",
+      "overshoot.margin",
+      "overshoot.value",
+      "overshoot.y",
+      "peak.margin",
+      "peak.value",
+      "peak.y",
+      "plantInput.y",
+      "recovery.margin",
+      "recovery.value",
+      "recovery.y",
+      "residual.margin",
+      "residual.value",
+      "residual.y",
+      "returnOvershoot.margin",
+      "returnOvershoot.value",
+      "returnOvershoot.y",
+      "setpoint.y",
+      "slow.y",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 6.870855935034342,
+      "steps": 21508,
+      "rhs_evaluations": 150247,
+      "jacobian_evaluations": 21508,
+      "time_events": 21507,
+      "error_test_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'cr-store-req-1824425'",
+    "tool": "impact",
+    "units": {
+      "overshoot.margin": "1",
+      "peak.margin": "1",
+      "recovery.margin": "1",
+      "residual.margin": "1",
+      "returnOvershoot.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 1040782,
+    "record": {
+      "schema": 1,
+      "record_id": "a6e23a524ce7675976540023ed957de3bb0845e5f8bd651b6ef420bdc6f007bf",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2027-01-02T03:51:58",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d36a53cb3b7af660db4e9d22cdec325",
+        "impact_fmu_id": "_examples_elementary_disturbancerejection_loadstep_20270102_035155_b756358",
+        "model_description_sha256": "4a1ab8320ce6df159a8db26ab95d589e38a5a7fec47fd4bd106c2234e0227572"
+      },
+      "experiment": {
+        "case_entry_sha256": "69152e945aa1293b492ae667bcd53e871c49b6398d23169b194b53e00b27b4c0",
+        "descriptor": "impact workspace 'cr-store-req-1824425'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_examples_elementary_disturbancerejection_loadstep_20270102_035155_6744cb0",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "cr-store-req-1824425",
+        "definition_sha256": "8b90ca09aa42dc9e7e6eb2819c8ce10e0233404d3c305c1d3e240d04c2b1dc87"
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.DisturbanceRejection.LoadStep",
+        "libraries": [
+          {
+            "git_commit": "8ffea947283e1859c22874bcf1e51ad4c2134798",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {
+              "Modelica": "4.1.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1040782,
+        "file": "MR_Examples_Elementary_DisturbanceRejection_LoadStep.npz",
+        "format": "npz",
+        "sha256": "020046c610d2401b9629139ba06a38f64fa654e371fb03441982ef461a7d4463"
+      },
+      "run": {
+        "utc": "2027-01-02T03:52:12+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "MR_Examples_Elementary_LinearAnalysis_ModeTable",
     "model": "Requirements.Examples.Elementary.LinearAnalysis.ModeTable",
     "variables": [
@@ -6854,6 +7054,580 @@
         "modcheck": {
           "api": 1,
           "commit": "b27e7e699c4dfd4521a4076a98eb9edddf08c57b",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_Examples_Elementary_ReferenceTracking_DroneGust",
+    "model": "Requirements.Examples.Elementary.ReferenceTracking.DroneGust",
+    "variables": [
+      "gust.y",
+      "horizontal.margin",
+      "horizontal.value",
+      "horizontal.y",
+      "path.margin",
+      "path.value",
+      "path.y",
+      "peak.margin",
+      "peak.value",
+      "peak.y",
+      "residual.margin",
+      "residual.value",
+      "residual.y",
+      "time",
+      "vertical.margin",
+      "vertical.value",
+      "vertical.y"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 74.30410058493726,
+      "steps": 22008,
+      "rhs_evaluations": 151047,
+      "jacobian_evaluations": 22008,
+      "time_events": 22007,
+      "error_test_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'cr-store-req-1824425'",
+    "tool": "impact",
+    "units": {
+      "horizontal.margin": "1",
+      "vertical.margin": "1",
+      "path.margin": "1",
+      "peak.margin": "1",
+      "residual.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 339248,
+    "record": {
+      "schema": 1,
+      "record_id": "0fb05f521593836f464976748fff6e4c720f24f935aa17793fb93c966b2b0ce3",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2027-01-02T03:53:15",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "dbd4422010aa130c19075a0532fab71a",
+        "impact_fmu_id": "_s_examples_elementary_referencetracking_dronegust_20270102_035309_d71c6c3",
+        "model_description_sha256": "cb1be552a9266c2ec5af0243c91e7c988bf210861d3c4c9c54966551ffefea22"
+      },
+      "experiment": {
+        "case_entry_sha256": "0e363e5e6602114e037f64f31d67d538b15d630176c3403ad8b7176976d6bd96",
+        "descriptor": "impact workspace 'cr-store-req-1824425'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_s_examples_elementary_referencetracking_dronegust_20270102_035308_caa8bbf",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "cr-store-req-1824425",
+        "definition_sha256": "786bdfd2bbe1e4f097a0c13e5c43db3e7a75ff57cc2551ce9f1dc7c5bc35b5c3"
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.ReferenceTracking.DroneGust",
+        "libraries": [
+          {
+            "git_commit": "8ffea947283e1859c22874bcf1e51ad4c2134798",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {
+              "Modelica": "4.1.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 339248,
+        "file": "MR_Examples_Elementary_ReferenceTracking_DroneGust.npz",
+        "format": "npz",
+        "sha256": "b4f3b4d5ae83e452573530594b867d02e175110655b4786e1b7109dfc7543265"
+      },
+      "run": {
+        "utc": "2027-01-02T03:54:42+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_Examples_Elementary_ReferenceTracking_MillingTable",
+    "model": "Requirements.Examples.Elementary.ReferenceTracking.MillingTable",
+    "variables": [
+      "axesCircle[1].y",
+      "axesCircle[2].y",
+      "axesCorner[1].y",
+      "axesCorner[2].y",
+      "axesLine[1].y",
+      "axesLine[2].y",
+      "circleFeed.margin",
+      "circleFeed.value",
+      "circleFeed.y",
+      "circlePath.margin",
+      "circlePath.value",
+      "circlePath.y",
+      "circle[1].y",
+      "circle[2].y",
+      "cornerError.margin",
+      "cornerError.value",
+      "cornerError.y",
+      "cornerPath.margin",
+      "cornerPath.value",
+      "cornerPath.y",
+      "linePath.margin",
+      "linePath.value",
+      "linePath.y",
+      "milling.realToBoolean.y",
+      "milling.y",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 4.419018013984896,
+      "steps": 4006,
+      "rhs_evaluations": 28042,
+      "jacobian_evaluations": 4006,
+      "time_events": 4006,
+      "error_test_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'cr-store-req-1824425'",
+    "tool": "impact",
+    "units": {
+      "cornerPath.margin": "1",
+      "cornerError.margin": "1",
+      "linePath.margin": "1",
+      "circlePath.margin": "1",
+      "circleFeed.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 298360,
+    "record": {
+      "schema": 1,
+      "record_id": "9f25fb816c8358422275e12f928b3bd8f51304f4a000db72f6c9fd0f26bdeb6e",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2027-01-02T03:52:56",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "2efa02e90eac982ebfc7181a56d4b700",
+        "impact_fmu_id": "_xamples_elementary_referencetracking_millingtable_20270102_035252_68d6393",
+        "model_description_sha256": "6f5ee3a17aa4a35e4edc1b8f18958910d932d59aebf342bbd3f7d9683f4189a5"
+      },
+      "experiment": {
+        "case_entry_sha256": "c83cf05baf4a5b1beed952904b166cef5a63a944753d3570113fc10ae7a7f0ed",
+        "descriptor": "impact workspace 'cr-store-req-1824425'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_xamples_elementary_referencetracking_millingtable_20270102_035252_6547bcd",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "cr-store-req-1824425",
+        "definition_sha256": "1c116f402dc26fca8892e46edf8265a0c7f6e4b79b94a8ff635b8ce842dc4c48"
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.ReferenceTracking.MillingTable",
+        "libraries": [
+          {
+            "git_commit": "8ffea947283e1859c22874bcf1e51ad4c2134798",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {
+              "Modelica": "4.1.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 298360,
+        "file": "MR_Examples_Elementary_ReferenceTracking_MillingTable.npz",
+        "format": "npz",
+        "sha256": "9b86b37af8131dc4c8c99d69fbb5227b8ed0e528e7283064ff10b56e66cc105b"
+      },
+      "run": {
+        "utc": "2027-01-02T03:53:08+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_Examples_Elementary_ReferenceTracking_RampLoop",
+    "model": "Requirements.Examples.Elementary.ReferenceTracking.RampLoop",
+    "variables": [
+      "controller.y",
+      "error.y",
+      "following.margin",
+      "following.value",
+      "following.y",
+      "furnace.y",
+      "lag.margin",
+      "lag.value",
+      "lag.y",
+      "overshoot.margin",
+      "overshoot.value",
+      "overshoot.y",
+      "setpoint.y",
+      "settling.margin",
+      "settling.value",
+      "settling.y",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 7.206554473959841,
+      "steps": 17005,
+      "rhs_evaluations": 116032,
+      "jacobian_evaluations": 17005,
+      "time_events": 17004,
+      "error_test_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'cr-store-req-1824425'",
+    "tool": "impact",
+    "units": {
+      "following.margin": "1",
+      "lag.margin": "1",
+      "overshoot.margin": "1",
+      "settling.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 744215,
+    "record": {
+      "schema": 1,
+      "record_id": "97db4110e4c32a7be115ec271aef5810540252d9a9705ba6191734c9a624c01c",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2027-01-02T03:52:27",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "bc0f3632272b5f7d17dfeb377093d7d7",
+        "impact_fmu_id": "_ts_examples_elementary_referencetracking_ramploop_20270102_035224_6e75b97",
+        "model_description_sha256": "3ea1898825082004a090b944d3a0764a939b4880017c875ae6fa9f44e37378bb"
+      },
+      "experiment": {
+        "case_entry_sha256": "835977f7c018468a2d6d085d739a0e9eb733c698f49b6a0aaea970a0dc09fb03",
+        "descriptor": "impact workspace 'cr-store-req-1824425'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ts_examples_elementary_referencetracking_ramploop_20270102_035224_addcaf6",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "cr-store-req-1824425",
+        "definition_sha256": "3b2e007be4a3312d554a401f62fb8357b8e4739d6b34fb3e3a9a7f92c239ebc6"
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.ReferenceTracking.RampLoop",
+        "libraries": [
+          {
+            "git_commit": "8ffea947283e1859c22874bcf1e51ad4c2134798",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {
+              "Modelica": "4.1.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 744215,
+        "file": "MR_Examples_Elementary_ReferenceTracking_RampLoop.npz",
+        "format": "npz",
+        "sha256": "d074daca33c1077900f0c199932ac75198136855cb48e7242ab8afc50fa7ecbf"
+      },
+      "run": {
+        "utc": "2027-01-02T03:52:41+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_Examples_Elementary_ReferenceTracking_RobotTool",
+    "model": "Requirements.Examples.Elementary.ReferenceTracking.RobotTool",
+    "variables": [
+      "axis1.const.y",
+      "axis1.controller.P.y",
+      "axis1.controller.PI.y",
+      "axis1.controller.add3.y",
+      "axis1.controller.feedback1.y",
+      "axis1.controller.gain1.y",
+      "axis1.controller.gain2.y",
+      "axis1.motor.convert1.y",
+      "axis1.motor.convert2.y",
+      "axis2.const.y",
+      "axis2.controller.P.y",
+      "axis2.controller.PI.y",
+      "axis2.controller.add3.y",
+      "axis2.controller.feedback1.y",
+      "axis2.controller.gain1.y",
+      "axis2.controller.gain2.y",
+      "axis2.motor.convert1.y",
+      "axis2.motor.convert2.y",
+      "axis3.const.y",
+      "axis3.controller.P.y",
+      "axis3.controller.PI.y",
+      "axis3.controller.add3.y",
+      "axis3.controller.feedback1.y",
+      "axis3.controller.gain1.y",
+      "axis3.controller.gain2.y",
+      "axis3.motor.convert1.y",
+      "axis3.motor.convert2.y",
+      "axis4.const.y",
+      "axis4.controller.P.y",
+      "axis4.controller.PI.y",
+      "axis4.controller.add3.y",
+      "axis4.controller.feedback1.y",
+      "axis4.controller.gain1.y",
+      "axis4.controller.gain2.y",
+      "axis4.motor.convert1.y",
+      "axis4.motor.convert2.y",
+      "axis5.const.y",
+      "axis5.controller.P.y",
+      "axis5.controller.PI.y",
+      "axis5.controller.add3.y",
+      "axis5.controller.feedback1.y",
+      "axis5.controller.gain1.y",
+      "axis5.controller.gain2.y",
+      "axis5.motor.convert1.y",
+      "axis5.motor.convert2.y",
+      "axis6.const.y",
+      "axis6.controller.P.y",
+      "axis6.controller.PI.y",
+      "axis6.controller.add3.y",
+      "axis6.controller.feedback1.y",
+      "axis6.controller.gain1.y",
+      "axis6.controller.gain2.y",
+      "axis6.motor.convert1.y",
+      "axis6.motor.convert2.y",
+      "orientation.margin",
+      "orientation.value",
+      "orientation.y",
+      "path.margin",
+      "path.value",
+      "path.y",
+      "pathPlanning.pathToAxis1.motion_ref_axisUsed.y",
+      "pathPlanning.pathToAxis1.q_axisUsed.y",
+      "pathPlanning.pathToAxis1.qd_axisUsed.y",
+      "pathPlanning.pathToAxis1.qdd_axisUsed.y",
+      "pathPlanning.pathToAxis2.motion_ref_axisUsed.y",
+      "pathPlanning.pathToAxis2.q_axisUsed.y",
+      "pathPlanning.pathToAxis2.qd_axisUsed.y",
+      "pathPlanning.pathToAxis2.qdd_axisUsed.y",
+      "pathPlanning.pathToAxis3.motion_ref_axisUsed.y",
+      "pathPlanning.pathToAxis3.q_axisUsed.y",
+      "pathPlanning.pathToAxis3.qd_axisUsed.y",
+      "pathPlanning.pathToAxis3.qdd_axisUsed.y",
+      "pathPlanning.pathToAxis4.motion_ref_axisUsed.y",
+      "pathPlanning.pathToAxis4.q_axisUsed.y",
+      "pathPlanning.pathToAxis4.qd_axisUsed.y",
+      "pathPlanning.pathToAxis4.qdd_axisUsed.y",
+      "pathPlanning.pathToAxis5.motion_ref_axisUsed.y",
+      "pathPlanning.pathToAxis5.q_axisUsed.y",
+      "pathPlanning.pathToAxis5.qd_axisUsed.y",
+      "pathPlanning.pathToAxis5.qdd_axisUsed.y",
+      "pathPlanning.pathToAxis6.motion_ref_axisUsed.y",
+      "pathPlanning.pathToAxis6.q_axisUsed.y",
+      "pathPlanning.pathToAxis6.qd_axisUsed.y",
+      "pathPlanning.pathToAxis6.qdd_axisUsed.y",
+      "position.margin",
+      "position.value",
+      "position.y",
+      "settling.margin",
+      "settling.value",
+      "settling.y",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-08,
+      "cpu_time": 8.345060697989538,
+      "steps": 2720,
+      "rhs_evaluations": 18708,
+      "jacobian_evaluations": 1885,
+      "time_events": 1804,
+      "error_test_failures": 18,
+      "state_events": 62,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'cr-store-req-1824425'",
+    "tool": "impact",
+    "units": {
+      "position.margin": "1",
+      "path.margin": "1",
+      "orientation.margin": "1",
+      "settling.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 1214329,
+    "record": {
+      "schema": 1,
+      "record_id": "ef6bb913019f199d427fdefe7ed259ec548f9472bf3fa9a510b209720f26041f",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2027-01-02T03:54:54",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e1f408f6e5e69f9d28e95dfc5ce8312a",
+        "impact_fmu_id": "_s_examples_elementary_referencetracking_robottool_20270102_035443_eb9d2f3",
+        "model_description_sha256": "35e6bf9049e2049f2c58020aef3ab98c4fb8ff3e96a0f9570faa2001b2f48423"
+      },
+      "experiment": {
+        "case_entry_sha256": "bf9e743a5ff541974440c4a00866957a5d07816e21ff16c507d22a7ae880522e",
+        "descriptor": "impact workspace 'cr-store-req-1824425'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_s_examples_elementary_referencetracking_robottool_20270102_035443_77f133b",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "cr-store-req-1824425",
+        "definition_sha256": "881e31ed849a9386a85f6e27f95557081edc0cbe74d4c470d5ddb53060af0445"
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.ReferenceTracking.RobotTool",
+        "libraries": [
+          {
+            "git_commit": "8ffea947283e1859c22874bcf1e51ad4c2134798",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {
+              "Modelica": "4.1.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1214329,
+        "file": "MR_Examples_Elementary_ReferenceTracking_RobotTool.npz",
+        "format": "npz",
+        "sha256": "59e4a40821bb56cf034e8621e34d2548711acced7c2a5e586e20a33f142ee54d"
+      },
+      "run": {
+        "utc": "2027-01-02T03:55:19+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "MR_Examples_Elementary_ReferenceTracking_ServoSpeed",
+    "model": "Requirements.Examples.Elementary.ReferenceTracking.ServoSpeed",
+    "variables": [
+      "axis.const.y",
+      "axis.controller.P.y",
+      "axis.controller.PI.y",
+      "axis.controller.add3.y",
+      "axis.controller.feedback1.y",
+      "axis.controller.gain1.y",
+      "axis.controller.gain2.y",
+      "axis.motor.convert1.y",
+      "axis.motor.convert2.y",
+      "following.margin",
+      "following.value",
+      "following.y",
+      "moving.y",
+      "overshoot.margin",
+      "overshoot.value",
+      "overshoot.y",
+      "pathPlanning.pathToAxis1.motion_ref_axisUsed.y",
+      "pathPlanning.pathToAxis1.q_axisUsed.y",
+      "pathPlanning.pathToAxis1.qd_axisUsed.y",
+      "pathPlanning.pathToAxis1.qdd_axisUsed.y",
+      "speed.y",
+      "speedRef.y",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-08,
+      "cpu_time": 0.9359182100743055,
+      "steps": 3344,
+      "rhs_evaluations": 22802,
+      "jacobian_evaluations": 1417,
+      "time_events": 1404,
+      "error_test_failures": 3,
+      "state_events": 9,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'cr-store-req-1824425'",
+    "tool": "impact",
+    "units": {
+      "following.margin": "1",
+      "overshoot.margin": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 181948,
+    "record": {
+      "schema": 1,
+      "record_id": "f46779232dfe30ab57d47ff1bc5efaf9a5fef421da8126fe0c28a296ef564cdc",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2027-01-02T03:52:45",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "abbe5a12092cabd5630e53f1a3806974",
+        "impact_fmu_id": "__examples_elementary_referencetracking_servospeed_20270102_035241_7638a0f",
+        "model_description_sha256": "7756fba1c8584ef3dcf119cb4cf9afbe249369865d702123e0158d587b391315"
+      },
+      "experiment": {
+        "case_entry_sha256": "19659d576cac821c26f2260b9db067bb022f4d1c196139db0e27cca7571df639",
+        "descriptor": "impact workspace 'cr-store-req-1824425'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "__examples_elementary_referencetracking_servospeed_20270102_035241_b505a6c",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "cr-store-req-1824425",
+        "definition_sha256": "38da2dd8e4b4a050fd4047393f7d0cf6fa3b1d9e9afee4d20c56290fd762b7fe"
+      },
+      "model": {
+        "class": "Requirements.Examples.Elementary.ReferenceTracking.ServoSpeed",
+        "libraries": [
+          {
+            "git_commit": "8ffea947283e1859c22874bcf1e51ad4c2134798",
+            "git_dirty": true,
+            "name": "Requirements",
+            "uses": {
+              "Modelica": "4.1.0"
+            },
+            "version": "0.26.0"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 181948,
+        "file": "MR_Examples_Elementary_ReferenceTracking_ServoSpeed.npz",
+        "format": "npz",
+        "sha256": "6fd7f7f28cf77c0fca0e4db57aabb5ecb6dce768ea1f9623ab5c698516114688"
+      },
+      "run": {
+        "utc": "2027-01-02T03:52:51+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "bef397f983b5df2b02c594d041b23d277b4eada6",
           "dirty": false
         }
       }
