@@ -12,6 +12,7 @@ Every test checks itself: at its end, the variable `passed` is true. MC/DC is ar
 | `run_tests.py dymola\|om\|impact [REGEX]` | Runs the tests; with `--refusals`, the refusal cases |
 | `seed_faults.py asserts dymola\|om` | Removes the asserts in a copy: every refusal case must stop passing |
 | `seed_faults.py faults dymola\|om [REGEX]` | Puts one fault at a time into a copy of the library and runs its suite. `--seed N` draws another sample |
+| `random_responses.py om\|dymola [BLOCKS]` | Compares the blocks of `ControlResponse` with a second computation of their metrics on random responses. `--seed N` draws others. A search for defects, no part of the evidence |
 | `write_case_list.py` | Writes the ModCheck case list for Modelon Impact |
 
 Under WSL, set the environment variable `WORK` to a folder on the Windows drive (`/mnt/c/...`) before `run_tests.py`: the Windows tools cannot build in the default folder, and every test then ends with `ERROR`.
