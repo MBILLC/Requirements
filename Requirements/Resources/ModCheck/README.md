@@ -17,7 +17,7 @@ Documentation.md §2f). `ReferenceResults/` holds it; every tool's case list poi
 | `Dymola/` | `regression_cases_requirements_dymola.yaml` | Dymola 2027x, Cvode (Dassl for `StepResponse_SecondOrder`, `Margin_StableSignal` and the `DisturbanceRejection` and `ReferenceTracking` cases) | cross-check against the Impact set |
 | `OpenModelica/` | `regression_cases_requirements_openmodelica.yaml` | OpenModelica 1.28.0, cvode (dassl where noted) | cross-check against the Impact set |
 
-The three lists have the same 116 cases (109 up to 0.26.0; the two `DisturbanceRejection` and the five `ReferenceTracking` cases have no stored reference yet), generated from the examples' own `experiment()`
+The three lists have the same 116 cases (109 up to 0.26.0; 0.27.0 added two `DisturbanceRejection` and five `ReferenceTracking` cases), generated from the examples' own `experiment()`
 annotations (`generate_cases_from_experiment.py`, `--variables '*.y'`: every block output, which for
 this library is the requirement `Property` signals), with hand-written additions noted per case. They
 differ only in tool-specific settings: solver names, a few rtols, `CheckPumpingSystem`'s 5000-point

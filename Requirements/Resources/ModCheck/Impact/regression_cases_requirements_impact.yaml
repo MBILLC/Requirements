@@ -1152,8 +1152,7 @@ cases:
 
   - name: MR_Examples_Elementary_DisturbanceRejection_LoadStep
     # Added 2026-12-31 with the disturbance-response blocks (library 0.27.0): metrics, Property and margin are
-    # asserted against the closed forms inside the example. The reference is not stored yet: Modelon Impact has
-    # not run the case.
+    # asserted against the closed forms inside the example.
     enabled: true
     model: Requirements.Examples.Elementary.DisturbanceRejection.LoadStep
     start_time: 0.0
@@ -1167,8 +1166,7 @@ cases:
 
   - name: MR_Examples_Elementary_DisturbanceRejection_LoadConnected
     # Added 2026-12-31 with the disturbance-response blocks (library 0.27.0): metrics, Property and margin are
-    # asserted against the closed forms inside the example. The reference is not stored yet: Modelon Impact has
-    # not run the case.
+    # asserted against the closed forms inside the example.
     enabled: true
     model: Requirements.Examples.Elementary.DisturbanceRejection.LoadConnected
     start_time: 0.0
@@ -1183,7 +1181,6 @@ cases:
   - name: MR_Examples_Elementary_ReferenceTracking_RampLoop
     # Added 2026-12-31 with the reference-tracking blocks (library 0.27.0): the values are asserted against the closed forms inside
     # the example.
-    # The reference is not stored yet: Modelon Impact has not run the case.
     enabled: true
     model: Requirements.Examples.Elementary.ReferenceTracking.RampLoop
     start_time: 0.0
@@ -1197,7 +1194,6 @@ cases:
 
   - name: MR_Examples_Elementary_ReferenceTracking_ServoSpeed
     # Added 2026-12-31 with the reference-tracking blocks (library 0.27.0): expected values from a simulation are asserted inside the example.
-    # The reference is not stored yet: Modelon Impact has not run the case.
     enabled: true
     model: Requirements.Examples.Elementary.ReferenceTracking.ServoSpeed
     start_time: 0.0
@@ -1212,7 +1208,6 @@ cases:
   - name: MR_Examples_Elementary_ReferenceTracking_MillingTable
     # Added 2026-12-31 with the reference-tracking blocks (library 0.27.0): the values are asserted against the closed forms inside
     # the example.
-    # The reference is not stored yet: Modelon Impact has not run the case.
     enabled: true
     model: Requirements.Examples.Elementary.ReferenceTracking.MillingTable
     start_time: 0.0
@@ -1227,7 +1222,6 @@ cases:
   - name: MR_Examples_Elementary_ReferenceTracking_DroneGust
     # Added 2026-12-31 with the reference-tracking blocks (library 0.27.0): the values are asserted against the closed forms inside
     # the example.
-    # The reference is not stored yet: Modelon Impact has not run the case.
     enabled: true
     model: Requirements.Examples.Elementary.ReferenceTracking.DroneGust
     start_time: 0.0
@@ -1242,7 +1236,6 @@ cases:
   - name: MR_Examples_Elementary_ReferenceTracking_RobotTool
     # Added 2026-12-31 with the reference-tracking blocks (library 0.27.0): values from a separate evaluation
     # of the trajectories are asserted inside the example.
-    # The reference is not stored yet: Modelon Impact has not run the case.
     enabled: true
     model: Requirements.Examples.Elementary.ReferenceTracking.RobotTool
     start_time: 0.0
