@@ -1,8 +1,8 @@
 # Requirements library — changes and additions in 2026
 
 This file summarizes what changed in the Modelica **Requirements** library
-(package folder [`Requirements/`](Requirements/)) during 2026. The library went from
-**0.7.0** (Feb. 2025) to **0.26.0** (2026-12-31) in thirty releases.
+(package folder [`Requirements/`](Requirements/)) during 2026, with the release of 2 January 2027. The library went from
+**0.7.0** (Feb. 2025) to **0.27.0** (2027-01-02) in thirty-one releases.
 
 The full release notes are in the library itself, under
 `Requirements.UsersGuide.ReleaseNotes`. The same summary is in the library documentation,
@@ -41,7 +41,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.24.0 | 2026-12-29 | Tests that check the library against its definitions (package `Testing`), a credibility report, and the fixes of what the tests found |
 | 0.25.0 | 2026-12-30 | Rising edges at the start of a phase count; `AfterUntil` refuses simultaneous edges; tests on Modelon Impact |
 | 0.26.0 | 2026-12-31 | The FFT blocks use `evaluationTime` in a tool without `terminal()`; the credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's |
-| 0.27.0 | not released yet | New package `ControlResponse`; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly; new blocks for disturbance rejection and reference tracking |
+| 0.27.0 | 2027-01-02 | New package `ControlResponse`; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly; new blocks for disturbance rejection and reference tracking |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
@@ -234,7 +234,7 @@ This release changes requirement semantics.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
 
-## 0.27.0 — Control response (not released yet)
+## 0.27.0 — Control response (2027-01-02)
 
 - **New package `ControlResponse`** for requirements on the response of a control loop. The step-response blocks move there:
 
@@ -261,6 +261,33 @@ This release changes requirement semantics.
   overshoot, and the percent bounds of overshoot, undershoot and steady-state error. All other metrics and all other uses are unchanged.
   This includes a step of a plant input whose response is compared with a constant final value: the distance at the start
   now counts as deviation. Use `target = Stepping`, or a `yRef` that steps with `r`, if that is not meant.
+- **Bug fix: a disturbance that moves the response down at its very step was measured with the wrong side.** `StepResponse` took the
+  first sample of a disturbance as a deviation upwards, whatever its side, and corrected this only when a later sample deviated at
+  least as much. Now the side at the step is that of the deviation there, and a response and its mirror image have the same metrics.
+  **Verdicts can change** for a disturbance (the target does not move by a quarter of the largest deviation) whose response falls below
+  its target at the sample of the step: with direct feedthrough, or a `samplePeriod` that is coarse for the response. Damping and decay
+  ratio missed the first extremum, so their bounds could pass falsely. Undershoot and delay time were too large and could be violated
+  falsely; the level crossings and the rise time were affected too. Overshoot, its instant, settling time and steady-state error were
+  right, and so is every setpoint step whose response is at that sample less than four times the change away from its target. The fault is in all versions from
+  0.10.0, the first one with the block, to 0.26.0.
+- **A rise time or a delay time is not applicable to a disturbance.** They count from the change of the target, and a disturbance has none. From rest
+  both times were 0, so `StepResponseCheck` reported any bound as satisfied, even if the response never returned. Now the property is
+  `Undefined` and the requirement stays untested, as for the bounds in percent. **Verdicts change** from satisfied or violated to untested for
+  `metric = RiseTime` and `DelayTime` if only `r` steps and `yRef` does not, or if the response gets four times the change
+  or more away from its target before the time is known. Setpoint steps are not affected. Use the recovery time of `DisturbanceResponseCheck`.
+- **Bug fix: after a disturbance the level crossings could be found in the wrong direction.** The levels lie between `y0` and the target, but
+  `StepResponse` looked for them in the direction of the largest deviation. Once the deviation was four times the one before the step,
+  they counted as reached. Now the direction is that of the change `yInf - y0`, and `tLevel1`, `tHalf`, `tLevel2`, `riseTime` and `delayTime`
+  are those of the way back. All other outputs, setpoint steps and disturbances from rest are unchanged. The fault is in all versions from 0.10.0 to 0.26.0.
+- **Bug fix: after a disturbance a swing could be counted twice, or two swings as one.** When a later swing to the other side became the
+  largest, `StepResponse` turned its side but not the sign of the extremum that was open (of two equally large deviations to opposite sides the
+  later one gives the side; this is documented now). The swing was then split at the height of the
+  earlier one; if it passed that height within one sample, it was merged with the earlier one instead. Now each swing is one extremum, as
+  documented, and the undershoot keeps what was seen before the side changed. **Verdicts can change** for a disturbance whose largest
+  deviation is not the first one: a growing oscillation, or a small first movement the wrong way. A damping ratio that is negative was 0 or
+  a little above it, so a bound of 0 could pass falsely; with merged swings it was 1, so every bound could. A decay ratio was 1 or more
+  where there are only two swings, and its bound could be violated falsely. Undershoot was too small if the larger swing came within one
+  sample. Peak, settling time, steady-state error and setpoint steps were not affected. The fault is in all versions from 0.10.0 to 0.26.0.
 - New output `disturbance` of `StepResponse`.
 - **New package `ControlResponse.DisturbanceRejection`** for the deviation from the reference after a disturbance. `DisturbanceResponse`
   computes peak deviation, recovery time, residual deviation and return overshoot, and the peak deviation per unit step of the
@@ -289,7 +316,7 @@ This release changes requirement semantics.
   two robots are those of the Modelica Standard Library, extended.
 - New unit types `Units.NonSI.TemperatureSlope_Kpmin` (heating and cooling rates in K/min) and `Velocity_mmps` (speeds of machine axes in
   mm/s), with the conversions `Units.Conversions.from_Kpmin`, `to_Kpmin`, `from_mmps` and `to_mmps`.
-- `Testing` has 644 tests and 71 refusal cases.
+- `Testing` has 721 tests and 71 refusal cases.
 
 ---
 ## 0.26.0 — FFT blocks at a fixed instant, and Modelon Impact in the credibility report

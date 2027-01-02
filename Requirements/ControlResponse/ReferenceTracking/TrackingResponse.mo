@@ -501,6 +501,11 @@ The metrics hold their values until the next movement starts, those of the end p
 <li> An instant is known to one samplePeriod, a value to its slope times samplePeriod. A pause shorter than samplePeriod is not seen.</li>
 <li> If r starts or stops between two samples, its slope there is too small. The lag and the speed error therefore use the higher speed of
      the last two samples and do not count the sample in which r starts.</li>
+<li> <b>A reference that turns back sharply between two samples</b> has a low mean speed in that sample. If it is below speedMin, the movement
+     ends there and a new one starts, although r never rests: the samples are the same as for a stop of one sample. The metrics then start again,
+     and the end point is judged at the corner, where a late response is outside of the band, so a bound of the end settling time can be
+     violated. It depends on where the corner lies between the samples, and a smaller samplePeriod does not remove it. Give the phase of
+     the movement with the input <b>moving</b> for such a reference.</li>
 <li> What u does later than T_path after the end of the movement is not in the path error, with the default 0 the last piece of the path of a
      late tool.</li>
 <li> An excursion beyond the end point before r has reached it is not in the end overshoot, but in the tracking error.</li>
@@ -512,8 +517,8 @@ The metrics hold their values until the next movement starts, those of the end p
 </p>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"),
-__CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
-      semanticHash = "unset-until-the-generator-exists",
+__CMP_Evidence(schema = "0.1", updated = "2027-01-02T13:08:24Z",
+      semanticHash = "5d97e3c64a053e9e87ebd725183cae0d87e61f0395aa28db04038ee4b05798ff",
       effects = {
         __CMP_Effect(id = "control-tracking-response.tracking-error", provides = {"trackingError"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
@@ -522,8 +527,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output trackingError equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.01 absolute; 0.03 absolute, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1; settleTime = 2.5",
-            evidence = "report sec 3.5; 10 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.4, 0.01; T_end = 2, 4; band = 0.2, 0.25; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1; settleTime = 2.5",
+            evidence = "report sec 3.5; 12 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.rms-tracking-error", provides = {"rmsTrackingError"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -531,8 +536,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output rmsTrackingError equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.03 absolute, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2",
-            evidence = "report sec 3.5; 3 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.4, 0.01; T_end = 2, 4; band = 0.2, 0.25; useMoving = true",
+            evidence = "report sec 3.5; 5 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.time-lag", provides = {"timeLag"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -549,8 +554,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output endOvershoot equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.01 absolute; 0.03 absolute, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; settleTime = 2.5",
-            evidence = "report sec 3.5; 9 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.4, 0.01; T_end = 2, 4; band = 0.2, 0.25; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; settleTime = 2.5",
+            evidence = "report sec 3.5; 11 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.end-settling-time", provides = {"endSettlingTime"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -558,8 +563,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output endSettlingTime equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.02 absolute; 0.03 absolute, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; settleTime = 2.5",
-            evidence = "report sec 3.5; 9 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.4, 0.01; T_end = 2, 4; band = 0.2, 0.25; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; settleTime = 2.5",
+            evidence = "report sec 3.5; 11 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.t-start", provides = {"tStart"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -567,8 +572,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output tStart equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.03 absolute, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; detectionWindow = 0.1; n = 2; T_path = 1; lookBack = 1; lookAhead = 0.2",
-            evidence = "report sec 3.5; 6 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.4, 0.01; T_end = 2, 4; band = 0.2, 0.25; useMoving = true; detectionWindow = 0.1; n = 2; T_path = 1; lookBack = 1; lookAhead = 0.2",
+            evidence = "report sec 3.5; 8 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.t-end", provides = {"tEnd"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -576,8 +581,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output tEnd equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "0.03 absolute, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2; T_path = 1; lookBack = 1; lookAhead = 0.2",
-            evidence = "report sec 3.5; 7 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.4, 0.01; T_end = 2, 4; band = 0.2, 0.25; useMoving = true; detectionWindow = 0.1; n = 2; T_path = 1; lookBack = 1; lookAhead = 0.2",
+            evidence = "report sec 3.5; 9 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.error", provides = {"error"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -603,8 +608,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output nMovements equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1",
-            evidence = "report sec 3.5; 10 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.4, 0.01; T_end = 2, 4; band = 0.2, 0.25; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1",
+            evidence = "report sec 3.5; 12 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.is-moving", provides = {"isMoving"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -612,8 +617,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output isMoving equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1",
-            evidence = "report sec 3.5; 10 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.4, 0.01; T_end = 2, 4; band = 0.2, 0.25; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1",
+            evidence = "report sec 3.5; 12 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.end-active", provides = {"endActive"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {
@@ -621,8 +626,8 @@ __CMP_Evidence(schema = "0.1", updated = "1970-01-01T00:00:00Z",
             referent = "closed-form",
             statement = "The output endActive equals the value computed outside the library from the definition, at every check instant. Definition: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03",
             tolerance = "exact, checked in every establishing test",
-            domain = "as run: speedMin = 0.5; samplePeriod = 0.01; T_end = 2; band = 0.2; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1",
-            evidence = "report sec 3.5; 10 tests in Testing.ControlResponse.TrackingResponse")}),
+            domain = "as run: speedMin = 0.5; samplePeriod = 0.4, 0.01; T_end = 2, 4; band = 0.2, 0.25; useMoving = true; detectionWindow = 0.1; n = 2, 3; computeOrientationError = true; lookBack = 1; lookAhead = 0.2; T_path = 1",
+            evidence = "report sec 3.5; 12 tests in Testing.ControlResponse.TrackingResponse")}),
         __CMP_Effect(id = "control-tracking-response.cut-short", provides = {"cutShort"},
           domain = "the documented parameter ranges; verified at the values named in each claim",
           claims = {

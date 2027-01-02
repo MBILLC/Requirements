@@ -7,7 +7,7 @@ package ReleaseNotes "Release notes"
 
     annotation (Documentation(info="<html>
 <p>
-In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.26.0</b> (2026-12-31) in thirty
+In 2026 the library went from version 0.7.0 (Feb. 2025) to <b>0.27.0</b> (2027-01-02) in thirty-one
 releases. This page summarizes them; the release note of each version has the details.
 The same summary is kept as Markdown in
 <a href=\"https://github.com/MBILLC/Requirements/blob/HEAD/CHANGES_2026.md\">CHANGES_2026.md</a>
@@ -78,7 +78,7 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Rising edges at the start of a phase count; <code>AfterUntil</code> refuses simultaneous edges; tests on Modelon Impact</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_26_0\">0.26.0</a></td><td>2026-12-31</td>
     <td>The FFT blocks use <code>evaluationTime</code> in a tool without <code>terminal()</code>; the credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's</td></tr>
-<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_27_0\">0.27.0</a></td><td>not released yet</td>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_27_0\">0.27.0</a></td><td>2027-01-02</td>
     <td>New package <code>ControlResponse</code>; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly</td></tr>
 </table>
 
@@ -438,7 +438,7 @@ See the release note of each version, linked in the table above.
 </html>"));
   end Summary2026;
 
-  class Version_0_27_0 "Version 0.27.0 (not released yet)"
+  class Version_0_27_0 "Version 0.27.0 (Jan. 2, 2027)"
   extends Modelica.Icons.ReleaseNotes;
 
     annotation (Documentation(info="<html>
@@ -463,6 +463,25 @@ See the release note of each version, linked in the table above.
 <li> <b>Verdicts can change</b> for <code>target = Reference</code> when <code>r</code> steps, <code>yRef</code> does not and the response is away from <code>yRef</code> at the step: overshoot, and the percent bounds of overshoot, undershoot and
      steady-state error. All other metrics and uses are unchanged. This includes a step of a plant input whose response is compared with a constant final value: the distance at the start now counts as deviation.
      Use <code>target = Stepping</code>, or a <code>yRef</code> that steps with <code>r</code>, if that is not meant.</li>
+<li> <b>Bug fix: a disturbance that moves the response down at its very step was measured with the wrong side.</b> <code>StepResponse</code> took the first sample of a disturbance as a deviation upwards, whatever its side, and corrected this only
+     when a later sample deviated at least as much. Now the side at the step is that of the deviation there, and a response and its mirror image have the same metrics. <b>Verdicts can change</b> for a disturbance (the target does not move by a quarter of
+     the largest deviation) whose response falls below its target at the sample of the step: with direct feedthrough, or a <code>samplePeriod</code> that is coarse for the response. Damping and decay ratio missed the first extremum, so their bounds could
+     pass falsely. Undershoot and delay time were too large and could be violated falsely; the level crossings and the rise time were affected too. Overshoot, its instant, settling time and steady-state error were right, and so is every setpoint step whose
+     response is at that sample less than four times the change away from its target. The fault is in all versions from 0.10.0, the first one with the block, to 0.26.0.</li>
+<li> <b>A rise time or a delay time is not applicable to a disturbance.</b> They count from the change of the target, and a disturbance has none. From rest
+     both times were 0, so <code>StepResponseCheck</code> reported any bound as satisfied, even if the response never returned. Now the property is
+     <code>Undefined</code> and the requirement stays untested, as for the bounds in percent. <b>Verdicts change</b> from satisfied or violated to untested for
+     <code>metric = RiseTime</code> and <code>DelayTime</code> if only <code>r</code> steps and <code>yRef</code> does not, or if the response gets four times the change
+     or more away from its target before the time is known. Setpoint steps are not affected. Use the recovery time of <code>DisturbanceResponseCheck</code>.</li>
+<li> <b>Bug fix: after a disturbance the level crossings could be found in the wrong direction.</b> The levels lie between <code>y0</code> and the target, but
+     <code>StepResponse</code> looked for them in the direction of the largest deviation. Once the deviation was four times the one before the step,
+     they counted as reached. Now the direction is that of the change <code>yInf - y0</code>, and <code>tLevel1</code>, <code>tHalf</code>, <code>tLevel2</code>, <code>riseTime</code> and <code>delayTime</code>
+     are those of the way back. All other outputs, setpoint steps and disturbances from rest are unchanged. The fault is in all versions from 0.10.0 to 0.26.0.</li>
+<li> <b>Bug fix: after a disturbance a swing could be counted twice, or two swings as one.</b> When a later swing to the other side became the largest, <code>StepResponse</code> turned its side but not the sign of the extremum that was
+     open (of two equally large deviations to opposite sides the later one gives the side; this is documented now). The swing was then split at the height of the earlier one; if it passed that height within one sample, it was merged with the earlier one instead. Now each swing is one extremum, as documented, and the undershoot keeps what
+     was seen before the side changed. <b>Verdicts can change</b> for a disturbance whose largest deviation is not the first one: a growing oscillation, or a small first movement the wrong way. A damping ratio that is negative was 0 or
+     a little above it, so a bound of 0 could pass falsely; with merged swings it was 1, so every bound could. A decay ratio was 1 or more where there are only two swings, and its bound could be violated falsely. Undershoot was too
+     small if the larger swing came within one sample. Peak, settling time, steady-state error and setpoint steps were not affected. The fault is in all versions from 0.10.0 to 0.26.0.</li>
 <li> New output <code>disturbance</code> of <code>StepResponse</code>.</li>
 <li> <b>New package <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection\">ControlResponse.DisturbanceRejection</a></b> for the deviation from the reference after a disturbance. <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse\">DisturbanceResponse</a> computes
      peak deviation, recovery time, residual deviation and return overshoot, and the peak deviation per unit step of the disturbance. <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a> bounds one of them
@@ -486,7 +505,7 @@ See the release note of each version, linked in the table above.
      Modelica Standard Library, extended.</li>
 <li> New unit types <a href=\"modelica://Requirements.Units.NonSI.TemperatureSlope_Kpmin\">Units.NonSI.TemperatureSlope_Kpmin</a> (heating and cooling rates in K/min) and <a href=\"modelica://Requirements.Units.NonSI.Velocity_mmps\">Velocity_mmps</a> (speeds of machine axes in mm/s), with the conversions
      <a href=\"modelica://Requirements.Units.Conversions.from_Kpmin\">from_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.to_Kpmin\">to_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.from_mmps\">from_mmps</a> and <a href=\"modelica://Requirements.Units.Conversions.to_mmps\">to_mmps</a>.</li>
-<li> <code>Testing</code> has 644 tests and 71 refusal cases.</li>
+<li> <code>Testing</code> has 721 tests and 71 refusal cases.</li>
 </ul>
 <p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));

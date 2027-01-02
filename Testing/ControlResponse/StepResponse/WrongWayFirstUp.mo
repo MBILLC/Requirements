@@ -1,0 +1,58 @@
+within Testing.ControlResponse.StepResponse;
+model WrongWayFirstUp "After a disturbance the response swings by 0.2 the wrong way, then by 0.6 and by 0.3; the first swing is upwards"
+  extends Base(
+    u_(t={0, 1, 1.5, 2, 3, 4.5, 4.75},
+        y0={1, 1, 1.2, 1, 0.4, 1.3, 1},
+        slope={0, 0.4, -0.4, -0.6, 0.6, -1.2, 0}),
+    dut(band=0.1,
+         target=Requirements.Types.StepTarget.Reference,
+         yRef=1,
+         bandIsFraction=false),
+    y0Check(y0={1}),
+    deltaYCheck(y0={0}),
+    overshootCheck(y0={0.6}),
+    tLevel1Check(y0={1}),
+    tHalfCheck(y0={1}),
+    tLevel2Check(y0={1}),
+    riseTimeCheck(y0={0}),
+    delayTimeCheck(y0={0}),
+    undershootCheck(y0={0.3}),
+    tPeakCheck(y0={3}),
+    settlingTimeCheck(y0={3.666667}),
+    a1Check(y0={0.2}),
+    a2Check(y0={0.6}),
+    a3Check(y0={0.3}),
+    zetaCheck(y0={-0.3300974204390834}),
+    decayRatioCheck(y0={1.5}),
+    nExtremaCheck(t={0, 2, 4, 5}),
+    disturbanceCheck(t={0, 1},
+                      expected={false, true}));
+  annotation (experiment(StopTime=6, Tolerance=1e-8),
+    Documentation(info="<html>
+<p>After a disturbance the response swings by 0.2 the wrong way, then by 0.6 and by 0.3; the first swing is upwards.</p>
+<p>MC/DC role: pairs with <code>WrongWayFirstDown</code>, its mirror image, and with <code>FallsAtOnce</code> for the side of the largest deviation: it changes during the run, and a swing stays one extremum</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"signal-step-response.a1/definition",
+      "signal-step-response.a2/definition",
+      "signal-step-response.a3/definition",
+      "signal-step-response.active/definition",
+      "signal-step-response.decay-ratio/definition",
+      "signal-step-response.delay-time/definition",
+      "signal-step-response.delta-y/definition",
+      "signal-step-response.disturbance/definition",
+      "signal-step-response.error/definition",
+      "signal-step-response.n-extrema/definition",
+      "signal-step-response.n-steps/definition",
+      "signal-step-response.overshoot/definition",
+      "signal-step-response.rise-time/definition",
+      "signal-step-response.settling-time/definition",
+      "signal-step-response.t-half/definition",
+      "signal-step-response.t-level1/definition",
+      "signal-step-response.t-level2/definition",
+      "signal-step-response.t-peak/definition",
+      "signal-step-response.undershoot/definition",
+      "signal-step-response.y-inf/definition",
+      "signal-step-response.y0/definition",
+      "signal-step-response.zeta/definition"}));
+end WrongWayFirstUp;

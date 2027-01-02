@@ -1,0 +1,57 @@
+within Testing.ControlResponse.StepResponse;
+model AlmostAtRestFallsFromBelow "The response rests 0.001 below its reference, and a disturbance takes it 0.6 down at the very step: away from the reference, so the levels are reached on the way back"
+  extends Base(
+    u_(t={0, 1, 2, 2.5, 3, 3.25, 3.5},
+        y0={0.999, 0.4, 1, 1.3, 1, 0.95, 1},
+        slope={0, 0.6, 0.6, -0.6, -0.2, 0.2, 0}),
+    dut(band=0.1,
+         target=Requirements.Types.StepTarget.Reference,
+         yRef=1,
+         bandIsFraction=false),
+    y0Check(y0={0.999}),
+    deltaYCheck(y0={0.001}),
+    overshootCheck(y0={0.6}),
+    undershootCheck(y0={0.3}),
+    tPeakCheck(y0={1}),
+    tLevel1Check(y0={2}),
+    tHalfCheck(y0={2}),
+    tLevel2Check(y0={2}),
+    riseTimeCheck(y0={0}),
+    delayTimeCheck(y0={1}),
+    settlingTimeCheck(y0={1.833333}),
+    a1Check(y0={0.6}),
+    a2Check(y0={0.3}),
+    a3Check(y0={0.05}),
+    decayRatioCheck(y0={0.08333333333333333}),
+    nExtremaCheck(t={0, 2, 3, 5}),
+    disturbanceCheck(t={0, 1},
+                      expected={false, true}));
+  annotation (experiment(StopTime=6, Tolerance=1e-8),
+    Documentation(info="<html>
+<p>The response rests 0.001 below its reference, and a disturbance takes it 0.6 down at the very step: away from the reference, so the levels are reached on the way back.</p>
+<p>MC/DC role: pairs with <code>AlmostAtRestRisesFromAbove</code>, its mirror image, and with <code>FallsAtOnce</code>, which starts at rest: a small offset does not change the extrema, and it makes the delay time longer or leaves it</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"),
+    __CMP_Establishes(schema="0.1", claims={"signal-step-response.a1/definition",
+      "signal-step-response.a2/definition",
+      "signal-step-response.a3/definition",
+      "signal-step-response.active/definition",
+      "signal-step-response.decay-ratio/definition",
+      "signal-step-response.delay-time/definition",
+      "signal-step-response.delta-y/definition",
+      "signal-step-response.disturbance/definition",
+      "signal-step-response.error/definition",
+      "signal-step-response.n-extrema/definition",
+      "signal-step-response.n-steps/definition",
+      "signal-step-response.overshoot/definition",
+      "signal-step-response.rise-time/definition",
+      "signal-step-response.settling-time/definition",
+      "signal-step-response.t-half/definition",
+      "signal-step-response.t-level1/definition",
+      "signal-step-response.t-level2/definition",
+      "signal-step-response.t-peak/definition",
+      "signal-step-response.undershoot/definition",
+      "signal-step-response.y-inf/definition",
+      "signal-step-response.y0/definition",
+      "signal-step-response.zeta/definition"}));
+end AlmostAtRestFallsFromBelow;

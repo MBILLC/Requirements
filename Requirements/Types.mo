@@ -143,8 +143,8 @@ FrequencyMin and FrequencyMax are also decided without damping data). Example:
   type StepMetric = enumeration(
       Overshoot "The excursion beyond the target, in the direction of the change",
       Undershoot "The excursion opposite to the change, beyond the starting value",
-      RiseTime "From the lower to the upper level (level1 .. level2 of the change)",
-      DelayTime "To half of the change",
+      RiseTime "From the lower to the upper level (level1 .. level2 of the change); not applicable to a disturbance",
+      DelayTime "To half of the change; not applicable to a disturbance",
       SettlingTime "The last exit from the band around the target",
       SteadyStateError "The deviation from the target at the window's end",
       DampingRatio "From the log decrement of the first two extrema beyond the target",
@@ -158,8 +158,8 @@ FrequencyMin and FrequencyMax are also decided without damping data). Example:
 <ul>
 <li><b>Overshoot</b>: the excursion beyond the target, in the direction of the change.</li>
 <li><b>Undershoot</b>: the excursion opposite to the change, beyond the starting value.</li>
-<li><b>RiseTime</b>: the time from the lower to the upper level (<code>level1</code> .. <code>level2</code> of the change).</li>
-<li><b>DelayTime</b>: the time to half of the change.</li>
+<li><b>RiseTime</b>: the time from the lower to the upper level (<code>level1</code> .. <code>level2</code> of the change). Not applicable to a disturbance: Undefined.</li>
+<li><b>DelayTime</b>: the time to half of the change. Not applicable to a disturbance: Undefined.</li>
 <li><b>SettlingTime</b>: the time of the last exit from the band around the target.</li>
 <li><b>SteadyStateError</b>: the deviation from the target at the window's end.</li>
 <li><b>DampingRatio</b>: from the logarithmic decrement of the first two extrema beyond the target.</li>

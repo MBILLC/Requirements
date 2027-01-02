@@ -35,7 +35,7 @@ SECTION_OF = {
     "verify_fixed_window": ("3.2", "Checks in a fixed window"),
     "verify_sliding_window": ("3.3", "Checks in a sliding window"),
     "verify_spectrum": ("3.4", "Checks of a spectrum"),
-    "verify_step_response": ("3.5", "Step-response metrics"),
+    "verify_control_response": ("3.5", "Control response"),
     "verify_eigenvalues": ("3.6", "Eigenvalue checks"),
     "verify_signals": ("3.7", "Time locators, signal analysis, sources and units"),
     "verify_verdicts": ("3.8", "Verdicts of a run, log file and violation statistics"),
@@ -134,8 +134,8 @@ def verify_spectrum():
     return _verify_section("3.4")
 
 
-def verify_step_response():
-    """3.5 -- eight metrics of a polygonal response and their bounds."""
+def verify_control_response():
+    """3.5 -- metrics of the response to a step, a disturbance and a moving reference, and their bounds."""
     return _verify_section("3.5")
 
 
@@ -187,18 +187,29 @@ def verify_seeded_faults():
     if _FAULTS.get("again2"):
         later = {x["id"]: x for x in _FAULTS["again2"]}
         runs.append(("second sample, now", [later.get(x["id"], x) for x in _FAULTS["second"]]))
+    # ControlResponse, new in 0.27.0, has its own samples. Its step-response blocks are in the samples above too, under their names in 0.25.0
+    cr, own = _FAULTS.get("ControlResponse"), []
+    if cr:
+        later = {x["id"]: x for x in cr["again"]}
+        later2 = {x["id"]: x for x in cr.get("again2", [])}
+        own = [("ControlResponse, 0.27.0: first sample, before tests were added", cr["first"]), ("ControlResponse, 0.27.0: first sample, now", [later.get(x["id"], x) for x in cr["first"]]),
+               ("ControlResponse, 0.27.0: second sample, drawn after the tests were added", cr["second"])]
+        if later2:
+            own.append(("ControlResponse, 0.27.0: second sample, now", [later2.get(x["id"], x) for x in cr["second"]]))
     rows = []
-    for name, f in runs:
+    for name, f in [*runs, *own]:
         hit, same, gap, no = _judge(f)
         rows.append([name, len(f), len(hit), len(gap), len(same), len(no), f"{100*len(hit)/(len(hit) + len(gap)):.0f} %"])
     table(pd.DataFrame(rows, columns=["sample", "faults", "noticed", "not noticed", "change no result", "do not translate", "score"]), "Faults put into the library, one at a time (Dymola)",
           note="Noticed: a test that passes on the library fails, stops with an error or never ends on the copy with the fault, under the tolerances stated in the claims. Score: noticed / (noticed + not noticed). "
                "The samples are random with fixed seeds. The second one is the fairer measure: no test was written for its faults before it was drawn."
-               " These runs used the code of version 0.25.0 or earlier, before the FFT blocks got the evaluation at a fixed instant.")
-    now = [x for i, (n, f) in enumerate(runs) if n == "first sample, now" or i == len(runs) - 1 for x in f]
+               " The samples without a package in the name used the code of version 0.25.0 or earlier, before the FFT blocks got the evaluation at a fixed instant."
+               + (" The samples of ControlResponse used the code of version 0.27.0; the first one was drawn before two defects of StepResponse were fixed, and ran without the tests of the check blocks and without the refusal cases. A fault that only a refusal case notices counts as noticed: a model that must be refused ran to its end."
+                  f" That is so for {sum(any(c.startswith('RefusalCases.') for c in x['caught_by']) for x in own[1][1] + own[-1][1])} of them." if own else ""))
+    now = [x for i, (n, f) in enumerate(runs) if n == "first sample, now" or i == len(runs) - 1 for x in f] + ([*own[1][1], *own[-1][1]] if own else [])
     kinds = sorted({x["kind"] for x in now})
     parts = _judge(now)
-    table(pd.DataFrame([[k, *(sum(x["kind"] == k for x in p) for p in parts)] for k in kinds], columns=["kind of fault", "noticed", "changes no result", "not noticed", "does not translate"]), "Both samples now, by kind")
+    table(pd.DataFrame([[k, *(sum(x["kind"] == k for x in p) for p in parts)] for k in kinds], columns=["kind of fault", "noticed", "changes no result", "not noticed", "does not translate"]), "All samples now, by kind")
     look = parts[1] + parts[2]
     if look:
         table(pd.DataFrame([[x["id"], f"{x['file']}:{x['line']}", "<code>" + html.escape(x["was"][:160]) + "</code>", "<code>" + html.escape(x["now"][:160]) + "</code>",
@@ -316,10 +327,10 @@ _NEXT = {
     "3.2": ("CL2", "sweep: one or two limits per class, times on a grid of 0.1 s; a change of check at the same instant as one of the condition is covered for the counts of rising edges only"),
     "3.3": ("CL2", "sweep: one window of 4 s; the overflow of the ring buffer is tested in the functions, not through the blocks"),
     "3.4": ("CL2", "sweep: one resolution and one number of samples; no line between two frequencies of the grid (leakage)"),
-    "3.5": ("CL2", "sweep: one response shape and one sample period (10 ms); the error as a function of the sample period is derived, not swept"),
+    "3.5": ("CL2", "sweep: one or a few response shapes per metric and one sample period (10 ms); the error as a function of the sample period is derived, not swept"),
     "3.6": ("CL2", "sweep: two modes per matrix; no repeated or nearly equal eigenvalues, no large matrix"),
     "3.7": ("CL2", "sweep: one or two parameter sets per block"),
-    "3.8": ("CL2", "options: the verdict at the end of the simulation (useEvaluationTime = false) and the HTML report have no test here"),
+    "3.8": ("CL2", "options: the HTML report has no test here"),
 }
 
 

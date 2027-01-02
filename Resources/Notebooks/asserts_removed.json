@@ -5,6 +5,36 @@
   "detail": "ran to the end: the guard did not stop it"
  },
  {
+  "id": "DisturbanceCheck_NoThreshold",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: g function evaluations   : 1\n   Number of model time events               : 1\n   Number of state events                    : 0\n   Number of step events                     : 0\n   Maximum integration order                 : 1\n\nERROR: The simulation of RefusalCases.DisturbanceCheck_NoThreshold FAILED\n"
+ },
+ {
+  "id": "DisturbanceResponse_Band",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "DisturbanceResponse_NegativeThreshold",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: n evaluations   : 4\n   Number of model time events               : 1\n   Number of state events                    : 0\n   Number of step events                     : 0\n   Maximum integration order                 : 1\n\nERROR: The simulation of RefusalCases.DisturbanceResponse_NegativeThreshold FAILED\n"
+ },
+ {
+  "id": "DisturbanceResponse_SamplePeriod",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: aCommands.System.getLastError(), \"DisturbanceResponse_SamplePeriod.err\");\nInitial values for the following variables cannot be used:\n_derdummy\n_dummy\nWarning: The following error was detected at time: 0\nSample did not have positive sample interval\n\nFixInitials:Init: Integrator failed to start model."
+ },
+ {
+  "id": "DisturbanceResponse_Threshold",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message:  function evaluations   : 4\n   Number of model time events               : 1\n   Number of state events                    : 0\n   Number of step events                     : 0\n   Maximum integration order                 : 1\n\nERROR: The simulation of RefusalCases.DisturbanceResponse_Threshold FAILED\n"
+ },
+ {
+  "id": "DisturbanceResponse_Window",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
   "id": "Every_NoDuration",
   "result": "runs to the end",
   "detail": "ran to the end: the guard did not stop it"
@@ -80,6 +110,41 @@
   "detail": "ran to the end: the guard did not stop it"
  },
  {
+  "id": "OrientationError_NotARotation",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "OrientationError_Reference",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "OrientationError_Reflection",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "PathDistance_Components",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "PathDistance_LookAhead",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "PathDistance_LookBack",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "PathDistance_SamplePeriod",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: t(DymolaCommands.System.getLastError(), \"PathDistance_SamplePeriod.err\");\nInitial values for the following variables cannot be used:\n_derdummy\n_dummy\nWarning: The following error was detected at time: 0\nSample did not have positive sample interval\n\nFixInitials:Init: Integrator failed to start model."
+ },
+ {
   "id": "Polygon_OnePoint",
   "result": "runs to the end",
   "detail": "ran to the end: the guard did not stop it"
@@ -111,8 +176,8 @@
  },
  {
   "id": "RegionFraction_Weights",
-  "result": "stops for another reason",
-  "detail": "stopped, but not with the guard's message: ands.System.getLastError(), \"RegionFraction_Weights.err\");\nInitial values for the following variables cannot be used:\n_derdummy\n_dummy\nWarning: The following error was detected at time: 0\n\nModel error - division by zero: (0.0) / (0.0) = (0) / (0)\n\n\nFixInitials:Init: Integrator failed to start model."
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
  },
  {
   "id": "SignalsFromFile_AfterLastRow",
@@ -211,6 +276,81 @@
  },
  {
   "id": "SlidingWindow_maxDuration",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingCheck_OrientationError",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingCheck_PathError",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingCheck_SpeedError",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingCheck_TimeLag",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingCheck_Window",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingResponse_Band",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingResponse_Components",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingResponse_DetectionWindow",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingResponse_NegativeSpeed",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingResponse_PathTime",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingResponse_SamplePeriod",
+  "result": "stops for another reason",
+  "detail": "stopped, but not with the guard's message: molaCommands.System.getLastError(), \"TrackingResponse_SamplePeriod.err\");\nInitial values for the following variables cannot be used:\n_derdummy\n_dummy\nWarning: The following error was detected at time: 0\nSample did not have positive sample interval\n\nFixInitials:Init: Integrator failed to start model."
+ },
+ {
+  "id": "TrackingResponse_SettleTime",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingResponse_ShortWindow",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingResponse_Speed",
+  "result": "runs to the end",
+  "detail": "ran to the end: the guard did not stop it"
+ },
+ {
+  "id": "TrackingResponse_Window",
   "result": "runs to the end",
   "detail": "ran to the end: the guard did not stop it"
  }

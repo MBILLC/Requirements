@@ -58,5 +58,17 @@
  "SignalAnalysis.StepResponse#2.4": {
   "equivalent": true,
   "why": "tLevel2 is -1 or an instant after the first sample, never 0"
+ },
+ "ControlResponse.ReferenceTracking.TrackingResponse#1.6": {
+  "equivalent": true,
+  "why": "the changed limit is an internal allowance of a thousandth of the highest speed, against rounding; it differs only for a speed of exactly that value"
+ },
+ "ControlResponse.StepResponse.StepResponse#1.5": {
+  "equivalent": true,
+  "why": "tLevel1 is -1 or an instant after the first sample, never 0, in a run that starts at 0 or later"
+ },
+ "ControlResponse.StepResponse.StepResponseCheck#1.4": {
+  "equivalent": true,
+  "why": "for a bound of 0 or more: with fewer than three closed extrema the decay ratio is 0, which breaks no such bound, and with more the decision has already fallen at the third"
  }
 }
