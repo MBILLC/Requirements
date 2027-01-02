@@ -152,7 +152,7 @@ FrequencyMin and FrequencyMax are also decided without damping data). Example:
     "The classic step-response metrics"
     annotation (Documentation(info="<html>
 <p>The eight classic metrics of a step response, as
-<a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">StepResponseCheck</a> bounds them
+<a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">StepResponseCheck</a> bounds them
 (parameter <code>metric</code>), measured against the target selected with
 <a href=\"modelica://Requirements.Types.StepTarget\">StepTarget</a>:</p>
 <ul>
@@ -167,8 +167,59 @@ FrequencyMin and FrequencyMax are also decided without damping data). Example:
 </ul>
 <p>The bound is an upper bound, except for the damping ratio, where it is a lower bound. The running values
 of the metrics are computed by
-<a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">SignalAnalysis.StepResponse</a>. Example:
+<a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">StepResponse</a>. Example:
 <a href=\"modelica://Requirements.Examples.Elementary.StepResponse.SecondOrder\">Examples.Elementary.StepResponse.SecondOrder</a>.</p>
+</html>"));
+
+  type DisturbanceMetric = enumeration(
+      PeakDeviation "The largest deviation from the reference",
+      RecoveryTime "From the disturbance to the last return into the band around the reference",
+      ResidualDeviation "The deviation at the window's end",
+      ReturnOvershoot "The largest deviation on the side opposite to the first excursion")
+    "The metrics of the deviation from the reference after a disturbance"
+    annotation (Documentation(info="<html>
+<p>The metrics of the deviation <code>u - yRef</code> after a disturbance, as
+<a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a>
+bounds them (parameter <code>metric</code>):</p>
+<ul>
+<li><b>PeakDeviation</b>: the largest deviation in the window.</li>
+<li><b>RecoveryTime</b>: the time from the disturbance to the last return into the band around the reference.</li>
+<li><b>ResidualDeviation</b>: the deviation when the window closes.</li>
+<li><b>ReturnOvershoot</b>: the largest deviation on the side opposite to the first excursion out of the band.</li>
+</ul>
+<p>The bound is an upper bound for each. The running values are computed by
+<a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse\">DisturbanceResponse</a>. Example:
+<a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection.LoadStep\">Examples.Elementary.DisturbanceRejection.LoadStep</a>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+
+  type TrackingMetric = enumeration(
+      TrackingError "The largest distance from the reference while it moves",
+      RMSTrackingError "The root mean square of that distance while the reference moves",
+      TimeLag "The largest error along the path divided by the reference speed",
+      PathError "The largest distance from the path of the reference, whatever the timing (n = 2, 3)",
+      SpeedError "The largest difference between the speeds along the two paths (n = 2, 3)",
+      OrientationError "The largest angle between the frame and its reference (n = 3)",
+      EndOvershoot "The largest excursion beyond the end point, in the direction of arrival",
+      EndSettlingTime "From the end of the movement to the last return into the band around the end point")
+    "The metrics of a response that follows a moving reference"
+    annotation (Documentation(info="<html>
+<p>The metrics of a response that follows a moving reference, as
+<a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck\">TrackingResponseCheck</a>
+bounds them (parameter <code>metric</code>):</p>
+<ul>
+<li><b>TrackingError</b>: the largest distance |u - r| while the reference moves.</li>
+<li><b>RMSTrackingError</b>: the root mean square of |u - r| while the reference moves.</li>
+<li><b>TimeLag</b>: the largest error along the path, divided by the reference speed; late and early count alike.</li>
+<li><b>PathError</b>: the largest distance from the path of the reference, whatever the timing; a path in two or three dimensions.</li>
+<li><b>SpeedError</b>: the largest difference between the speeds of u and r along their paths; two or three dimensions.</li>
+<li><b>OrientationError</b>: the largest angle between a frame and its reference frame; three dimensions.</li>
+<li><b>EndOvershoot</b>: the largest excursion beyond the end point, in the direction of arrival.</li>
+<li><b>EndSettlingTime</b>: the time from the end of the movement to the last return into the band around the end point.</li>
+</ul>
+<p>The bound is an upper bound for each. The running values are computed by
+<a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.TrackingResponse\">TrackingResponse</a>.</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
 </html>"));
 
   type WorstMarginMethod = enumeration(

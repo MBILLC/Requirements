@@ -12,7 +12,6 @@ WhenRising
 WhenFalling
 WhenChanging
 WithinDomain
-StepResponseCheck
 WithinBand
 GreaterEqual
 StableSignal

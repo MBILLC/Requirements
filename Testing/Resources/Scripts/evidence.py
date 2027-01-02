@@ -15,7 +15,10 @@ import gen
 SPECS = ("spec_fixed", "spec_sliding", "spec_logic", "spec_signals")
 LIB = "Requirements."
 PREFIX = {"ChecksInFixedWindow": "fixed", "ChecksInSlidingWindow": "sliding", "ChecksInFixedWindow_withFFT": "spectrum", "TimeLocators": "locator",
-          "LogicalBlocks": "logical", "SignalAnalysis": "signal", "LinearAnalysis": "linear", "Sources": "source", "Verify": "verify"}
+          "LogicalBlocks": "logical", "SignalAnalysis": "signal", "ControlResponse": "control", "LinearAnalysis": "linear", "Sources": "source", "Verify": "verify"}
+# classes that moved to another package keep the ids of their claims
+CLAIM_IDS = {"Requirements.ControlResponse.StepResponse.StepResponse": "signal-step-response",
+             "Requirements.ControlResponse.StepResponse.StepResponseCheck": "fixed-step-response-check"}
 # report section -> family, title, what its classes compute, members; the order of the report
 FAMILIES = {}
 CLASSES = {}        # class -> {"effects": {id: {...}}, "limitations": [...], "explained": {...}}
@@ -117,7 +120,7 @@ PUBLISHED = ("PropertyAnd", "PropertyOr", "PropertyNot")
 
 def block_suite(suite, cls, dut="dut"):
     short = cls.split(".")[-1]
-    base = PREFIX[cls.split(".")[1]] + "-" + kebab(short)
+    base = CLAIM_IDS.get(cls) or PREFIX[cls.split(".")[1]] + "-" + kebab(short)
     ref = referent_text(suite)
     kind = "published-analytical" if short in PUBLISHED else "closed-form"
     for test, comps, flags in configurations(suite):
@@ -176,10 +179,10 @@ def build():
         importlib.import_module(s)
     by = {s.path: s for s in gen.SUITES}
 
-    fixed = [s.subject[len(LIB):] for s in gen.SUITES if s.pkg == "ChecksInFixedWindow" and s.name != "StepResponseCheck"]
+    fixed = [s.subject[len(LIB):] for s in gen.SUITES if s.pkg == "ChecksInFixedWindow"]
     sliding = [s.subject[len(LIB):] for s in gen.SUITES if s.pkg == "ChecksInSlidingWindow"]
     logic = ["PropertyAnd", "PropertyOr", "PropertyNot", "AllTrue", "AnyTrue", "BooleanToProperty", "IntegerToProperty", "PropertyToBoolean", "PropertyToInteger"]
-    signals = [s.subject[len(LIB):] for s in gen.SUITES if s.pkg in ("TimeLocators", "SignalAnalysis") and s.name != "StepResponse"]
+    signals = [s.subject[len(LIB):] for s in gen.SUITES if s.pkg in ("TimeLocators", "SignalAnalysis")]
     signals += ["LogicalBlocks." + s.name for s in gen.SUITES if s.pkg == "LogicalBlocks" and s.name not in logic]
     constants = ["RealConstant", "IntegerConstant", "BooleanConstant", "PropertyConstant", "RealExpression", "IntegerExpression", "BooleanExpression", "PropertyTable"]
     family("3.1", "four-valued-logic", "Four-valued logic", "Conjunction, disjunction and negation of the values Violated, Undecided, Satisfied and Undefined, their folds, counts, margins and bands, "
@@ -190,8 +193,12 @@ def build():
            [*sliding, "Internal.SlidingWindow", "Internal.TestSlidingWindow"], {"Internal.TestSlidingWindow": "test functions of the ring buffer: they establish the claims of Internal.SlidingWindow and are not used by any block"})
     family("3.4", "spectrum-checks", "Checks of a spectrum", "Amplitude limits over the frequency and the total harmonic distortion of a sampled phase of a signal. Referent: the line spectrum of a sum of sines at multiples of the frequency resolution.",
            ["ChecksInFixedWindow_withFFT." + x for x in ("WithinAbsoluteDomain", "WithinRelativeDomain", "MaxTotalHarmonicDistortion", "Internal")])
-    family("3.5", "step-response", "Step-response metrics", "Overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio of a sampled response, and their bounds. Referent: the corner points of a polygonal response.",
-           ["SignalAnalysis.StepResponse", "ChecksInFixedWindow.StepResponseCheck"])
+    family("3.5", "control-response", "Control response", "Metrics of a control loop and their bounds. Step response: overshoot, undershoot, rise, delay and settling time, steady-state error, damping and decay ratio of a sampled response. "
+           "Disturbance rejection: peak and residual deviation from the reference, recovery time and return overshoot. "
+           "Reference tracking: tracking error, time lag, path, speed and orientation error, overshoot and settling time at the end point. "
+           "Referents: the corner points of polygonal signals, closed forms of the distance to a circle and a line, rotations by a known angle.",
+           ["ControlResponse.StepResponse.StepResponse", "ControlResponse.StepResponse.StepResponseCheck", "ControlResponse.DisturbanceRejection.DisturbanceResponse", "ControlResponse.DisturbanceRejection.DisturbanceResponseCheck",
+            "ControlResponse.ReferenceTracking.TrackingResponse", "ControlResponse.ReferenceTracking.TrackingResponseCheck", "ControlResponse.ReferenceTracking.PathDistance", "ControlResponse.ReferenceTracking.OrientationError"])
     family("3.6", "eigenvalue-checks", "Eigenvalue checks", "Real part, damping, frequency and time constant of the modes of a state matrix or a mode table, and regions of the complex plane. Referent: closed forms of the eigenvalues of second-order blocks.",
            ["LinearAnalysis", *("LinearAnalysis." + x for x in ("EigenvalueCheck", "EigenvaluesWithinRegion", "ModeTableCheck", "ModesWithinRegion"))])
     family("3.7", "signals-and-locators", "Time locators, signal analysis, sources and units", "Blocks that say when a check applies, that prepare its signals, or that supply constants and data, and the unit conversions. Referents: truth tables, exact integrals and derivatives, unit definitions.",
@@ -277,12 +284,22 @@ def build():
 
     GENERAL = "says whether the signal it is given keeps the limit it is given, not whether the limit is right for the application or the plant model is valid"
     for c in CLASSES:
-        if c.split(".")[1].startswith("Checks") and not c.endswith("Internal"):
+        if (c.split(".")[1].startswith("Checks") and not c.endswith("Internal")) or (c.split(".")[1] == "ControlResponse" and c.endswith("Check")):
             CLASSES[c]["limitations"].append(GENERAL)
     for c in sliding:
         limit(c, "the ring buffer holds 20 changes: with more changes in one window the result covers only the newest ones" if c.split(".")[-1] not in ("MaxIncrease", "MaxPercentageIncrease") else "before the end of the first window the change counts from the initial value")
-    limit("ChecksInFixedWindow.StepResponseCheck", "samples u: instants are known to samplePeriod and peaks to slope * samplePeriod")
-    limit("SignalAnalysis.StepResponse", "samples u: instants are known to samplePeriod and peaks to slope * samplePeriod", "the final value of the response itself is not offered as a target")
+    limit("ControlResponse.StepResponse.StepResponseCheck", "samples u: instants are known to samplePeriod and peaks to slope * samplePeriod")
+    limit("ControlResponse.StepResponse.StepResponse", "samples u: instants are known to samplePeriod and peaks to slope * samplePeriod", "the final value of the response itself is not offered as a target")
+    for c in ("TrackingResponse", "TrackingResponseCheck"):
+        limit("ControlResponse.ReferenceTracking." + c, "samples u and r: instants are known to samplePeriod and values to slope * samplePeriod; a pause of the movement shorter than samplePeriod is not seen",
+              "the path error covers the samples of the movement and those up to T_path after it: with the default T_path = 0 the last piece of the path that a late response follows after the end of the movement is not judged",
+              "the time lag has no meaning near rest and is evaluated at speedMin and above only")
+    limit("ControlResponse.ReferenceTracking.PathDistance", "the path is straight between two samples of r: on an arc of radius R at the speed v it deviates by up to (v*samplePeriod)^2/(8 R)",
+          "a window that holds two passes of a path near each other can find the wrong one and give a distance that is too small")
+    limit("ControlResponse.ReferenceTracking.OrientationError", "close to pi the angle is known to about 1e-8 rad only")
+    for c in ("DisturbanceResponse", "DisturbanceResponseCheck"):
+        limit("ControlResponse.DisturbanceRejection." + c, "samples u, yRef and d: instants are known to samplePeriod and peaks to slope * samplePeriod; a step of d that returns between two samples is not seen",
+              "a disturbance that changes gradually is seen only if it changes by the threshold between two samples")
     limit("ChecksInFixedWindow.StableSignal", "the derivative is filtered with the time constant Td: the rate is approximate, with an error of about 2*Td/window for slopes up to 1")
     limit("ChecksInFixedWindow_withFFT.Internal", "a direct call of fftScaled returns twice the amplitude of a line at half the sampling frequency")
     for c in ("WithinAbsoluteDomain", "WithinRelativeDomain", "MaxTotalHarmonicDistortion"):

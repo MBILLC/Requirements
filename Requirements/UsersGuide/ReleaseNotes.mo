@@ -78,6 +78,8 @@ The regression baselines and the tool-by-tool measurements are kept beside the l
     <td>Rising edges at the start of a phase count; <code>AfterUntil</code> refuses simultaneous edges; tests on Modelon Impact</td></tr>
 <tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_26_0\">0.26.0</a></td><td>2026-12-31</td>
     <td>The FFT blocks use <code>evaluationTime</code> in a tool without <code>terminal()</code>; the credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's</td></tr>
+<tr><td><a href=\"modelica://Requirements.UsersGuide.ReleaseNotes.Version_0_27_0\">0.27.0</a></td><td>not released yet</td>
+    <td>New package <code>ControlResponse</code>; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly</td></tr>
 </table>
 
 <p>
@@ -90,7 +92,8 @@ release are converted by <code>Resources/Scripts/Conversion/ConvertFromRequireme
 margins and counts: <code>conversion(noneFromVersion=\"0.23.1\")</code>. 0.25.0 changes no interface either, but it counts a
 rising edge at the start of a phase and refuses simultaneous edges in <code>AfterUntil</code>:
 <code>conversion(noneFromVersion=\"0.24.0\")</code>. 0.26.0 changes no interface; the FFT blocks now use the inner <code>printViolations</code>:
-<code>conversion(noneFromVersion=\"0.25.0\")</code>.
+<code>conversion(noneFromVersion=\"0.25.0\")</code>. 0.27.0 moves two blocks: models of 0.22.0 to 0.26.0 are converted by
+<code>Resources/Scripts/Conversion/ConvertFromRequirements_0.26.0.mos</code>, older ones by the script for 0.21.1.
 </p>
 
 <h4>Origin and rename (2026-09-14)</h4>
@@ -254,14 +257,14 @@ This release changes requirement semantics.
 
 <h4>0.10.0 &mdash; Step-response metrics</h4>
 <ul>
-<li> New block <a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">SignalAnalysis.StepResponse</a>
+<li> New block <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">SignalAnalysis.StepResponse</a>
      computes the running step-response metrics: overshoot, undershoot, rise time, delay time, settling
      time, steady-state error, damping ratio and decay ratio.
      <ul>
      <li>It detects steps, windows them, and interpolates level crossings between samples.</li>
      <li>It samples at half-periods. When the sample period equals the result grid, OpenModelica's CVODE stalls.</li>
      </ul></li>
-<li> New block <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>
+<li> New block <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>
      bounds one metric and outputs <code>Property</code> and <code>margin</code>.</li>
 <li> New enumerations <code>Types.StepTarget</code> and <code>Types.StepMetric</code>.</li>
 <li> New examples <a href=\"modelica://Requirements.Examples.Elementary.StepResponse\">Examples.Elementary.StepResponse</a>
@@ -435,6 +438,60 @@ See the release note of each version, linked in the table above.
 </html>"));
   end Summary2026;
 
+  class Version_0_27_0 "Version 0.27.0 (not released yet)"
+  extends Modelica.Icons.ReleaseNotes;
+
+    annotation (Documentation(info="<html>
+<ul>
+<li> <b>New package <a href=\"modelica://Requirements.ControlResponse\">ControlResponse</a></b> for requirements on the response of a control loop. The step-response blocks move there:
+     <code>SignalAnalysis.StepResponse</code> is now <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">ControlResponse.StepResponse.StepResponse</a>, and
+     <code>ChecksInFixedWindow.StepResponseCheck</code> is now <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">ControlResponse.StepResponse.StepResponseCheck</a>.
+     A conversion script renames them in a model. Parameters and connectors are unchanged. OpenModelica (1.28) does not rename a class that is used through an unqualified import
+     (<code>import Requirements.SignalAnalysis.*;</code>), nor links in documentation: change these by hand. Dymola does both.</li>
+<li> The conversion script for 0.21.1 and earlier now also replaces <code>Types.Event</code>, removed in 0.22.0, by <code>Boolean</code>.</li>
+<li> <b>Bug fix: <a href=\"modelica://Requirements.Verify.Requirement\">Verify.Requirement</a> counts the value at the instant of the
+     verdict.</b> A violation found exactly there, for example by an FFT or by a minimum duration missed at the end of the run, was in the
+     output <code>y</code> of the block but could be missing from the verdict. The value is taken after the event has settled: a violation
+     that the property leaves again within the same event does not count, at any instant. Verdicts can change in these two cases.
+     No parameter or connector changes.</li>
+<li> <b>Bug fix for Modelon Impact: a step of exactly <code>threshold</code> was not seen.</b> Impact compares with a tolerance, so
+     <code>StepResponse</code> opened no window and the requirement stayed untested. Steps above the threshold, and the default
+     <code>threshold = 0</code>, were not affected.</li>
+<li> <b>Bug fix: a load step on a loop with a standing offset could pass falsely.</b> With <code>target = Reference</code>, a loop without integral action rests away from its setpoint. A load that pushed it further away was
+     measured as if the setpoint had stepped, so its deviation did not count as overshoot. The block now compares the reference before and after the step. If only <code>r</code> stepped, the step is a disturbance: the overshoot is the
+     largest deviation from the reference since the step, and a bound in percent is <code>Undefined</code>.</li>
+<li> <b>Verdicts can change</b> for <code>target = Reference</code> when <code>r</code> steps, <code>yRef</code> does not and the response is away from <code>yRef</code> at the step: overshoot, and the percent bounds of overshoot, undershoot and
+     steady-state error. All other metrics and uses are unchanged. This includes a step of a plant input whose response is compared with a constant final value: the distance at the start now counts as deviation.
+     Use <code>target = Stepping</code>, or a <code>yRef</code> that steps with <code>r</code>, if that is not meant.</li>
+<li> New output <code>disturbance</code> of <code>StepResponse</code>.</li>
+<li> <b>New package <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection\">ControlResponse.DisturbanceRejection</a></b> for the deviation from the reference after a disturbance. <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponse\">DisturbanceResponse</a> computes
+     peak deviation, recovery time, residual deviation and return overshoot, and the peak deviation per unit step of the disturbance. <a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a> bounds one of them
+     (<a href=\"modelica://Requirements.Types.DisturbanceMetric\">Types.DisturbanceMetric</a>) and gives a Property and a margin. The disturbance is a step of a signal or a rising edge of a Boolean. The window after it must be stated.
+     For a step the smallest size that counts must be stated too (<code>threshold</code>): a model without it stops with an error.</li>
+<li> If the next disturbance comes before the response is back in its band, the recovery time is <code>Violated</code>. If the response was outside of its band before the disturbance, the output <code>outsideAtStart</code> says so.</li>
+<li> New partial block <a href=\"modelica://Requirements.Interfaces.PartialResponseWindowCheck\">Interfaces.PartialResponseWindowCheck</a>: the decision for one metric in the window after an event.</li>
+<li> New examples <a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection.LoadStep\">DisturbanceRejection.LoadStep</a>, a loop that follows its setpoint well and needs 151 s to recover from a load, and
+     <a href=\"modelica://Requirements.Examples.Elementary.DisturbanceRejection.LoadConnected\">DisturbanceRejection.LoadConnected</a>, a disturbance given by an event.</li>
+<li> <b>New package <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking\">ControlResponse.ReferenceTracking</a></b> for a response that follows a moving reference: a setpoint ramp, the speed or position of a servo, or a path in two or three dimensions.
+     <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.TrackingResponse\">TrackingResponse</a> finds the movements, from a Boolean or from the speed of the reference, and computes for each the tracking error, its root mean square, the time lag, the path, speed and
+     orientation error, and the overshoot and settling time at the end point. <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.TrackingResponseCheck\">TrackingResponseCheck</a> bounds one of them
+     (<a href=\"modelica://Requirements.Types.TrackingMetric\">Types.TrackingMetric</a>) and gives a Property and a margin.</li>
+<li> The path error is the distance to the reference path, whatever the timing (<a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.PathDistance\">PathDistance</a>). The path is searched from <code>lookBack</code> before to <code>lookAhead</code> after each instant, so
+     the verdict comes <code>lookAhead</code> later. A window that is too short only makes the error larger. The path error does not notice a response that is late but on its path: state a tracking error or a time lag beside it.</li>
+<li> A late tool still has the last piece of its path to go when the reference stops. With <code>T_path</code> the path error is judged for this much longer after the end of a movement, or until the next one starts.
+     The default 0 judges the movement only. The verdict comes <code>T_path</code> + <code>lookAhead</code> after the end.</li>
+<li> The angle between two frames is in <a href=\"modelica://Requirements.ControlResponse.ReferenceTracking.OrientationError\">OrientationError</a>.</li>
+<li> Each movement is judged by itself. A movement that is shorter than <code>settleTime</code> is not judged.</li>
+<li> New examples in <a href=\"modelica://Requirements.Examples.Elementary.ReferenceTracking\">Examples.Elementary.ReferenceTracking</a>: <code>RampLoop</code>, <code>ServoSpeed</code>, <code>MillingTable</code>, <code>DroneGust</code> and <code>RobotTool</code>. The two robots are those of the
+     Modelica Standard Library, extended.</li>
+<li> New unit types <a href=\"modelica://Requirements.Units.NonSI.TemperatureSlope_Kpmin\">Units.NonSI.TemperatureSlope_Kpmin</a> (heating and cooling rates in K/min) and <a href=\"modelica://Requirements.Units.NonSI.Velocity_mmps\">Velocity_mmps</a> (speeds of machine axes in mm/s), with the conversions
+     <a href=\"modelica://Requirements.Units.Conversions.from_Kpmin\">from_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.to_Kpmin\">to_Kpmin</a>, <a href=\"modelica://Requirements.Units.Conversions.from_mmps\">from_mmps</a> and <a href=\"modelica://Requirements.Units.Conversions.to_mmps\">to_mmps</a>.</li>
+<li> <code>Testing</code> has 644 tests and 71 refusal cases.</li>
+</ul>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end Version_0_27_0;
+
   class Version_0_26_0 "Version 0.26.0 (Dec. 31, 2026)"
   extends Modelica.Icons.ReleaseNotes;
 
@@ -544,8 +601,8 @@ The models are generated from a specification; <code>Testing/README.md</code> te
      once when check is true with the maximum duration already used up, including durationMax = 0.</li>
 <li> <a href=\"modelica://Requirements.TimeLocators.Every\">TimeLocators.Every</a> gives the correct output in the first
      interval when the simulation does not start at 0.</li>
-<li> <a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">StepResponse</a> and
-     <a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">StepResponseCheck</a>: from the second step
+<li> <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">StepResponse</a> and
+     <a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">StepResponseCheck</a>: from the second step
      on, the peak, undershoot, largest deviation and extrema no longer carry over from the previous step's window.</li>
 <li> StepResponse and StepResponseCheck: the rise time is 0 until the lower level is reached, so dead time no longer counts
      as rise time. A rise time whose upper level, or a delay time whose half change, is not reached when
@@ -1491,7 +1548,7 @@ the blocks on a shipped second-order matrix against its closed forms.
 <p>
 <b>Step-response metrics.</b> The classic control requirements -- overshoot, undershoot, rise time, delay
 time, settling time, steady-state error, damping ratio, decay ratio -- as blocks:
-<a href=\"modelica://Requirements.SignalAnalysis.StepResponse\">SignalAnalysis.StepResponse</a> computes the
+<a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponse\">SignalAnalysis.StepResponse</a> computes the
 running metrics of a response <code>u</code> after a step of a signal <code>r</code>, sampled at
 <code>samplePeriod</code> (at the half-periods, off a result grid of the same period): the step as a change of
 <code>r</code> between two samples (of at least <code>threshold</code>), its window to the next step or
@@ -1499,7 +1556,7 @@ running metrics of a response <code>u</code> after a step of a signal <code>r</c
 (<code>Types.StepTarget</code>), the peak and its instant, the level crossings interpolated between samples,
 the last exit from the settling band, the current deviation, the extrema beyond the target and the damping
 and decay ratios from them;
-<a href=\"modelica://Requirements.ChecksInFixedWindow.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>
+<a href=\"modelica://Requirements.ControlResponse.StepResponse.StepResponseCheck\">ChecksInFixedWindow.StepResponseCheck</a>
 bounds one metric (<code>Types.StepMetric</code>) and emits <code>Property</code> and <code>margin</code>:
 Undefined before the first step, Undecided from the step to the earliest sample the bound is provably met or
 broken, decided at the window's close otherwise, the margin following the running metric. Where the same metrics are

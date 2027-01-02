@@ -41,6 +41,7 @@ tool-by-tool measurements are kept beside the library (see `Requirements.UsersGu
 | 0.24.0 | 2026-12-29 | Tests that check the library against its definitions (package `Testing`), a credibility report, and the fixes of what the tests found |
 | 0.25.0 | 2026-12-30 | Rising edges at the start of a phase count; `AfterUntil` refuses simultaneous edges; tests on Modelon Impact |
 | 0.26.0 | 2026-12-31 | The FFT blocks use `evaluationTime` in a tool without `terminal()`; the credibility report shows the results of Modelon Impact, beside Dymola's and OpenModelica's |
+| 0.27.0 | not released yet | New package `ControlResponse`; the step-response blocks move there, with a conversion script; a load step on a loop with a standing offset is judged correctly; new blocks for disturbance rejection and reference tracking |
 
 Up to 0.21.1 no release needs a model conversion: each one declares
 `conversion(noneFromVersion=...)` for the version before it. One exception: from 0.8.0 on,
@@ -52,7 +53,9 @@ examples and removes unused classes: models of every earlier release are convert
 verdicts, margins and counts: `conversion(noneFromVersion="0.23.1")`. 0.25.0 changes no interface either, but it counts
 a rising edge at the start of a phase and refuses simultaneous edges in `AfterUntil`: `conversion(noneFromVersion="0.24.0")`.
 0.26.0 changes no interface; the FFT blocks
-now use the inner `printViolations`: `conversion(noneFromVersion="0.25.0")`.
+now use the inner `printViolations`: `conversion(noneFromVersion="0.25.0")`. 0.27.0 moves two
+blocks: models of 0.22.0 to 0.26.0 are converted by
+`Resources/Scripts/Conversion/ConvertFromRequirements_0.26.0.mos`, older ones by the script for 0.21.1.
 
 ---
 
@@ -231,6 +234,64 @@ This release changes requirement semantics.
 - The repository [MBILLC/Requirements](https://github.com/MBILLC/Requirements) is public;
   the User's Guide and the Contact page link to it.
 
+## 0.27.0 — Control response (not released yet)
+
+- **New package `ControlResponse`** for requirements on the response of a control loop. The step-response blocks move there:
+
+  | Until 0.26.0 | From 0.27.0 |
+  |---|---|
+  | `SignalAnalysis.StepResponse` | `ControlResponse.StepResponse.StepResponse` |
+  | `ChecksInFixedWindow.StepResponseCheck` | `ControlResponse.StepResponse.StepResponseCheck` |
+
+  A conversion script renames them in a model. Parameters and connectors are unchanged. OpenModelica (1.28) does not rename a class that is
+  used through an unqualified import (`import Requirements.SignalAnalysis.*;`), nor links in documentation: change these by hand. Dymola does both.
+- The conversion script for 0.21.1 and earlier now also replaces `Types.Event`, removed in 0.22.0, by `Boolean`.
+- **Bug fix: `Verify.Requirement` counts the value at the instant of the verdict.** A violation found exactly there, for example by an FFT
+  or by a minimum duration missed at the end of the run, was in the output `y` of the block but could be missing from the verdict. The
+  value is taken after the event has settled: a violation that the property leaves again within the same event does not count, at any
+  instant. Verdicts can change in these two cases. No parameter or connector changes.
+- **Bug fix for Modelon Impact: a step of exactly `threshold` was not seen.** Impact compares with a tolerance, so `StepResponse` opened no window
+  and the requirement stayed untested. Steps above the threshold, and the default `threshold = 0`, were not affected.
+- **Bug fix: a load step on a loop with a standing offset could pass falsely.** With `target = Reference`, a loop without integral
+  action rests away from its setpoint. A load that pushed it further away was measured as if the setpoint had stepped, so its deviation
+  did not count as overshoot. Example: proportional gain 4, setpoint 1, a load of 2: the deviation grows from 0.2 to 0.6, and a
+  bound of 0.25 was reported as satisfied. The block now compares the reference before and after the step. If only `r` stepped, the
+  step is a disturbance: the overshoot is the largest deviation from the reference since the step, and a bound in percent is `Undefined`.
+- **Verdicts can change** for `target = Reference` when `r` steps, `yRef` does not and the response is away from `yRef` at the step:
+  overshoot, and the percent bounds of overshoot, undershoot and steady-state error. All other metrics and all other uses are unchanged.
+  This includes a step of a plant input whose response is compared with a constant final value: the distance at the start
+  now counts as deviation. Use `target = Stepping`, or a `yRef` that steps with `r`, if that is not meant.
+- New output `disturbance` of `StepResponse`.
+- **New package `ControlResponse.DisturbanceRejection`** for the deviation from the reference after a disturbance. `DisturbanceResponse`
+  computes peak deviation, recovery time, residual deviation and return overshoot, and the peak deviation per unit step of the
+  disturbance. `DisturbanceResponseCheck` bounds one of them (`Types.DisturbanceMetric`) and gives a Property and a margin. The
+  disturbance is a step of a signal or a rising edge of a Boolean. The window after it must be stated.
+  For a step the smallest size that counts must be stated too (`threshold`): a model without it stops with an error.
+- If the next disturbance comes before the response is back in its band, the recovery time is `Violated`. If the response was outside
+  of its band before the disturbance, the output `outsideAtStart` says so.
+- New partial block `Interfaces.PartialResponseWindowCheck`: the decision for one metric in the window after an event.
+- New examples `Examples.Elementary.DisturbanceRejection.LoadStep`, a loop that follows its setpoint well and needs 151 s to recover
+  from a load, and `LoadConnected`, a disturbance given by an event.
+- **New package `ControlResponse.ReferenceTracking`** for a response that follows a moving reference: a setpoint ramp, the speed or
+  position of a servo, or a path in two or three dimensions. `TrackingResponse` finds the movements, from a Boolean or from the speed of
+  the reference, and computes for each the tracking error, its root mean square, the time lag, the path, speed and orientation error,
+  and the overshoot and settling time at the end point. `TrackingResponseCheck` bounds one of them (`Types.TrackingMetric`) and gives a
+  Property and a margin.
+- The path error is the distance to the reference path, whatever the timing (`PathDistance`). The path is searched from `lookBack` before
+  to `lookAhead` after each instant, so the verdict comes `lookAhead` later. A window that is too short only makes the error larger. The
+  path error does not notice a response that is late but on its path: state a tracking error or a time lag beside it.
+- A late tool still has the last piece of its path to go when the reference stops. With `T_path` the path error is judged for this much
+  longer after the end of a movement, or until the next one starts. The default 0 judges the movement only. The verdict comes `T_path` +
+  `lookAhead` after the end.
+- The angle between two frames is in `OrientationError`.
+- Each movement is judged by itself. A movement that is shorter than `settleTime` is not judged.
+- New examples in `Examples.Elementary.ReferenceTracking`: `RampLoop`, `ServoSpeed`, `MillingTable`, `DroneGust` and `RobotTool`. The
+  two robots are those of the Modelica Standard Library, extended.
+- New unit types `Units.NonSI.TemperatureSlope_Kpmin` (heating and cooling rates in K/min) and `Velocity_mmps` (speeds of machine axes in
+  mm/s), with the conversions `Units.Conversions.from_Kpmin`, `to_Kpmin`, `from_mmps` and `to_mmps`.
+- `Testing` has 644 tests and 71 refusal cases.
+
+---
 ## 0.26.0 — FFT blocks at a fixed instant, and Modelon Impact in the credibility report
 
 **The FFT blocks now evaluate a partly filled buffer in Modelon Impact too, and the credibility report shows the results of Modelon Impact, the platform on which the library is mainly developed.**

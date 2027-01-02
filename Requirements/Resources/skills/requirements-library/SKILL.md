@@ -229,7 +229,9 @@ library".
    `Interfaces.PartialCheck` (most of `ChecksInFixedWindow`) has the Boolean input `condition`,
    the Boolean `check`, the `Property` output `y` and the `margin` output. Others differ:
    `ChecksInFixedWindow.WithinDomain` takes `point[2]` and outputs `distance`;
-   `ChecksInFixedWindow.StepResponseCheck` takes the response `u` and the stepping signal `r`;
+   `ControlResponse.StepResponse.StepResponseCheck` takes the response `u` and the stepping signal `r`;
+   `ControlResponse.DisturbanceRejection.DisturbanceResponseCheck` takes `u`, the reference `yRef` and the disturbance `d` (or `event`);
+   `ControlResponse.ReferenceTracking.TrackingResponseCheck` takes the vectors `u[n]` and `r[n]` (and `moving`, or a `speedMin`);
    the sliding-window blocks have no `condition`, and some output a Boolean `y` (section 3).
    Read the block before you wire it.
    - **A band on one Real signal** ("shall stay within 20 to 24 degC while ..."):

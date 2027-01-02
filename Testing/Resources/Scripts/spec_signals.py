@@ -146,7 +146,8 @@ ZETA = repr(z(2.0))
 GEO = ("Referent: the metrics of a polygonal response, read off its corner points. The response undershoots to -0.2, reaches the target 1 at 2 s, and "
        "has the extrema 0.4, 0.2 and 0.1 beyond it. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: "
        "the stated tolerance is 0.02 in the metric's unit (2 in percent).")
-s = Suite(FW, "StepResponseCheck", "Requirements.ChecksInFixedWindow.StepResponseCheck", GEO + " The second step of r gets no response.")
+CO = "ControlResponse"
+s = Suite(CO, "StepResponseCheck", "Requirements.ControlResponse.StepResponse.StepResponseCheck", GEO + " The second step of r gets no response.")
 
 
 def step(metric, bound, ycheck, v1, v2, percent=True, u=RESP, r=STEP2, sign=-1, stop=11, tol="0.02", m2=None, **par):
@@ -158,7 +159,7 @@ def step(metric, bound, ycheck, v1, v2, percent=True, u=RESP, r=STEP2, sign=-1, 
     m = lambda v: repr((b - float(v) if sign < 0 else float(v) - b) / float(d["scale"]))
     A1, A2 = "time > 5.02 and time < 6", "time > 10.02"
     c = [stim("u_", u, "The response"), stim("r_", r, "The stepping signal"),
-         Comp("Requirements.ChecksInFixedWindow.StepResponseCheck", "dut", d, "Block under test", 1),
+         Comp("Requirements.ControlResponse.StepResponse.StepResponseCheck", "dut", d, "Block under test", 1),
          Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *ycheck)}, "The verdict against its definition", 2),
          const("value1", "dut.value", repr(float(v1)), tol, A1), const("value2", "dut.value", repr(float(v2)), tol, A2),
          const("margin1", "dut.margin", m(v1), tol, A1), const("margin2", "dut.margin", m2 or m(v2), tol, A2)]
@@ -241,7 +242,7 @@ sv("Scale", "Margin in units of a scale of 10", P1 + "<code>Base</code>: the mar
 def extra(name, desc, role, d, ystim, checks, more=(), decl="", eq="", stop=11, passed=None):
     base = dict(u=R("u_.y"), r=R("r_.y"), samplePeriod=R("0.01"))
     base.update(d)
-    s.model(name, desc, role, [*ystim, Comp("Requirements.ChecksInFixedWindow.StepResponseCheck", "dut", base, "Block under test", 1),
+    s.model(name, desc, role, [*ystim, Comp("Requirements.ControlResponse.StepResponse.StepResponseCheck", "dut", base, "Block under test", 1),
             Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *checks)}, "The verdict against its definition", 2), *more], stop, decl=decl, eq=eq, passed=passed)
 
 
@@ -253,6 +254,23 @@ extra("Disturbance", "A disturbance step against a constant reference has no bas
 extra("DisturbanceAbsolute", "The peak deviation of 1 against an absolute bound of 0.5", P1 + "<code>Disturbance</code> for <code>boundIsPercent</code>",
       dict(target=R(ST + "Reference"), yRef=1, metric=R(SM + "Overshoot"), bound=fr("0.5"), boundIsPercent=False, T_window=4), DIST,
       [(0, 4), (1, 2), ("1.5", 1)], stop=6)
+# a P loop (gain 4, plant gain 1) rests at 0.8 for the setpoint 1; a load of 2 takes it to (4 - 2)/5 = 0.4
+REFT = dict(target=R(ST + "Reference"), metric=R(SM + "Overshoot"), T_window=4)
+LOAD = [stim("u_", poly((1, "0.8"), ("1.8", "0.4")), "A P loop with a standing offset of 0.2, pushed further away by a load"), stim("r_", PWL((0, 0), (1, 2)), "The load")]
+peak = lambda v, a=5: [const("valueCheck", "dut.value", repr(float(v)), "0.02", f"time > {a} + 0.02")]
+extra("DisturbanceWithOffset", "A load step on a loop that rests 0.2 from its setpoint: the peak deviation of 0.6 exceeds the bound of 0.25", P1 + "<code>SetpointStepWithReference</code> for the change of <code>yRef</code>: "
+      "the setpoint did not step, so the deviation counts although it is opposite to the change that the target asks for",
+      dict(REFT, yRef=1, bound=fr("0.25"), boundIsPercent=False), LOAD, [(0, 4), (1, 2), ("1.1", 1)], peak("0.6"), stop=6)
+extra("DisturbanceWithOffsetPercent", "The same load step with a bound in percent: a disturbance has no base for a percent", P1 + "<code>DisturbanceWithOffset</code> for <code>boundIsPercent</code>: Undefined",
+      dict(REFT, yRef=1, bound=50), LOAD, [(0, 4)], stop=6)
+extra("DisturbanceMovingReference", "The same load step while the setpoint rises by 0.01 per second: a slow change of the setpoint is no step",
+      P1 + "<code>SetpointStepWithReference</code> for the size of the change of <code>yRef</code>", dict(REFT, yRef=R("1 + 0.01*(time - 1)"), bound=fr("0.25"), boundIsPercent=False), LOAD, [(0, 4), (1, 2), ("1.1", 1)], stop=6)
+extra("DisturbanceTowardsTarget", "A load that moves the response from 0.8 to 0.9: the largest deviation is the one before the load, 0.2", P1 + "<code>DisturbanceWithOffset</code> for the side of the largest deviation: it counts from the step on",
+      dict(REFT, yRef=1, bound=fr("0.15"), boundIsPercent=False), [stim("u_", poly((1, "0.8"), ("1.8", "0.9")), "The response moves towards the target"), stim("r_", PWL((0, 0), (1, 2)), "The load")],
+      [(0, 4), (1, 1)], peak("0.2"), stop=6)
+extra("SetpointStepWithReference", "The setpoint steps and is the reference too: the overshoot of 40 % keeps its bound of 50 %", P1 + "<code>DisturbanceWithOffset</code>: the same metrics as in <code>Base</code>",
+      dict(REFT, yRef=R("r_.y"), bound=50), [stim("u_", RESP, "The response"), stim("r_", PWL((0, 0), (1, 1)), "The setpoint")], [(0, 4), (1, 2), (5, 3)],
+      [const("valueCheck", "dut.value", "40.0", "2.1", "time > 5.02")], stop=6)
 two = [stim("u_", RESP, "The response"), stim("r_", STEP2, "The stepping signal")]
 seen = ("  discrete Integer nSatisfied(start=0, fixed=true) \"Number of times the verdict became Satisfied\";\n"
         "  discrete Integer nViolated(start=0, fixed=true) \"Number of times the verdict became Violated\";\n")
@@ -267,6 +285,8 @@ extra("NextStepBeforeWindowEnds", "A window of 8 s is closed by the next step af
       passed="yCheck.passed and nSatisfied == 1 and nViolated == 1")
 extra("BelowThreshold", "Steps of 1 are ignored with a threshold of 1.5", P1 + "<code>Base</code> for <code>threshold</code>: no step, so Undefined",
       dict(metric=R(SM + "Overshoot"), bound=50, threshold=fr("1.5")), two, [(0, 4)])
+extra("AtThreshold", "Steps of 1 with a threshold of 1: a step of exactly the threshold counts", P1 + "<code>BelowThreshold</code> for the threshold itself",
+      dict(metric=R(SM + "Overshoot"), bound=50, T_window=4, threshold=1), two, [(0, 4), (1, 2), (5, 3), (6, 2), (10, 3)])
 extra("NoMargin", "No margin output", P1 + "<code>Base</code> for <code>computeMargin</code>", dict(metric=R(SM + "Overshoot"), bound=50, T_window=4, computeMargin=False),
       two, [(0, 4), (1, 2), (5, 3), (6, 2), (10, 3)], decl="  Requirements.Interfaces.MarginOutput margin \"Must have no other equation\";", eq="  connect(dut.margin, margin);\n  margin = 0;\n")
 # one sample per second, so that a value lies exactly on its bound at one sample; the first step is seen at 1.5 s
@@ -294,23 +314,23 @@ for d, a, b in (("metric Overshoot: rho < 0", "OvershootExceeded", "Base"), ("me
                 ("metric DecayRatio: neClosed >= 3", "DecayRatioEarly", "DecayRatioExceeded"), ("metric DecayRatio: decay > bound", "DecayRatioEarly", "DecayRatio"),
                 ("boundIsPercent", "SteadyStateError", "SteadyStateErrorAbsolute"), ("no base", "Disturbance", "Base"),
                 ("T_window > 0", "Base", "ClosedByNextStep"), ("closed by a step", "NextStepBeforeWindowEnds", "Base"),
-                ("|change of r| > threshold", "Base", "BelowThreshold"), ("bandIsFraction", "SettlingTime", "SettlingBandAbsolute"),
-                ("target == Reference", "DisturbanceAbsolute", "Base"), ("computeMargin", "Base", "NoMargin")):
+                ("|change of r| >= threshold", "AtThreshold", "BelowThreshold"), ("bandIsFraction", "SettlingTime", "SettlingBandAbsolute"),
+                ("target == Reference", "DisturbanceAbsolute", "Base"), ("yRef stepped with r", "SetpointStepWithReference", "DisturbanceWithOffset"), ("computeMargin", "Base", "NoMargin")):
     s.decide("early decision" if d.startswith("metric") else "window and base", d, C(a), C(b))
 
-SA = "SignalAnalysis"
-s = Suite(SA, "StepResponse", "Requirements.SignalAnalysis.StepResponse", GEO)
+s = Suite(CO, "StepResponse", "Requirements.ControlResponse.StepResponse.StepResponse", GEO)
 
 
-def resp(u, r, vals, ints, d=None, on=(1, 5)):
+def resp(u, r, vals, ints, d=None, on=(1, 5), dist=((0, False),)):
     A = "time > 5.02" if on[1] == 5 else f"time > {on[1]} + 0.02"
     m = dict(u=R("u_.y"), r=R("r_.y"), samplePeriod=R("0.01"), T_window=4, band=fr("0.05"))
     m.update(d or {})
     return [stim("u_", u, "The response"), stim("r_", r, "The stepping signal"),
-            Comp("Requirements.SignalAnalysis.StepResponse", "dut", m, "Block under test", 1),
+            Comp("Requirements.ControlResponse.StepResponse.StepResponse", "dut", m, "Block under test", 1),
             *[const(k + "Check", "dut." + k, v, "0.02", A) for k, v in vals.items()],
             *[Comp(CI, k + "Check", {"actual": R("dut." + k), **tl("I", *v)}, f"Output {k}", 2) for k, v in ints.items()],
-            Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (on[0], True), (on[1], False))}, "The window", 2)]
+            Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (on[0], True), (on[1], False))}, "The window", 2),
+            Comp(CB, "disturbanceCheck", {"actual": R("dut.disturbance"), **tl("B", *dist)}, "Only r stepped", 2)]
 
 
 ONE = PWL((0, 0), (1, 1))
@@ -344,13 +364,522 @@ s.variant("StronglyDamped", "The second extremum is a quarter of the first: damp
 s.variant("DisturbanceWithRipple", "A disturbance of 1 against a constant reference, then a ripple of half the smallest peak that counts", P1 + "<code>OneExtremum</code> for <code>e &lt; -peakFraction*base</code>: "
           "the peak stays the only extremum, counted when the window closes; the base is the largest deviation, because the target does not change",
           resp(poly((1, 1), (2, 2), (3, 1), ("3.1", "0.9995"), ("3.2", "1.0005"), ("3.3", 1)), ONE, {**FLAT, "y0": 1, "deltaY": 0, "overshoot": 1, "tPeak": 2, "tLevel1": 1, "tHalf": 1, "tLevel2": 1,
-               "riseTime": 0, "delayTime": 0, "settlingTime": "1.85", "a1": 1}, dict(N, nExtrema=[(0, 0), (5, 1)]), dict(target=R(ST + "Reference"), yRef=1, band=fr("0.15"), bandIsFraction=False)), 6)
+               "riseTime": 0, "delayTime": 0, "settlingTime": "1.85", "a1": 1}, dict(N, nExtrema=[(0, 0), (5, 1)]), dict(target=R(ST + "Reference"), yRef=1, band=fr("0.15"), bandIsFraction=False), dist=((0, False), (1, True))), 6)
+s.variant("DisturbanceWithOffset", "A load moves the response of a P loop from 0.8 to 0.4 while its reference stays at 1", P1 + "<code>DisturbanceWithRipple</code> for the change <code>deltaY</code> of 0.2: the overshoot is the peak deviation of 0.6",
+          resp(poly((1, "0.8"), ("1.8", "0.4")), ONE, {**FLAT, "y0": "0.8", "deltaY": "0.2", "overshoot": "0.6", "undershoot": "0.4", "tPeak": "1.8", "tLevel1": -1, "tHalf": -1, "tLevel2": -1,
+               "riseTime": 0, "delayTime": 4, "settlingTime": 4, "error": "0.6"}, dict(N, nExtrema=[(0, 0)]), dict(target=R(ST + "Reference"), yRef=1), dist=((0, False), (1, True))), 6)
+s.decide("disturbance", "the reference did not step", C("DisturbanceWithOffset"), C("SetpointStep"))
+s.variant("SetpointStep", "The setpoint is the reference and steps with r", P1 + "<code>DisturbanceWithOffset</code> for the change of the reference: the same metrics as in <code>Base</code>",
+          resp(RESP, ONE, V, N, dict(target=R(ST + "Reference"), yRef=R("r_.y"))), 6)
 s.decide("damping ratio", "nExtrema >= 2", C("Base"), C("OneExtremum"))
 s.decide("damping ratio", "nExtrema == 1", C("OneExtremum"), C("Monotone"))
 s.decide("orientation", "deltaY > 0", C("Base"), C("Negative"))
 s.decide("band", "bandIsFraction", C("Base"), C("Levels"))
 
-# ---- the other blocks of SignalAnalysis ------------------------------------------------------------------------------
+# ---- Disturbance rejection ------------------------------------------------------------------------------------------
+DR = "Requirements.ControlResponse.DisturbanceRejection."
+DM = "Requirements.Types.DisturbanceMetric."
+# reference 1: falls to 0.2 at 1.4 s, passes 1 at 2.2 s, returns past it to 1.3 at 2.5 s, rests at 0.98 from 3.2 s on.
+# |e| <= 0.1 holds from 2.1 s to 2.3 s and from 2.9 s on
+DIP = poly((1, 1), ("1.4", "0.2"), ("2.2", 1), ("2.5", "1.3"), ("3.1", 1), ("3.2", "0.98"))
+LOADS = PWL((0, 0), (1, 2), (6, 3))
+GEOD = ("Referent: the deviation of a polygonal response from its reference, read off the corner points. After the disturbance at 1 s the response falls 0.8 below its reference 1, returns past it by 0.3 and rests "
+        "0.02 below it. It is within 0.1 of the reference from 2.1 s to 2.3 s and from 2.9 s on. The block samples every 10 ms, so an instant is known to 10 ms and a peak to slope * 10 ms: the stated tolerance is 0.025.")
+s = Suite(CO, "DisturbanceResponseCheck", DR + "DisturbanceResponseCheck", GEOD + " The second disturbance at 6 s gets no response.")
+
+
+def rej(metric, bound, u=DIP, d=LOADS, yref=1, **par):
+    m = dict(u=R("u_.y"), yRef=yref if isinstance(yref, R) else R(lit(fr(yref))), d=R("d_.y"), metric=R(DM + metric), bound=bound, T_window=4, band=fr("0.1"), threshold=fr("0.5"), samplePeriod=R("0.01"))
+    m.update(par)
+    return [stim("u_", u, "The response"), stim("d_", d, "The disturbance"), Comp(DR + "DisturbanceResponseCheck", "dut", m, "Block under test", 1)]
+
+
+def rejection(name, desc, role, comps, ycheck, vals=(), stop=11, more=(), scale=1, **kw):
+    """vals: (from, to, value, margin) of the metric after a window."""
+    c = [*comps, Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *ycheck)}, "The verdict against its definition", 2)]
+    for i, (a, b, v, m) in enumerate(vals, 1):
+        on = f"time > {a} + 0.02 and time < {b}"
+        c += [const(f"value{i}", "dut.value", repr(float(v)), "0.025", on), const(f"margin{i}", "dut.margin", repr(float(m)), repr(0.025 / scale), on)]
+    s.model(name, desc, role, [*c, *more], stop, **kw)
+
+
+def W2(*first, second=(10, 3)):
+    """Undefined, Undecided from the first disturbance, the decision; the same after the second disturbance."""
+    return [(0, 4), (1, 2), first, (6, 2), second]
+
+
+rejection("Base", "The peak deviation of 0.8 keeps its bound of 1", "decided when the window closes", rej("PeakDeviation", 1), W2(5, 3), [(5, 6, "0.8", "0.2"), (10, 12, "0.02", "0.98")])
+rejection("PeakExceeded", "The peak deviation of 0.8 exceeds its bound of 0.6", P1 + "<code>Base</code>: Violated as soon as 0.6 is passed; the margin follows the peak after that",
+          rej("PeakDeviation", fr("0.6")), W2("1.3", 1), [(5, 6, "0.8", "-0.2"), (10, 12, "0.02", "0.58")])
+rejection("RecoveryTime", "Recovered to within 0.1 after 1.9 s, bound 2.5 s", P1 + "<code>RecoveryTimeExceeded</code>: decided only at the close, because the response must stay in the band",
+          rej("RecoveryTime", fr("2.5")), W2(5, 3), [(5, 6, "1.9", "0.6"), (10, 12, 0, "2.5")])
+rejection("RecoveryTimeExceeded", "Recovered to within 0.1 after 1.9 s, bound 1.5 s", P1 + "<code>RecoveryTime</code>: Violated when the response is outside of the band after the bound",
+          rej("RecoveryTime", fr("1.5")), W2("2.5", 1), [(5, 6, "1.9", "-0.4"), (10, 12, 0, "1.5")])
+rejection("RecoveryLeavesAgain", "In the band at the bound of 1.2 s, but outside again from 1.3 s on", P1 + "<code>RecoveryTimeExceeded</code> for the state at the bound: a response that passes through the band has not recovered",
+          rej("RecoveryTime", fr("1.2")), W2("2.3", 1), [(5, 6, "1.9", "-0.7")])
+rejection("RecoveryNever", "The response stays 0.5 away, and the window closes before the bound of 5 s has passed", P1 + "<code>RecoveryTime</code> for the band at the close: Violated with margin -bound, although the running value is below the bound",
+          rej("RecoveryTime", 5, poly((1, 1), ("1.5", "0.5")), PWL((0, 0), (1, 2))), [(0, 4), (1, 2), (5, 1)], [(5, 12, 4, -5)], 7)
+rejection("ResidualDeviation", "The residual deviation of 0.02 keeps its bound of 0.05", P1 + "<code>ResidualDeviationExceeded</code>: a larger deviation before the close decides nothing",
+          rej("ResidualDeviation", fr("0.05")), W2(5, 3), [(5, 6, "0.02", "0.03"), (10, 12, "0.02", "0.03")])
+rejection("ResidualDeviationExceeded", "The response rests 0.2 away, bound 0.05", P1 + "<code>ResidualDeviation</code>: Violated at the close",
+          rej("ResidualDeviation", fr("0.05"), poly((1, 1), ("1.4", "0.2"), (2, "0.8")), PWL((0, 0), (1, 2))), [(0, 4), (1, 2), (5, 1)], [(5, 12, "0.2", "-0.15")], 7)
+rejection("ReturnOvershoot", "The response returns past the reference by 0.3, bound 0.4", P1 + "<code>ReturnOvershootExceeded</code>: the first excursion of 0.8 does not count",
+          rej("ReturnOvershoot", fr("0.4")), W2(5, 3), [(5, 6, "0.3", "0.1"), (10, 12, 0, "0.4")])
+rejection("ReturnOvershootExceeded", "The response returns past the reference by 0.3, bound 0.2", P1 + "<code>ReturnOvershoot</code>: Violated as soon as 0.2 is passed",
+          rej("ReturnOvershoot", fr("0.2")), W2("2.4", 1), [(5, 6, "0.3", "-0.1"), (10, 12, 0, "0.2")])
+rejection("Scale", "Margin in units of a scale of 10", P1 + "<code>Base</code>: the margin is a tenth", rej("PeakDeviation", 1, scale=10), W2(5, 3), [(5, 6, "0.8", "0.02")], scale=10)
+rejection("NoMargin", "No margin output", P1 + "<code>Base</code> for <code>computeMargin</code>", rej("PeakDeviation", 1, computeMargin=False), W2(5, 3),
+          decl="  Requirements.Interfaces.MarginOutput margin \"Must have no other equation\";", eq="  connect(dut.margin, margin);\n  margin = 0;\n")
+rejection("BelowThreshold", "Steps of 2 and 1 with a threshold of 1.5: the second is no disturbance", P1 + "<code>Base</code> for <code>threshold</code>: the decision of the first window stays",
+          rej("PeakDeviation", 1, threshold=fr("1.5")), [(0, 4), (1, 2), (5, 3)], [(5, 11, "0.8", "0.2")])
+rejection("AtThreshold", "Steps of 2 and 1 with a threshold of 1: a step of exactly the threshold counts", P1 + "<code>BelowThreshold</code> for the threshold itself", rej("PeakDeviation", 1, threshold=1), W2(5, 3))
+rejection("MovingReference", "The reference rises by 0.1 per second and the response with it", P1 + "<code>Base</code>: the deviation counts from the current reference, so nothing changes",
+          rej("PeakDeviation", 1, u=PWL(*[(a, b + fr("0.1") * a, c + fr("0.1")) for a, b, c in DIP.seg]), yref=R("1 + 0.1*time")), W2(5, 3), [(5, 6, "0.8", "0.2"), (10, 12, "0.02", "0.98")])
+rejection("OutsideAtStart", "A P loop (gain 4) rests at 0.8 for the reference 1; a load of 2 takes it to 0.4", P1 + "<code>Base</code> for the band at the start: judged, and flagged",
+          rej("PeakDeviation", fr("0.25"), poly((1, "0.8"), ("1.8", "0.4")), PWL((0, 0), (1, 2))), [(0, 4), (1, 2), ("1.1", 1)], [(5, 12, "0.6", "-0.35")], 7,
+          [Comp(CB, "startCheck", {"actual": R("dut.outsideAtStart"), **tl("B", (0, False), (1, True))}, "The flag", 2)])
+rejection("RunEndsEarly", "The run ends inside the window", P1 + "<code>Base</code> for the end of the window: Undecided, so the requirement is untested", rej("PeakDeviation", 1), [(0, 4), (1, 2)], stop=4)
+rejection("ViolatedBeforeEnd", "The run ends inside the window after the bound was exceeded", P1 + "<code>RunEndsEarly</code>: a violation already proven stands", rej("PeakDeviation", fr("0.6")), [(0, 4), (1, 2), ("1.3", 1)], stop=4)
+NOD = PWL((0, 0))
+
+
+def rejev(name, desc, role, ev, ycheck, vals=(), **kw):
+    c = rej("PeakDeviation", 1, d=NOD, useEvent=True, event=R("event_.y"))
+    del c[2].mods["d"], c[2].mods["threshold"]
+    rejection(name, desc, role, [c[0], stim("event_", ev, "The event"), c[2]], ycheck, vals, **kw)
+
+
+rejev("Event", "The rising edge of a Boolean starts the window; its falling edge at 2 s does not", P1 + "<code>Base</code> for <code>useEvent</code>: the same verdict without a step, and no threshold is asked for", Bool(0, 1, 2, 6), W2(5, 3), [(5, 6, "0.8", "0.2"), (10, 12, "0.02", "0.98")])
+rejev("ShortEvent", "The Boolean is true for 1 ms, between two samples", P1 + "<code>Event</code>: an event shorter than the sampling period is not missed", Bool(0, "1.001", "1.002"), [(0, 4), (1, 2), (5, 3)], [(5, 11, "0.8", "0.2")])
+rejev("EventFromStart", "The Boolean is true from the start and becomes true again at 6 s", P1 + "<code>Event</code> for the edge: a Boolean that is true at the start is no event", Bool(1, 3, 6), [(0, 4), (6, 2), (10, 3)], [(10, 12, "0.02", "0.98")])
+# the next disturbance closes the window: its decision lasts one sample and is counted
+CUT = "yCheck.passed and nSatisfied == %d and nViolated == %d"
+cutd = lambda a, *more: PWL((0, 0), (1, 1), *[(x, i + 2) for i, x in enumerate((a, *more))])
+rejection("CutShort", "The next disturbance comes at 2 s, before the response is back in the band", P1 + "<code>CutShortRecovered</code> for the band at the next disturbance: Violated, although the bound of 3 s has not passed",
+          rej("RecoveryTime", 3, d=cutd(2)), [(0, 4), (1, 2), (6, 3)], stop=7, decl=seen, eq=SEQ, passed=CUT % (1, 1))
+rejection("CutShortRecovered", "The next disturbance comes at 2.2 s, with the response in the band", P1 + "<code>CutShort</code>: Satisfied with what was seen until then", rej("RecoveryTime", 3, d=cutd("2.2")),
+          [(0, 4), (1, 2), ("6.2", 3)], stop=7, decl=seen, eq=SEQ, passed=CUT % (2, 0))
+rejection("CutShortPeak", "As CutShort, with the peak deviation bounded", P1 + "<code>CutShort</code> for the metric: the band matters for the recovery time only", rej("PeakDeviation", 1, d=cutd(2)), [(0, 4), (1, 2), (6, 3)], stop=7,
+          decl=seen, eq=SEQ, passed=CUT % (2, 0))
+# one sample per second, values exactly on the bound; the disturbance is seen at 1.5 s
+SLOWD = dict(samplePeriod=1, T_window=8)
+D1 = PWL((0, 0), (1, 1))
+rejection("PeakAtBound", "The deviation is exactly the bound at 2.5 s and beyond it at 3.5 s", P1 + "<code>PeakExceeded</code> for <code>value &gt; bound</code>: a value on the bound decides nothing yet",
+          rej("PeakDeviation", fr("0.5"), PWL((0, 1), (2, "0.5"), (3, 0)), D1, **SLOWD), [(0, 4), ("1.5", 2), ("3.5", 1)])
+rejection("PeakEqualsBound", "The deviation is exactly the bound to the end of the window", P1 + "<code>PeakAtBound</code> at the close: the bound itself is allowed", rej("PeakDeviation", fr("0.5"), PWL((0, 1), (2, "0.5")), D1, **SLOWD),
+          [(0, 4), ("1.5", 2), ("9.5", 3)])
+rejection("PeakAtClose", "The bound is passed only at the sample that closes the window", P1 + "<code>PeakEqualsBound</code>: the last sample of the window counts", rej("PeakDeviation", fr("0.5"), PWL((0, 1), (2, "0.5"), (9, "0.25")), D1, **SLOWD),
+          [(0, 4), ("1.5", 2), ("9.5", 1)], [("9.5", 12, "0.75", "-0.25")], stop=12)
+rejection("ResidualAtClose", "The deviation grows beyond the bound only at the sample that closes the window", P1 + "<code>PeakAtClose</code> for the metric: the residual deviation is the one at that sample",
+          rej("ResidualDeviation", fr("0.5"), PWL((0, 1), (2, "0.5"), (9, "0.25")), D1, **SLOWD), [(0, 4), ("1.5", 2), ("9.5", 1)], [("9.5", 12, "0.75", "-0.25")], stop=12)
+rejection("ReturnAtClose", "The response passes the reference only at the sample that closes the window", P1 + "<code>PeakAtClose</code> for the metric", rej("ReturnOvershoot", fr("0.125"), PWL((0, 1), (2, "0.5"), (9, "1.25")), D1, **SLOWD),
+          [(0, 4), ("1.5", 2), ("9.5", 1)], [("9.5", 12, "0.25", "-0.125")], stop=12)
+rejection("LeavesBandAtClose", "The response leaves the band only at the sample that closes the window", P1 + "<code>OnBandEdge</code> for the band at the close: Violated, although the bound is longer than the window",
+          rej("RecoveryTime", 9, PWL((0, 1), (9, "0.5")), D1, **SLOWD), [(0, 4), ("1.5", 2), ("9.5", 1)], [("9.5", 12, 8, -9)], stop=12)
+rejection("OnBandEdge", "The response rests exactly on the edge of its band", P1 + "<code>RecoveryNever</code> for <code>|e| &lt;= band</code>: the edge belongs to the band", rej("RecoveryTime", 3, PWL((0, 1), (2, "0.5"), (3, "0.75")), D1, band=fr("0.25"), **SLOWD),
+          [(0, 4), ("1.5", 2), ("9.5", 3)])
+rejection("RecoveryAtBound", "Outside at the sample exactly 2 s after the disturbance, on the reference one sample later", P1 + "<code>OnBandEdge</code>: the crossing lies between the samples, 2.8 s after the disturbance and beyond the bound of 2 s",
+          rej("RecoveryTime", 2, PWL((0, 1), (2, "0.5"), (4, 1)), D1, **SLOWD), [(0, 4), ("1.5", 2), ("4.5", 1)])
+rejection("BoundIsWindow", "The bound is the window itself, and the response is outside of the band to the end", P1 + "<code>RecoveryNever</code> for a running value on the bound: Violated all the same",
+          rej("RecoveryTime", 8, PWL((0, 1), (2, "0.5")), D1, **SLOWD), [(0, 4), ("1.5", 2), ("9.5", 1)], [("9.5", 12, 8, -8)], stop=12)
+rejection("DisturbanceEverySample", "Two disturbances at two samples in a row", P1 + "<code>CutShort</code>: each window gets its own decision, the second at the sample after the one that closed the first", rej("PeakDeviation", fr("0.5"), PWL((0, 1), (2, 0)), PWL((0, 0), (1, 1), (2, 2)), **SLOWD),
+          [(0, 4), ("1.5", 2), ("2.5", 3), ("3.5", 1)], stop=12)
+for d, a, b in (("value > bound, peak", "PeakExceeded", "Base"), ("value > bound, recovery", "RecoveryTimeExceeded", "RecoveryTime"), ("value > bound, return", "ReturnOvershootExceeded", "ReturnOvershoot"),
+                ("decided before the close", "PeakExceeded", "ResidualDeviationExceeded"), ("outside of the band at the close", "RecoveryNever", "RecoveryTime"), ("closed by the next disturbance", "CutShort", "RecoveryTime"),
+                ("metric == RecoveryTime", "CutShort", "CutShortPeak"), ("|change of d| >= threshold", "AtThreshold", "BelowThreshold"), ("useEvent", "Event", "Base"), ("outside at the start", "OutsideAtStart", "Base"),
+                ("computeMargin", "Base", "NoMargin")):
+    s.decide("window and decision", d, C(a), C(b))
+
+s = Suite(CO, "DisturbanceResponse", DR + "DisturbanceResponse", GEOD)
+
+
+def dresp(vals, flags=None, u=DIP, d=PWL((0, 0), (1, 2)), on=(1, 5), run=(), **par):
+    m = dict(u=R("u_.y"), yRef=R("1"), d=R("d_.y"), T_window=4, band=fr("0.1"), threshold=fr("0.5"), samplePeriod=R("0.01"))
+    m.update(par)
+    f = dict(nEvents=[(0, 0), (1, 1)], active=[(0, False), (on[0], True), (on[1], False)], outsideAtStart=[(0, False)], cutShort=[(0, False)])
+    f.update(flags or {})
+    return [stim("u_", u, "The response"), stim("d_", d, "The disturbance"), Comp(DR + "DisturbanceResponse", "dut", m, "Block under test", 1),
+            *[const(k + "Check", "dut." + k, v, "0.025", f"time > {on[1]} + 0.02") for k, v in vals.items()],
+            *[const("during" + k[0].upper() + k[1:], "dut." + k, v, "0.025", f"time > {a} and time < {b}", f"Running value of {k}") for k, a, b, v in run],
+            *[Comp(CI if k == "nEvents" else CB, k + "Check", {"actual": R("dut." + k), **tl("I" if k == "nEvents" else "B", *v)}, f"Output {k}", 2) for k, v in f.items()]]
+
+
+VD = dict(peakDeviation="0.8", recoveryTime="1.9", residualDeviation="0.02", returnOvershoot="0.3", peakPerUnit="0.4", stepSize=2, deviation="-0.02", tEvent=1)
+RUN = [("peakDeviation", "1.42", "5", "0.8"), ("recoveryTime", "2.0", "2.1", "1.05"), ("residualDeviation", "2.62", "2.68", "0.225"), ("returnOvershoot", "2.42", "2.48", "0.25")]
+s.model("Base", "Every metric of a response that dips, returns past its reference and settles", "all metrics in one window; each also at one instant while the window is open", dresp(VD, run=RUN), 6)
+s.variant("Negative", "The mirrored response to a step of -2", P1 + "<code>Base</code> for the side of the first excursion: the same metrics",
+          dresp({**VD, "stepSize": -2, "deviation": "0.02"}, u=PWL(*[(a, 2 - b, -c) for a, b, c in DIP.seg]), d=PWL((0, 0), (1, -2)), run=RUN), 6)
+s.variant("InBand", "The response stays within the band", P1 + "<code>Base</code> for the first excursion: no side is known, so there is no return overshoot, and the recovery time is 0",
+          dresp({**VD, "peakDeviation": "0.05", "recoveryTime": 0, "residualDeviation": 0, "returnOvershoot": 0, "peakPerUnit": "0.025", "deviation": 0}, u=poly((1, 1), ("1.4", "0.95"), ("1.8", 1), ("2.2", "1.05"), ("2.6", 1)),
+                run=[("peakDeviation", "1.42", "5", "0.05"), ("recoveryTime", "2.0", "2.1", 0), ("residualDeviation", "2.22", "2.28", "0.044"), ("returnOvershoot", "2.42", "2.48", 0)]), 6)
+s.variant("OutsideAtStart", "The response rests 0.2 below its reference, falls to 0.4 and passes the reference on its return", P1 + "<code>Base</code> for the band before the disturbance: the side of the first excursion is the one at the start",
+          dresp({**VD, "peakDeviation": "0.6", "recoveryTime": "2.5", "residualDeviation": 0, "returnOvershoot": "0.2", "peakPerUnit": "0.3", "deviation": 0}, dict(outsideAtStart=[(0, False), (1, True)]),
+                u=poly((1, "0.8"), ("1.4", "0.4"), (2, 1), (3, "1.2"), (4, 1)),
+                run=[("peakDeviation", "1.42", "5", "0.6"), ("recoveryTime", "1.8", "1.9", "0.85"), ("residualDeviation", "3.02", "3.08", "0.19"), ("returnOvershoot", "2.42", "2.48", "0.09")]), 6)
+s.variant("CoarseSamples", "A return along a straight line, sampled every 0.4 s: the edge of the band lies between two samples", P1 + "<code>Base</code>: without the interpolation the recovery time would be 0.2 s short",
+          dresp({**VD, "peakDeviation": "0.78", "recoveryTime": "3.4", "residualDeviation": 0, "returnOvershoot": 0, "peakPerUnit": "0.39", "deviation": 0, "tEvent": "1.4"}, dict(nEvents=[(0, 0), ("1.4", 1)]),
+                u=PWL((0, 1), ("1.3", "0.2", "0.2"), ("5.3", 1)), d=PWL((0, 0), ("1.3", 2)), on=("1.4", "5.8"),
+                run=[("peakDeviation", "1.42", "5", "0.78"), ("recoveryTime", "2.7", "2.9", "1.2"), ("residualDeviation", "2.7", "2.9", "0.54"), ("returnOvershoot", "2.42", "2.48", 0)], samplePeriod=fr("0.4"), T_window=fr("4.4")), 8)
+s.model("CutShort", "The next disturbance at 2 s starts a new window: every metric starts again", P1 + "<code>Base</code> for the end of the window",
+        [stim("u_", DIP, "The response"), stim("d_", PWL((0, 0), (1, 2), (2, 1)), "The disturbance"),
+         Comp(DR + "DisturbanceResponse", "dut", dict(u=R("u_.y"), yRef=R("1"), d=R("d_.y"), T_window=4, band=fr("0.1"), threshold=fr("0.5"), samplePeriod=R("0.01")), "Block under test", 1),
+         *[const(k + "Check", "dut." + k, v, "0.025", "time > 6.02") for k, v in dict(peakDeviation="0.3", recoveryTime="0.9", residualDeviation="0.02", returnOvershoot="0.3", stepSize=-1, peakPerUnit="0.3", tEvent=2).items()],
+         Comp(CI, "nEventsCheck", {"actual": R("dut.nEvents"), **tl("I", (0, 0), (1, 1), (2, 2))}, "Output nEvents", 2),
+         Comp(CB, "activeCheck", {"actual": R("dut.active"), **tl("B", (0, False), (1, True), (6, False))}, "Output active", 2),
+         Comp(CB, "cutShortCheck", {"actual": R("dut.cutShort"), **tl("B", (0, False), (2, True), (6, False))}, "Output cutShort: how the last window closed", 2),
+         Comp(CB, "outsideAtStartCheck", {"actual": R("dut.outsideAtStart"), **tl("B", (0, False), (2, True))}, "Output outsideAtStart", 2)], 7)
+s.model("Event", "The rising edge of a Boolean starts the window", P1 + "<code>Base</code> for <code>useEvent</code>: an event has no size, so step size and deviation per unit are 0",
+        [stim("u_", DIP, "The response"), stim("event_", Bool(0, 1, 2), "The event"),
+         Comp(DR + "DisturbanceResponse", "dut", dict(u=R("u_.y"), yRef=R("1"), useEvent=True, event=R("event_.y"), T_window=4, band=fr("0.1"), samplePeriod=R("0.01")), "Block under test", 1),
+         *[const(k + "Check", "dut." + k, v, "0.025", "time > 5.02") for k, v in {**VD, "stepSize": 0, "peakPerUnit": 0}.items()],
+         Comp(CI, "nEventsCheck", {"actual": R("dut.nEvents"), **tl("I", (0, 0), (1, 1))}, "Output nEvents", 2)], 6)
+s.decide("side of the return", "first excursion below the reference", C("Base"), C("Negative"))
+s.decide("side of the return", "an excursion was seen", C("Base"), C("InBand"))
+s.decide("start", "outside of the band before the disturbance", C("OutsideAtStart"), C("Base"))
+s.decide("window", "closed by the next disturbance", C("CutShort"), C("Base"))
+s.decide("trigger", "useEvent", C("Event"), C("Base"))
+
+# ---- Reference tracking ---------------------------------------------------------------------------------------------
+RT = "Requirements.ControlResponse.ReferenceTracking."
+TM = "Requirements.Types.TrackingMetric."
+# the reference rises at 2 per second from 1 s to 4 s and returns from 7 s to 10 s
+TREF = poly((1, 0), (4, 6), (7, 6), (10, 0))
+# 0.5 s late from 2 s on, past the end point by 0.4, within 0.2 of it from 4.9 s on; 0.2 s late on the way back
+TRESP = poly((1, 0), (2, 1), ("4.7", "6.4"), ("5.2", "5.9"), ("5.3", 6), ("7.2", 6), ("10.2", 0))
+GEOT = ("Referent: a polygonal reference and a polygonal response, read off the corner points. The reference rises at 2 per second from 1 s to 4 s. The response is 0.5 s late, 1 below it, from 2 s on; it passes the end "
+        "point 6 by 0.4 and is within 0.2 of it from 4.9 s on. The blocks sample every 10 ms, so an instant is known to 10 ms and a value to slope * 10 ms: the stated tolerance is 0.03.")
+s = Suite(CO, "TrackingResponseCheck", RT + "TrackingResponseCheck", GEOT + " On the way back, from 7 s to 10 s, the response is 0.2 s late, 0.4 above the reference, and does not pass the end point.")
+ENDS = ("EndOvershoot", "EndSettlingTime")
+
+
+def trk(metric, bound, u=TRESP, r=TREF, moving=None, **par):
+    """u and r: one signal, or a list of n signals."""
+    us, rs = (x if isinstance(x, list) else [x] for x in (u, r))
+    nm = lambda p, i: p + (str(i + 1) if len(us) > 1 else "") + "_"
+    vec = lambda p: R("{" + ", ".join(nm(p, i) + ".y" for i in range(len(us))) + "}")
+    m = dict(u=vec("u"), r=vec("r"), metric=R(TM + metric), bound=bound, speedMin=fr("0.5"), samplePeriod=R("0.01"))
+    if len(us) > 1:
+        m = dict(n=len(us), **m)
+    if metric in ENDS:
+        m.update(T_end=2, band=fr("0.2"))
+    if moving is not None:
+        m.update(useMoving=True, moving=R("moving_.y"))
+        del m["speedMin"]
+    m.update(par)
+    return [*[stim(nm("u", i), x, "The response") for i, x in enumerate(us)], *[stim(nm("r", i), x, "The reference") for i, x in enumerate(rs)],
+            *([stim("moving_", moving, "The phase in which the reference moves")] if moving is not None else []), Comp(RT + "TrackingResponseCheck", "dut", m, "Block under test", 1)]
+
+
+def tracking(name, desc, role, comps, ycheck, vals=(), stop=13, more=(), scale=1, tol="0.03", **kw):
+    """vals: (from, to, value, margin) of the metric after a decision."""
+    c = [*comps, Comp(CP, "yCheck", {"actual": R("dut.y"), **tl("P", *ycheck)}, "The verdict against its definition", 2)]
+    for i, (a, b, v, m) in enumerate(vals, 1):
+        on = f"time > {a} + 0.03 and time < {b}"
+        c += [const(f"value{i}", "dut.value", repr(float(v)), tol, on), const(f"margin{i}", "dut.margin", repr(float(m)), repr(float(tol) / scale), on)]
+    s.model(name, desc, role, [*c, *more], stop, **kw)
+
+
+def M2(*first, second=(10, 3)):
+    """Undefined, Undecided during the first movement, its decision; the same for the second movement."""
+    return [(0, 4), (1, 2), first, (7, 2), second]
+
+
+def E2(*first, second=(12, 3)):
+    """The same for the two end points, with a window of 2 s."""
+    return [(0, 4), (4, 2), first, (10, 2), second]
+
+
+PK = PWL((0, 0), ("1.5", 0, 4), (2, 2, 2), (4, 6))        # 0.5 s late at the start, on the reference from 2 s on
+UP1 = poly((1, 0), (4, 6))
+tracking("Base", "The tracking error of 1 keeps its bound of 1.2", "decided when the movement ends, each movement by itself", trk("TrackingError", fr("1.2")), M2(4, 3), [(4, 7, 1, "0.2"), (10, 13, "0.4", "0.8")])
+tracking("ErrorExceeded", "The tracking error of 1 exceeds its bound of 0.8", P1 + "<code>Base</code>: Violated as soon as 0.8 is passed; the next movement is judged by itself",
+         trk("TrackingError", fr("0.8")), M2("1.8", 1), [(4, 7, 1, "-0.2"), (10, 13, "0.4", "0.4")])
+tracking("SecondExceeds", "Only the second movement exceeds the bound", P1 + "<code>ErrorExceeded</code> for the movement: one violation is enough, whatever came before",
+         trk("TrackingError", fr("0.3"), poly((1, 0), (4, 6), ("7.2", 6), ("10.2", 0))), M2(4, 3, second=("7.2", 1)), [(4, 7, 0, "0.3"), (10, 13, "0.4", "-0.1")])
+tracking("SettleTime", "An error of 1 at the start of the movement, and none after 1 s; the first 1.5 s do not count", P1 + "<code>SettleTimeNone</code> for <code>settleTime</code>: Undefined until 1.5 s of the movement have passed",
+         trk("TrackingError", fr("0.5"), PK, UP1, settleTime=fr("1.5")), [(0, 4), ("2.5", 2), (4, 3)], [(4, 7, 0, "0.5")], 7)
+tracking("SettleTimeNone", "An error of 1 at the start of the movement, and none after 1 s", P1 + "<code>SettleTime</code>: Violated at the start", trk("TrackingError", fr("0.5"), PK, UP1), [(0, 4), (1, 2), ("1.3", 1)],
+         [(4, 7, 1, "-0.5")], 7)
+tracking("ShortMovement", "The movement lasts 3 s, and the first 3.5 s of it do not count", P1 + "<code>SettleTime</code> for the length of the movement: Undefined to the end, never Satisfied",
+         trk("TrackingError", fr("0.5"), PK, UP1, settleTime=fr("3.5")), [(0, 4)], stop=7)
+tracking("ShortAfterLong", "A movement of 3 s, then one of 1 s; the first 1.5 s do not count", P1 + "<code>ShortMovement</code>: the decision of the first movement stays", trk("TrackingError", fr("0.5"), PK, poly((1, 0), (4, 6), (7, 6), (8, 4)), settleTime=fr("1.5")),
+         [(0, 4), ("2.5", 2), (4, 3)], stop=10)
+tracking("RMS", "Root mean square of the error 0.882, bound 1", P1 + "<code>RMSExceeded</code>", trk("RMSTrackingError", 1), M2(4, 3), [(4, 7, math.sqrt(7 / 9), 1 - math.sqrt(7 / 9)), (10, 13, math.sqrt(F(458667, 3000000)), 1 - math.sqrt(F(458667, 3000000)))])
+tracking("RMSExceeded", "Root mean square of the error 0.882, bound 0.8", P1 + "<code>RMS</code>: Violated at the end of the movement", trk("RMSTrackingError", fr("0.8")), M2(4, 1), [(4, 7, math.sqrt(7 / 9), 0.8 - math.sqrt(7 / 9))])
+tracking("RMSRecovers", "The root mean square is above its bound after 0.5 s and below it at the end", P1 + "<code>SettleTimeNone</code> for a metric that can fall: no early decision", trk("RMSTrackingError", fr("0.4"), PK, UP1),
+         [(0, 4), (1, 2), (4, 3)], [(4, 7, 1 / 3, 0.4 - 1 / 3)], 7)
+tracking("TimeLag", "0.5 s late, bound 0.6 s", P1 + "<code>TimeLagExceeded</code>: the error of 1 divided by the speed of 2", trk("TimeLag", fr("0.6")), M2(4, 3), [(4, 7, "0.5", "0.1"), (10, 13, "0.2", "0.4")])
+tracking("TimeLagExceeded", "0.5 s late, bound 0.4 s", P1 + "<code>TimeLag</code>: Violated as soon as the lag passes 0.4 s", trk("TimeLag", fr("0.4")), M2("1.8", 1), [(4, 7, "0.5", "-0.1"), (10, 13, "0.2", "0.2")])
+tracking("TimeLagAhead", "The response is 0.5 s ahead of the reference, bound 0.4 s", P1 + "<code>TimeLagExceeded</code> for the sign: too early counts like too late",
+         trk("TimeLag", fr("0.4"), poly(("0.5", 0), ("3.5", 6)), UP1), [(0, 4), (1, 1)], [(4, 7, "0.5", "-0.1")], 7)
+tracking("TimeLagSlowPart", "A movement with a slow part below speedMin, signalled by a Boolean", P1 + "<code>TimeLagSlowPartCounts</code> for <code>speedMin</code>: the slow part has no time lag",
+         trk("TimeLag", fr("0.6"), poly((1, 0), ("1.5", 0), ("3.5", 4), (5, 4)), poly((1, 0), (3, 4), (5, "4.1")), Bool(0, 1, 5), speedMin=fr("0.5")), [(0, 4), (1, 2), (5, 3)], [(5, 7, "0.5", "0.1")], 7)
+tracking("TimeLagSlowPartCounts", "The same movement with a speedMin below its slow part", P1 + "<code>TimeLagSlowPart</code>: the error of 0.1 is 2 s at the speed of 0.05",
+         trk("TimeLag", fr("0.6"), poly((1, 0), ("1.5", 0), ("3.5", 4), (5, 4)), poly((1, 0), (3, 4), (5, "4.1")), Bool(0, 1, 5), speedMin=fr("0.01")), [(0, 4), (1, 2), (3, 1)], stop=7)
+tracking("EndOvershoot", "Past the end point by 0.4, bound 0.5", P1 + "<code>EndOvershootExceeded</code>: Undecided from the end of the movement to the close of the window", trk("EndOvershoot", fr("0.5")), E2(6, 3), [(6, 10, "0.4", "0.1"), (12, 13, 0, "0.5")])
+tracking("EndOvershootExceeded", "Past the end point by 0.4, bound 0.3", P1 + "<code>EndOvershoot</code>: Violated as soon as 0.3 is passed", trk("EndOvershoot", fr("0.3")), E2("4.7", 1), [(6, 10, "0.4", "-0.1"), (12, 13, 0, "0.3")])
+tracking("EndOvershootDownwards", "On the way back the response passes the end point 0 by 0.4", P1 + "<code>EndOvershoot</code> for the direction of arrival: below the end point counts",
+         trk("EndOvershoot", fr("0.3"), poly((1, 6), (4, 0), ("4.2", "-0.4"), ("4.4", 0)), poly((1, 6), (4, 0))), [(0, 4), (4, 2), ("4.2", 1)], [(6, 8, "0.4", "-0.1")], 8)
+tracking("EndSettling", "Within 0.2 of the end point after 0.9 s, bound 1.5 s", P1 + "<code>EndSettlingExceeded</code>: in the band at 4.4 s and outside again at 4.6 s, so only the last entry counts", trk("EndSettlingTime", fr("1.5")), E2(6, 3),
+         [(6, 10, "0.9", "0.6"), (12, 13, "0.1", "1.4")])
+tracking("EndSettlingExceeded", "Within 0.2 of the end point after 0.9 s, bound 0.8 s", P1 + "<code>EndSettling</code>: Violated when the response is outside of the band after the bound", trk("EndSettlingTime", fr("0.8")), E2("4.8", 1),
+         [(6, 10, "0.9", "-0.1"), (12, 13, "0.1", "0.7")])
+tracking("EndSettlingNever", "The response rests 1 short of the end point; the window closes before the bound of 3 s", P1 + "<code>EndSettling</code> for the band at the close: Violated with margin -bound, although the running value is below the bound",
+         trk("EndSettlingTime", 3, poly((1, 0), (4, 5)), UP1), [(0, 4), (4, 2), (6, 1)], [(6, 8, 2, -3)], 8)
+tracking("Scale", "Margin in units of a scale of 10", P1 + "<code>Base</code>: the margin is a tenth", trk("TrackingError", fr("1.2"), scale=10), M2(4, 3), [(4, 7, 1, "0.02")], scale=10)
+tracking("NoMargin", "No margin output", P1 + "<code>Base</code> for <code>computeMargin</code>", trk("TrackingError", fr("1.2"), computeMargin=False), M2(4, 3),
+         decl="  Requirements.Interfaces.MarginOutput margin \"Must have no other equation\";", eq="  connect(dut.margin, margin);\n  margin = 0;\n")
+tracking("RunEndsEarly", "The run ends during the movement", P1 + "<code>Base</code> for the end of the movement: Undecided, so the requirement is untested", trk("TrackingError", fr("1.2")), [(0, 4), (1, 2)], stop=3)
+tracking("ViolatedBeforeEnd", "The run ends during the movement after the bound was exceeded", P1 + "<code>RunEndsEarly</code>: a violation already proven stands", trk("TrackingError", fr("0.8")), [(0, 4), (1, 2), ("1.8", 1)], stop=3)
+tracking("RunEndsInEndWindow", "The run ends before the window after the end point closes", P1 + "<code>EndOvershoot</code> for the window: untested", trk("EndOvershoot", fr("0.5")), [(0, 4), (4, 2)], stop=5)
+tracking("NoMovement", "The reference creeps at 0.4 per second, below speedMin", P1 + "<code>Base</code> for <code>speedMin</code>: no movement, Undefined to the end", trk("TrackingError", fr("0.1"), PWL((0, 0)), PWL((0, 0, "0.4"))), [(0, 4)], stop=4)
+MV = Bool(0, 1, 4, 7, 10)
+tracking("Moving", "The phase is a Boolean", P1 + "<code>Base</code> for <code>useMoving</code>: the same verdict without detection", trk("TrackingError", fr("1.2"), moving=MV), M2(4, 3), [(4, 7, 1, "0.2"), (10, 13, "0.4", "0.8")])
+tracking("MovingFromStart", "The Boolean is true from the start", P1 + "<code>Moving</code> for the edge: a movement that runs at the start counts", trk("TrackingError", fr("1.2"), moving=Bool(1, 4)), [(0, 2), (4, 3)], [(4, 7, 1, "0.2")], 7)
+tracking("MovingEnd", "The end point with a Boolean phase", P1 + "<code>EndSettling</code> for <code>useMoving</code>", trk("EndSettlingTime", fr("1.5"), moving=MV), E2(6, 3), [(6, 10, "0.9", "0.6"), (12, 13, "0.1", "1.4")])
+# a staircase of ten steps of 0.2 every 0.1 s; the response is the line through its corners, 0.3 s later
+STAIR = PWL((0, 0), *[(1 + F(i, 10), F(i + 1, 5)) for i in range(10)])
+SRESP = poly((1, 0), ("1.3", 0), ("2.3", 2))
+ST_ = dict(detectionWindow=fr("0.1"))
+tracking("Staircase", "A setpoint in steps every 0.1 s, bridged by a detection window of 0.1 s", P1 + "<code>StaircaseNoWindow</code> for <code>detectionWindow</code>: one movement, decided when no step has come for 0.1 s",
+         trk("TrackingError", fr("0.9"), SRESP, STAIR, **ST_), [(0, 4), (1, 2), (2, 3)], [("2.0", 4, "0.8", "0.1")], 4)
+tracking("StaircaseNoWindow", "The same setpoint without a detection window", P1 + "<code>Staircase</code>: every step is a movement of its own, decided at the next sample; the last step has the error 0.8", trk("TrackingError", fr("0.9"), SRESP, STAIR), [(0, 4), (1, 3)], stop=4)
+tracking("StaircaseLeavesAfterEnd", "The response leaves the reference 0.05 s after the last step, before the end is noticed", P1 + "<code>Staircase</code> for the samples after a step: they only count when another step follows, so the error of 2 is not in the movement",
+         trk("TrackingError", fr("0.5"), PWL(*[x[:2] for x in STAIR.seg], ("1.95", 0)), STAIR, **ST_), [(0, 4), (1, 2), (2, 3)], [("2.0", 4, 0, "0.5")], 4)
+tracking("StaircaseLeavesBetween", "The response leaves the reference for 0.03 s between two steps", P1 + "<code>StaircaseLeavesAfterEnd</code>: the next step comes, so these samples count",
+         trk("TrackingError", fr("0.5"), PWL(*[x[:2] for x in STAIR.seg[:7]], ("1.55", 0), ("1.58", "1.2"), *[x[:2] for x in STAIR.seg[7:]]), STAIR, **ST_), [(0, 4), (1, 2), ("1.6", 1)], [("2.0", 4, "1.2", "-0.7")], 4)
+tracking("StaircaseLag", "The time lag behind a staircase", P1 + "<code>TimeLag</code>: the speed is the slope over the detection window, 2, not that of a step", trk("TimeLag", fr("0.5"), SRESP, STAIR, **ST_), [(0, 4), ("1.1", 2), (2, 3)], [("2.0", 4, "0.4", "0.1")], 4)
+tracking("StaircaseSettling", "The end point of a staircase is its last step, at 1.9 s", P1 + "<code>EndSettling</code>: the time counts from the last step, not from the instant at which the end is noticed, 0.1 s later",
+         trk("EndSettlingTime", fr("0.5"), SRESP, STAIR, **ST_), [(0, 4), (2, 2), ("3.9", 3)], [("3.9", 5, "0.3", "0.2")], 5)
+tracking("StaircaseTight", "The same with a bound of 0.25 s", P1 + "<code>StaircaseSettling</code>: 0.3 s from the last step is too long", trk("EndSettlingTime", fr("0.25"), SRESP, STAIR, **ST_), [(0, 4), (2, 2), ("2.2", 1)], [("3.9", 5, "0.3", "-0.05")], 5)
+# one sample per second: the reference rises by 1 per second from 1 s to 5 s, samples 1.5 to 5.5 s see it move, 6.5 s sees it at rest
+CREF = PWL((0, 0), (1, 0, 1), (5, 4))
+CLATE = (("1.5", 0, 1),)
+SL = dict(samplePeriod=1, speedMin=fr("0.25"))
+SLE = dict(**SL, T_end=4, band=fr("0.25"))
+CY = lambda *d: [(0, 4), ("1.5", 2), *d]
+CE = lambda *d: [(0, 4), ("6.5", 2), *d]
+tracking("ErrorAtBound", "The error is exactly the bound to the end", P1 + "<code>ErrorExceeded</code> for <code>value &gt; bound</code>: the bound itself is allowed", trk("TrackingError", fr("0.5"), PWL((0, 0), *CLATE, ("5.5", 4)), CREF, **SL), CY(("6.5", 3)))
+tracking("ErrorAtLastSample", "The bound is passed only at the last sample that sees the reference move", P1 + "<code>ErrorAtBound</code>: that sample counts", trk("TrackingError", fr("0.5"), PWL((0, 0), *CLATE, ("4.5", 3)), CREF, **SL), CY(("5.5", 1)))
+tracking("ErrorAfterEnd", "The bound is passed only after the movement", P1 + "<code>ErrorAtLastSample</code>: the sample that sees the reference at rest does not count", trk("TrackingError", fr("0.5"), PWL((0, 0), *CLATE, ("5.5", 4), ("5.9", 3)), CREF, **SL), CY(("6.5", 3)))
+tracking("SettleTimeReached", "The bound is passed only at the sample exactly settleTime after the start", P1 + "<code>SettleTimeNotReached</code> for <code>time &gt;= tStart + settleTime</code>: that sample counts",
+         trk("TrackingError", fr("0.5"), PWL((0, 0), (1, 0, 1), (3, "1.5"), (4, 3, 1), (5, 4)), CREF, settleTime=2, **SL), [(0, 4), ("3.5", 2), ("4.5", 1)])
+tracking("SettleTimeNotReached", "The bound is passed only at the sample before", P1 + "<code>SettleTimeReached</code>", trk("TrackingError", fr("0.5"), PWL((0, 0), (1, 0, 1), (2, "0.5"), (3, 2, 1), (5, 4)), CREF, settleTime=2, **SL), [(0, 4), ("3.5", 2), ("6.5", 3)])
+tracking("SpeedAtMinimum", "The reference moves at exactly speedMin", P1 + "<code>NoMovement</code> for <code>speed &gt;= speedMin</code>", trk("TrackingError", fr("0.5"), PWL((0, 0)), PWL((0, 0, 1)), samplePeriod=1, speedMin=1), [(0, 4), ("1.5", 2), ("2.5", 1)], stop=6)
+tracking("TimeLagAtMinimum", "The reference moves at exactly speedMin, and the lag is exactly the bound", P1 + "<code>TimeLagSlowPart</code> for <code>speed &gt;= speedMin</code> and <code>TimeLagExceeded</code> for the bound: the lag counts, and the bound itself is allowed",
+         trk("TimeLag", fr("0.5"), PWL((0, 0), *CLATE, ("5.5", 4)), CREF, samplePeriod=1, speedMin=1), [(0, 4), ("2.5", 2), ("5.5", 3)], [("5.5", 13, "0.5", 0)])
+COV = lambda *p: PWL((0, 0), (1, 0, 1), (5, 4), *p)
+tracking("EndSettlingAtBound", "Back in the band after exactly the bound, 1.5 s", P1 + "<code>EndSettlingExceeded</code>: the bound itself is allowed", trk("EndSettlingTime", fr("1.5"), PWL((0, 0), (1, 0, 1), (4, 3), (6, "3.5"), (7, 4)), CREF, **SLE), CE(("9.5", 3)), [("9.5", 13, "1.5", 0)])
+tracking("EndOvershootAtBound", "The excursion is exactly the bound", P1 + "<code>EndOvershootExceeded</code>: the bound itself is allowed", trk("EndOvershoot", fr("0.5"), COV((7, "4.5")), CREF, **SLE), CE(("9.5", 3)))
+tracking("EndOvershootAtClose", "The bound is passed only at the sample that closes the window", P1 + "<code>EndOvershootAtBound</code>: that sample counts", trk("EndOvershoot", fr("0.5"), COV((7, "4.5"), (9, "4.75")), CREF, **SLE), CE(("9.5", 1)), [("9.5", 13, "0.75", "-0.25")])
+tracking("EndOvershootAfterClose", "The bound is passed only after the window", P1 + "<code>EndOvershootAtClose</code>", trk("EndOvershoot", fr("0.5"), COV((7, "4.5"), (10, "4.75")), CREF, **SLE), CE(("9.5", 3)), [("9.5", 13, "0.5", 0)])
+tracking("EndOnBandEdge", "The response rests exactly on the edge of its band", P1 + "<code>EndSettlingNever</code> for <code>|u - r| &lt;= band</code>: the edge belongs to the band", trk("EndSettlingTime", 2, COV((7, "4.25")), CREF, **SLE), CE(("9.5", 3)), [("9.5", 13, 0, 2)])
+tracking("EndLeavesAtClose", "The response leaves the band only at the sample that closes the window", P1 + "<code>EndOnBandEdge</code> for the band at the close: Violated, although the bound is longer than the window",
+         trk("EndSettlingTime", 5, COV((9, 5)), CREF, **SLE), CE(("9.5", 1)), [("9.5", 13, 4, -5)])
+NEXT = PWL((0, 0), (1, 0, 1), (5, 4), (8, 4, 1))
+tracking("EndCutShort", "The next movement starts before the response is in the band", P1 + "<code>EndCutShortSettled</code> for the band at the next movement: Violated, although the bound of 4 s has not passed",
+         trk("EndSettlingTime", 4, PWL((0, 0), (1, 0, 1), (4, 3), ("8.2", 4)), NEXT, **SLE), CE(("8.5", 1)), stop=11)
+tracking("EndCutShortSettled", "The next movement starts after the response is in the band", P1 + "<code>EndCutShort</code>: Satisfied with what was seen until the sample before", trk("EndSettlingTime", 4, PWL((0, 0), (1, 0, 1), (4, 3), (7, 4), ("8.2", 3)), NEXT, **SLE),
+         CE(("8.5", 3)), stop=11)
+tracking("MovingPause", "The Boolean is false for one sample between two movements", P1 + "<code>Moving</code>: two movements, the window after the first is cut short after one sample", trk("EndOvershoot", fr("0.5"), COV(), CREF, Bool(0, 1, 3, 4, 6), samplePeriod=1, T_end=4),
+         [(0, 4), ("3.5", 2), ("4.5", 3), ("6.5", 2), ("10.5", 3)])
+# paths in two and three dimensions: along x from 0 to 6 at 2 per second, from 1 s to 4 s
+ON, LATE, EARLY, FLAT = UP1, poly(("1.5", 0), ("4.5", 6)), poly(("0.5", 0), ("3.5", 6)), PWL((0, 0))
+AT = lambda v: PWL((0, v))
+PW = dict(lookBack=1, lookAhead=fr("0.2"))
+PE = lambda *d: [(0, 4), ("1.2", 2), *d]
+tracking("PathError", "0.5 s late and 0.3 beside the path, bound 0.5", P1 + "<code>PathErrorExceeded</code>: the lag does not count; every verdict comes lookAhead = 0.2 s later", trk("PathError", fr("0.5"), [LATE, AT("0.3")], [ON, FLAT], **PW), PE(("4.2", 3)),
+         [("4.2", 7, "0.3", "0.2")], 7)
+tracking("PathErrorExceeded", "0.5 s late and 0.3 beside the path, bound 0.2", P1 + "<code>PathError</code>: Violated at the first sample that counts", trk("PathError", fr("0.2"), [LATE, AT("0.3")], [ON, FLAT], **PW), [(0, 4), ("1.2", 1)], [("4.2", 7, "0.3", "-0.1")], 7)
+tracking("PathLate", "0.5 s late but on the path", P1 + "<code>PathLateTooShort</code> for <code>lookBack</code>: no path error", trk("PathError", fr("0.2"), [LATE, FLAT], [ON, FLAT], **PW), PE(("4.2", 3)), [("4.2", 7, 0, "0.2")], 7)
+tracking("PathLateTooShort", "0.5 s late, and the path is searched only 0.3 s back", P1 + "<code>PathLate</code>: a window that is too short makes the error larger, never smaller", trk("PathError", fr("0.2"), [LATE, FLAT], [ON, FLAT], lookBack=fr("0.3"), lookAhead=fr("0.2")),
+         PE(("1.6", 1)), [("4.2", 7, "0.4", "-0.2")], 7)
+tracking("PathEarly", "0.5 s ahead of the reference but on the path", P1 + "<code>PathEarlyTooShort</code> for <code>lookAhead</code>: no path error", trk("PathError", fr("0.5"), [EARLY, FLAT], [ON, FLAT], lookBack=fr("0.2"), lookAhead=fr("0.6")),
+         [(0, 4), ("1.6", 2), ("4.6", 3)], [("4.6", 7, 0, "0.5")], 7)
+tracking("PathEarlyTooShort", "0.5 s ahead of the reference, and the path is searched only 0.2 s ahead", P1 + "<code>PathEarly</code>: the error becomes larger", trk("PathError", fr("0.5"), [EARLY, FLAT], [ON, FLAT], lookBack=fr("0.2"), lookAhead=fr("0.2")),
+         [(0, 4), ("1.2", 1)], [("4.2", 7, "0.6", "-0.1")], 7)
+tracking("PathRepeatedPoints", "The reference waits on its path for 1 s", P1 + "<code>PathError</code> for a piece of the path of length 0", trk("PathError", fr("0.5"), [poly(("1.5", 0), ("2.5", 2), ("3.5", 2), ("4.5", 4)), AT("0.3")], [poly((1, 0), (2, 2), (3, 2), (4, 4)), FLAT], Bool(0, 1, 4), **PW),
+         PE(("4.2", 3)), [("4.2", 7, "0.3", "0.2")], 7)
+tracking("PathBeyondEnd", "The response passes the end of the path by 0.4 while the phase lasts", P1 + "<code>PathLate</code> for the end of the path: the distance to its last point counts", trk("PathError", fr("0.3"), [poly((1, 0), (4, 6), ("4.2", "6.4")), FLAT], [ON, FLAT], Bool(0, 1, 6), **PW),
+         PE(("4.4", 1)), [("6.2", 7, "0.4", "-0.1")], 7)
+CROSS = [poly((1, 0), (3, 4), (4, 4), (5, 2), (7, 2)), poly((3, 0), (4, 2), (5, 2), (7, -2))]
+WRONG = [poly((1, 0), (2, 2)), poly((2, 0), (3, 2))]
+tracking("PathCrossing", "Where the path crosses itself the response takes the branch that belongs to a later time", P1 + "<code>PathCrossingLongWindow</code> for the window: a short one sees it", trk("PathError", fr("0.5"), WRONG, CROSS, lookBack=fr("0.5"), lookAhead=fr("0.5")),
+         [(0, 4), ("1.5", 2), ("2.8", 1)], stop=8)
+tracking("PathCrossingLongWindow", "The same with a window that holds both branches", P1 + "<code>PathCrossing</code>: the response is on the path of another time; documented limit of a long window", trk("PathError", fr("0.5"), WRONG, CROSS, lookBack=4, lookAhead=4),
+         [(0, 4), (5, 2), (11, 3)], [(11, 12, 0, "0.5")], 12)
+tracking("PathThreeD", "Beside the path by 0.3 and above it by 0.4", P1 + "<code>PathError</code> for <code>n = 3</code>: the distance is 0.5", trk("PathError", fr("0.6"), [LATE, AT("0.3"), AT("0.4")], [ON, FLAT, FLAT], **PW), PE(("4.2", 3)), [("4.2", 7, "0.5", "0.1")], 7)
+tracking("PathNextMovement", "The next movement starts 0.2 s after the first, before lookAhead = 0.5 s has passed", P1 + "<code>PathErrorExceeded</code>: each movement keeps its own verdict",
+         trk("PathError", fr("0.2"), [poly((1, 0), (2, 2), ("2.2", 2), ("3.2", 4)), poly((2, "0.3"), ("2.1", 0))], [poly((1, 0), (2, 2), ("2.2", 2), ("3.2", 4)), FLAT], lookBack=fr("0.5"), lookAhead=fr("0.5")),
+         [(0, 4), ("1.5", 1), ("2.7", 2), ("3.7", 3)], stop=6)
+tracking("PathSettleTime", "Beside the path in the first 0.6 s of the movement only; the first 1.5 s do not count", P1 + "<code>PathErrorExceeded</code> for <code>settleTime</code>", trk("PathError", fr("0.2"), [ON, poly(("1.5", "0.3"), ("1.6", 0))], [ON, FLAT], settleTime=fr("1.5"), **PW),
+         [(0, 4), ("2.7", 2), ("4.2", 3)], [("4.2", 7, 0, "0.2")], 7)
+tracking("PathLateByWindow", "One sample per second: late by exactly lookBack", P1 + "<code>PathLateBeyondWindow</code>: the sample lookBack ago belongs to the path", trk("PathError", fr("0.5"), [PWL((0, 0), (2, 0, 1), (6, 4)), FLAT], [CREF, FLAT], lookBack=1, lookAhead=0, **SL), CY(("6.5", 3)),
+         [("6.5", 13, 0, "0.5")])
+tracking("PathLateBeyondWindow", "One sample per second: late by one sample more than lookBack", P1 + "<code>PathLateByWindow</code>", trk("PathError", fr("0.5"), [PWL((0, 0), (3, 0, 1), (7, 4)), FLAT], [CREF, FLAT], lookBack=1, lookAhead=0, **SL), CY(("3.5", 1)), [("6.5", 13, 1, "-0.5")])
+tracking("PathEarlyByWindow", "One sample per second: early by exactly lookAhead", P1 + "<code>PathEarlyBeyondWindow</code>: the sample lookAhead later belongs to the path", trk("PathError", fr("0.5"), [PWL((0, 0, 1), (4, 4)), FLAT], [CREF, FLAT], lookBack=0, lookAhead=1, **SL),
+         [(0, 4), ("2.5", 2), ("7.5", 3)], [("7.5", 13, 0, "0.5")])
+tracking("PathEarlyBeyondWindow", "One sample per second: early by one sample more than lookAhead", P1 + "<code>PathEarlyByWindow</code>", trk("PathError", fr("0.5"), [PWL((0, 1, 1), (3, 4)), FLAT], [CREF, FLAT], lookBack=0, lookAhead=1, **SL),
+         [(0, 4), ("2.5", 2), ("3.5", 1)], [("7.5", 13, 1, "-0.5")])
+tracking("PathAtLastSample", "Beside the path only from the last sample that sees the reference move", P1 + "<code>PathAfterEnd</code>: that sample counts", trk("PathError", fr("0.5"), [CREF, PWL((0, 0), (5, 1))], [CREF, FLAT], lookBack=0, lookAhead=1, **SL), [(0, 4), ("2.5", 2), ("6.5", 1)])
+tracking("PathAfterEnd", "Beside the path only after the movement", P1 + "<code>PathAtLastSample</code>", trk("PathError", fr("0.5"), [CREF, PWL((0, 0), (6, 1))], [CREF, FLAT], lookBack=0, lookAhead=1, **SL), [(0, 4), ("2.5", 2), ("7.5", 3)])
+tracking("PathAtBound", "Beside the path by exactly the bound", P1 + "<code>PathErrorExceeded</code>: the bound itself is allowed", trk("PathError", fr("0.5"), [CREF, AT("0.5")], [CREF, FLAT], lookBack=1, lookAhead=1, **SL), [(0, 4), ("2.5", 2), ("7.5", 3)])
+# T_path: the path error goes on after the end of the movement
+BUMP = lambda a, b, v="0.3": poly((a, 0), (fr(a) + fr("0.01"), v), (b, v), (fr(b) + fr("0.01"), 0))
+TP = lambda b, u, r=(ON, FLAT), moving=None, **par: trk("PathError", fr(b), list(u), list(r), moving, **{**PW, "T_path": 1, **par})
+tracking("PathExtraNone", "0.5 s late; beside the path by 0.3 in the last piece only, after the reference has stopped", P1 + "<code>PathExtra</code>: without T_path this piece is not judged", TP("0.2", [LATE, BUMP("4.1", "4.4")], T_path=0), PE(("4.2", 3)), [("4.2", 7, 0, "0.2")], 7)
+tracking("PathExtra", "The same with T_path = 1 s", P1 + "<code>PathExtraNone</code>: the last piece counts", TP("0.2", [LATE, BUMP("4.1", "4.4")]), PE(("4.3", 1)), [("4.4", 7, "0.3", "-0.1")], 7)
+tracking("PathExtraOnPath", "0.5 s late and on the path to its end", P1 + "<code>PathExtra</code>: Satisfied, T_path + lookAhead after the end", TP("0.2", [LATE, FLAT]), PE(("5.2", 3)), [("5.2", 7, 0, "0.2")], 7)
+WAITS = poly((1, 0), ("3.7", "5.4"), ("4.2", "5.4"), ("4.5", 6))
+tracking("PathExtraShortWindow", "The response stops on its path at 5.4 from 3.7 s to 4.2 s; the path is searched only 0.3 s back", P1 + "<code>PathExtraLongWindow</code> for <code>lookBack</code>: the part on which the late response still is has left the window, the error becomes larger",
+         TP("0.2", [WAITS, FLAT], lookBack=fr("0.3")), PE(("4.3", 1)), [("4.5", 7, "0.4", "-0.2")], 7)
+tracking("PathExtraLongWindow", "The same with a path of 1 s", P1 + "<code>PathExtraShortWindow</code>", TP("0.2", [WAITS, FLAT]), PE(("5.2", 3)), [("5.2", 7, 0, "0.2")], 7)
+ON2 = poly((1, 0), (4, 6), ("4.5", 6), ("7.5", 12))
+tracking("PathExtraNextMovement", "Beside the path by 0.3 at 4.2 s; the next movement starts at 4.5 s, inside T_path", P1 + "<code>PathExtra</code>: the piece up to the next movement belongs to the first one, and the second one starts anew",
+         TP("0.2", [ON2, BUMP("4.2", "4.3")], [ON2, FLAT]), PE(("4.4", 1), ("4.7", 2), ("8.7", 3)), [("8.7", 10, 0, "0.2")], 10)
+tracking("PathExtraNextSettles", "Beside the path by 0.3 in the first second of the next movement, which does not count", P1 + "<code>PathExtraNextMovement</code>: the first movement is judged up to the start of the next one and no further",
+         TP("0.2", [ON2, BUMP("4.6", "4.9")], [ON2, FLAT], settleTime=1), [(0, 4), ("2.2", 2), ("4.7", 3), ("5.7", 2), ("8.7", 3)], [("4.7", "5.7", 0, "0.2"), ("8.7", 10, 0, "0.2")], 10)
+tracking("PathExtraRunEnds", "The run ends 0.8 s after the movement, inside T_path", P1 + "<code>PathExtraOnPath</code> for the end of the run: Undecided, so the requirement is untested", TP("0.2", [LATE, FLAT]), PE(), stop=fr("4.8"))
+tracking("PathExtraMoving", "The phase is a Boolean, and the last piece is beside the path", P1 + "<code>PathExtra</code> for <code>useMoving</code>: the same verdict", TP("0.2", [LATE, BUMP("4.1", "4.4")], moving=Bool(0, 1, 4)), PE(("4.3", 1)), [("4.4", 7, "0.3", "-0.1")], 7)
+tracking("PathExtraShortMovement", "Beside the path all the time; the first 3.5 s of a movement of 3 s do not count", P1 + "<code>PathExtra</code> for <code>settleTime</code>: T_path does not make a movement longer, it is not judged", TP("0.2", [ON, AT("0.3")], settleTime=fr("3.5")), [(0, 4)], stop=7)
+tracking("PathExtraOtherMetric", "The tracking error with T_path = 1 s; the response leaves the end point by 3 after the movement", P1 + "<code>PathExtra</code> for the metric: the window of the tracking error stays", trk("TrackingError", fr("1.2"), [LATE, BUMP("4.1", "4.6", 3)], [ON, FLAT], T_path=1),
+         [(0, 4), (1, 2), (4, 3)], [(4, 7, 1, "0.2")], 7)
+tracking("PathExtraStaircase", "A reference in steps with its last one at 1.9 s; beside the path 0.03 s later, T_path = 0.05 s", P1 + "<code>PathExtraStaircaseAfter</code>: this counts, although the end is only seen after the detection window of 0.1 s",
+         TP("0.2", [STAIR, BUMP("1.93", "1.96")], [STAIR, FLAT], T_path=fr("0.05"), **ST_), PE(("2.13", 1)), [("2.2", 4, "0.3", "-0.1")], 4)
+tracking("PathExtraStaircaseAfter", "The same, beside the path 0.07 s after the last step", P1 + "<code>PathExtraStaircase</code>: outside of T_path, and no step follows", TP("0.2", [STAIR, BUMP("1.97", "1.99")], [STAIR, FLAT], T_path=fr("0.05"), **ST_), PE(("2.2", 3)), [("2.2", 4, 0, "0.2")], 4)
+tracking("PathExtraStaircaseSettle", "The same, beside the path all the time; the first 0.93 s do not count, and the last step comes 0.9 s after the first", P1 + "<code>PathExtraStaircase</code> for <code>settleTime</code>: samples after the last step alone do not make a judged movement",
+         TP("0.2", [STAIR, AT("0.3")], [STAIR, FLAT], T_path=fr("0.05"), settleTime=fr("0.93"), **ST_), [(0, 4)], stop=4)
+# one sample per second at 0.5, 1.5, ...: the reference moves up to the sample 5.5, with the Boolean up to 4.5
+TS = lambda u, r=CREF, moving=None, **par: trk("PathError", fr("0.5"), [r, u], [r, FLAT], moving, **{**dict(lookBack=1, lookAhead=1, T_path=2), **SL, **par})
+CP_ = lambda *d: [(0, 4), ("2.5", 2), *d]
+tracking("PathExtraAtBound", "One sample per second: beside the path by exactly the bound after the movement", P1 + "<code>PathExtra</code>: the bound itself is allowed", TS(PWL((0, 0), (6, "0.5"))), CP_(("8.5", 3)), [("8.5", 13, "0.5", 0)])
+tracking("PathExtraAtLastSample", "Beside the path only from the last sample within T_path", P1 + "<code>PathExtraAfterLast</code>: that sample counts", TS(PWL((0, 0), (7, 1))), CP_(("8.5", 1)), [("8.5", 13, 1, "-0.5")])
+tracking("PathExtraAfterLast", "Beside the path only from the sample after it", P1 + "<code>PathExtraAtLastSample</code>", TS(PWL((0, 0), (8, 1))), CP_(("8.5", 3)), [("8.5", 13, 0, "0.5")])
+MV5 = dict(moving=Bool(0, 1, 5), speedMin=0)
+tracking("PathExtraMovingAtLast", "Boolean phase, beside the path only from the last sample within T_path", P1 + "<code>PathExtraMovingAfterLast</code>: T_path counts from the last sample of the phase", TS(PWL((0, 0), (6, 1)), **MV5), CP_(("7.5", 1)), [("7.5", 13, 1, "-0.5")])
+tracking("PathExtraMovingAfterLast", "Boolean phase, beside the path only from the sample after it", P1 + "<code>PathExtraMovingAtLast</code>", TS(PWL((0, 0), (7, 1)), **MV5), CP_(("7.5", 3)), [("7.5", 13, 0, "0.5")])
+tracking("PathExtraFirstOfNext", "Beside the path from the first sample of the next movement on", P1 + "<code>PathExtraLastBeforeNext</code>: this sample counts for the next movement only", TS(PWL((0, 0), (7, 1)), PWL((0, 0), (1, 0, 1), (5, 4), (7, 4, 1), (11, 8)), T_path=5),
+         CP_(("8.5", 3), ("9.5", 1)), [("8.5", "9.5", 0, "0.5"), ("9.5", 13, 1, "-0.5")])
+tracking("PathExtraLastBeforeNext", "Beside the path only at the sample before the next movement", P1 + "<code>PathExtraFirstOfNext</code>: this sample counts for the first movement only", TS(PWL((0, 0), (6, 1), (7, 0)), PWL((0, 0), (1, 0, 1), (5, 4), (7, 4, 1), (11, 8)), T_path=5),
+         CP_(("7.5", 1), ("9.5", 2), ("17.5", 3)), [("7.5", "9.5", 1, "-0.5"), ("17.5", 19, 0, "0.5")], 19)
+tracking("TrackingErrorTwoD", "1 behind the reference and 0.75 beside the path", P1 + "<code>Base</code> for <code>n = 2</code>: the error is the distance to the reference, 1.25", trk("TrackingError", fr("1.3"), [LATE, AT("0.75")], [ON, FLAT]), [(0, 4), (1, 2), (4, 3)], [(4, 7, "1.25", "0.05")], 7)
+tracking("TimeLagTwoD", "1 behind the reference and 0.75 beside the path", P1 + "<code>TrackingErrorTwoD</code>: only the part along the path counts for the lag of 0.5 s", trk("TimeLag", fr("0.55"), [LATE, AT("0.75")], [ON, FLAT]), [(0, 4), (1, 2), (4, 3)], [(4, 7, "0.5", "0.05")], 7)
+TO = [poly((1, 0), (4, "3.6")), poly((1, 0), (4, "4.8"))]
+tracking("EndOvershootTwoD", "Past the end point by 0.4 and sideways by 0.4", P1 + "<code>EndOvershoot</code> for <code>n = 2</code>: only the part in the direction of arrival counts",
+         trk("EndOvershoot", fr("0.5"), [poly((1, 0), (4, "3.6"), ("4.2", "3.52")), poly((1, 0), (4, "4.8"), ("4.2", "5.36"))], TO), [(0, 4), (4, 2), (6, 3)], [(6, 8, "0.4", "0.1")], 8)
+tracking("EndSettlingTwoD", "The response rests 0.15 away from the end point in both components", P1 + "<code>EndSettling</code> for <code>n = 2</code>: the distance of 0.212 is outside of the band of 0.2",
+         trk("EndSettlingTime", 1, [poly((1, 0), (4, "3.75")), poly((1, 0), (4, "4.95"))], TO), [(0, 4), (4, 2), (5, 1)], [(6, 8, 2, -1)], 8)
+VEL = lambda f: [PWL((0, 0), (1, 0, fr("1.2") * f), (4, fr("3.6") * f)), PWL((0, 0), (1, 0, fr("1.6") * f), (4, fr("4.8") * f))]
+tracking("SpeedError", "The response moves at 1.5 along the path, the reference at 2; bound 0.6", P1 + "<code>SpeedErrorExceeded</code>", trk("SpeedError", fr("0.6"), VEL(fr("0.75")), TO), [(0, 4), (1, 2), (4, 3)], [(4, 7, "0.5", "0.1")], 7, tol="1e-6")
+tracking("SpeedErrorExceeded", "The same with a bound of 0.4", P1 + "<code>SpeedError</code>", trk("SpeedError", fr("0.4"), VEL(fr("0.75")), TO), [(0, 4), (1, 1)], [(4, 7, "0.5", "-0.1")], 7, tol="1e-6")
+tracking("SpeedErrorFaster", "The response moves at 2.5", P1 + "<code>SpeedErrorExceeded</code> for the sign: too fast counts like too slow", trk("SpeedError", fr("0.4"), VEL(fr("1.25")), TO), [(0, 4), (1, 1)], [(4, 7, "0.5", "-0.1")], 7, tol="1e-6")
+tracking("SpeedErrorAcross", "The response moves at the same speed in another direction", P1 + "<code>SpeedErrorExceeded</code>: only the speeds are compared, not the directions", trk("SpeedError", fr("0.4"), [FLAT, ON], [ON, FLAT]), [(0, 4), (1, 2), (4, 3)], [(4, 7, 0, "0.4")], 7, tol="1e-6")
+# rotation by the angle a about the axis {1, 2, 2}/3: the matrix written out with Rodrigues' formula
+ROT = lambda a: R("outerProduct({1, 2, 2}/3, {1, 2, 2}/3) + (identity(3) - outerProduct({1, 2, 2}/3, {1, 2, 2}/3))*cos(%s) - skew({1, 2, 2}/3)*sin(%s)" % (a, a))
+ori = lambda bound, a, b: trk("OrientationError", bound, [ON, FLAT, FLAT], [ON, FLAT, FLAT], T=ROT(a), TRef=ROT(b))
+tracking("OrientationError", "The tool is turned by 0.1 rad against its reference, bound 0.15", P1 + "<code>OrientationErrorExceeded</code>", ori(fr("0.15"), "0.3*time + 0.1", "0.3*time"), [(0, 4), (1, 2), (4, 3)], [(4, 7, "0.1", "0.05")], 7, tol="1e-6")
+tracking("OrientationErrorExceeded", "The tool is turned by 0.1 rad against its reference, bound 0.05", P1 + "<code>OrientationError</code>", ori(fr("0.05"), "0.3*time + 0.1", "0.3*time"), [(0, 4), (1, 1)], [(4, 7, "0.1", "-0.05")], 7, tol="1e-6")
+for d, a, b in (("value > bound, path error", "PathErrorExceeded", "PathError"), ("value > bound, speed error", "SpeedErrorExceeded", "SpeedError"), ("value > bound, orientation error", "OrientationErrorExceeded", "OrientationError"),
+                ("late by more than lookBack", "PathLateBeyondWindow", "PathLateByWindow"), ("early by more than lookAhead", "PathEarlyBeyondWindow", "PathEarlyByWindow"), ("the reference moved at the judged sample", "PathAtLastSample", "PathAfterEnd"), ("T_path > 0", "PathExtra", "PathExtraNone"),
+                ("within T_path after a detected end", "PathExtraAtLastSample", "PathExtraAfterLast"), ("within T_path after the Boolean phase", "PathExtraMovingAtLast", "PathExtraMovingAfterLast"),
+                ("before the next movement", "PathExtraLastBeforeNext", "PathExtraFirstOfNext"), ("within T_path after the last step", "PathExtraStaircase", "PathExtraStaircaseAfter")):
+    s.decide("path and orientation", d, C(a), C(b))
+for d, a, b in (("value > bound, tracking error", "ErrorExceeded", "ErrorAtBound"), ("value > bound, RMS", "RMSExceeded", "RMS"), ("value > bound, time lag", "TimeLagExceeded", "TimeLag"), ("value > bound, end overshoot", "EndOvershootExceeded", "EndOvershoot"),
+                ("value > bound, end settling", "EndSettlingExceeded", "EndSettling"), ("decided before the close", "SettleTimeNone", "RMSRecovers"), ("settleTime has passed", "SettleTimeReached", "SettleTimeNotReached"),
+                ("a judged sample in the movement", "SettleTime", "ShortMovement"), ("speed >= speedMin, movement", "SpeedAtMinimum", "NoMovement"), ("speed >= speedMin, time lag", "TimeLagSlowPartCounts", "TimeLagSlowPart"),
+                ("outside of the band at the close", "EndSettlingNever", "EndSettling"), ("closed by the next movement", "EndCutShort", "EndSettlingNever"), ("within the detection window", "Staircase", "StaircaseNoWindow"),
+                ("another step follows", "StaircaseLeavesBetween", "StaircaseLeavesAfterEnd"), ("useMoving", "Moving", "Base"), ("computeMargin", "Base", "NoMargin")):
+    s.decide("window and decision", d, C(a), C(b))
+
+s = Suite(CO, "TrackingResponse", RT + "TrackingResponse", GEOT)
+
+
+def tresp(vals, flags=None, u=TRESP, r=UP1, moving=None, run=(), after=6, tol="0.03", **par):
+    c = trk("TrackingError", 1, u, r, moving, T_end=2, band=fr("0.2"), **par)
+    c[-1].cls = RT + "TrackingResponse"
+    for k in ("metric", "bound"):
+        del c[-1].mods[k]
+    f = dict(nMovements=[(0, 0), (1, 1)], isMoving=[(0, False), (1, True), (4, False)], endActive=[(0, False), (4, True), (6, False)])
+    f.update(flags or {})
+    return [*c, *[const(k + "Check", "dut." + k, v, tol, f"time > {after} + 0.03") for k, v in vals.items()],
+            *[const("during" + k[0].upper() + k[1:], "dut." + k, v, tol, f"time > {a} and time < {b}", f"Running value of {k}") for k, a, b, v in run],
+            *[Comp(CI if k == "nMovements" else CB, k + "Check", {"actual": R("dut." + k), **tl("I" if k == "nMovements" else "B", *v)}, f"Output {k}", 2) for k, v in f.items()]]
+
+
+VT = dict(trackingError=1, rmsTrackingError=math.sqrt(7 / 9), timeLag="0.5", endOvershoot="0.4", endSettlingTime="0.9", tStart=1, tEnd=4)
+TRUN = [("trackingError", "1.52", "1.58", "0.55"), ("error", "4.42", "4.48", "0.1"), ("lag", "2.1", "3.9", "0.5"), ("endOvershoot", "4.62", "4.68", "0.3"), ("endSettlingTime", "4.5", "4.6", "0.4")]
+s.model("Base", "Every metric of a ramp that is followed late and passed at its end", "all metrics for one movement; each also at one instant before its final value", tresp(VT, run=TRUN), 8)
+neg = lambda x: PWL(*[(a, -b, -c) for a, b, c in x.seg])
+s.variant("Negative", "The mirrored ramp and response", P1 + "<code>Base</code> for the direction: the same metrics", tresp(VT, u=neg(TRESP), r=neg(UP1), run=TRUN), 8)
+s.variant("Ahead", "The response is 0.5 s ahead of the reference", P1 + "<code>Base</code> for the sign of the lag: the running lag is negative, the metric is its absolute value",
+          tresp({**VT, "rmsTrackingError": math.sqrt(8 / 9), "endOvershoot": 0, "endSettlingTime": 0}, u=poly(("0.5", 0), ("3.5", 6)),
+                run=[("trackingError", "1.52", "1.58", 1), ("error", "4.42", "4.48", 0), ("lag", "2.1", "3.4", "-0.5"), ("endOvershoot", "4.62", "4.68", 0), ("endSettlingTime", "4.5", "4.6", 0)]), 8)
+s.model("Moving", "The phase is a Boolean that stays true for 0.5 s after the reference has stopped", P1 + "<code>Base</code> for <code>useMoving</code>: the end is the falling edge, and the direction of arrival is the last one in which the reference moved",
+        tresp(dict(trackingError=1, timeLag="0.5", endOvershoot="0.4", endSettlingTime="0.4", tEnd="4.5"), dict(isMoving=[(0, False), (1, True), ("4.5", False)], endActive=[(0, False), ("4.5", True), ("6.5", False)]), moving=Bool(0, 1, "4.5"), after="6.5"), 8)
+s.model("NoDirection", "The Boolean is true for a second without a movement of the reference, and the response leaves it downwards", P1 + "<code>Moving</code> for the direction of arrival: there is none, so the excursion counts to every side",
+        tresp(dict(trackingError=0, timeLag=0, endOvershoot="0.5", endSettlingTime=2), dict(isMoving=[(0, False), (1, True), (2, False)], endActive=[(0, False), (2, True), (4, False)]), u=poly(("2.5", 0), (3, "-0.5")), r=PWL((0, 0)), moving=Bool(0, 1, 2), after=4), 6)
+s.model("Staircase", "Ten steps of 0.2 every 0.1 s with a detection window of 0.1 s", P1 + "<code>StaircaseNoWindow</code>: one movement, from the first to the last step",
+        tresp(dict(trackingError="0.8", timeLag="0.4", endOvershoot=0, endSettlingTime="0.3", tStart=1, tEnd="1.9"), dict(isMoving=[(0, False), (1, True), (2, False)], endActive=[(0, False), (2, True), ("3.9", False)]), u=SRESP, r=STAIR, after="3.9", **ST_), 6)
+s.model("StaircaseNoWindow", "The same steps without a detection window", P1 + "<code>Staircase</code>: ten movements", tresp(dict(tStart="1.9", tEnd="1.9"), dict(nMovements=[(0, 0), *[(1 + F(i, 10), i + 1) for i in range(10)]], isMoving=[(0, False)],
+        endActive=[(0, False), (1, True), ("3.9", False)]), u=SRESP, r=STAIR, after="3.9"), 6)
+s.model("CutShort", "The next movement starts 1 s after the first has ended", P1 + "<code>Base</code> for the end of the window: the metrics of the movement start again, those of the end point hold until the next end",
+        tresp(dict(trackingError=0, timeLag=0, endOvershoot="0.4", endSettlingTime="0.9"), dict(nMovements=[(0, 0), (1, 1), (5, 2)], isMoving=[(0, False), (1, True), (4, False), (5, True)], endActive=[(0, False), (4, True), (5, False)],
+              cutShort=[(0, False), (5, True)]), u=poly((1, 0), (2, 1), ("4.7", "6.4"), ("4.9", "6.2"), (5, 6), (8, 12)), r=poly((1, 0), (4, 6), (5, 6), (8, 12)), after="5.1"), 7)
+s.decide("direction", "the reference rises", C("Base"), C("Negative"))
+s.decide("direction", "the reference has moved", C("Moving"), C("NoDirection"))
+s.decide("phase", "useMoving", C("Moving"), C("Base"))
+s.decide("phase", "within the detection window", C("Staircase"), C("StaircaseNoWindow"))
+s.model("Paths", "All metrics at once: a path in space with its orientation, 0.5 s late, 0.3 and 0.4 beside it", P1 + "<code>Base</code> for <code>n = 3</code> and both options",
+        tresp(dict(pathError="0.5", trackingError=math.sqrt(1.25), timeLag="0.5", speedError=2, orientationError="0.1", endOvershoot=0, endSettlingTime=2), dict(endActive=[(0, False), (4, True), (6, False)]), u=[LATE, AT("0.3"), AT("0.4")], r=[ON, FLAT, FLAT],
+              run=[("pathDistance", "1.3", 6, "0.5")], computeOrientationError=True, T=ROT("0.3*time + 0.1"), TRef=ROT("0.3*time"), **PW), 8)
+s.model("PathsExtra", "Beside the path by 0.3 after the movement only, with T_path = 1 s", P1 + "<code>Paths</code>: only the path error sees it, the other metrics and both windows stay",
+          tresp(dict(pathError="0.3", trackingError=1, timeLag="0.5", speedError=2, tStart=1, tEnd=4), dict(endActive=[(0, False), (4, True), (6, False)]), u=[LATE, BUMP("4.1", "4.4")], r=[ON, FLAT], run=[("pathError", "1.3", "4.2", 0)], T_path=1, **PW), 8)
+s.model("Corner", "A corner of 90 degrees at the speed 2, both axes with a lag of 0.5 s", P1 + "<code>Paths</code>: a dynamic response; it cuts the corner by 2*0.5/e, its speed falls to 2/sqrt(2) there, and the lag does not show in the path error",
+        [*[stim(n, x, "The reference") for n, x in (("r1_", UP1), ("r2_", poly((4, 0), (7, 6))))],
+         *[Comp("Modelica.Blocks.Continuous.FirstOrder", f"u{i}_", dict(T=fr("0.5"), initType=R("Modelica.Blocks.Types.Init.InitialState"), u=R(f"r{i}_.y")), "An axis with a lag of 0.5 s", 0) for i in (1, 2)],
+         Comp(RT + "TrackingResponse", "dut", dict(n=2, u=R("{u1_.y, u2_.y}"), r=R("{r1_.y, r2_.y}"), speedMin=fr("0.5"), settleTime=fr("2.5"), T_end=2, band=fr("0.2"), samplePeriod=R("0.01"), **PW), "Block under test", 1),
+         *[const(k + "Check", "dut." + k, v, "0.01", "time > 9.1") for k, v in dict(pathError="exp(-1)", trackingError="1", speedError="2 - sqrt(2)", endOvershoot="0").items()], const("settleCheck", "dut.endSettlingTime", "0.5*log(5)", "0.02", "time > 9.1")], 10)
+s.decide("window", "closed by the next movement", C("CutShort"), C("Base"))
+
+s = Suite(CO, "PathDistance", RT + "PathDistance", "Referent: closed forms of the distance of a point to a circle, a line and a corner. The distance belongs to the instant <code>lookAhead</code> before the output.")
+
+
+def pdist(name, desc, role, u, r, want, on, stop, extra=(), tol="1e-4", **par):
+    m = dict(n=len(u), u=R("{" + ", ".join(u) + "}"), r=R("{" + ", ".join(r) + "}"), lookBack=fr("0.5"), lookAhead=fr("0.5"), samplePeriod=R("0.01"))
+    m.update(par)
+    s.model(name, desc, role, [*extra, Comp(RT + "PathDistance", "dut", m, "Block under test", 1), *[const(f"distance{i or ''}", "dut.distance", w, tol, a) for i, (w, a) in enumerate(zip(want, on))],
+                               Comp(CB, "validCheck", {"actual": R("dut.valid"), **tl("B", *([(0, False), (m["lookAhead"], True)] if m["lookAhead"] else [(0, True)]))}, "Output valid", 2)], stop)
+
+
+LAGS = "0.1*{k}*{f}(time - {p})"
+cir = lambda k, p, f: LAGS.format(k=k, p=p, f=f)
+pdist("Base", "A point on a circle of 101 mm, 8.07 degrees behind a reference on a circle of 100 mm", "the distance is 1 mm, although the error has no component across the path: 101 mm * cos(8.07 degrees) = 100 mm",
+      [cir("1.01", "acos(1/1.01)", "cos"), cir("1.01", "acos(1/1.01)", "sin")], [cir(1, 0, "cos"), cir(1, 0, "sin")], ["0.001"], ["time > 1.1"], 4, tol="2e-6")
+pdist("CircleWithLag", "Both axes follow a unit circle at 1 rad/s with a lag of 0.5 s", P1 + "<code>Base</code> for a smaller circle: the distance is 1 - 1/sqrt(1 + 0.25)", ["lx_.y", "ly_.y"], ["cos(time)", "sin(time)"], ["1 - 1/sqrt(1.25)"], ["time > 9"], 12,
+      [Comp("Modelica.Blocks.Continuous.FirstOrder", "lx_", dict(T=fr("0.5"), initType=R("Modelica.Blocks.Types.Init.InitialState"), u=R("cos(time)")), "The x axis", 0),
+       Comp("Modelica.Blocks.Continuous.FirstOrder", "ly_", dict(T=fr("0.5"), initType=R("Modelica.Blocks.Types.Init.InitialState"), u=R("sin(time)")), "The y axis", 0)], lookBack=1, tol="2e-5")
+pdist("LineUnequalLags", "A line at 45 degrees at the speed 2, the axes late by 0.5 s and 0.2 s", P1 + "<code>Base</code> for a straight path: the distance is 2*(0.5 - 0.2)/2", ["sqrt(2)*(time - 0.5)", "sqrt(2)*(time - 0.2)"], ["sqrt(2)*time", "sqrt(2)*time"], ["0.3"], ["time > 1.2"], 4, lookBack=1,
+      tol="1e-6")
+pdist("ThreeD", "A line in space, the point 0.3 and 0.4 beside it", P1 + "<code>LineUnequalLags</code> for <code>n = 3</code>", ["time - 0.2", "0.3", "-0.4"], ["time", "0", "0"], ["0.5"], ["time > 1.1"], 3, tol="1e-9")
+pdist("NoWindow", "A window of 0 before and after", P1 + "<code>LineUnequalLags</code> for the window: the distance to the reference itself", ["time - 0.3", "0.4"], ["time", "0"], ["0.5"], ["time > 0.1"], 3, lookBack=0, lookAhead=0, tol="1e-9")
+pdist("AtRest", "The reference rests", P1 + "<code>ThreeD</code> for pieces of length 0", ["0.3", "0.4"], ["0", "0"], ["0.5"], ["time > 0.6"], 2, tol="1e-9")
+pdist("Delay", "The reference rests and the point moves away: the output is the distance 0.5 s ago", P1 + "<code>AtRest</code> for the delay, rounded up to whole samples", ["time", "0"], ["0", "0"], [0], ["time > 0.6"], 3, tol="0.011")
+s.models[-1]["comps"][-2].mods.update(y0=R("{-0.5}"), slope=R("{1}"))
+
+s = Suite(CO, "OrientationError", RT + "OrientationError", "Referent: a rotation matrix written out with Rodrigues' formula for the axis {1, 2, 2}/3; the error is the angle that was put in.")
+
+
+def orient(name, desc, role, T, Tr, want, tol, stop=2):
+    s.model(name, desc, role, [Comp(RT + "OrientationError", "dut", dict(T=T, TRef=Tr), "Block under test", 1), const("angleCheck", "dut.angle", 0, tol, expected=R(want))], stop)
+
+
+orient("Base", "The angle grows from 0 to pi", "every angle, against a reference that turns as well", ROT("0.7*time + Modelica.Constants.pi*time/2"), ROT("0.7*time"), "Modelica.Constants.pi*time/2", "1e-7")
+orient("SmallAngle", "Angles of 1e-7 rad", P1 + "<code>Base</code> for the accuracy: the arc cosine of the trace would give 0 or 1.5e-8 steps", ROT("0.7*time + 1e-7"), ROT("0.7*time"), "1e-7", "1e-14")
+orient("Transposed", "Both matrices take vectors from the frame to the world", P1 + "<code>Base</code> for the convention: the same angle", R("transpose(" + ROT("1.2*time") + ")"), R("transpose(" + ROT("0.7*time") + ")"), "0.5*time", "1e-7")
+orient("TwoAxes", "Turned about x by 90 degrees and about y by 90 degrees", P1 + "<code>Base</code> for two different axes: one rotation by 120 degrees takes one to the other", R("[1, 0, 0; 0, 0, 1; 0, -1, 0]"), R("[0, 0, -1; 0, 1, 0; 1, 0, 0]"), "2*Modelica.Constants.pi/3", "1e-12")
+
+SA = "SignalAnalysis"
+# ---- the blocks of SignalAnalysis ------------------------------------------------------------------------------
 W = PWL((0, 1), (2, 3), (4, -1), (7, 2))
 
 
@@ -703,7 +1232,8 @@ s = Suite("Functions", "Units", "Requirements.Units", "Referent: the definitions
 UN = {"ms": "1000", "mm": "1000", "cm": "100", "km": "1e-3", "ft": "1/0.3048", "kft": "1/304.8", "g": "1000", "kgpmin": "60", "ftps": "1/0.3048", "ftpmin": "60/0.3048",
       "kPa": "1e-3", "MPa": "1e-6", "mbar": "1e-2", "kW": "1e-3", "percent": "100", "kJ": "1e-3", "degps": "180/Modelica.Constants.pi", "degps2": "180/Modelica.Constants.pi",
       "lpmin": "60000", "m3ph": "3600", "kJpkg": "1e-3", "gpkg": "1000", "mH": "1000", "uH": "1e6", "mWb": "1000", "kOhm": "1e-3", "MOhm": "1e-6", "mOhm": "1000", "uF": "1e6",
-      "nF": "1e9", "pF": "1e12", "kVA": "1e-3", "kvar": "1e-3", "kJpkgK": "1e-3", "gpcm3": "1e-3", "mPas": "1000", "cm2": "1e4", "mm2": "1e6", "mT": "1000", "barps": "1e-5"}
+      "nF": "1e9", "pF": "1e12", "kVA": "1e-3", "kvar": "1e-3", "kJpkgK": "1e-3", "gpcm3": "1e-3", "mPas": "1000", "cm2": "1e4", "mm2": "1e6", "mT": "1000", "barps": "1e-5",
+      "Kpmin": "60", "mmps": "1000"}
 CV = "Requirements.Units.Conversions."
 values(s, "Conversions", f"All {2 * len(UN)} conversion functions", "each factor, and each inverse", [
     f"abs({CV}to_{k}(2)/(2*({v})) - 1) < 1e-12" for k, v in UN.items()] + [f"abs({CV}from_{k}(2)*({v})/2 - 1) < 1e-12" for k, v in UN.items()])

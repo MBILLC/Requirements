@@ -717,6 +717,102 @@ checks in a sliding time window are <a href=\"modelica://Requirements.Interfaces
 </html>"));
   end PartialCheck;
 
+  partial block PartialResponseWindowCheck
+    "Interfaces, decision and icon of a check of one metric in the window after an event"
+    parameter Real bound "The bound: the metric must be at most this, in the metric's unit";
+    parameter Modelica.Units.SI.Time samplePeriod = 1e-3 "The sampling period of the metrics";
+    parameter Real scale(min=Modelica.Constants.eps) = 1
+      "Scale of the margin: margin = robustness/scale, with scale the requirement's tolerance (1 = the raw robustness in the metric's unit)"
+      annotation(Dialog(tab="Margin"));
+    parameter Boolean computeMargin = true "= true, if the normalized margin output is provided"
+      annotation(Dialog(tab="Margin"), choices(checkBox=true), Evaluate=true);
+    Requirements.Interfaces.PropertyOutput y "Property output signal"
+      annotation (Placement(transformation(extent={{200,-10},{220,10}})));
+    Requirements.Interfaces.MarginOutput margin = robustness/scale if computeMargin
+      "Normalized margin of the check: >= 0 exactly when the check holds, in units of scale"
+      annotation (Placement(transformation(extent={{200,-100},{220,-80}})));
+    Modelica.Blocks.Interfaces.RealOutput value "The running value of the metric (its growing value after the window)"
+      annotation (Placement(transformation(extent={{200,60},{220,80}})));
+  protected
+    discrete Boolean opened "A window opens at this sample (defined by the extending block)";
+    discrete Boolean closed "A window closes at this sample (defined by the extending block)";
+    discrete Real judged "Metric of the window being judged; at a sample that closes a window and opens the next, of the closed one (defined by the extending block)";
+    discrete Boolean growing "The metric can only grow in a window, so a value above the bound is a violation at once (defined by the extending block)";
+    discrete Boolean unreached "The metric is not known yet, judged is a lower limit of it: Violated if the window closes so (defined by the extending block)";
+    discrete Boolean open "A window is open";
+    discrete Boolean decided "The open window is decided";
+    discrete Boolean pendingStart "A window opened at the sample that closed the one before: Undecided from the next sample";
+    discrete Real robustness "Signed distance of the metric to its bound, in the metric's unit (>= 0 exactly when the check holds)";
+  initial equation
+    opened = false;
+    closed = false;
+    judged = 0;
+    growing = false;
+    unreached = false;
+    open = false;
+    decided = false;
+    pendingStart = false;
+    robustness = 0;
+    value = 0;
+    y = Requirements.Types.Property.Undefined;
+  algorithm
+    when sample(samplePeriod/2, samplePeriod) then
+      if pendingStart then
+        y := Requirements.Types.Property.Undecided;
+        pendingStart := false;
+      end if;
+      // noEvent: Modelon Impact compares with a tolerance otherwise, and a value on its bound can be misjudged
+      if open or opened then
+        value := judged;
+        robustness := if closed and unreached and noEvent(judged <= bound) then -max(bound, samplePeriod) else bound - judged;
+      end if;
+      if closed then
+        if not decided then
+          y := if noEvent(robustness >= 0) then Requirements.Types.Property.Satisfied else Requirements.Types.Property.Violated;
+        end if;
+        pendingStart := opened;
+        open := opened;
+        decided := false;
+      elseif opened then
+        y := Requirements.Types.Property.Undecided;
+        open := true;
+        decided := false;
+      elseif open and not decided and growing and noEvent(robustness < 0) then
+        y := Requirements.Types.Property.Violated;
+        decided := true;
+      end if;
+    end when;
+    annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{200,100}})),
+      Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-100},{200,100}}), graphics={
+          Rectangle(extent={{-200,100},{200,-100}}, lineColor={0,0,0}, lineThickness=5.0, fillColor={210,210,210},
+            fillPattern=FillPattern.Solid, borderPattern=BorderPattern.Raised),
+          Rectangle(extent={{-190,0},{190,-90}}, lineColor={0,0,0}, lineThickness=5.0, fillColor={245,245,245},
+            fillPattern=FillPattern.Solid, borderPattern=BorderPattern.Sunken),
+          Text(extent={{-200,110},{200,150}}, textColor={175,175,175}, textString="%name"),
+          Text(extent={{-190,90},{190,10}}, textColor={0,0,0}, textString="%metric <= %bound")}),
+      Documentation(info="<html>
+<p>
+Interfaces, decision and icon of the blocks that bound one metric of a control loop's response in the window after an event, such as
+<a href=\"modelica://Requirements.ControlResponse.DisturbanceRejection.DisturbanceResponseCheck\">DisturbanceResponseCheck</a>.
+It declares the parameters <b>bound</b>, <b>samplePeriod</b>, <b>scale</b> and <b>computeMargin</b> and the outputs <b>y</b>,
+<b>margin</b> and <b>value</b>, and decides:
+</p>
+<ul>
+<li> Undefined before the first window, Undecided from the sample that opens one,</li>
+<li> Violated inside the window as soon as a metric that can only grow (<code>growing</code>) is above the bound,</li>
+<li> Satisfied or Violated when the window closes; the decision holds until the next window opens. If the next window opens at the
+     sample that closes the one before, the decision lasts that one sample.</li>
+</ul>
+<p>
+An extending block has a parameter <code>metric</code>, shown in the icon, and assigns the protected variables <code>opened</code>,
+<code>closed</code>, <code>judged</code>, <code>growing</code> and <code>unreached</code> in a
+<code>when sample(samplePeriod/2, samplePeriod)</code> clause. When the window opens and closes is up to the extending block: it may
+close a time after an event, or a time after a movement of the reference has ended.
+</p>
+<p>Copyright &copy; 2026 Model Based Innovation LLC. All rights reserved.</p>
+</html>"));
+  end PartialResponseWindowCheck;
+
   partial block PartialUncertaintyBand
     "Optional uncertainty band of a check against fixed limits: inputs rhoLow, rhoHigh and output inBand"
     parameter Boolean useUncertainty = false
@@ -1442,6 +1538,7 @@ blocks of the library are built:
      for Boolean events (<a href=\"modelica://Requirements.Interfaces.EventInput\">EventInput</a>, <a href=\"modelica://Requirements.Interfaces.EventOutput\">EventOutput</a>).</li>
 <li> <b>Partial check blocks</b> that define the interface, the margin output and the icon of the check blocks:
      <a href=\"modelica://Requirements.Interfaces.PartialCheck\">PartialCheck</a> (checks in a fixed window, see <a href=\"modelica://Requirements.ChecksInFixedWindow\">ChecksInFixedWindow</a>),
+     <a href=\"modelica://Requirements.Interfaces.PartialResponseWindowCheck\">PartialResponseWindowCheck</a> (one metric in the window after an event, see <a href=\"modelica://Requirements.ControlResponse\">ControlResponse</a>),
      <a href=\"modelica://Requirements.Interfaces.PartialCheckInSlidingWindowWithPropertyOutput\">PartialCheckInSlidingWindowWithPropertyOutput</a> and
      <a href=\"modelica://Requirements.Interfaces.PartialCheckInSlidingWindowWithBooleanOutput\">PartialCheckInSlidingWindowWithBooleanOutput</a> (checks in a sliding time window, see <a href=\"modelica://Requirements.ChecksInSlidingWindow\">ChecksInSlidingWindow</a>),
      and the optional uncertainty band <a href=\"modelica://Requirements.Interfaces.PartialUncertaintyBand\">PartialUncertaintyBand</a>.</li>

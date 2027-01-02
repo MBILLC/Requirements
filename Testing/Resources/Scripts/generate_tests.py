@@ -19,6 +19,7 @@ GROUPS = {
     "LogicalBlocks": "Tests of the logical blocks",
     "LogicalFunctions": "Tests of the logical functions",
     "SignalAnalysis": "Tests of the signal analysis blocks",
+    "ControlResponse": "Tests of the control-response blocks",
     "LinearAnalysis": "Tests of the eigenvalue checks",
     "Sources": "Tests of the sources",
     "Verify": "Tests of the verdicts, the log file and the violation statistics",

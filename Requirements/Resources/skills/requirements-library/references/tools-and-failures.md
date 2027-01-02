@@ -27,7 +27,7 @@ fails in your tool, check the library version first.
 | `fileName` of `Sources.PartialSignalsFromFile` is resolved when the model is translated | Translation fails when the file does not exist yet, and the path is exported as a constant | `runTimeFileName` (an absolute path, set before initialization; also a parameter of an exported FMU) | RN 0.14.0 |
 | A time event due a few ulps after another event is dropped as already past | Before 0.13.1: every Boolean and Integer column of a read file froze for the rest of the run, without an error or a warning | Library 0.13.1 or later; a hand-written reader reads its Boolean and Integer columns in `when {fileEvent, initial()}` | RN 0.13.1, 0.14.0 |
 | Order of coincident events | Before 0.12.1: `LogicalBlocks.DelayedRising` stayed true after its input fell at the instant the duration ran out | Library 0.12.1 or later | RN 0.12.1 |
-| Many sample events degrade CVode | `SignalAnalysis.StepResponse` (and `StepResponseCheck`): the peak 0.3 % low under CVode (0.9 % at rtol 1e-4) | Radau5ODE when the peak matters | RN 0.10.0 |
+| Many sample events degrade CVode | `ControlResponse.StepResponse.StepResponse` (and `StepResponseCheck`): the peak 0.3 % low under CVode (0.9 % at rtol 1e-4) | Radau5ODE when the peak matters | RN 0.10.0 |
 | FMI 3.0 FMUs keep the importer's resource path without copying it | Replacing the file packaged in the FMU's resources does not work in FMPy | `runTimeFileName`, which works with FMI 2.0 and 3.0 | RN 0.14.0 |
 
 ## 3. Dymola
@@ -80,11 +80,13 @@ Symptom, cause, fix. Upgrade rows name the first release with the fix.
 | A long run with statistics is slow | `Continuous` fires a state event at every local extremum of the margin (a year with a 10-minute ripple: 96.7 s against 9.0 s without statistics, measured on Impact) | `method = WorstMarginMethod.Ratchet` (31.1 s there), within `resolution` of the exact worst margin | RN 0.12.0 |
 | A step-response peak a few tenths of a percent low | Many sample events degrade CVode | dassl, ida or Radau5ODE | RN 0.10.0 |
 | A mode-table check `Undefined` (reported untested) for real part, damping or time constant | `damped = false`: the damping is unknown, never taken as zero | Supply the damping column | RN 0.20.0 |
-| A model refers to `MaxTotalHamonicDistortion1`, `Types.Event`, `Internal.CSV.getRows` or `getTimeRange` | Renamed or removed in 0.22.0 | The conversion script `Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos` | RN 0.22.0 |
+| A model refers to `MaxTotalHamonicDistortion1`, `Types.Event`, `Internal.CSV.getRows` or `getTimeRange` | Renamed or removed in 0.22.0 | The conversion script `Resources/Scripts/Conversion/ConvertFromRequirements_0.21.1.mos` converts the first two; the two CSV functions have no replacement | RN 0.22.0 |
 | A sliding-window `MinRising` or `BandRising` stays `Undecided` after its first window, or a check already true at the start counts as a rising edge | Library before 0.24.0 | 0.24.0 | RN 0.24.0 |
 | `BandDuration` returns from `Violated` to another verdict within one `condition` phase; `MaxDuration` or `BandDuration` stays `Satisfied` while `check` is true and the maximum is used up (also with `durationMax = 0`) | Library before 0.24.0 | 0.24.0 | RN 0.24.0 |
 | `TimeLocators.Every` wrong in its first interval when the run does not start at 0 | Library before 0.24.0 | 0.24.0 | RN 0.24.0 |
 | Step-response metrics of a second step still show the first step's peak; or a rise, delay or settling time that is never completed is not `Violated` when the window closes | Library before 0.24.0 | 0.24.0 | RN 0.24.0 |
+| `SignalAnalysis.StepResponse` or `ChecksInFixedWindow.StepResponseCheck` not found | Moved to `ControlResponse.StepResponse` | Convert the model with the library's conversion script, or rename | RN 0.27.0 |
+| A load step on a loop with a standing offset: `Overshoot` with `target = Reference` is `Satisfied` although the deviation exceeds the bound | Library before 0.27.0 | 0.27.0; before, check the deviation with `WithinBand` | RN 0.27.0 |
 | An FFT check stops with "u out of range" for a limit curve that starts above 0 Hz | Library before 0.24.0 | 0.24.0; nothing is checked below the curve's first frequency | RN 0.24.0 |
 | FFT amplitudes and margins differ slightly after an update to 0.24.0 | Before, the amplitudes were too low (2 % at 100 samples), an error of the MSL 4.1.0 that the library now corrects | Expected; a signal just below its limit can now be `Violated` | RN 0.24.0 |
 | A count of a fixed-window rising-edge check is one higher after an update to 0.25.0 | A rising edge of `check` at the instant at which `condition` becomes true now counts | Expected | RN 0.25.0 |

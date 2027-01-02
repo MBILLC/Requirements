@@ -1302,366 +1302,6 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
-  - name: ChecksInFixedWindow_StepResponseCheck_Base
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.Base
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_BelowThreshold
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.BelowThreshold
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_ClosedByNextStep
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.ClosedByNextStep
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DampingRatio
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatio
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DampingRatioMissed
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DampingRatioMissed
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DecayRatio
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatio
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DecayRatioEarly
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioEarly
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DecayRatioExceeded
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DecayRatioExceeded
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DecidedAfterNextStep
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DecidedAfterNextStep
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DelayTime
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DelayTime
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DelayTimeAtBound
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeAtBound
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DelayTimeExceeded
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeExceeded
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DelayTimeNeverReached
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DelayTimeNeverReached
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_Disturbance
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.Disturbance
-    start_time: 0.0
-    final_time: 6.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_DisturbanceAbsolute
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.DisturbanceAbsolute
-    start_time: 0.0
-    final_time: 6.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_NextStepBeforeWindowEnds
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.NextStepBeforeWindowEnds
-    start_time: 0.0
-    final_time: 15.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_NoMargin
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.NoMargin
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_OvershootAbsolute
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.OvershootAbsolute
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_OvershootAtBound
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.OvershootAtBound
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_OvershootEqualsBound
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.OvershootEqualsBound
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_OvershootExceeded
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.OvershootExceeded
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_RiseTime
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.RiseTime
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_RiseTimeAfterDeadTime
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAfterDeadTime
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_RiseTimeAtBound
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeAtBound
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_RiseTimeExceeded
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeExceeded
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_RiseTimeNeverRises
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeNeverRises
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_RiseTimeUpperLevelMissed
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.RiseTimeUpperLevelMissed
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_Scale
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.Scale
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_SettlingBandAbsolute
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.SettlingBandAbsolute
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_SettlingTime
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTime
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_SettlingTimeExceeded
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeExceeded
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_SettlingTimeNeverSettled
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.SettlingTimeNeverSettled
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_SteadyStateError
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateError
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_SteadyStateErrorAbsolute
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.SteadyStateErrorAbsolute
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_Undershoot
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.Undershoot
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: ChecksInFixedWindow_StepResponseCheck_UndershootExceeded
-    enabled: true
-    model: Testing.ChecksInFixedWindow.StepResponseCheck.UndershootExceeded
-    start_time: 0.0
-    final_time: 11.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
   - name: ChecksInFixedWindow_WhenChanging_BandAtStart
     enabled: true
     model: Testing.ChecksInFixedWindow.WhenChanging.BandAtStart
@@ -3122,6 +2762,2206 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: ControlResponse_DisturbanceResponse_Base
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_CoarseSamples
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.CoarseSamples
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_CutShort
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.CutShort
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_Event
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Event
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_InBand
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.InBand
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_Negative
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Negative
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponse_OutsideAtStart
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.OutsideAtStart
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_AtThreshold
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.AtThreshold
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_Base
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.Base
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_BelowThreshold
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.BelowThreshold
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_BoundIsWindow
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.BoundIsWindow
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_CutShort
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.CutShort
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_CutShortPeak
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.CutShortPeak
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_CutShortRecovered
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.CutShortRecovered
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_DisturbanceEverySample
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.DisturbanceEverySample
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_Event
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.Event
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_EventFromStart
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.EventFromStart
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_LeavesBandAtClose
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.LeavesBandAtClose
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_MovingReference
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.MovingReference
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_NoMargin
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.NoMargin
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_OnBandEdge
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.OnBandEdge
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_OutsideAtStart
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.OutsideAtStart
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_PeakAtBound
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.PeakAtBound
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_PeakAtClose
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.PeakAtClose
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_PeakEqualsBound
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.PeakEqualsBound
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_PeakExceeded
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.PeakExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RecoveryAtBound
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RecoveryAtBound
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RecoveryLeavesAgain
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RecoveryLeavesAgain
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RecoveryNever
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RecoveryNever
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RecoveryTime
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RecoveryTime
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RecoveryTimeExceeded
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RecoveryTimeExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ResidualAtClose
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ResidualAtClose
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ResidualDeviation
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ResidualDeviation
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ResidualDeviationExceeded
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ResidualDeviationExceeded
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ReturnAtClose
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ReturnAtClose
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ReturnOvershoot
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ReturnOvershoot
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ReturnOvershootExceeded
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ReturnOvershootExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_RunEndsEarly
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.RunEndsEarly
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_Scale
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.Scale
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ShortEvent
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ShortEvent
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_DisturbanceResponseCheck_ViolatedBeforeEnd
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponseCheck.ViolatedBeforeEnd
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_OrientationError_Base
+    enabled: true
+    model: Testing.ControlResponse.OrientationError.Base
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_OrientationError_SmallAngle
+    enabled: true
+    model: Testing.ControlResponse.OrientationError.SmallAngle
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_OrientationError_Transposed
+    enabled: true
+    model: Testing.ControlResponse.OrientationError.Transposed
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_OrientationError_TwoAxes
+    enabled: true
+    model: Testing.ControlResponse.OrientationError.TwoAxes
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_PathDistance_AtRest
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.AtRest
+    start_time: 0.0
+    final_time: 2.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_PathDistance_Base
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.Base
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_PathDistance_CircleWithLag
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.CircleWithLag
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_PathDistance_Delay
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.Delay
+    start_time: 0.0
+    final_time: 3.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_PathDistance_LineUnequalLags
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.LineUnequalLags
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_PathDistance_NoWindow
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.NoWindow
+    start_time: 0.0
+    final_time: 3.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_PathDistance_ThreeD
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.ThreeD
+    start_time: 0.0
+    final_time: 3.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_Base
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_CoarseSamples
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.CoarseSamples
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_DisturbanceWithOffset
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.DisturbanceWithOffset
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_DisturbanceWithRipple
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.DisturbanceWithRipple
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_Levels
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.Levels
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_Monotone
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.Monotone
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_Negative
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.Negative
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_OneExtremum
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.OneExtremum
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_RestsOnLevel
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.RestsOnLevel
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_SetpointStep
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.SetpointStep
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponse_StronglyDamped
+    enabled: true
+    model: Testing.ControlResponse.StepResponse.StronglyDamped
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_AtThreshold
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.AtThreshold
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_Base
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.Base
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_BelowThreshold
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.BelowThreshold
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_ClosedByNextStep
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.ClosedByNextStep
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DampingRatio
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DampingRatio
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DampingRatioMissed
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DampingRatioMissed
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DecayRatio
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DecayRatio
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DecayRatioEarly
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DecayRatioEarly
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DecayRatioExceeded
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DecayRatioExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DecidedAfterNextStep
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DecidedAfterNextStep
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DelayTime
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DelayTime
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DelayTimeAtBound
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DelayTimeAtBound
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DelayTimeExceeded
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DelayTimeExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DelayTimeNeverReached
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DelayTimeNeverReached
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_Disturbance
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.Disturbance
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DisturbanceAbsolute
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DisturbanceAbsolute
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DisturbanceMovingReference
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DisturbanceMovingReference
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DisturbanceTowardsTarget
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DisturbanceTowardsTarget
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DisturbanceWithOffset
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DisturbanceWithOffset
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_DisturbanceWithOffsetPercent
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.DisturbanceWithOffsetPercent
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_NextStepBeforeWindowEnds
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.NextStepBeforeWindowEnds
+    start_time: 0.0
+    final_time: 15.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_NoMargin
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.NoMargin
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_OvershootAbsolute
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.OvershootAbsolute
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_OvershootAtBound
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.OvershootAtBound
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_OvershootEqualsBound
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.OvershootEqualsBound
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_OvershootExceeded
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.OvershootExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_RiseTime
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.RiseTime
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_RiseTimeAfterDeadTime
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.RiseTimeAfterDeadTime
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_RiseTimeAtBound
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.RiseTimeAtBound
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_RiseTimeExceeded
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.RiseTimeExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_RiseTimeNeverRises
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.RiseTimeNeverRises
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_RiseTimeUpperLevelMissed
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.RiseTimeUpperLevelMissed
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_Scale
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.Scale
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_SetpointStepWithReference
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.SetpointStepWithReference
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_SettlingBandAbsolute
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.SettlingBandAbsolute
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_SettlingTime
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.SettlingTime
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_SettlingTimeExceeded
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.SettlingTimeExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_SettlingTimeNeverSettled
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.SettlingTimeNeverSettled
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_SteadyStateError
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.SteadyStateError
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_SteadyStateErrorAbsolute
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.SteadyStateErrorAbsolute
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_Undershoot
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.Undershoot
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_StepResponseCheck_UndershootExceeded
+    enabled: true
+    model: Testing.ControlResponse.StepResponseCheck.UndershootExceeded
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_Ahead
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Ahead
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_Base
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Base
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_Corner
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Corner
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_CutShort
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.CutShort
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_Moving
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Moving
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_Negative
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Negative
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_NoDirection
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.NoDirection
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_Paths
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Paths
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_PathsExtra
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.PathsExtra
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_Staircase
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Staircase
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponse_StaircaseNoWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.StaircaseNoWindow
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_Base
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.Base
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndCutShort
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndCutShort
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndCutShortSettled
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndCutShortSettled
+    start_time: 0.0
+    final_time: 11.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndLeavesAtClose
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndLeavesAtClose
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndOnBandEdge
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndOnBandEdge
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndOvershoot
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndOvershoot
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndOvershootAfterClose
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndOvershootAfterClose
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndOvershootAtBound
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndOvershootAtBound
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndOvershootAtClose
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndOvershootAtClose
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndOvershootDownwards
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndOvershootDownwards
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndOvershootExceeded
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndOvershootExceeded
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndOvershootTwoD
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndOvershootTwoD
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndSettling
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndSettling
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndSettlingAtBound
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndSettlingAtBound
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndSettlingExceeded
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndSettlingExceeded
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndSettlingNever
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndSettlingNever
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_EndSettlingTwoD
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndSettlingTwoD
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_ErrorAfterEnd
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.ErrorAfterEnd
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_ErrorAtBound
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.ErrorAtBound
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_ErrorAtLastSample
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.ErrorAtLastSample
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_ErrorExceeded
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.ErrorExceeded
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_Moving
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.Moving
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_MovingEnd
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.MovingEnd
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_MovingFromStart
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.MovingFromStart
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_MovingPause
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.MovingPause
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_NoMargin
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.NoMargin
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_NoMovement
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.NoMovement
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_OrientationError
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.OrientationError
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_OrientationErrorExceeded
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.OrientationErrorExceeded
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathAfterEnd
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathAfterEnd
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathAtBound
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathAtBound
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathAtLastSample
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathAtLastSample
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathBeyondEnd
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathBeyondEnd
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathCrossing
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathCrossing
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathCrossingLongWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathCrossingLongWindow
+    start_time: 0.0
+    final_time: 12.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathEarly
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathEarly
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathEarlyBeyondWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathEarlyBeyondWindow
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathEarlyByWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathEarlyByWindow
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathEarlyTooShort
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathEarlyTooShort
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathError
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathError
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathErrorExceeded
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathErrorExceeded
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtra
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtra
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraAfterLast
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraAfterLast
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraAtBound
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraAtBound
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraAtLastSample
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraAtLastSample
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraFirstOfNext
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraFirstOfNext
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraLastBeforeNext
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraLastBeforeNext
+    start_time: 0.0
+    final_time: 19.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraLongWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraLongWindow
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraMoving
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraMoving
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraMovingAfterLast
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraMovingAfterLast
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraMovingAtLast
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraMovingAtLast
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraNextMovement
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraNextMovement
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraNextSettles
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraNextSettles
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraNone
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraNone
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraOnPath
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraOnPath
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraOtherMetric
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraOtherMetric
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraRunEnds
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraRunEnds
+    start_time: 0.0
+    final_time: 4.8
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraShortMovement
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraShortMovement
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraShortWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraShortWindow
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraStaircase
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircase
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraStaircaseAfter
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircaseAfter
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathExtraStaircaseSettle
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathExtraStaircaseSettle
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathLate
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathLate
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathLateBeyondWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathLateBeyondWindow
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathLateByWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathLateByWindow
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathLateTooShort
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathLateTooShort
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathNextMovement
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathNextMovement
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathRepeatedPoints
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathRepeatedPoints
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathSettleTime
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathSettleTime
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_PathThreeD
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.PathThreeD
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_RMS
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.RMS
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_RMSExceeded
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.RMSExceeded
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_RMSRecovers
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.RMSRecovers
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_RunEndsEarly
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.RunEndsEarly
+    start_time: 0.0
+    final_time: 3.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_RunEndsInEndWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.RunEndsInEndWindow
+    start_time: 0.0
+    final_time: 5.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_Scale
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.Scale
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_SecondExceeds
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.SecondExceeds
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_SettleTime
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.SettleTime
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_SettleTimeNone
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.SettleTimeNone
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_SettleTimeNotReached
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.SettleTimeNotReached
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_SettleTimeReached
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.SettleTimeReached
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_ShortAfterLong
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.ShortAfterLong
+    start_time: 0.0
+    final_time: 10.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_ShortMovement
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.ShortMovement
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_SpeedAtMinimum
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.SpeedAtMinimum
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_SpeedError
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.SpeedError
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_SpeedErrorAcross
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.SpeedErrorAcross
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_SpeedErrorExceeded
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.SpeedErrorExceeded
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_SpeedErrorFaster
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.SpeedErrorFaster
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_Staircase
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.Staircase
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_StaircaseLag
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.StaircaseLag
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_StaircaseLeavesAfterEnd
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesAfterEnd
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_StaircaseLeavesBetween
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.StaircaseLeavesBetween
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_StaircaseNoWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.StaircaseNoWindow
+    start_time: 0.0
+    final_time: 4.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_StaircaseSettling
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.StaircaseSettling
+    start_time: 0.0
+    final_time: 5.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_StaircaseTight
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.StaircaseTight
+    start_time: 0.0
+    final_time: 5.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_TimeLag
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.TimeLag
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_TimeLagAhead
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.TimeLagAhead
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_TimeLagAtMinimum
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.TimeLagAtMinimum
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_TimeLagExceeded
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.TimeLagExceeded
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_TimeLagSlowPart
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.TimeLagSlowPart
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_TimeLagSlowPartCounts
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.TimeLagSlowPartCounts
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_TimeLagTwoD
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.TimeLagTwoD
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_TrackingErrorTwoD
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.TrackingErrorTwoD
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: ControlResponse_TrackingResponseCheck_ViolatedBeforeEnd
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.ViolatedBeforeEnd
+    start_time: 0.0
+    final_time: 3.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: Functions_Polygon_Distance
     enabled: true
     model: Testing.Functions.Polygon.Distance
@@ -4212,96 +6052,6 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
-  - name: SignalAnalysis_StepResponse_Base
-    enabled: true
-    model: Testing.SignalAnalysis.StepResponse.Base
-    start_time: 0.0
-    final_time: 6.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: SignalAnalysis_StepResponse_CoarseSamples
-    enabled: true
-    model: Testing.SignalAnalysis.StepResponse.CoarseSamples
-    start_time: 0.0
-    final_time: 8.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: SignalAnalysis_StepResponse_DisturbanceWithRipple
-    enabled: true
-    model: Testing.SignalAnalysis.StepResponse.DisturbanceWithRipple
-    start_time: 0.0
-    final_time: 6.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: SignalAnalysis_StepResponse_Levels
-    enabled: true
-    model: Testing.SignalAnalysis.StepResponse.Levels
-    start_time: 0.0
-    final_time: 6.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: SignalAnalysis_StepResponse_Monotone
-    enabled: true
-    model: Testing.SignalAnalysis.StepResponse.Monotone
-    start_time: 0.0
-    final_time: 6.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: SignalAnalysis_StepResponse_Negative
-    enabled: true
-    model: Testing.SignalAnalysis.StepResponse.Negative
-    start_time: 0.0
-    final_time: 6.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: SignalAnalysis_StepResponse_OneExtremum
-    enabled: true
-    model: Testing.SignalAnalysis.StepResponse.OneExtremum
-    start_time: 0.0
-    final_time: 6.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: SignalAnalysis_StepResponse_RestsOnLevel
-    enabled: true
-    model: Testing.SignalAnalysis.StepResponse.RestsOnLevel
-    start_time: 0.0
-    final_time: 6.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
-  - name: SignalAnalysis_StepResponse_StronglyDamped
-    enabled: true
-    model: Testing.SignalAnalysis.StepResponse.StronglyDamped
-    start_time: 0.0
-    final_time: 6.0
-    ncp: 200
-    rtol: 1.0e-08
-    modifiers: {}
-    variables: [time, passed]
-
   - name: SignalAnalysis_TimeMonitoring_Base
     enabled: true
     model: Testing.SignalAnalysis.TimeMonitoring.Base
@@ -4552,6 +6302,26 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: Verify_Requirement_AtTheEnd
+    enabled: true
+    model: Testing.Verify.Requirement.AtTheEnd
+    start_time: 0.0
+    final_time: 5.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: Verify_Requirement_AtTheInstant
+    enabled: true
+    model: Testing.Verify.Requirement.AtTheInstant
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: Verify_Requirement_Base
     enabled: true
     model: Testing.Verify.Requirement.Base
@@ -4572,9 +6342,29 @@ cases:
     modifiers: {}
     variables: [time, passed]
 
+  - name: Verify_Requirement_BriefValues
+    enabled: true
+    model: Testing.Verify.Requirement.BriefValues
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
   - name: Verify_Requirement_InitiallyViolated
     enabled: true
     model: Testing.Verify.Requirement.InitiallyViolated
+    start_time: 0.0
+    final_time: 7.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    variables: [time, passed]
+
+  - name: Verify_Requirement_SpectrumAtTheInstant
+    enabled: true
+    model: Testing.Verify.Requirement.SpectrumAtTheInstant
     start_time: 0.0
     final_time: 7.0
     ncp: 200
@@ -4745,6 +6535,314 @@ cases:
     rtol: 1.0e-08
     modifiers: {dut.fractionMin: 0.9, dut.fractionMax: 0.5}
     expect_failure: "RegionFraction: fractionMin .{1,5} fractionMax required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceResponse_Window
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.T_window: 0}
+    expect_failure: "DisturbanceResponse: T_window .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceResponse_SamplePeriod
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.samplePeriod: 0}
+    expect_failure: "DisturbanceResponse: samplePeriod .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceResponse_Band
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.band: -0.1}
+    expect_failure: "DisturbanceResponse: band .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceResponse_Threshold
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.threshold: 0}
+    expect_failure: "DisturbanceResponse: threshold .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceResponse_NegativeThreshold
+    enabled: true
+    model: Testing.ControlResponse.DisturbanceResponse.Base
+    start_time: 0.0
+    final_time: 6.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.threshold: -1}
+    expect_failure: "DisturbanceResponse: threshold .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_DisturbanceCheck_NoThreshold
+    enabled: true
+    model: Testing.RefusalCases.DisturbanceCheck_NoThreshold
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "State the size of a step of d that counts as a disturbance"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_SamplePeriod
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Base
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.samplePeriod: 0}
+    expect_failure: "TrackingResponse: samplePeriod .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_Speed
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Base
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.speedMin: 0}
+    expect_failure: "TrackingResponse: speedMin .{1,5} 0 required to detect"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_DetectionWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Base
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.detectionWindow: 0.001}
+    expect_failure: "TrackingResponse: detectionWindow .{1,5} samplePeriod required"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_SettleTime
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Base
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.settleTime: -1}
+    expect_failure: "TrackingResponse: settleTime .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_Window
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Base
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.T_end: 0}
+    expect_failure: "TrackingResponse: T_end .{1,5} 0 and T_end"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_ShortWindow
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Base
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.T_end: 0.1, dut.detectionWindow: 0.2}
+    expect_failure: "TrackingResponse: T_end .{1,5} 0 and T_end"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_Band
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Base
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.band: -0.1}
+    expect_failure: "TrackingResponse: band .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_PathTime
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Base
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.T_path: -0.1}
+    expect_failure: "TrackingResponse: T_path .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_NegativeSpeed
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponse.Moving
+    start_time: 0.0
+    final_time: 8.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.speedMin: -1}
+    expect_failure: "TrackingResponse: speedMin .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_TrackingResponse_Components
+    enabled: true
+    model: Testing.RefusalCases.TrackingResponse_Components
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "TrackingResponse: n = 1, 2 or 3 required"
+    variables: [time]
+
+  - name: Refusal_TrackingCheck_PathError
+    enabled: true
+    model: Testing.RefusalCases.TrackingCheck_PathError
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "n = 2 or 3 required for the path error"
+    variables: [time]
+
+  - name: Refusal_TrackingCheck_SpeedError
+    enabled: true
+    model: Testing.RefusalCases.TrackingCheck_SpeedError
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "n = 2 or 3 required for the path error and the speed error"
+    variables: [time]
+
+  - name: Refusal_TrackingCheck_OrientationError
+    enabled: true
+    model: Testing.RefusalCases.TrackingCheck_OrientationError
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "n = 3 required for the orientation error"
+    variables: [time]
+
+  - name: Refusal_TrackingCheck_TimeLag
+    enabled: true
+    model: Testing.RefusalCases.TrackingCheck_TimeLag
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "speedMin .{1,5} 0 required for the time lag"
+    variables: [time]
+
+  - name: Refusal_TrackingCheck_Window
+    enabled: true
+    model: Testing.ControlResponse.TrackingResponseCheck.EndOvershoot
+    start_time: 0.0
+    final_time: 13.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.T_end: 0}
+    expect_failure: "T_end .{1,5} 0 and T_end"
+    variables: [time]
+
+  - name: Refusal_PathDistance_Components
+    enabled: true
+    model: Testing.RefusalCases.PathDistance_Components
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "PathDistance: n = 2 or 3 required"
+    variables: [time]
+
+  - name: Refusal_PathDistance_SamplePeriod
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.NoWindow
+    start_time: 0.0
+    final_time: 3.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.samplePeriod: -1}
+    expect_failure: "PathDistance: samplePeriod .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_PathDistance_LookBack
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.ThreeD
+    start_time: 0.0
+    final_time: 3.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.lookBack: -0.1}
+    expect_failure: "lookBack .{1,5} 0 and lookAhead .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_PathDistance_LookAhead
+    enabled: true
+    model: Testing.ControlResponse.PathDistance.ThreeD
+    start_time: 0.0
+    final_time: 3.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {dut.lookAhead: -0.1}
+    expect_failure: "lookBack .{1,5} 0 and lookAhead .{1,5} 0 required"
+    variables: [time]
+
+  - name: Refusal_OrientationError_NotARotation
+    enabled: true
+    model: Testing.RefusalCases.OrientationError_NotARotation
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "OrientationError: T is not a rotation matrix"
+    variables: [time]
+
+  - name: Refusal_OrientationError_Reflection
+    enabled: true
+    model: Testing.RefusalCases.OrientationError_Reflection
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "OrientationError: T is not a rotation matrix"
+    variables: [time]
+
+  - name: Refusal_OrientationError_Reference
+    enabled: true
+    model: Testing.RefusalCases.OrientationError_Reference
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 200
+    rtol: 1.0e-08
+    modifiers: {}
+    expect_failure: "OrientationError: TRef is not a rotation matrix"
     variables: [time]
 
   - name: Refusal_FFT_Resolution
